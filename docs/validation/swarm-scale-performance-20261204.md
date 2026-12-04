@@ -52,7 +52,7 @@ Both comparisons used Python 3.12.14, the same fixture bytes and delays, eight w
 
 Every run completed 32 distinct sessions, made 128 authored model callbacks and 96 tool and close callbacks, and added zero calls on readback. Both comparisons produced identical per-persona criteria, observations, validation counts and PNG hashes. The path change identifies `/tmp` and `/var` from their first two POSIX path components and still checks the path and its parents for symlinks each time. Nineteen path cases returned identical normalized paths or error payloads, including lookalike prefixes, broken links, ancestor links, traversal and a symlinked root.
 
-A 1,000× reduction from 7.029 s would require the entire command to complete in 7.03 ms. On this host, 15 separate launches of `python3.12 -c pass` took a median of 20.9 ms. These figures apply to the measured fresh-process entry point.
+A 1,000× reduction from 7.029 s would require the entire command to complete in 7.03 ms. The fixture itself rules this out. Each of the 128 authored model callbacks waits 3 ms, and with eight worker slots each of the two fixture providers allows at most four concurrent calls. Those waits alone take at least 128 × 3 ms ÷ 8 = 48 ms, even with zero coordinator overhead and before the 2 ms wait in each tool and close callback. Separately, 15 launches of `python3.12 -c pass` on this host took a median of 20.9 ms.
 
 ## Reproduce
 
