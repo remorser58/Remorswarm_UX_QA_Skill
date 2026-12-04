@@ -5,7 +5,7 @@ import {
   pageClickTarget, pageVerifyClick, dispatchVerifiedClick, pageImportState,
   pageStorageSnapshot, pageArmStorageFailure, pageReadStorageFailure,
   runCancellationAttempt, approvedCancelFixture,
-} from '../skills/remorsearch-ux-qa/drivers/web/scale_browser_cdp.mjs';
+} from '../skills/remorswarm/drivers/web/scale_browser_cdp.mjs';
 
 test('cancellation accepts recognized relationship fixture and rejects other catalogs',()=>{
   const progress={name:'sample-progress.zip',scenario:'recognized-relationship-json-progress'};

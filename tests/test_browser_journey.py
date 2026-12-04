@@ -10,12 +10,12 @@ from unittest.mock import patch
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "skills/remorsearch-ux-qa"))
+sys.path.insert(0, str(ROOT / "skills/remorswarm"))
 from uxpersonas import local_run, workspace
 from uxresearch.canonical import EngineError, canonical
 from uxresearch.storage import atomic
 
-_spec = importlib.util.spec_from_file_location("browser_fixture", ROOT / "skills/remorsearch-ux-qa/examples/journey/browser_fixture.py")
+_spec = importlib.util.spec_from_file_location("browser_fixture", ROOT / "skills/remorswarm/examples/journey/browser_fixture.py")
 fixture = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(fixture)
 

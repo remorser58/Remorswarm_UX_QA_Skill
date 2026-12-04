@@ -27,7 +27,7 @@ class ReleaseInputStabilityTests(unittest.TestCase):
         self.write('README.md', 'English source')
         self.write('README.ko.md', 'Korean source')
         self.write('tests/test_fixture.py', 'fixture input')
-        self.write('skills/remorsearch-ux-qa/SKILL.md', 'skill input')
+        self.write('skills/remorswarm/SKILL.md', 'skill input')
 
     def write(self, relative, content):
         path = self.root / relative
@@ -68,8 +68,8 @@ class ReleaseInputStabilityTests(unittest.TestCase):
     def test_scripts_tests_skill_and_fixture_changes_detected(self):
         for path in ('scripts/helper.py', 'tests/new_test.py', 'examples/fixture.json',
                      'benchmarks/local/app.js', 'docs/release.md',
-                     'integrations/insane-search/scripts/remorsearch.py',
-                     'skills/remorsearch-ux-qa/drivers/web/fixture.html'):
+                     'integrations/insane-search/scripts/remorswarm.py',
+                     'skills/remorswarm/drivers/web/fixture.html'):
             before = self.snapshot()
             self.write(path, 'new checked input')
             with self.subTest(path=path):
@@ -79,7 +79,7 @@ class ReleaseInputStabilityTests(unittest.TestCase):
         before = self.snapshot()
         for path in ('dist/result.json', '.git/config', '.ux-loop/run.json',
                      'tests/__pycache__/test.pyc', 'scripts/dist/report.json',
-                     'skills/remorsearch-ux-qa/drivers/web/node_modules/package/index.js',
+                     'skills/remorswarm/drivers/web/node_modules/package/index.js',
                      'docs/.private/note.md', 'tests/secrets/private.json',
                      'scripts/credentials.json', 'scripts/token.key', 'scripts/.env',
                      'personal/unrelated.txt'):

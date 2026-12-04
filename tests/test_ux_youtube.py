@@ -39,7 +39,7 @@ FIXTURE_KEY = "FIXTURE-KEY-SENTINEL-5e1c"
 MESSAGE = "MESSAGE-SENTINEL"  # an API error message: never printed or saved
 UPLOADER_CHANNEL = "UCUPLOADERCHANNELSENTINEL1"
 MAPPED = ("api.video.test", "clips.test", "feedkey.test")
-NO_KEYS = {"REMORSEARCH_YOUTUBE_API_KEY": "", "YOUTUBE_API_KEY": "", "REMORSEARCH_FIXTURE_VIDEO_KEY": ""}
+NO_KEYS = {"REMORSWARM_YOUTUBE_API_KEY": "", "YOUTUBE_API_KEY": "", "REMORSWARM_FIXTURE_VIDEO_KEY": ""}
 
 # ------------------------------------------------------------------ network guard
 
@@ -324,23 +324,23 @@ class VideoUrlTests(unittest.TestCase):
     def test_the_packaged_key_goes_only_to_its_own_hosts(self):
         route = next(p for p in scope.packaged()["platforms"] if p["id"] == "youtube")["official"][0]
         target = "https://www.googleapis.com/youtube/v3/videos?id=x"
-        with mock.patch.dict(os.environ, {**NO_KEYS, "REMORSEARCH_YOUTUBE_API_KEY": KEY}):
+        with mock.patch.dict(os.environ, {**NO_KEYS, "REMORSWARM_YOUTUBE_API_KEY": KEY}):
             self.assertEqual(ladder.key_for(route, target), (KEY, None))
             self.assertEqual(ladder.key_for(route, "https://api.video.test/youtube/v3/videos?id=x"),
-                             (None, "official_route_key_host:REMORSEARCH_YOUTUBE_API_KEY"))
-            feed = {"kind": "feed", "auth": "user_key", "env": "REMORSEARCH_YOUTUBE_API_KEY",
+                             (None, "official_route_key_host:REMORSWARM_YOUTUBE_API_KEY"))
+            feed = {"kind": "feed", "auth": "user_key", "env": "REMORSWARM_YOUTUBE_API_KEY",
                     "url": "https://feeds.example/x?key={key}"}  # a route table's own route naming the same key
             self.assertEqual(ladder.key_for(feed, "https://feeds.example/x?key=k")[1],
-                             "official_route_key_host:REMORSEARCH_YOUTUBE_API_KEY")
+                             "official_route_key_host:REMORSWARM_YOUTUBE_API_KEY")
         with mock.patch.dict(os.environ, {**NO_KEYS, "YOUTUBE_API_KEY": ALIAS_KEY}):  # the older name is bound too
             self.assertEqual(ladder.key_for(route, target), (ALIAS_KEY, None))
-            smuggled = {"env": "REMORSEARCH_OTHER_KEY", "env_aliases": ["YOUTUBE_API_KEY"]}
-            self.assertEqual(ladder.user_key(smuggled), (None, "REMORSEARCH_OTHER_KEY"))  # not its listed alias
+            smuggled = {"env": "REMORSWARM_OTHER_KEY", "env_aliases": ["YOUTUBE_API_KEY"]}
+            self.assertEqual(ladder.user_key(smuggled), (None, "REMORSWARM_OTHER_KEY"))  # not its listed alias
         with mock.patch.dict(os.environ, NO_KEYS):
             self.assertEqual(ladder.key_for(route, target),
-                             (None, "official_route_needs_key:REMORSEARCH_YOUTUBE_API_KEY"))
-        with mock.patch.dict(os.environ, {"REMORSEARCH_FIXTURE_VIDEO_KEY": FIXTURE_KEY}):  # not packaged: not bound
-            fixture = {"env": "REMORSEARCH_FIXTURE_VIDEO_KEY"}
+                             (None, "official_route_needs_key:REMORSWARM_YOUTUBE_API_KEY"))
+        with mock.patch.dict(os.environ, {"REMORSWARM_FIXTURE_VIDEO_KEY": FIXTURE_KEY}):  # not packaged: not bound
+            fixture = {"env": "REMORSWARM_FIXTURE_VIDEO_KEY"}
             self.assertEqual(ladder.key_for(fixture, "http://api.video.test/x"), (FIXTURE_KEY, None))
             # The key may only ride in a query parameter that recorded URLs mask.
             for template, usable in (("http://api.video.test/x?id=1&key={key}", True),
@@ -348,7 +348,7 @@ class VideoUrlTests(unittest.TestCase):
                                      ("http://api.video.test/{key}/x", False),
                                      ("http://api.video.test/x?k={key}", False),
                                      ("http://api.video.test/x?key={key}&again={key}", False)):
-                route = {"kind": "feed", "auth": "user_key", "env": "REMORSEARCH_FIXTURE_VIDEO_KEY", "url": template}
+                route = {"kind": "feed", "auth": "user_key", "env": "REMORSWARM_FIXTURE_VIDEO_KEY", "url": template}
                 self.assertEqual("official_route_unavailable" not in ladder.route_readiness(route), usable, template)
                 self.assertEqual(ladder.key_for(route, "http://api.video.test/x")[1] is None, usable, template)
 
@@ -398,7 +398,7 @@ class YoutubeCase(unittest.TestCase):
         return json.loads(out)
 
     def read(self, url: str, key: str | None = KEY, **env):
-        values = {**({"REMORSEARCH_YOUTUBE_API_KEY": key} if key else {}), **env}
+        values = {**({"REMORSWARM_YOUTUBE_API_KEY": key} if key else {}), **env}
         with mock.patch.dict(os.environ, values):
             code, out, err = self.cli("read", "--run", self.run_dir, url)
         summary = json.loads(err.strip().splitlines()[-1]) if err.strip() else json.loads(out)
@@ -466,13 +466,13 @@ class YoutubeReadTests(YoutubeCase):
     def test_no_key_is_a_gap_and_nothing_is_requested(self):
         self.api.add("Vid0000001A", pages=[[thread("Ugw1", "댓글")]])
         created = self.start()
-        self.assertEqual(created["keys"], [{"env": "REMORSEARCH_YOUTUBE_API_KEY", "routes": ["youtube"], "set": False,
+        self.assertEqual(created["keys"], [{"env": "REMORSWARM_YOUTUBE_API_KEY", "routes": ["youtube"], "set": False,
                                             "from": None}])
         for url in ("https://www.youtube.com/watch?v=Vid0000001A", "https://youtu.be/Vid0000001A",
                     "https://www.youtube.com/shorts/Vid0000001A"):
             code, summary, out = self.read(url, key=None)
             self.assertEqual((code, summary["bucket"], summary["stop_class"]), (3, "stopped", "terms_restricted"), url)
-            self.assertIn("official_route_needs_key:REMORSEARCH_YOUTUBE_API_KEY", summary["reasons"])
+            self.assertIn("official_route_needs_key:REMORSWARM_YOUTUBE_API_KEY", summary["reasons"])
             self.assertNotIn("official_route_unavailable", summary["reasons"])
             self.assertIn("(no page text: stopped: terms_restricted)", out)
         self.assertEqual(self.api.requests(), [])  # no fallback to the page, and no API call without a key
@@ -491,10 +491,10 @@ class YoutubeReadTests(YoutubeCase):
         self.api.add(vid, pages=[first, second, [thread("UgwFourth004", "COMMENT-SENTINEL-4")]])
         created = self.start()
         started = self.clock()
-        with mock.patch.dict(os.environ, {"REMORSEARCH_YOUTUBE_API_KEY": KEY}):
+        with mock.patch.dict(os.environ, {"REMORSWARM_YOUTUBE_API_KEY": KEY}):
             self.assertEqual(json.loads(self.cli("start", "--run", self.tmp / "keys")[1])["keys"][0],
-                             {"env": "REMORSEARCH_YOUTUBE_API_KEY", "routes": ["youtube"], "set": True,
-                              "from": "REMORSEARCH_YOUTUBE_API_KEY"})
+                             {"env": "REMORSWARM_YOUTUBE_API_KEY", "routes": ["youtube"], "set": True,
+                              "from": "REMORSWARM_YOUTUBE_API_KEY"})
         self.assertFalse(created["keys"][0]["set"])
         code, summary, out = self.read(f"https://www.youtube.com/watch?v={vid}&t=30s")
         self.assertEqual((code, summary["bucket"], summary["rung"], summary["presentation"], summary["access_basis"],
@@ -702,7 +702,7 @@ class YoutubeReadTests(YoutubeCase):
         self.start()
         code, summary, _ = self.read("https://www.youtube.com/watch?v=Vid0000001A")
         self.assertEqual((code, summary["stop_class"]), (3, "terms_restricted"))
-        for reason in ("official_route_key_rejected:REMORSEARCH_YOUTUBE_API_KEY", "api:API_KEY_INVALID"):
+        for reason in ("official_route_key_rejected:REMORSWARM_YOUTUBE_API_KEY", "api:API_KEY_INVALID"):
             self.assertIn(reason, summary["reasons"])
         self.assertNotIn("official_route_failed", summary["reasons"])
         code, summary, _ = self.read("https://www.youtube.com/watch?v=Vid0000002B")  # the host is stopped: no call
@@ -818,7 +818,7 @@ class RouteTableTests(YoutubeCase):
             routes["platforms"].append({"id": "feedkey", "hosts": ["feedkey.test"], "platform_family": "video",
                                         "path": "^/watch$", "author_from": "page", "alternates": [], "login_hosts": [],
                                         "official": [{"kind": "feed", "scope": "all", "auth": "user_key",
-                                                      "env": "REMORSEARCH_YOUTUBE_API_KEY",
+                                                      "env": "REMORSWARM_YOUTUBE_API_KEY",
                                                       "url": origin + "/feed.xml?key={key}"}],
                                         "terms_note": "fixture", "verified_at": None})
 
@@ -843,7 +843,7 @@ class RouteTableTests(YoutubeCase):
     def test_a_packaged_route_s_own_settings_are_honoured(self):
         port = self.api.port
         packaged = next(p for p in scope.packaged()["platforms"] if p["id"] == "youtube")["official"][0]
-        route = {**packaged, "env": "REMORSEARCH_FIXTURE_VIDEO_KEY", "env_aliases": [], "id_from": ["q_v"],
+        route = {**packaged, "env": "REMORSWARM_FIXTURE_VIDEO_KEY", "env_aliases": [], "id_from": ["q_v"],
                  "page_size": 2, "max_pages": 9, "quota_units_per_call": 2, "policy_note": "fixture policy note"}
         for field in ("url", "comments_url"):  # a literal host, so the fixture key is bound to it
             route[field] = packaged[field].replace("https://www.googleapis.com", f"http://api.video.test:{port}")
@@ -865,7 +865,7 @@ class RouteTableTests(YoutubeCase):
         with mock.patch.object(scope, "packaged", lambda: table), mock.patch.object(youtube, "_TEST_ORIGIN", None):
             self.start()  # official-only mode reads the packaged table only: the fixture route lives there
             code, summary, out = self.read(f"http://clips.test:{port}/clip?v=Vid0000009Z", key=None,
-                                           REMORSEARCH_FIXTURE_VIDEO_KEY=FIXTURE_KEY)
+                                           REMORSWARM_FIXTURE_VIDEO_KEY=FIXTURE_KEY)
             closed = json.loads(self.cli("close", "--run", self.run_dir)[1])
         self.assertEqual((code, summary["rung"], summary["terms"]["entry"]), (0, "R0", "fixture-video-terms"), summary)
         self.assertEqual({k: summary["api"][k] for k in ("route", "calls", "quota_units", "pages", "page_cap",

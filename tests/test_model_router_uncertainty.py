@@ -172,7 +172,7 @@ class RouterUncertaintyTests(unittest.TestCase):
         self.assertEqual(opener.call_count, 2)
 
     def test_live_policy_bounds_known_reply_repairs_and_transport_deadline(self):
-        path = Path(__file__).resolve().parents[1] / "skills/remorsearch-ux-qa/scripts/live_scale_browser.py"
+        path = Path(__file__).resolve().parents[1] / "skills/remorswarm/scripts/live_scale_browser.py"
         tree = ast.parse(path.read_text())
         calls = [node for node in ast.walk(tree) if isinstance(node, ast.Call) and isinstance(node.func, ast.Name)]
         router_call = next(node for node in calls if node.func.id == "ModelRouter")

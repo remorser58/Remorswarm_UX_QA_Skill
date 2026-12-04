@@ -6,7 +6,7 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { pageScrollTarget, runScrollAttempt } from '../skills/remorsearch-ux-qa/drivers/web/scale_browser_cdp.mjs';
+import { pageScrollTarget, runScrollAttempt } from '../skills/remorswarm/drivers/web/scale_browser_cdp.mjs';
 
 process.umask(0o077);
 const root=path.resolve(fileURLToPath(new URL('..',import.meta.url)));
@@ -16,7 +16,7 @@ fs.mkdirSync(profile,{mode:0o700});
 const result={schema_version:'local-scroll-regression.v1',started_at:new Date().toISOString(),
   network_policy:'about:blank inline fixture only; deny proxy plus page URL blocking',
   viewport_override:false,
-  driver_sha256:crypto.createHash('sha256').update(fs.readFileSync(new URL('../skills/remorsearch-ux-qa/drivers/web/scale_browser_cdp.mjs',import.meta.url))).digest('hex')};
+  driver_sha256:crypto.createHash('sha256').update(fs.readFileSync(new URL('../skills/remorswarm/drivers/web/scale_browser_cdp.mjs',import.meta.url))).digest('hex')};
 let chrome,ws,sequence=0;
 const pending=new Map(),networkRequests=[];
 const pause=ms=>new Promise(resolve=>setTimeout(resolve,ms));

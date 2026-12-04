@@ -17,13 +17,13 @@ import zipfile
 from build_insane_search_bundle import ARCHIVE_NAME, SKILL_NAME, SOURCE_COPY, build_payload
 
 ROOT = Path(__file__).resolve().parents[1]
-SKILL = ROOT / "skills/remorsearch-ux-qa"
+SKILL = ROOT / "skills/remorswarm"
 
 
 # Explicit repository source scope; no Git dependency or personal-directory walk.
 VALIDATION_ROOT_FILES = ("VERSION", "README.md", "README.ko.md", "PRD.md", "AGENTS.md", "LICENSE",
                          "COPYING", "NOTICE", "requirements.txt", "pyproject.toml")
-VALIDATION_ROOT_DIRS = ("tests", "scripts", "skills/remorsearch-ux-qa", "skills/react-design-system",
+VALIDATION_ROOT_DIRS = ("tests", "scripts", "skills/remorswarm", "skills/react-design-system",
                         "integrations/insane-search", "examples", "benchmarks", "docs")
 VALIDATION_IGNORED = frozenset({"dist", "node_modules", "__pycache__", "venv", "env",
                               "secrets", "credentials", "credentials.json"})
@@ -206,7 +206,7 @@ def main(argv=None):
             if check("extracted-integrity", [python, ROOT / "scripts/build_insane_search_bundle.py",
                                              "--verify", extracted / SKILL_NAME]):
                 extracted_skill = extracted / SKILL_NAME
-                launcher = extracted_skill / "scripts/remorsearch.py"
+                launcher = extracted_skill / "scripts/remorswarm.py"
                 check("extracted-runtime-discovery",
                       [python, extracted_skill / "scripts/find_runtime.py"], cwd=output)
                 check("extracted-research-help", [python, launcher, "research", "--help"], cwd=output)
@@ -218,7 +218,7 @@ def main(argv=None):
                 checks.append({"name": "search-method-body", "passed": method_ok and
                                "curl" in method_body and "https://api.stackexchange.com/" in method_body,
                                "reason": "A linked platform method body, including its command, is readable"})
-                check("extracted-smoke", [python, extracted_skill / "scripts/remorsearch.py",
+                check("extracted-smoke", [python, extracted_skill / "scripts/remorswarm.py",
                                           "smoke"], cwd=output)
                 check("extracted-local-journey", [python, extracted_skill / "examples/journey/run_fixture.py",
                       "--out", output / "local-journey-result"], cwd=output)
@@ -253,7 +253,7 @@ def main(argv=None):
                 check("browser-bridge-contract", [node, "--test", "journey_bridge.test.mjs"], cwd=driver)
                 check("extracted-browser-journey", [python, extracted_skill / "examples/journey/run_browser_fixture.py",
                       "--research", "--out", output / "browser-journey-result"], cwd=output, timeout=180)
-                check("post-browser-integrity", [python, extracted_skill / "scripts/remorsearch.py", "verify"])
+                check("post-browser-integrity", [python, extracted_skill / "scripts/remorswarm.py", "verify"])
             except OSError as error:
                 checks.append({"name": "web-driver", "passed": False,
                                "error": str(error), "reason": "Prepare source driver dependencies with npm ci"})
@@ -265,7 +265,7 @@ def main(argv=None):
         # slower browser tests run. Never label that candidate current/ready.
         try:
             _, current = build_payload(base)
-            archived = json.loads((output / "bundle" / SKILL_NAME / "manifest.remorsearch.json").read_text())
+            archived = json.loads((output / "bundle" / SKILL_NAME / "manifest.remorswarm.json").read_text())
             unchanged = current == archived
             checks.append({"name": "current-source-match", "passed": unchanged,
                            "reason": "Candidate matches current inputs" if unchanged else
@@ -274,7 +274,7 @@ def main(argv=None):
             checks.append({"name": "current-source-match", "passed": False, "error": str(error)})
     input_snapshot_after = snapshot_validation_inputs(ROOT, exclude_output=output)
     checks.append(validation_inputs_check(input_snapshot_before, input_snapshot_after))
-    report = {"schema_version": "remorsearch-release-check.v1",
+    report = {"schema_version": "remorswarm-release-check.v1",
               "ready": all(item["passed"] for item in checks),
               "validation_inputs": {"root_files": VALIDATION_ROOT_FILES, "root_directories": VALIDATION_ROOT_DIRS,
                                     "before": input_snapshot_before, "after": input_snapshot_after},

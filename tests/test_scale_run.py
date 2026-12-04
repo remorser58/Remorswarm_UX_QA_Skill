@@ -17,7 +17,7 @@ from uxpersonas.swarm_queue import Queue, SCHEMA
 from uxresearch.canonical import EngineError, byte_digest
 from uxresearch.storage import read_bytes, read_json
 
-FIXTURE = Path(__file__).resolve().parents[1] / "skills/remorsearch-ux-qa/examples/agents/fixture.py"
+FIXTURE = Path(__file__).resolve().parents[1] / "skills/remorswarm/examples/agents/fixture.py"
 spec = importlib.util.spec_from_file_location("scale_fixture", FIXTURE)
 fixture = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(fixture)

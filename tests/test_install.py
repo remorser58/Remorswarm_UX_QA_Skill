@@ -29,7 +29,7 @@ RUN_SENTINEL_BODY = '{"checkpoint": "user run record"}'
 
 
 def load_installer():
-    spec = importlib.util.spec_from_file_location("remorsearch_install", INSTALL_SCRIPT)
+    spec = importlib.util.spec_from_file_location("remorswarm_install", INSTALL_SCRIPT)
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     return module
@@ -61,9 +61,9 @@ class NodeVersionTests(unittest.TestCase):
         home = Path("/fake-home")
         codex = self.installer.target_destination("codex", home)
         claude = self.installer.target_destination("claude", home)
-        self.assertEqual(codex, home / ".codex/skills/remorsearch-ux-qa")
-        self.assertEqual(claude, home / ".claude/skills/remorsearch-ux-qa")
-        self.assertEqual(codex.name, "remorsearch-ux-qa")
+        self.assertEqual(codex, home / ".codex/skills/remorswarm")
+        self.assertEqual(claude, home / ".claude/skills/remorswarm")
+        self.assertEqual(codex.name, "remorswarm")
 
     def test_target_and_destination_are_mutually_exclusive(self):
         with self.assertRaises(SystemExit) as caught:
@@ -77,7 +77,7 @@ class DestinationGuardTests(unittest.TestCase):
         cls.installer = load_installer()
 
     def setUp(self):
-        self.temporary = tempfile.TemporaryDirectory(prefix="remorsearch-install-test-")
+        self.temporary = tempfile.TemporaryDirectory(prefix="remorswarm-install-test-")
         self.addCleanup(self.temporary.cleanup)
         self.root = Path(self.temporary.name).resolve()
         self.home = self.root / "home"
@@ -90,7 +90,7 @@ class DestinationGuardTests(unittest.TestCase):
             destination, home=self.home, repo=self.repo)
 
     def test_a_fresh_destination_is_accepted(self):
-        self.assertEqual(self.problems(self.root / "skills/remorsearch-ux-qa"), [])
+        self.assertEqual(self.problems(self.root / "skills/remorswarm"), [])
 
     def test_an_empty_existing_folder_is_accepted(self):
         destination = self.root / "empty"
@@ -129,19 +129,19 @@ class DestinationGuardTests(unittest.TestCase):
         self.assertIn("unrelated folder", "; ".join(self.problems(destination)))
 
     def test_an_owned_installation_is_recognized(self):
-        destination = self.root / "remorsearch-ux-qa"
+        destination = self.root / "remorswarm"
         destination.mkdir()
-        (destination / "SKILL.md").write_text("---\nname: remorsearch-ux-qa\n---\n",
+        (destination / "SKILL.md").write_text("---\nname: remorswarm\n---\n",
                                                encoding="utf-8")
-        (destination / "manifest.remorsearch.json").write_text(
-            json.dumps({"engine": {"name": "remorsearch-ux-qa"}}), encoding="utf-8")
+        (destination / "manifest.remorswarm.json").write_text(
+            json.dumps({"engine": {"name": "remorswarm"}}), encoding="utf-8")
         self.assertEqual(self.problems(destination), [])
 
     def test_a_manifest_for_another_skill_is_not_owned(self):
         destination = self.root / "other"
         destination.mkdir()
         (destination / "SKILL.md").write_text("---\nname: other\n---\n", encoding="utf-8")
-        (destination / "manifest.remorsearch.json").write_text(
+        (destination / "manifest.remorswarm.json").write_text(
             json.dumps({"engine": {"name": "other"}}), encoding="utf-8")
         self.assertIn("unrelated folder", "; ".join(self.problems(destination)))
 
@@ -152,7 +152,7 @@ class InstallSkillTests(unittest.TestCase):
         cls.installer = load_installer()
 
     def setUp(self):
-        self.temporary = tempfile.TemporaryDirectory(prefix="remorsearch-install-tree-")
+        self.temporary = tempfile.TemporaryDirectory(prefix="remorswarm-install-tree-")
         self.addCleanup(self.temporary.cleanup)
         self.root = Path(self.temporary.name).resolve()
         self.destination = self.root / "installed"
@@ -168,7 +168,7 @@ class InstallSkillTests(unittest.TestCase):
     def verify_installed_launcher(self):
         environment = {**os.environ, "PYTHONDONTWRITEBYTECODE": "1"}
         return subprocess.run(
-            [sys.executable, str(self.destination / "scripts/remorsearch.py"), "verify"],
+            [sys.executable, str(self.destination / "scripts/remorswarm.py"), "verify"],
             text=True, capture_output=True, env=environment, timeout=120)
 
     def test_fresh_install_lands_one_verified_skill_with_every_component(self):
@@ -177,10 +177,10 @@ class InstallSkillTests(unittest.TestCase):
         self.assertIsNone(result["backup"])
         self.assertEqual(sorted(self.destination.rglob("SKILL.md")),
                          [self.destination / "SKILL.md"])
-        manifest = json.loads((self.destination / "manifest.remorsearch.json")
+        manifest = json.loads((self.destination / "manifest.remorswarm.json")
                               .read_text(encoding="utf-8"))
         self.assertEqual(manifest["payload_sha256"], result["payload_sha256"])
-        self.assertEqual(manifest["engine"]["name"], "remorsearch-ux-qa")
+        self.assertEqual(manifest["engine"]["name"], "remorswarm")
         for mode in MODES:
             self.assertTrue((self.destination / "references" / mode / "workflow.md").is_file(),
                             mode)
@@ -204,7 +204,7 @@ class InstallSkillTests(unittest.TestCase):
         self.assertEqual(backup.suffixes[-2:], [".tar", ".gz"])
         self.assertEqual(backup.stat().st_mode & 0o777, 0o600)
         self.assertFalse(backup.with_name(backup.name + ".partial").exists())
-        self.assertEqual(list(backup.parent.glob(".remorsearch-backup-*")), [])
+        self.assertEqual(list(backup.parent.glob(".remorswarm-backup-*")), [])
         with tarfile.open(backup) as archive:
             self.assertEqual(
                 archive.extractfile("operator-notes.md").read(),
@@ -260,7 +260,7 @@ class InstallSkillTests(unittest.TestCase):
             self.install(corrupting_runner)
         self.assertEqual(marker.read_text(encoding="utf-8"), "still here")
         self.assertTrue((self.destination / "SKILL.md").is_file())
-        self.assertEqual(list(self.root.glob(".remorsearch-install-*")), [])
+        self.assertEqual(list(self.root.glob(".remorswarm-install-*")), [])
         self.assertEqual(list(self.root.glob("*.backup-*.tar.gz")), [])
 
 
@@ -272,7 +272,7 @@ class DriverFailureTests(unittest.TestCase):
         cls.installer = load_installer()
 
     def setUp(self):
-        self.temporary = tempfile.TemporaryDirectory(prefix="remorsearch-driver-failure-")
+        self.temporary = tempfile.TemporaryDirectory(prefix="remorswarm-driver-failure-")
         self.addCleanup(self.temporary.cleanup)
         self.root = Path(self.temporary.name).resolve()
         self.destination = self.root / "installed"
@@ -286,10 +286,10 @@ class DriverFailureTests(unittest.TestCase):
             progress=lambda *_: None)
 
     def leftovers(self):
-        return (list(self.root.glob(".remorsearch-install-*"))
+        return (list(self.root.glob(".remorswarm-install-*"))
                 + list(self.root.glob("*.backup-*.tar.gz"))
                 + list(self.root.glob("*.backup-*.zip"))
-                + list(self.root.glob(".remorsearch-previous-*")))
+                + list(self.root.glob(".remorswarm-previous-*")))
 
     def test_a_failed_driver_setup_rolls_back_to_the_previous_installation(self):
         self.install(succeed)
@@ -328,7 +328,7 @@ class DriverFailureTests(unittest.TestCase):
         for command, cwd, env in recorded:
             self.assertEqual(cwd.name, "web")
             staging = cwd.parent.parent
-            self.assertTrue(staging.name.startswith(".remorsearch-install-"), staging)
+            self.assertTrue(staging.name.startswith(".remorswarm-install-"), staging)
             self.assertEqual(staging.parent, self.destination.parent)
             self.assertTrue(env["PATH"].startswith(str(Path(self.node).parent) + os.pathsep))
         self.assertEqual(recorded[0][0][0], self.node)
@@ -344,7 +344,7 @@ class NpmCliTests(unittest.TestCase):
         cls.installer = load_installer()
 
     def setUp(self):
-        self.temporary = tempfile.TemporaryDirectory(prefix="remorsearch-npm-cli-")
+        self.temporary = tempfile.TemporaryDirectory(prefix="remorswarm-npm-cli-")
         self.addCleanup(self.temporary.cleanup)
         self.root = Path(self.temporary.name).resolve()
         self.node_bin = self.root / "node22" / "bin"

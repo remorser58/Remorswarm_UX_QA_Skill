@@ -5,7 +5,7 @@ import crypto from 'node:crypto';
 import {
   runBounded, validateFixtureFiles, fetchJsonBounded, openSocketBounded,
   childHasExited, terminateOwnedChild, closeOwnedProxy,
-} from '../skills/remorsearch-ux-qa/drivers/web/scale_browser_cdp.mjs';
+} from '../skills/remorswarm/drivers/web/scale_browser_cdp.mjs';
 
 const pause=ms=>new Promise(resolve=>setTimeout(resolve,ms));
 const sha=bytes=>crypto.createHash('sha256').update(bytes).digest('hex');

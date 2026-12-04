@@ -28,7 +28,7 @@ this one.
    numbers below are therefore [snippet]. Check each one against its source before
    it becomes a gate. I used 32 web searches, against a target of 30.
 2. **Two repository facts matter more than any paper (§2.9, §3.0).** At commit
-   `b913831`, re-checked at `a413015` after the Remorsearch restructure:
+   `b913831`, re-checked at `a413015` after the Remorswarm restructure:
    - persona-agent notes (PJ-01) carry no element anchor, so the scorer can never
      match them to a seeded defect;
    - corroboration is a boolean that the agent posts itself, and runs do not
@@ -472,8 +472,8 @@ Open-ended LLM audits are mostly wrong (Baymard) [snippet; opinion].
 ### 2.9 What this repository's LLM layer evidences today
 
 All points below are [derived] from the named files at commit `b913831`. I
-re-checked them at `a413015`, after the Remorsearch restructure. The same code
-now also lives under `skills/remorsearch-ux-qa/`, where PJ-01 is built at
+re-checked them at `a413015`, after the Remorswarm restructure. The same code
+now also lives under `skills/remorswarm/`, where PJ-01 is built at
 `ergoqa/checks.py` L1385 and `tier()` sits at L1566. Every fact below still
 holds there.
 
@@ -763,7 +763,7 @@ measures the agent, and Δ measures the product.
 - **From memory.** The Rogan–Gladen formula, and the WCAG 2.5.3 and 3.3.1 texts
   (not re-read at the time of writing).
 - **Code facts** were read at `b913831` and re-checked at `a413015` (root and
-  `skills/remorsearch-ux-qa/` copies). They can change. Line numbers are
+  `skills/remorswarm/` copies). They can change. Line numbers are
   approximate after later edits.
 
 ### 4.2 Risks of the recommendations

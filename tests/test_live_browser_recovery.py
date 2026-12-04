@@ -106,7 +106,7 @@ class ProjectionRecoveryTests(unittest.IsolatedAsyncioTestCase):
 
 class ProtocolRecoveryTests(unittest.TestCase):
     def test_live_limits_fit_the_existing_queue_ceiling(self):
-        path = Path(__file__).resolve().parents[1] / "skills/remorsearch-ux-qa/scripts/live_scale_browser.py"
+        path = Path(__file__).resolve().parents[1] / "skills/remorswarm/scripts/live_scale_browser.py"
         spec = importlib.util.spec_from_file_location("live_scale_recovery_test", path)
         module = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(module)

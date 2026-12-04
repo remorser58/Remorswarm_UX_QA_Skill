@@ -37,7 +37,7 @@
           "kind": "feed",
           "scope": "all",
           "auth": "user_key",
-          "env": "REMORSEARCH_FIXTURE_KEY",
+          "env": "REMORSWARM_FIXTURE_KEY",
           "url": "{scheme}://api.keyed.test{port_suffix}/comments.xml?video={q_v}&key={key}"
         },
         {
@@ -120,9 +120,9 @@
           "kind": "feed",
           "scope": "all",
           "auth": "user_key",
-          "env": "REMORSEARCH_FIXTURE_TUBE_KEY",
+          "env": "REMORSWARM_FIXTURE_TUBE_KEY",
           "env_aliases": [
-            "REMORSEARCH_FIXTURE_TUBE_OLD_KEY",
+            "REMORSWARM_FIXTURE_TUBE_OLD_KEY",
             "FIXTURE_TUBE_KEY"
           ],
           "url": "{scheme}://api.tubedata.test{port_suffix}/comments.xml?video={q_v}&key={key}"
@@ -146,7 +146,7 @@
           "kind": "api",
           "doc": "a route kind with no adapter in this version",
           "auth": "user_key",
-          "env": "REMORSEARCH_FIXTURE_APITUBE_KEY",
+          "env": "REMORSWARM_FIXTURE_APITUBE_KEY",
           "url": "{scheme}://api.tubedata.test{port_suffix}/v3/{q_v}?key={key}"
         }
       ],
@@ -345,7 +345,7 @@
       "auth": {
         "type": "user_key",
         "env": [
-          "REMORSEARCH_FIXTURE_DISCOVERY_KEY"
+          "REMORSWARM_FIXTURE_DISCOVERY_KEY"
         ]
       },
       "never_call": [

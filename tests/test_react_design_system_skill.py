@@ -20,7 +20,7 @@ REF_SCRIPT = PRIMARY_SKILL / "scripts" / "ref.py"
 LOOP_REFERENCE = PRIMARY_SKILL / "references" / "loop" / "react-design-system.md"
 READING_JSON = PRIMARY_SKILL / "references" / "reading.json"
 
-spec = importlib.util.spec_from_file_location("remorsearch_ref_check", REF_SCRIPT)
+spec = importlib.util.spec_from_file_location("remorswarm_ref_check", REF_SCRIPT)
 ref = importlib.util.module_from_spec(spec)
 sys.modules[spec.name] = ref
 spec.loader.exec_module(ref)

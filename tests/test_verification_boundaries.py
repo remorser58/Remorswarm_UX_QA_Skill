@@ -16,7 +16,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from unittest.mock import patch
 
-SKILL = Path(__file__).resolve().parents[1] / 'skills/remorsearch-ux-qa'
+SKILL = Path(__file__).resolve().parents[1] / 'skills/remorswarm'
 sys.path.insert(0, str(SKILL))
 from uxloop.io import ContractError, GateStop, parse_json
 from uxloop.png_capture import PNGValidationError, validate_png

@@ -2,7 +2,7 @@
 
 Three groups, all offline checks against scripts/release_files.py:
 
-  * The list is the skills/remorsearch-ux-qa/ tree minus what the skill does not need
+  * The list is the skills/remorswarm/ tree minus what the skill does not need
     at run time (the pinned driver node_modules, caches and local run folders);
     documented synthetic self-test fixtures remain installed. Every entry exists on disk, the order is sorted, and
     the printed total matches the file sizes.
@@ -63,15 +63,15 @@ RUN_TIME_FILES = (
 PRUNED_PARTS = ("node_modules", "__pycache__", ".pytest_cache", ".ux-loop", ".ux-research")
 PRUNED_PATHS = ()
 DENIED_PATHS = (
-    "skills/remorsearch-ux-qa/HANDOFF.md",
-    "skills/remorsearch-ux-qa/COORDINATION.md",
-    "skills/remorsearch-ux-qa/docs/handoff/design.md",
-    "skills/remorsearch-ux-qa/references/WP9-PROGRESS.md",
-    "skills/remorsearch-ux-qa/reports/FINAL-REPORT.md",
-    "skills/remorsearch-ux-qa/_evidence/bundle.json",
-    "skills/remorsearch-ux-qa/_bench/suite.json",
-    "skills/remorsearch-ux-qa/.omo/tasks.json",
-    "skills/remorsearch-ux-qa/.omc/state.json",
+    "skills/remorswarm/HANDOFF.md",
+    "skills/remorswarm/COORDINATION.md",
+    "skills/remorswarm/docs/handoff/design.md",
+    "skills/remorswarm/references/WP9-PROGRESS.md",
+    "skills/remorswarm/reports/FINAL-REPORT.md",
+    "skills/remorswarm/_evidence/bundle.json",
+    "skills/remorswarm/_bench/suite.json",
+    "skills/remorswarm/.omo/tasks.json",
+    "skills/remorswarm/.omc/state.json",
 )
 
 
@@ -97,7 +97,7 @@ class ReleaseListTests(unittest.TestCase):
 
     def test_every_listed_file_exists_under_the_skill_folder(self):
         for path, size in self.files:
-            self.assertTrue(path.startswith("skills/remorsearch-ux-qa/"), path)
+            self.assertTrue(path.startswith("skills/remorswarm/"), path)
             on_disk = REPO / path
             self.assertTrue(on_disk.is_file(), path)
             self.assertEqual(on_disk.stat().st_size, size, path)
@@ -108,7 +108,7 @@ class ReleaseListTests(unittest.TestCase):
 
     def test_pruned_trees_are_absent(self):
         for path, _ in self.files:
-            relative = path[len("skills/remorsearch-ux-qa/"):]
+            relative = path[len("skills/remorswarm/"):]
             for part in PRUNED_PARTS:
                 self.assertNotIn(part, Path(path).parts, path)
             for pruned in PRUNED_PATHS:
@@ -117,7 +117,7 @@ class ReleaseListTests(unittest.TestCase):
     def test_run_time_files_stay_listed(self):
         listed = {path for path, _ in self.files}
         for relative in RUN_TIME_FILES:
-            self.assertIn(f"skills/remorsearch-ux-qa/{relative}", listed, relative)
+            self.assertIn(f"skills/remorswarm/{relative}", listed, relative)
 
     def test_the_script_prints_each_file_and_a_total(self):
         result = run_script()
@@ -146,20 +146,20 @@ class DenylistTests(unittest.TestCase):
             self.assertEqual(self.module.denylist_problems(path), [], path)
 
     def test_files_a_user_may_install_are_not_flagged(self):
-        for path in ("skills/remorsearch-ux-qa/SKILL.md",
-                     "skills/remorsearch-ux-qa/references/research/workflow.md",
-                     "skills/remorsearch-ux-qa/scripts/ux_loop.py",
-                     "skills/remorsearch-ux-qa/drivers/web/read_page.mjs"):
+        for path in ("skills/remorswarm/SKILL.md",
+                     "skills/remorswarm/references/research/workflow.md",
+                     "skills/remorswarm/scripts/ux_loop.py",
+                     "skills/remorswarm/drivers/web/read_page.mjs"):
             self.assertEqual(self.module.denylist_problems(path), [], path)
 
     def test_a_denylisted_file_in_the_tree_fails_the_script(self):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)
             tree = {
-                "skills/remorsearch-ux-qa/SKILL.md": "entry point",
-                "skills/remorsearch-ux-qa/_evidence/secret.json": "{}",
-                "skills/remorsearch-ux-qa/node_modules/playwright/index.js": "// pinned",
-                "skills/remorsearch-ux-qa/node_modules/.omo/state.json": "{}",
+                "skills/remorswarm/SKILL.md": "entry point",
+                "skills/remorswarm/_evidence/secret.json": "{}",
+                "skills/remorswarm/node_modules/playwright/index.js": "// pinned",
+                "skills/remorswarm/node_modules/.omo/state.json": "{}",
             }
             for relative, content in tree.items():
                 target = root / relative
@@ -167,7 +167,7 @@ class DenylistTests(unittest.TestCase):
                 target.write_text(content, encoding="utf-8")
             result = run_script(root)
             self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
-            self.assertIn("skills/remorsearch-ux-qa/_evidence/secret.json", result.stderr)
+            self.assertIn("skills/remorswarm/_evidence/secret.json", result.stderr)
             self.assertNotIn("node_modules", result.stdout)
             self.assertNotIn(".omo", result.stderr)  # pruned before the denylist runs
             self.assertIn("2 files, 13 bytes total", result.stdout)
@@ -175,7 +175,7 @@ class DenylistTests(unittest.TestCase):
     def test_a_clean_tree_exits_zero(self):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)
-            target = root / "skills/remorsearch-ux-qa/SKILL.md"
+            target = root / "skills/remorswarm/SKILL.md"
             target.parent.mkdir(parents=True)
             target.write_text("entry point", encoding="utf-8")
             result = run_script(root)
@@ -192,7 +192,7 @@ class DenylistTests(unittest.TestCase):
         for directory in (False, True):
             with self.subTest(directory=directory), tempfile.TemporaryDirectory() as folder:
                 root = Path(folder)
-                skill = root / "skills/remorsearch-ux-qa"
+                skill = root / "skills/remorswarm"
                 skill.mkdir(parents=True)
                 (skill / "SKILL.md").write_text("entry point", encoding="utf-8")
                 outside = root / "private"

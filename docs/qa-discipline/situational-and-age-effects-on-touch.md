@@ -1,7 +1,7 @@
 # 상황·연령 요인이 터치 입력, 읽기, 도달에 미치는 영향 (Situational and age effects on touch input, reading and reach)
 
-작성일: 2026-09-28. `skills/remorsearch-ux-qa`(에르고노믹 페르소나 스웜 QA, 예전 이름
-`ergonomic-persona-swarm-qa`)를 위한 연구 브리프다. 후보 ID 접두사는 `SIT-`이다.
+작성일: 2026-09-28. `skills/remorswarm`(에르고노믹 페르소나 스웜 QA, 예전 이름
+`ergonomic-persona-swarm-qa`)을 위한 연구 브리프다. 후보 ID 접두사는 `SIT-`이다.
 연구만 했다. 코드, 벤치마크, 정답 키, 검증 기록은 바꾸지 않았고, 저장소에는 이 파일
 하나만 썼다. 계산 스크립트는 세션 scratchpad(`sit/`)에만 두었다.
 사용자 지시("한글로 해라")에 따라 본문은 한국어로 쓰고, 필드 이름·ID·논문 제목·단위는
@@ -67,7 +67,7 @@
 
 ### 1.2 읽은 저장소 맥락 (수정하지 않음)
 
-- `skills/remorsearch-ux-qa/references/ergonomics/`: `workflow.md`, `human-factors-checks.md`,
+- `skills/remorswarm/references/ergonomics/`: `workflow.md`, `human-factors-checks.md`,
   `persona-agent-protocol.md`, `validation-and-limits.md`.
 - `docs/ergonomic-swarm-spec.md` §0, §2(profile), §6–7(observation, finding).
 - `docs/validation/experiments/decisions.md`(Round 5 포함).

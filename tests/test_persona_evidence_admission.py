@@ -35,7 +35,7 @@ from uxresearch.storage import Store, atomic, read_json
 
 
 ENTRYPOINT = Path(os.environ.get(
-    "REMORSEARCH_PERSONA_TEST_ENTRYPOINT", str(_paths.SKILL / "scripts/ux_personas.py")))
+    "REMORSWARM_PERSONA_TEST_ENTRYPOINT", str(_paths.SKILL / "scripts/ux_personas.py")))
 
 
 def command(main, arguments, **kwargs):
@@ -98,7 +98,7 @@ def research_fixture(root, relation="support", *, epistemic="observed"):
 
 class PersonaEvidenceAdmissionTests(unittest.TestCase):
     def setUp(self):
-        temporary = tempfile.TemporaryDirectory(prefix="remorsearch-admission-")
+        temporary = tempfile.TemporaryDirectory(prefix="remorswarm-admission-")
         self.addCleanup(temporary.cleanup)
         self.root = Path(temporary.name).resolve()
         self.library = self.root / "library"
@@ -106,7 +106,7 @@ class PersonaEvidenceAdmissionTests(unittest.TestCase):
     def process(self, *args, library=None):
         result = subprocess.run(
             [sys.executable, str(ENTRYPOINT),
-             *(["personas"] if ENTRYPOINT.name == "remorsearch.py" else []),
+             *(["personas"] if ENTRYPOINT.name == "remorswarm.py" else []),
              str(args[0]), "--library", str(library or self.library), *map(str, args[1:])],
             cwd=self.root, env=dict(os.environ, PYTHONDONTWRITEBYTECODE="1"),
             capture_output=True, text=True, timeout=20)

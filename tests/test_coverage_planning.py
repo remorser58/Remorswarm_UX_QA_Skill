@@ -19,7 +19,7 @@ from uxpersonas.scale_run import ScaleExecution, _criterion_progress, _validated
 from uxpersonas.swarm_queue import Queue, checkpoint_data, CHECKPOINT_METADATA_BYTES, CHECKPOINT_OBSERVATION_BYTES
 from uxresearch.canonical import EngineError, byte_digest, canonical
 
-ENTRY = Path(__file__).resolve().parents[1] / "skills/remorsearch-ux-qa/scripts/live_scale_browser.py"
+ENTRY = Path(__file__).resolve().parents[1] / "skills/remorswarm/scripts/live_scale_browser.py"
 SPEC = importlib.util.spec_from_file_location("coverage_live_entry", ENTRY)
 live = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(live)

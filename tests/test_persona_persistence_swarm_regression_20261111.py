@@ -35,7 +35,7 @@ class CaptureRetentionPersistenceRegressionTests(unittest.TestCase):
     """A clean result must not conceal retained derivatives of unsafe captures."""
 
     def setUp(self):
-        temporary = tempfile.TemporaryDirectory(prefix="remorsearch-retention-regression-")
+        temporary = tempfile.TemporaryDirectory(prefix="remorswarm-retention-regression-")
         self.addCleanup(temporary.cleanup)
         self.root = Path(temporary.name).resolve()
         self.now = time.time()

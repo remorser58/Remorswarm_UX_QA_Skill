@@ -30,9 +30,9 @@ jobs:
       - name: Unit tests
         run: PYTHONDONTWRITEBYTECODE=1 python -m unittest discover -s tests -p 'test_*.py'
       - name: Loop smoke test
-        run: python skills/remorsearch-ux-qa/scripts/smoke_loop.py
+        run: python skills/remorswarm/scripts/smoke_loop.py
       - name: Research smoke test
-        run: python skills/remorsearch-ux-qa/examples/research/run_fixture.py
+        run: python skills/remorswarm/examples/research/run_fixture.py
       - name: Distribution file check and script syntax
         run: |
           python scripts/release_files.py >/dev/null
@@ -44,14 +44,14 @@ jobs:
     runs-on: ubuntu-24.04
     defaults:
       run:
-        working-directory: skills/remorsearch-ux-qa/drivers/web
+        working-directory: skills/remorswarm/drivers/web
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
-          cache-dependency-path: skills/remorsearch-ux-qa/drivers/web/package-lock.json
+          cache-dependency-path: skills/remorswarm/drivers/web/package-lock.json
       - name: Install driver dependencies
         run: npm ci
       - name: Seed and recorder binding regressions on Node 22
@@ -72,4 +72,4 @@ jobs:
         run: node --test benchmarks/persona-effectiveness/tests/runner.test.cjs benchmarks/persona-effectiveness-pe2/tests/runner.test.cjs
       - name: Browser guardrail and bridge unit tests
         working-directory: .
-        run: node --test skills/remorsearch-ux-qa/drivers/web/journey_bridge.test.mjs tests/scale_browser_guardrails.test.mjs tests/scale_browser_legacy_seed.test.mjs tests/scale_browser_lifecycle.test.mjs tests/scale_browser_action_deadline.test.mjs tests/scale_browser_scroll.test.mjs
+        run: node --test skills/remorswarm/drivers/web/journey_bridge.test.mjs tests/scale_browser_guardrails.test.mjs tests/scale_browser_legacy_seed.test.mjs tests/scale_browser_lifecycle.test.mjs tests/scale_browser_action_deadline.test.mjs tests/scale_browser_scroll.test.mjs

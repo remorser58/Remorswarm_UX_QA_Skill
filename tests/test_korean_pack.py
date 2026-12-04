@@ -398,7 +398,7 @@ class StatisticsDataTests(unittest.TestCase):
             for field in ("id", "publisher", "org"):
                 self.assertNotRegex(source[field].lower(), r"kosis|국가통계포털", f"{source['id']} {field}")
         self.assertEqual(self.routes["kosis-openapi"]["kind"], "api_user_key")
-        self.assertEqual(self.routes["kosis-openapi"]["env"], "REMORSEARCH_KOSIS_API_KEY")
+        self.assertEqual(self.routes["kosis-openapi"]["env"], "REMORSWARM_KOSIS_API_KEY")
         self.assertIs(self.routes["kosis-openapi"]["enabled"], False)  # no adapter in this version
         self.assertIn(self.routes["kosis-portal-download"]["kind"], self.vocab["route_kind"])
         domains = {d["domain"] for d in self.data["portal_domains"]}
@@ -410,7 +410,7 @@ class StatisticsDataTests(unittest.TestCase):
         for route in self.routes.values():
             self.assertIn(route["kind"], self.vocab["route_kind"], route["id"])
             if route.get("env"):
-                self.assertRegex(route["env"], r"^REMORSEARCH_[A-Z0-9_]+$", route["id"])
+                self.assertRegex(route["env"], r"^REMORSWARM_[A-Z0-9_]+$", route["id"])
             if route.get("enabled") is False:
                 self.assertTrue(route["reason"], route["id"])
         naver = load("routes.json")["discovery"]

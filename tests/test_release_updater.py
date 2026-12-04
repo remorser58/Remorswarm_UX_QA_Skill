@@ -27,7 +27,7 @@ import build_release_assets  # noqa: E402
 
 def load_updater():
     path = _paths.SKILL / "scripts/update_skill.py"
-    spec = importlib.util.spec_from_file_location("remorsearch_update_skill", path)
+    spec = importlib.util.spec_from_file_location("remorswarm_update_skill", path)
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
     return mod
@@ -43,7 +43,7 @@ class ReleaseUpdaterTests(unittest.TestCase):
             commit="0" * 40,
             published_at="2026-11-26T00:00:00Z",
         )
-        cls.extracted_skill = cls.server_root / "bundle" / "remorsearch-ux-qa"
+        cls.extracted_skill = cls.server_root / "bundle" / "remorswarm"
 
         handler = partial(SimpleHTTPRequestHandler, directory=str(cls.server_root))
         cls.httpd = ThreadingHTTPServer(("127.0.0.1", 0), handler)
@@ -60,11 +60,11 @@ class ReleaseUpdaterTests(unittest.TestCase):
         cls.temp.cleanup()
 
     def install_legacy_copy(self, dest_parent: Path, *, version: str = "1.0.0") -> Path:
-        skill_dir = dest_parent / "remorsearch-ux-qa"
+        skill_dir = dest_parent / "remorswarm"
         shutil.copytree(self.extracted_skill, skill_dir)
         version_bytes = (version + "\n").encode("utf-8")
         (skill_dir / "VERSION").write_bytes(version_bytes)
-        manifest_path = skill_dir / "manifest.remorsearch.json"
+        manifest_path = skill_dir / "manifest.remorswarm.json"
         if manifest_path.is_file():
             manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
             if "engine" in manifest:
@@ -97,7 +97,7 @@ class ReleaseUpdaterTests(unittest.TestCase):
 
     def test_release_assets_checksums_and_exec_bits_are_valid(self):
         self.assertEqual(self.manifest["schema_version"], "remorswarm-release-manifest.v1")
-        for key in ("remorsearch-ux-qa", "react-design-system"):
+        for key in ("remorswarm", "react-design-system"):
             entry = self.manifest["assets"][key]
             path = self.server_root / entry["filename"]
             self.assertTrue(path.is_file())
@@ -107,15 +107,15 @@ class ReleaseUpdaterTests(unittest.TestCase):
             with zipfile.ZipFile(path) as zf:
                 self.assertIn(f"{entry['top_directory']}/SKILL.md", zf.namelist())
                 self.assertIn(f"{entry['top_directory']}/VERSION", zf.namelist())
-                if key == "remorsearch-ux-qa":
-                    info = zf.getinfo("remorsearch-ux-qa/scripts/update_skill.py")
+                if key == "remorswarm":
+                    info = zf.getinfo("remorswarm/scripts/update_skill.py")
                     self.assertTrue((info.external_attr >> 16) & stat.S_IXUSR)
                 else:
                     self.assertIn("react-design-system/manifest.react-design-system.json", zf.namelist())
                     info = zf.getinfo("react-design-system/scripts/audit-react-ds.sh")
                     self.assertTrue((info.external_attr >> 16) & stat.S_IXUSR)
         sums = (self.server_root / "SHA256SUMS.txt").read_text(encoding="utf-8")
-        self.assertIn("remorsearch-ux-qa.zip", sums)
+        self.assertIn("remorswarm.zip", sums)
         self.assertIn("react-design-system.zip", sums)
 
     def test_semver_ordering_and_latest_url_pinning(self):
@@ -125,13 +125,13 @@ class ReleaseUpdaterTests(unittest.TestCase):
             self.updater.parse_version("not-a-semver")
         pinned = self.updater.resolve_asset_url(
             "https://github.com/remorser58/Remorswarm_UX_QA_Skill/releases/latest/download/release-manifest.json",
-            "remorsearch-ux-qa.zip",
+            "remorswarm.zip",
             repo="remorser58/Remorswarm_UX_QA_Skill",
             tag="v1.1.1",
         )
         self.assertEqual(
             pinned,
-            "https://github.com/remorser58/Remorswarm_UX_QA_Skill/releases/download/v1.1.1/remorsearch-ux-qa.zip",
+            "https://github.com/remorser58/Remorswarm_UX_QA_Skill/releases/download/v1.1.1/remorswarm.zip",
         )
 
     def test_check_detects_available_update_uptodate_and_cached_optout(self):
@@ -149,7 +149,7 @@ class ReleaseUpdaterTests(unittest.TestCase):
 
             disabled = self.run_updater(
                 skill_dir, "check", "--cached", "--target", str(skill_dir), "--manifest-url", self.manifest_url,
-                env_extra={**env, "REMORSEARCH_NO_UPDATE_CHECK": "1"},
+                env_extra={**env, "REMORSWARM_NO_UPDATE_CHECK": "1"},
             )
             self.assertEqual(disabled.returncode, 0)
             self.assertEqual(json.loads(disabled.stdout)["status"], "disabled")
@@ -195,7 +195,7 @@ class ReleaseUpdaterTests(unittest.TestCase):
             # macOS Finder .DS_Store files must not break verification or updates.
             (skill_dir / ".DS_Store").write_bytes(b"finder")
             verified = subprocess.run(
-                [sys.executable, str(skill_dir / "scripts/remorsearch.py"), "verify"],
+                [sys.executable, str(skill_dir / "scripts/remorswarm.py"), "verify"],
                 capture_output=True, text=True, env={**os.environ, "PYTHONDONTWRITEBYTECODE": "1"}, timeout=20,
             )
             self.assertEqual(verified.returncode, 0, verified.stdout + verified.stderr)
@@ -249,7 +249,7 @@ class ReleaseUpdaterTests(unittest.TestCase):
             res = self.run_updater(
                 skill_dir, "apply", "--target", str(skill_dir),
                 "--local-manifest", str(self.server_root / "release-manifest.json"),
-                "--local-primary-zip", str(self.server_root / "remorsearch-ux-qa.zip"),
+                "--local-primary-zip", str(self.server_root / "remorswarm.zip"),
             )
             self.assertEqual(res.returncode, 0, res.stdout + res.stderr)
             self.assertTrue(json.loads(res.stdout)["updated"])

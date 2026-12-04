@@ -1,4 +1,4 @@
-# Remorsearch UX QA 제품 요구사항
+# Remorswarm UX QA 제품 요구사항
 
 기준일: 2026-11-13 · 상태: 현재 제품 방향과 수용 기준
 
@@ -6,7 +6,7 @@
 
 ## 1. 목적과 사용 시점
 
-Remorsearch UX QA는 어느 정도 완성되어 실제로 사용할 수 있는 제품의 UX를 개선하는 개발자용 스킬입니다. 개발자가 미처 발견하지 못한 문제를 제품 탐색, 사용자 경험 조사와 다양한 QA로 찾아내고, 수정 후 같은 상황에서 개선을 확인합니다.
+Remorswarm UX QA는 어느 정도 완성되어 실제로 사용할 수 있는 제품의 UX를 개선하는 개발자용 스킬입니다. 개발자가 미처 발견하지 못한 문제를 제품 탐색, 사용자 경험 조사와 다양한 QA로 찾아내고, 수정 후 같은 상황에서 개선을 확인합니다.
 
 개발자는 제품 URL이나 저장소와 함께 “이 제품의 UX를 점검하고 개선해 줘”라고 요청할 수 있어야 합니다. 문제 목록, 조사 질문, 페르소나, 테스트 케이스를 미리 작성할 필요가 없습니다. 스킬이 제품과 사용 맥락을 이해한 뒤 이를 구체화합니다. 사용자가 제시한 질문이나 불편은 조사 방향을 좁히는 선택 입력입니다.
 
@@ -74,7 +74,7 @@ Remorsearch UX QA는 어느 정도 완성되어 실제로 사용할 수 있는 �
 
 다음 여섯 곳을 기본 출처 후보로 둡니다. 제품의 과업과 실제 사용 맥락에 맞는 곳을 선택하며, 매번 모두 수집할 필요는 없습니다. 후보 목록은 현재 접근 가능성이나 수집 성공을 보장하지 않습니다.
 
-스킬이 제품 탐색에서 얻은 단서로 사이트·게시판·게시물 유형과 검색어를 정합니다. 후보 URL을 찾은 뒤에는 Remorsearch에 포함된 insane-search 자료와 해당 플랫폼 수집 방법을 사용합니다. 검색 결과 요약과 원문·댓글을 구분하고 실제 읽은 범위를 기록합니다.
+스킬이 제품 탐색에서 얻은 단서로 사이트·게시판·게시물 유형과 검색어를 정합니다. 후보 URL을 찾은 뒤에는 Remorswarm에 포함된 insane-search 자료와 해당 플랫폼 수집 방법을 사용합니다. 검색 결과 요약과 원문·댓글을 구분하고 실제 읽은 범위를 기록합니다.
 
 | 출처 | 확인할 맥락 |
 | --- | --- |
@@ -118,11 +118,11 @@ Remorsearch UX QA는 어느 정도 완성되어 실제로 사용할 수 있는 �
 
 ### 6.2 격리된 다중 과업 QA
 
-2026-11-13 추가 구현은 `scale_entry`·`swarm_queue`·`scale_run`·`swarm_providers`에 분리합니다. 현재 저장된 서로 다른 페르소나를 최대 1,000개 세션으로 계획하고 전역 동시 요청 1–64 및 공급자별 동시성·분당 요청·비용 예약을 독립 관리합니다. 이는 설정 범위이며 실제 공급자 처리량의 검증 수치가 아닙니다. 승인에는 정확한 대상·프로필 버전·코드·전송 경로·가격/컨텍스트 검토·예산을 연결합니다. 일시정지 후 저장된 응답은 재전송하지 않으며 결과가 불확실한 요청은 비용·용량을 보류합니다. 기존 PRD·연구·PNG·실패 보존 게이트를 그대로 재사용합니다. 사용 흐름과 경계는 `skills/remorsearch-ux-qa/references/persona-qa/scale-run.md`, 단계별 실제 결과는 `docs/validation/scalable-swarm-results-20261113.md`에 기록합니다. 실제 소형 모델 과금 호출·성능·실사용자 효과는 모의 시험과 별도 완료조건입니다.
+2026-11-13 추가 구현은 `scale_entry`·`swarm_queue`·`scale_run`·`swarm_providers`에 분리합니다. 현재 저장된 서로 다른 페르소나를 최대 1,000개 세션으로 계획하고 전역 동시 요청 1–64 및 공급자별 동시성·분당 요청·비용 예약을 독립 관리합니다. 이는 설정 범위이며 실제 공급자 처리량의 검증 수치가 아닙니다. 승인에는 정확한 대상·프로필 버전·코드·전송 경로·가격/컨텍스트 검토·예산을 연결합니다. 일시정지 후 저장된 응답은 재전송하지 않으며 결과가 불확실한 요청은 비용·용량을 보류합니다. 기존 PRD·연구·PNG·실패 보존 게이트를 그대로 재사용합니다. 사용 흐름과 경계는 `skills/remorswarm/references/persona-qa/scale-run.md`, 단계별 실제 결과는 `docs/validation/scalable-swarm-results-20261113.md`에 기록합니다. 실제 소형 모델 과금 호출·성능·실사용자 효과는 모의 시험과 별도 완료조건입니다.
 
 제품의 목표 규모는 비교적 작고 저렴한 모델을 사용하는 수십~수백 개의 독립 persona 세션입니다. 개발·연결 검증에 사용하는 웹 Pro와 실행 사용자에게 제공할 worker 모델을 구분하며, persona 총수와 동시 실행 한도도 별도로 관리해야 합니다. 2026-11-12까지의 선택적 run_goal 경로의 2–8개 한도와 실제 두 컨텍스트 검증은 이 목표 규모의 완료 증거가 아닙니다. 이후 추가한 큐·예산·중단/재개·개별 증거의 구현과 모의 확장 검증도 실제 소형 모델 확장 측정을 대신하지 않습니다. 이 기록은 과금·권한·기존 실행 변경의 추가 승인이 아닙니다.
 
-2026-11-12 선택적 실행 계층은 실제 LangGraph StateGraph와 SQLite checkpoint를 호출합니다. 호스트가 검토한 모델·도구·검증·종료 callback을 연결하면 페르소나별 입력에서 관측→다음 행동 판단을 반복하고 첫 판단을 고정한 뒤 근거를 검증합니다. run_goal은 호스트가 해석한 대상·목표와 저장 페르소나를 연결하며 사용자가 JSON이나 모델 선택을 작성하지 않습니다. PRD 인용 기준은 탐색용이며 의미 적합성 검토를 대신하지 않습니다. 첫 판단·중복·상충·미실행과 실제 동시 호출을 구분합니다. 재시작은 저장 receipt 확인만 복구하고 불확실한 도구를 자동 재실행하지 않습니다. 기본 무설치 경로는 유지합니다. 선택적 의존성 또는 승인된 모델 호스트가 없으면 해당 실행을 차단합니다. callback 인터페이스는 Web GPT Agent·AGY 연동 완료를 뜻하지 않습니다. 실제 모델 2개 컨텍스트 실행은 별도 완료조건이며, 작성된 판단 fixture와 소유 브라우저 진단으로 대체하지 않습니다. 계약: skills/remorsearch-ux-qa/references/persona-qa/agent-run.md.
+2026-11-12 선택적 실행 계층은 실제 LangGraph StateGraph와 SQLite checkpoint를 호출합니다. 호스트가 검토한 모델·도구·검증·종료 callback을 연결하면 페르소나별 입력에서 관측→다음 행동 판단을 반복하고 첫 판단을 고정한 뒤 근거를 검증합니다. run_goal은 호스트가 해석한 대상·목표와 저장 페르소나를 연결하며 사용자가 JSON이나 모델 선택을 작성하지 않습니다. PRD 인용 기준은 탐색용이며 의미 적합성 검토를 대신하지 않습니다. 첫 판단·중복·상충·미실행과 실제 동시 호출을 구분합니다. 재시작은 저장 receipt 확인만 복구하고 불확실한 도구를 자동 재실행하지 않습니다. 기본 무설치 경로는 유지합니다. 선택적 의존성 또는 승인된 모델 호스트가 없으면 해당 실행을 차단합니다. callback 인터페이스는 Web GPT Agent·AGY 연동 완료를 뜻하지 않습니다. 실제 모델 2개 컨텍스트 실행은 별도 완료조건이며, 작성된 판단 fixture와 소유 브라우저 진단으로 대체하지 않습니다. 계약: skills/remorswarm/references/persona-qa/agent-run.md.
 
 승인된 Aside CLI 경로가 있는 호스트는 별도 `aside_cli`·`aside_chatgpt` transport를 사용할 수 있습니다. 공식 REPL의 openTab으로 새 소유 컨텍스트만 만들고 임시·비개인화 상태, 각자의 관측, 정확한 전송·응답 ID와 종료를 검증합니다. 기존 페이지나 초안에 attach/send하지 않으며 계정·daemon 설정·권한·쿠키·토큰·비공식 API를 변경하거나 사용하지 않습니다. 실브라우저 관측과 원본 PNG는 로컬에서 검증하고, 모델에는 해당 페르소나의 구조화된 관측과 해시를 전달합니다. 이 구현의 소유 note 진단은 자율 행동 선택을 실제 모델에 맡기지만, 임의 제품 탐색이나 공개 조사까지 자동 완성했다고 해석하지 않습니다. 부분 실행·입력 준비 오류·모델 중단은 완료와 분리해 보관합니다. provider 페이지 캡처는 사이드바 혼입 문제로 제거했으며 제품 PNG와 실제 응답 영수증만 export합니다.
 
@@ -246,11 +246,11 @@ Figma 접근이나 편집이 불가능하면 영향을 받는 디자인·구현�
 
 ## 10. 현재 구현과 이 문서의 관계
 
-`uxpersonas/browser_run.py`와 `drivers/web/journey_bridge.mjs`는 기존 `WebSession` 측정·캡처를 현재 페르소나 여정에 연결합니다. 별도 브라우저 상태 버전으로 이전 Python 실행기와 구분하며 소유 정적 표면만 지원합니다. [호스트 계약](skills/remorsearch-ux-qa/references/persona-qa/browser-run.md), [사전 기준](docs/validation/browser-journey-protocol-20261112.md), [검증 MD](docs/validation/browser-journey-results-20261112.md)와 [검증 JSON](docs/validation/browser-journey-results-20261112.json)에 실제 실행과 미검증 경계를 기록합니다. 공개 연구의 진위·대표성, 일반 앱 실행·backend, 실제 외부 제품 과업, 자율적인 사용자 행동 판단, 실제 참여자와 비교 효과 검증은 남아 있습니다.
+`uxpersonas/browser_run.py`와 `drivers/web/journey_bridge.mjs`는 기존 `WebSession` 측정·캡처를 현재 페르소나 여정에 연결합니다. 별도 브라우저 상태 버전으로 이전 Python 실행기와 구분하며 소유 정적 표면만 지원합니다. [호스트 계약](skills/remorswarm/references/persona-qa/browser-run.md), [사전 기준](docs/validation/browser-journey-protocol-20261112.md), [검증 MD](docs/validation/browser-journey-results-20261112.md)와 [검증 JSON](docs/validation/browser-journey-results-20261112.json)에 실제 실행과 미검증 경계를 기록합니다. 공개 연구의 진위·대표성, 일반 앱 실행·backend, 실제 외부 제품 과업, 자율적인 사용자 행동 판단, 실제 참여자와 비교 효과 검증은 남아 있습니다.
 
 연구 재사용 연결은 `uxpersonas/research_access.py`의 명시적 범위 검토·읽기 전용 연구 view와 기존 Library 검증을 `local_run.py`에 연결합니다. 기준은 [연구 여정 사전 기준](docs/validation/research-journey-protocol-20261112.md), 실패·회귀·Mac 실측·추출 실행·미검증 경계는 [연구 여정 검증](docs/validation/research-journey-results-20261112.md)에 기록합니다. 기존 공개 파일럿은 분석 근거로만 참고하며 원본 연구·페르소나를 수정하거나 이번 합성 진단을 실제 공개 조사 또는 실UI·실효과 증거로 표현하지 않습니다.
 
-`uxpersonas/local_run.py`는 위의 검토된 단일 Python 실행과 현재 보고서 연결을 구현합니다. 로컬 원본과 기존 Library를 수정하지 않고 선택한 버전을 개인 작업공간에 복사합니다. `references/persona-qa/local-run.md`에 호스트 진입·어댑터·복구 계약, `docs/validation/journey-run-protocol-20261112.md`에 사전 기준, `docs/validation/journey-run-results-20261112.md`에 최초 실패·Mac 실측·추출 실행·남은 제한을 기록합니다. 합성 샘플의 알려진 결함 재현은 Remorsearch 연결 기능의 회귀 검증이며 새 외부 제품 실험, 실UI 관측, 일반인의 사용성 또는 실사용자 효과 입증이 아닙니다.
+`uxpersonas/local_run.py`는 위의 검토된 단일 Python 실행과 현재 보고서 연결을 구현합니다. 로컬 원본과 기존 Library를 수정하지 않고 선택한 버전을 개인 작업공간에 복사합니다. `references/persona-qa/local-run.md`에 호스트 진입·어댑터·복구 계약, `docs/validation/journey-run-protocol-20261112.md`에 사전 기준, `docs/validation/journey-run-results-20261112.md`에 최초 실패·Mac 실측·추출 실행·남은 제한을 기록합니다. 합성 샘플의 알려진 결함 재현은 Remorswarm 연결 기능의 회귀 검증이며 새 외부 제품 실험, 실UI 관측, 일반인의 사용성 또는 실사용자 효과 입증이 아닙니다.
 
 2026-11-11의 `ux_personas.py replay`는 검증된 기준 실행에서 다음 빌드의 여정을 준비하고, 라이브러리의 현재 정확한 페르소나 버전을 재사용하여 기존 claim·receipt-starter·record·report·compare에 연결합니다. 출처·PRD·보관 검사를 완화하지 않으며 실제 여정 실행이나 조사 결과를 생성하지 않습니다. 소유한 오프라인 fixture의 CLI·저장·복구 검증과 실제 공개 출처 조사·제품 행동·사용자 효과 검증은 별개입니다.
 

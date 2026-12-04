@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Print the files a user installs with the skill, and refuse internal notes.
 
-The installed payload is the skills/remorsearch-ux-qa/ tree without what the skill
+The installed payload is the skills/remorswarm/ tree without what the skill
 does not need at run time: the pinned node_modules of the web driver, Python and
 editor caches and local run folders. Synthetic driver fixtures are included so
 the documented installed quickstart and self-test can actually run.
@@ -22,7 +22,7 @@ import sys
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
-SKILL = Path("skills") / "remorsearch-ux-qa"
+SKILL = Path("skills") / "remorswarm"
 
 # Directory names pruned wherever they appear inside the skill tree: package
 # installs, caches, and the scratch run folders the tools write next to the

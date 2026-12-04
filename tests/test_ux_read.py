@@ -290,8 +290,19 @@ class RobotsMatcherTests(unittest.TestCase):
         other = self.record("User-agent: OtherBot\nDisallow: /\n")
         self.assertIsNone(other["group"])
         self.assertTrue(self.allowed(other, "/x"))
-        versioned = self.record("User-agent: RemorsearchUXQA/2.0  # comment\nDisallow: /x\n")
+        versioned = self.record("User-agent: RemorswarmUXQA/2.0  # comment\nDisallow: /x\n")
         self.assertFalse(self.allowed(versioned, "/x/1"))
+
+    def test_previous_reader_token_keeps_site_restrictions(self):
+        policy = ("User-agent: *\nDisallow: /private/\n\n"
+                  "User-agent: RemorsearchUXQA\nAllow: /private/\nDisallow: /archive/\nCrawl-delay: 12\n")
+        record = self.record(policy)
+        self.assertFalse(self.allowed(record, "/archive/post"))
+        self.assertFalse(self.allowed(record, "/private/post"))
+        self.assertTrue(self.allowed(record, "/public/post"))
+        self.assertEqual(record["crawl_delay"], 12.0)
+        published = self.record(policy + "\nUser-agent: RemorswarmUXQA\nAllow: /archive/\n")
+        self.assertTrue(self.allowed(published, "/archive/post"))
 
     def test_byte_order_mark_does_not_hide_the_first_group(self):
         record = robots.record_from_fetch("http://x.test", status=200, body=b"\xef\xbb\xbfUser-agent: *\nDisallow: /p\n",
@@ -341,7 +352,7 @@ class RobotsMatcherTests(unittest.TestCase):
             return robots.page_optouts({}, [], None, ROBOTS_TOKEN, list(values))
         self.assertEqual(optouts("otherbot: nofollow", "noai"), ["x-robots-tag:noai"])
         self.assertEqual(optouts("unavailable_after: Friday, 25-Jun-2027 15:00:00 PST, noai"), ["x-robots-tag:noai"])
-        self.assertEqual(optouts("RemorsearchUXQA: noai"), ["x-robots-tag:noai"])
+        self.assertEqual(optouts("RemorswarmUXQA: noai"), ["x-robots-tag:noai"])
         self.assertEqual(optouts("otherbot: noai, nofollow"), [])
         self.assertEqual(optouts("noindex, nofollow"), [])
 
@@ -1288,11 +1299,15 @@ class ReaderStopTests(ServerCase):
         self.server.page("optout.test", "/meta-noai", "noai-meta.html")
         self.server.page("optout.test", "/meta-tdm", "tdm-meta.html")
         self.server.add("optout.test", "/header-noai", spec(body=normal, headers=[("X-Robots-Tag", "noai")]))
-        self.server.add("optout.test", "/header-token", spec(body=normal, headers=[("X-Robots-Tag", "RemorsearchUXQA: noai")]))
+        self.server.add("optout.test", "/header-token", spec(body=normal, headers=[("X-Robots-Tag", "RemorswarmUXQA: noai")]))
+        self.server.add("optout.test", "/header-previous", spec(body=normal, headers=[("X-Robots-Tag", "RemorsearchUXQA: noai")]))
+        previous_meta = self.server.text("noai-meta.html").replace('name="robots"', 'name="RemorsearchUXQA"')
+        self.server.add("optout.test", "/meta-previous", spec(body=previous_meta))
         self.server.add("optout.test", "/header-tdm", spec(body=normal, headers=[("tdm-reservation", "1")]))
         self.server.add("optout.test", "/header-other", spec(body=normal, headers=[("X-Robots-Tag", "otherbot: noai")]))
         self.start()
-        for path in ("/meta-noai", "/meta-tdm", "/header-noai", "/header-token", "/header-tdm"):
+        for path in ("/meta-noai", "/meta-tdm", "/header-noai", "/header-token", "/header-tdm",
+                     "/header-previous", "/meta-previous"):
             code, summary, out = self.read(self.url("optout.test", path))
             self.assertEqual((code, summary["stop_class"]), (3, "opted_out"), path)
             self.assertNotIn("SENTINEL", out)
@@ -1420,7 +1435,7 @@ class ReaderEscalationTests(ServerCase):
     def test_a_path_the_page_disallows_is_not_read_through_its_official_route(self):
         self.server.add("rss.feedsite.test", "/alice.xml",
                         spec(body=self.server.text("feed.xml"), ctype="application/rss+xml; charset=utf-8"))
-        self.server.robots("feedsite.test", body="User-agent: RemorsearchUXQA\nDisallow: /alice/\n")
+        self.server.robots("feedsite.test", body="User-agent: RemorswarmUXQA\nDisallow: /alice/\n")
         self.server.page("feedsite.test", "/alice/42", "post-normal.html")
         self.start()
         code, summary, out = self.read(self.url("feedsite.test", "/alice/42"))
@@ -1524,12 +1539,12 @@ class ReaderEscalationTests(ServerCase):
         self.server.add("api.keyed.test", "/comments.xml", spec(body=feed, ctype="application/rss+xml"))
         self.server.page("keyed.test", "/watch", "post-normal.html")
         self.start()
-        with mock.patch.dict(os.environ, {"REMORSEARCH_FIXTURE_KEY": ""}):
+        with mock.patch.dict(os.environ, {"REMORSWARM_FIXTURE_KEY": ""}):
             code, summary, _ = self.read(self.url("keyed.test", "/watch?v=abc"))
         self.assertEqual((code, summary["rung"]), (0, "R1"))
         notes = [t.get("note", "") for t in summary["trail"]]
         self.assertTrue(any("no user key" in n for n in notes) and any("later phase" in n for n in notes))
-        with mock.patch.dict(os.environ, {"REMORSEARCH_FIXTURE_KEY": "SECRET-KEY-123"}):
+        with mock.patch.dict(os.environ, {"REMORSWARM_FIXTURE_KEY": "SECRET-KEY-123"}):
             code, summary, out = self.read(self.url("keyed.test", "/watch?v=abc"))
         self.assertEqual((code, summary["rung"]), (0, "R0"))
         self.assertIn("KEYED-SENTINEL", out)
@@ -1773,11 +1788,11 @@ class ReaderHygieneTests(ServerCase):
     def test_default_run_folder_is_outside_the_working_tree(self):
         state = self.tmp / "state"
         with mock.patch.dict(os.environ, {"XDG_STATE_HOME": str(state)}):
-            self.assertEqual(ledger.default_root(), state / "remorsearch-ux-qa" / "runs")
+            self.assertEqual(ledger.default_root(), state / "remorswarm" / "runs")
             code, out, _ = self.cli("start", "--routes", ROUTES)
             created = Path(json.loads(out)["run"])
             self.assertEqual(code, 0)
-            self.assertTrue(created.is_relative_to(state / "remorsearch-ux-qa" / "runs"))
+            self.assertTrue(created.is_relative_to(state / "remorswarm" / "runs"))
             # Hosted runners may keep the whole temp tree inside a git work tree
             # (for example /tmp/.git or /workspace/.git); the protective warning
             # must track the run folder's real ancestors, never the host's luck.
@@ -1789,11 +1804,11 @@ class ReaderHygieneTests(ServerCase):
         with mock.patch.dict(os.environ, {}, clear=False):
             os.environ.pop("XDG_STATE_HOME", None)
             root = ledger.default_root()
-        self.assertEqual(root, Path.home() / ".local" / "state" / "remorsearch-ux-qa" / "runs")
+        self.assertEqual(root, Path.home() / ".local" / "state" / "remorswarm" / "runs")
         self.assertFalse(root.is_relative_to(_paths.REPO))
         with mock.patch.dict(os.environ, {"XDG_STATE_HOME": str(state)}):
             code, out, _ = self.cli("start", "--run", "short-name", "--routes", ROUTES)
-            self.assertEqual(Path(json.loads(out)["run"]), state / "remorsearch-ux-qa" / "runs" / "short-name")
+            self.assertEqual(Path(json.loads(out)["run"]), state / "remorswarm" / "runs" / "short-name")
             self.assertEqual(self.cli("robots", "--run", "short-name", self.url("community.test", "/p"))[0], 0)
         (self.tmp / "project" / ".git").mkdir(parents=True)
         code, out, _ = self.cli("start", "--run", self.tmp / "project" / "run", "--routes", ROUTES)
@@ -2340,9 +2355,9 @@ class CliShimTests(ServerCase):
         # exercises only decisions made before any request: the scope checks.
         script = SKILL / "scripts" / "ux_research.py"
         run_dir = self.tmp / "shim-run"
-        env = {k: v for k, v in os.environ.items() if not k.startswith("REMORSEARCH_")}
-        env["REMORSEARCH_ALLOW_PRIVATE"] = "1"  # the old switch: no longer read by anything
-        env["REMORSEARCH_TEST_RESOLVE"] = "community.test=127.0.0.1"
+        env = {k: v for k, v in os.environ.items() if not k.startswith("REMORSWARM_")}
+        env["REMORSWARM_ALLOW_PRIVATE"] = "1"  # the old switch: no longer read by anything
+        env["REMORSWARM_TEST_RESOLVE"] = "community.test=127.0.0.1"
 
         def call(*argv):
             return subprocess.run([sys.executable, str(script), *map(str, argv)], capture_output=True, text=True,
@@ -2396,7 +2411,7 @@ class AgentGroupRobotsTests(unittest.TestCase):
         self.assertEqual(record["crawl_delay"], 11.0)  # a group honoured as ours also paces us
 
     def test_a_group_naming_our_token_decides_alone(self):
-        own = self.record("User-agent: RemorsearchUXQA\nAllow: /\n\nUser-agent: FixtureFetcher-User\nDisallow: /\n")
+        own = self.record("User-agent: RemorswarmUXQA\nAllow: /\n\nUser-agent: FixtureFetcher-User\nDisallow: /\n")
         self.assertTrue(own["own_group"])
         self.assertEqual(self.decide(own, "/anything")["allowed"], True)
         bare = self.record("User-agent: fixturefetcher-user\nDisallow: /x\n")  # no '*' group; tokens ignore case
@@ -2650,11 +2665,11 @@ class TermsRestrictedTests(ServerCase):
         """A platform with an official route and a terms entry naming it, for the PACKAGED table (packaged_with):
         official-only mode never reads a run's own route table."""
         origin = f"http://api.tubedata.test:{self.server.port}"
-        route = {"kind": "feed", "scope": "all", "auth": "user_key", "env": "REMORSEARCH_FIXTURE_TUBE_KEY",
-                 "env_aliases": ["REMORSEARCH_FIXTURE_TUBE_OLD_KEY"],
+        route = {"kind": "feed", "scope": "all", "auth": "user_key", "env": "REMORSWARM_FIXTURE_TUBE_KEY",
+                 "env_aliases": ["REMORSWARM_FIXTURE_TUBE_OLD_KEY"],
                  "url": origin + "/comments.xml?video={q_v}&key={key}"}
         if kind == "api":  # a route kind with no adapter in this version
-            route = {"kind": "api", "doc": "no adapter", "auth": "user_key", "env": "REMORSEARCH_FIXTURE_APITUBE_KEY",
+            route = {"kind": "api", "doc": "no adapter", "auth": "user_key", "env": "REMORSWARM_FIXTURE_APITUBE_KEY",
                      "url": origin + "/v3/{q_v}?key={key}"}
         host = "tube.test" if kind == "feed" else "apitube.test"
         platform = {"id": f"packaged-{kind}-tube", "hosts": [host], "platform_family": "video", "path": "^/watch$",
@@ -2673,16 +2688,16 @@ class TermsRestrictedTests(ServerCase):
         self.server.page("tube.test", "/watch", "post-normal.html")
         platform, entry = self.official_fixture()
         url = self.url("tube.test", "/watch?v=abc")
-        no_key = {"REMORSEARCH_FIXTURE_TUBE_KEY": "", "REMORSEARCH_FIXTURE_TUBE_OLD_KEY": "", "FIXTURE_TUBE_KEY": ""}
+        no_key = {"REMORSWARM_FIXTURE_TUBE_KEY": "", "REMORSWARM_FIXTURE_TUBE_OLD_KEY": "", "FIXTURE_TUBE_KEY": ""}
         with packaged_with(platforms=[platform], terms=[entry]):
             code, out, _ = self.cli("start", "--run", self.run_dir)  # the packaged route table
             self.assertEqual(code, 0, out)
-            with mock.patch.dict(os.environ, {**no_key, "FIXTURE_TUBE_KEY": "NOT-READ"}):  # D6: only REMORSEARCH_*
+            with mock.patch.dict(os.environ, {**no_key, "FIXTURE_TUBE_KEY": "NOT-READ"}):  # D6: only REMORSWARM_*
                 code, summary, _ = self.read(url)
             self.assertEqual((code, summary["stop_class"]), (3, "terms_restricted"))
-            self.assertIn("official_route_needs_key:REMORSEARCH_FIXTURE_TUBE_KEY", summary["reasons"])
+            self.assertIn("official_route_needs_key:REMORSWARM_FIXTURE_TUBE_KEY", summary["reasons"])
             self.assertEqual(self.server.hits("api.tubedata.test"), [])
-            with mock.patch.dict(os.environ, {**no_key, "REMORSEARCH_FIXTURE_TUBE_OLD_KEY": "TUBE-KEY-123"}):  # an alias
+            with mock.patch.dict(os.environ, {**no_key, "REMORSWARM_FIXTURE_TUBE_OLD_KEY": "TUBE-KEY-123"}):  # an alias
                 code, summary, out = self.read(url)
             self.assertEqual((code, summary["rung"], summary["access_basis"]), (0, "R0", "official_api"))
             self.assertIn("official_only", summary["reasons"])
@@ -2695,7 +2710,7 @@ class TermsRestrictedTests(ServerCase):
             self.assertIn("official-only mode", summary["reasons"][0])
             self.assertEqual(self.cli("robots", "--run", self.run_dir, url)[0], 3)  # browser tools never open the page
             self.server.add("api.tubedata.test", "/comments.xml", spec(404, "gone", "text/plain"))
-            with mock.patch.dict(os.environ, {**no_key, "REMORSEARCH_FIXTURE_TUBE_KEY": "TUBE-KEY-123"}):
+            with mock.patch.dict(os.environ, {**no_key, "REMORSWARM_FIXTURE_TUBE_KEY": "TUBE-KEY-123"}):
                 code, summary, _ = self.read(self.url("tube.test", "/watch?v=def"))
                 self.assertEqual((code, summary["stop_class"]), (3, "terms_restricted"))
                 self.assertIn("official_route_failed", summary["reasons"])
@@ -2709,7 +2724,7 @@ class TermsRestrictedTests(ServerCase):
         self.server.add("api.tubedata.test", "/comments.xml",
                         spec(body=self.comments_feed(), ctype="application/rss+xml"))
         self.start()
-        with mock.patch.dict(os.environ, {"REMORSEARCH_FIXTURE_TUBE_KEY": "TUBE-KEY-123"}):
+        with mock.patch.dict(os.environ, {"REMORSWARM_FIXTURE_TUBE_KEY": "TUBE-KEY-123"}):
             code, summary, out = self.read(self.url("tube.test", "/watch?v=abc"))
         self.assertEqual((code, summary["stop_class"]), (3, "terms_restricted"))
         self.assertNotIn("TUBE-API-SENTINEL", out)
@@ -2876,7 +2891,7 @@ class TermsRestrictedTests(ServerCase):
         with packaged_with(platforms=[platform], terms=[entry]):
             code, out, _ = self.cli("start", "--run", self.run_dir)
             self.assertEqual(code, 0, out)
-            with mock.patch.dict(os.environ, {"REMORSEARCH_FIXTURE_APITUBE_KEY": "K"}):
+            with mock.patch.dict(os.environ, {"REMORSWARM_FIXTURE_APITUBE_KEY": "K"}):
                 code, summary, _ = self.read(self.url("apitube.test", "/watch?v=abc"))
         self.assertEqual((code, summary["stop_class"]), (3, "terms_restricted"))
         self.assertIn("official_route_unavailable", summary["reasons"])
@@ -2907,17 +2922,17 @@ class TermsRestrictedTests(ServerCase):
     def test_youtube_pages_need_the_users_key(self):
         code, out, _ = self.cli("start", "--run", self.run_dir)  # the packaged route table
         self.assertEqual(code, 0, out)
-        no_key = {"REMORSEARCH_YOUTUBE_API_KEY": "", "YOUTUBE_API_KEY": ""}
+        no_key = {"REMORSWARM_YOUTUBE_API_KEY": "", "YOUTUBE_API_KEY": ""}
         with mock.patch.dict(os.environ, no_key):
             code, summary, _ = self.read("https://www.youtube.com/watch?v=abc")
         self.assertEqual((code, summary["stop_class"], summary["terms"]["status"]),
                          (3, "terms_restricted", "confirmed"))
         self.assertNotIn("official_route_unavailable", summary["reasons"])  # the Data API adapter ships
-        self.assertIn("official_route_needs_key:REMORSEARCH_YOUTUBE_API_KEY", summary["reasons"])
+        self.assertIn("official_route_needs_key:REMORSWARM_YOUTUBE_API_KEY", summary["reasons"])
         with mock.patch.dict(os.environ, {**no_key, "YOUTUBE_API_KEY": "alias-key"}):
             code, summary, _ = self.read("https://www.youtube.com/watch?v=abd")  # not a video ID: no call at all
         self.assertEqual(code, 3)
-        self.assertNotIn("official_route_needs_key:REMORSEARCH_YOUTUBE_API_KEY", summary["reasons"])
+        self.assertNotIn("official_route_needs_key:REMORSWARM_YOUTUBE_API_KEY", summary["reasons"])
         self.assertIn("official_route_does_not_fit", summary["reasons"])
         self.assertNotIn(b"alias-key", self.run_bytes())  # tests/test_ux_youtube.py reads through a fake API
 
@@ -3850,7 +3865,7 @@ class ContractTests(unittest.TestCase):
                 self.assertIn(route["kind"], ("feed", "oembed", "api"))
                 self.assertIn(route["auth"], ("none", "user_key"))
                 if route["auth"] == "user_key":
-                    self.assertRegex(route["env"], r"^REMORSEARCH_[A-Z0-9_]+$")  # keys come only from REMORSEARCH_*
+                    self.assertRegex(route["env"], r"^REMORSWARM_[A-Z0-9_]+$")  # keys come only from REMORSWARM_*
                     self.assertIn("{key}", route["url"])
                     self.assertTrue(ladder._key_slots_ok(route), platform["id"])  # only in a masked query parameter
                 if route.get("adapter"):
@@ -3858,18 +3873,18 @@ class ContractTests(unittest.TestCase):
                 self.assertTrue(set(route.get("env_aliases", [])) <= {"YOUTUBE_API_KEY"}, platform["id"])
         for provider in routes["discovery"]:
             self.assertIsNone(provider["verified_at"])
-            self.assertTrue(all(re.fullmatch(r"REMORSEARCH_[A-Z0-9_]+", name) for name in provider["auth"]["env"]))
+            self.assertTrue(all(re.fullmatch(r"REMORSWARM_[A-Z0-9_]+", name) for name in provider["auth"]["env"]))
             self.assertTrue(set(provider["auth"].get("env_aliases", [])) <= {"YOUTUBE_API_KEY"}, provider["id"])
         youtube = [r.get("env") for p in routes["platforms"] if p["id"] == "youtube" for r in p["official"]]
         youtube += [e for p in routes["discovery"] if p["id"].startswith("youtube") for e in p["auth"]["env"]]
-        self.assertEqual(set(youtube), {"REMORSEARCH_YOUTUBE_API_KEY"})  # one name for every YouTube route
-        aliased = {"env": "REMORSEARCH_T_KEY", "env_aliases": ["REMORSEARCH_T_OLD_KEY", "T_KEY"]}
-        self.assertEqual(ladder.user_key(aliased)[1], "REMORSEARCH_T_KEY")
-        with mock.patch.dict(os.environ, {"REMORSEARCH_T_KEY": "", "REMORSEARCH_T_OLD_KEY": "alias-value"}):
-            self.assertEqual(ladder.user_key(aliased), ("alias-value", "REMORSEARCH_T_KEY"))
-        with mock.patch.dict(os.environ, {"REMORSEARCH_T_KEY": "", "REMORSEARCH_T_OLD_KEY": "", "T_KEY": "x",
+        self.assertEqual(set(youtube), {"REMORSWARM_YOUTUBE_API_KEY"})  # one name for every YouTube route
+        aliased = {"env": "REMORSWARM_T_KEY", "env_aliases": ["REMORSWARM_T_OLD_KEY", "T_KEY"]}
+        self.assertEqual(ladder.user_key(aliased)[1], "REMORSWARM_T_KEY")
+        with mock.patch.dict(os.environ, {"REMORSWARM_T_KEY": "", "REMORSWARM_T_OLD_KEY": "alias-value"}):
+            self.assertEqual(ladder.user_key(aliased), ("alias-value", "REMORSWARM_T_KEY"))
+        with mock.patch.dict(os.environ, {"REMORSWARM_T_KEY": "", "REMORSWARM_T_OLD_KEY": "", "T_KEY": "x",
                                           "HOME_TOKEN": "y"}):  # D6: other names are never read
-            self.assertEqual(ladder.user_key(aliased), (None, "REMORSEARCH_T_KEY"))
+            self.assertEqual(ladder.user_key(aliased), (None, "REMORSWARM_T_KEY"))
             self.assertIsNone(ladder.user_key({"env": "HOME_TOKEN"})[0])
         for name in ("markers.json", "suffixes.json", "agent-tokens.json"):
             self.assertIsNone(json.loads((PACKAGE / "data" / name).read_text(encoding="utf-8"))["verified_at"], name)
@@ -4065,13 +4080,13 @@ class ContractTests(unittest.TestCase):
                                                 "rate_limit", "geo_block", "legal_block", "gone", "budget",
                                                 "host_stopped"))
         self.assertEqual(verdict.PRE_REQUEST_STOPS, {"terms_restricted", "budget", "host_stopped"})
-        self.assertEqual((robots.RECORD_FORMAT, scope.LIFTED_HOST_BUDGET), (2, 10))
-        self.assertEqual(USER_AGENT.split(" ", 1)[0], "RemorsearchUXQA/0.2.0")
+        self.assertEqual((robots.RECORD_FORMAT, scope.LIFTED_HOST_BUDGET), (3, 10))
+        self.assertEqual(USER_AGENT.split(" ", 1)[0], "RemorswarmUXQA/0.2.0")
         self.assertEqual(verdict.PRESENTATIONS, ("official_route", "honest_ua", "site_alternate", "real_browser"))
         self.assertEqual(tuple(ladder.PRESENTATION.values()), verdict.PRESENTATIONS)
         self.assertEqual(ladder.RUNGS, ("R0", "R1", "R2", "R3"))
-        self.assertEqual(ROBOTS_TOKEN, "RemorsearchUXQA")
-        self.assertTrue(USER_AGENT.startswith("RemorsearchUXQA/") and PROJECT_URL in USER_AGENT)
+        self.assertEqual(ROBOTS_TOKEN, "RemorswarmUXQA")
+        self.assertTrue(USER_AGENT.startswith("RemorswarmUXQA/") and PROJECT_URL in USER_AGENT)
         self.assertEqual(PROJECT_URL, "https://github.com/remorser58/Remorswarm_UX_QA_Skill")
         self.assertEqual(ladder.EXIT, {"read": 0, "refused": 2, "stopped": 3, "unread": 4, "deferred": 5})
         self.assertEqual(ladder.CONTEXTS, ("anonymous", "unknown", "signed_in"))

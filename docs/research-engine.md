@@ -176,7 +176,7 @@ permission, together with all provenance and producer/owner review fields.
 It never acquires sources, scrubs raw exports, supplies authorization or creates
 a gate. Preflight writes no prepared output; the common run lock may be created.
 Content-addressed output is idempotent and preserves conflicting prior files.
-See `skills/remorsearch-ux-qa/references/research/native-inputs.md`.
+See `skills/remorswarm/references/research/native-inputs.md`.
 Direct merge and preparation both refuse future export/review timestamps.
 Reuse checks the committed snapshot, not a new read of the original artifact:
 corrections require a new merge/gate and persona review; explicit source
@@ -944,7 +944,7 @@ No eleventh array, no permission change. C-sorted output is byte-identical on re
 
 ## 14. Command surface and exits
 
-Run from skills/remorsearch-ux-qa. Mandatory arguments shown; no implicit globs or
+Run from skills/remorswarm. Mandatory arguments shown; no implicit globs or
 network. Optional common --lock-timeout 0–60. No force/skip-gate/allow-expired/
 trust-status/live-now switch. Parser/help errors exit 2.
 

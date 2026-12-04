@@ -16,7 +16,7 @@ import threading
 import unittest
 from unittest.mock import Mock, patch
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "skills/remorsearch-ux-qa"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "skills/remorswarm"))
 from uxpersonas.swarm_providers import ProviderSpec
 from uxpersonas.swarm_queue import Queue, SCHEMA
 from uxresearch.canonical import EngineError, canonical
@@ -340,7 +340,7 @@ class QueueTests(unittest.TestCase):
 
     def test_process_exit_after_intent_is_quarantined_without_repeat(self):
         queue = self.create(count=1)
-        skill = Path(__file__).resolve().parents[1] / "skills/remorsearch-ux-qa"
+        skill = Path(__file__).resolve().parents[1] / "skills/remorswarm"
         child = (
             "import os,sys\n"
             "sys.path.insert(0,sys.argv[1])\n"

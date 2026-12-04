@@ -1,8 +1,8 @@
-# Remorsearch UX QA
+# Remorswarm UX QA
 
 [English](README.md) | 한국어 | [PRD · 제품 요구사항](PRD.md)
 
-Remorsearch(리모서치, *ree-mor-search*) UX QA는 어느 정도 완성된 제품의 UX를 개선하는 Claude Code·Codex 스킬입니다. 제품 URL이나 저장소와 함께 개선을 요청하면, 에이전트가 제품과 개발자의 결정을 확인하고 초기 QA에서 조사 질문을 찾습니다. 관련 사용자 경험을 조사해 필요한 부분을 수정한 뒤 같은 과업을 다시 실행합니다. 문제 목록, 페르소나, 조사 질문은 미리 준비하지 않아도 됩니다.
+Remorswarm(리모스웜, *ree-mor-swarm*) UX QA는 어느 정도 완성된 제품의 UX를 개선하는 Claude Code·Codex 스킬입니다. 제품 URL이나 저장소와 함께 개선을 요청하면, 에이전트가 제품과 개발자의 결정을 확인하고 초기 QA에서 조사 질문을 찾습니다. 관련 사용자 경험을 조사해 필요한 부분을 수정한 뒤 같은 과업을 다시 실행합니다. 문제 목록, 페르소나, 조사 질문은 미리 준비하지 않아도 됩니다.
 
 ## 하는 일
 
@@ -10,7 +10,7 @@ Remorsearch(리모서치, *ree-mor-search*) UX QA는 어느 정도 완성된 제
 
 | 구성 요소 | 하는 일 | 필요한 것 |
 | --- | --- | --- |
-| **research** | 커뮤니티·댓글·리뷰·공식 자료에서 과업과 관련된 경험, 우회 행동과 반대 사례를 찾고 원문 맥락과 조사 공백을 기록합니다. | 허용된 출처 접근 경로. 유튜브 댓글은 본인의 YouTube Data API 키(`REMORSEARCH_YOUTUBE_API_KEY`)를 사용합니다. |
+| **research** | 커뮤니티·댓글·리뷰·공식 자료에서 과업과 관련된 경험, 우회 행동과 반대 사례를 찾고 원문 맥락과 조사 공백을 기록합니다. | 허용된 출처 접근 경로. 유튜브 댓글은 본인의 YouTube Data API 키(`REMORSWARM_YOUTUBE_API_KEY`)를 사용합니다. |
 | **persona-qa** | 실제 제품 또는 iOS XCTest 캡처에서 화면 레이아웃 스캔, 과업 완료, 상태 복구 프로브, 입력 보존, 오류·복구, 키보드와 접근성(KWCAG/WCAG)을 확인합니다. | 접근 가능한 제품과 안전한 테스트 자료. 기본 웹 드라이버에는 Node.js 22와 Playwright가 필요합니다. |
 | **ergonomics**(실험적) | 시뮬레이션한 프로필로 도달, 터치, 지각, 시간과 배치를 점검하고 경로 단위 경고 그룹화(`--list-threshold`)를 제공합니다. | 관련 시나리오. 모델 결과와 실제 기기·사람의 검증을 구분합니다. |
 | **loop** | 리서치와 재현된 페르소나 과업 실패를 바탕으로 목표 행동을 재정의하고 UI를 수정합니다. 같은 과업과 화면을 새 빌드에서 검증하고, 실패하면 정해진 횟수 안에서 반복합니다. | 현재 빌드의 브라우저·디자인 근거, 범위가 정해진 로컬 수정 권한. PNG 비교, 접근성·회귀, 기존 의도 보존을 확인합니다. |
@@ -19,50 +19,52 @@ Remorsearch(리모서치, *ree-mor-search*) UX QA는 어느 정도 완성된 제
 
 ## 설치
 
-배포본은 `main` 브랜치와 버전이 붙은 [GitHub Releases](https://github.com/remorser58/Remorswarm_UX_QA_Skill/releases)에 게시됩니다
-(이전 저장소 이름 `github.com/remorser58/Remorsearch_UX_QA_Skill`에서도 자동 리다이렉트됩니다).
+이전 저장소 주소 `github.com/remorser58/Remorsearch_UX_QA_Skill`로 접속하면 GitHub가 [Remorswarm UX QA](https://github.com/remorser58/Remorswarm_UX_QA_Skill)로 연결합니다.
 
 폴더 하나를 스킬 폴더에 복사합니다. 사용자 리서치에서 쓰는 insane-search 원문과
 참조 자료가 안에 들어 있으므로 검색 스킬을 따로 설치할 필요가 없습니다.
 Python 도구는 Python 3.10 이상에서 표준 라이브러리와 POSIX 파일 잠금을 사용합니다.
 macOS, Linux, Windows의 WSL에서 실행할 수 있습니다. 기본 `python3`가 더 낮으면(macOS 기본 Python은 3.9입니다) 호스트가 스킬 폴더에서 `python3 scripts/find_runtime.py`를 실행합니다. 지원되는 가장 높은 Python, Node.js 22 경로와 공백을 JSON으로 출력하며 아무것도 설치하지 않습니다.
 
+이 체크아웃의 루트에서 사용하는 호스트에 해당하는 명령을 실행하세요. 생성된 CLI와 웹 드라이버까지 설치하려면 Python 3.10 이상, Node.js 22와 npm을 준비한 뒤 `python3 scripts/install.py --target claude`를 실행하세요. Codex에서는 `--target codex`를 사용합니다.
+
 ```sh
-git clone https://github.com/remorser58/Remorswarm_UX_QA_Skill.git
 # Claude Code(개인용). 팀과 나누려면 프로젝트 안의 .claude/skills/에 복사합니다
 mkdir -p ~/.claude/skills
-cp -R Remorswarm_UX_QA_Skill/skills/remorsearch-ux-qa ~/.claude/skills/
+cp -R skills/remorswarm ~/.claude/skills/
 # Codex
 mkdir -p ~/.codex/skills
-cp -R Remorswarm_UX_QA_Skill/skills/remorsearch-ux-qa ~/.codex/skills/
+cp -R skills/remorswarm ~/.codex/skills/
 ```
+
+기존 `remorsearch-ux-qa` 사용자는 이 체크아웃에서 다시 설치하세요. `/remorswarm`이 작동하는지 확인한 뒤, 호스트가 새 스킬만 찾도록 예전 `remorsearch-ux-qa` 설치 폴더를 호스트의 스킬 폴더 밖으로 옮기세요. 이전 업데이트 도구는 `remorsearch-ux-qa.zip`을 찾습니다. 환경 변수의 접두사를 `REMORSEARCH_`에서 `REMORSWARM_`으로 바꾸세요. 새 실행 기록과 페르소나의 기본 저장 위치는 `$XDG_STATE_HOME`(기본값 `~/.local/state`) 아래의 `remorsearch-ux-qa/`에서 `remorswarm/`으로 바뀝니다. 체크섬으로 검증하는 과거 기록에는 당시 경로를 그대로 두세요.
 
 ### 자동 업데이트
 
-기존 설치본(`v1.1.0` 이전 복제본 포함)은 검증된 [GitHub Releases](https://github.com/remorser58/Remorswarm_UX_QA_Skill/releases)를 통해 SHA-256 무결성 검증, 타임스탬프 백업,
-로컬 수정 보호, `drivers/web/node_modules`·`.ux-*` 실행 상태 보존과 함께 한 줄로 설치·업데이트할 수 있습니다. macOS 기본 `python3`가 3.9인 경우 아래 `python3` 대신 `scripts/find_runtime.py`가 찾은 Python 3.10+ 경로를 사용하세요. 캐시된 업데이트 확인을 끄려면 `REMORSEARCH_NO_UPDATE_CHECK=1`을 설정합니다.
+`main`에 새 이름을 사용하는 설치 스크립트가 반영되고 최신 [GitHub 릴리스](https://github.com/remorser58/Remorswarm_UX_QA_Skill/releases)에 `remorswarm.zip`과 릴리스 매니페스트가 올라오면 아래 명령을 사용할 수 있습니다. 업데이트 도구는 SHA-256을 검증하고 이전 설치본을 타임스탬프가 붙은 이름으로 백업합니다. 로컬 수정 사항을 보호하고 `drivers/web/node_modules`와 `.ux-*` 실행 상태를 보존합니다.
+macOS 기본 `python3`가 3.9인 경우 아래 `python3` 대신 `scripts/find_runtime.py`가 찾은 Python 3.10+ 경로를 사용하세요. 캐시된 업데이트 확인을 끄려면 `REMORSWARM_NO_UPDATE_CHECK=1`을 설정합니다.
 
 ```sh
 curl -fsSL https://raw.githubusercontent.com/remorser58/Remorswarm_UX_QA_Skill/main/scripts/install.sh | bash -s -- --target claude --with-design-system
-python3 "$HOME/.claude/skills/remorsearch-ux-qa/scripts/update_skill.py" check
-python3 "$HOME/.claude/skills/remorsearch-ux-qa/scripts/update_skill.py" apply --with-design-system
+python3 "$HOME/.claude/skills/remorswarm/scripts/update_skill.py" check
+python3 "$HOME/.claude/skills/remorswarm/scripts/update_skill.py" apply --with-design-system
 ```
 
 폴더를 복사하면 스킬 설치가 끝납니다. 유지보수용 패키징과 무결성 검사는
 [빌드와 배포 전 검사](docs/release.md)에 정리했습니다.
 선택적 동반 React 디자인 시스템 스킬도 함께 설치하려면 `skills/react-design-system/`을
-`skills/remorsearch-ux-qa/` 옆에 복사하거나 `https://github.com/remorser58/react-design-system-skill`에서 설치합니다.
+`skills/remorswarm/` 옆에 복사하거나 `https://github.com/remorser58/react-design-system-skill`에서 설치합니다.
 
 폴더에는 Python 도구, JSON 스키마, 시연용 예제, 실시간 웹 드라이버와 검색 원문,
 참조 자료, 출처 기록이 들어 있습니다.
 
 실제 웹 페이지에서 persona-qa와 ergonomics를 돌리는 웹 드라이버에는 Node.js 22와 Playwright도 필요합니다.
-아래 명령은 Codex 설치 경로를 선택합니다. Claude Code에서는 `REMORSEARCH_SKILL_DIR`를
-`~/.claude/skills/remorsearch-ux-qa`로 지정하세요.
+아래 명령은 Codex 설치 경로를 선택합니다. Claude Code에서는 `REMORSWARM_SKILL_DIR`를
+`~/.claude/skills/remorswarm`으로 지정하세요.
 
 ```sh
-REMORSEARCH_SKILL_DIR="$HOME/.codex/skills/remorsearch-ux-qa"
-cd "$REMORSEARCH_SKILL_DIR/drivers/web"
+REMORSWARM_SKILL_DIR="$HOME/.codex/skills/remorswarm"
+cd "$REMORSWARM_SKILL_DIR/drivers/web"
 npm ci && npx playwright install chromium
 ```
 
@@ -86,37 +88,37 @@ Ubuntu 26.04 정식 지원이 아닌 호환성 우회입니다. Node.js 22는 �
 기존 설치본을 직접 수정했다면 먼저 보존한 뒤 업데이트합니다.
 
 [재실행 검증 결과·남은 제한](docs/validation/persona-journey-replay-20261111.md)과
-[페르소나 저장·재사용·과업 실행 계약](skills/remorsearch-ux-qa/references/persona-qa/persona-library-swarm.md)을 확인할 수 있습니다.
+[페르소나 저장·재사용·과업 실행 계약](skills/remorswarm/references/persona-qa/persona-library-swarm.md)을 확인할 수 있습니다.
 
 처음이어도 괜찮습니다. 평소 말투로 요청하거나, 스킬 이름을 불러서 시작하시면 됩니다.
 
 ```text
-/remorsearch-ux-qa 우리 앱 UX 개선해줘. URL: https://app.example.test 또는 저장소: /path/to/product
-/remorsearch-ux-qa 우리 앱 결제 화면에서 사람들이 왜 이탈하는지 리뷰와 커뮤니티 글에서 찾아 줘.
-/remorsearch-ux-qa 결제 화면을 처음 쓰는 사용자 페르소나로 QA해 줘. Figma 파일은 이거야.
-/remorsearch-ux-qa 갤럭시 S24에서 가입 흐름을 한 손으로 쓰거나 색약이어도 문제없는지 점검해 줘.
-/remorsearch-ux-qa 간단히: 배달앱 재주문이 불편한 이유를 앱 리뷰에서 찾아 줘.
-/remorsearch-ux-qa 깊게: 간편결제 실패 경험을 여러 채널에서 조사해 줘.
-/remorsearch-ux-qa 근거 붙여서: 고령 사용자가 키오스크에서 겪는 어려움을 정리해 줘.
+/remorswarm 우리 앱 UX 개선해줘. URL: https://app.example.test 또는 저장소: /path/to/product
+/remorswarm 우리 앱 결제 화면에서 사람들이 왜 이탈하는지 리뷰와 커뮤니티 글에서 찾아 줘.
+/remorswarm 결제 화면을 처음 쓰는 사용자 페르소나로 QA해 줘. Figma 파일은 이거야.
+/remorswarm 갤럭시 S24에서 가입 흐름을 한 손으로 쓰거나 색약이어도 문제없는지 점검해 줘.
+/remorswarm 간단히: 배달앱 재주문이 불편한 이유를 앱 리뷰에서 찾아 줘.
+/remorswarm 깊게: 간편결제 실패 경험을 여러 채널에서 조사해 줘.
+/remorswarm 근거 붙여서: 고령 사용자가 키오스크에서 겪는 어려움을 정리해 줘.
 ```
 
-요청에 "간단히"가 있으면 가장 중요한 축만 돌립니다. "깊게"가 있으면 기본 축을 모두 돌립니다. "근거 붙여서"가 있으면 모든 주장에 출처 ID를 붙입니다. "간단히"가 다른 말과 함께 나오면 "간단히"를 따릅니다. 어느 경우에도 중단 규칙, 등급 규칙, 확인 표시는 그대로입니다([`overview.md`](skills/remorsearch-ux-qa/references/research/korea/overview.md) 4절).
+요청에 "간단히"가 있으면 가장 중요한 축만 돌립니다. "깊게"가 있으면 기본 축을 모두 돌립니다. "근거 붙여서"가 있으면 모든 주장에 출처 ID를 붙입니다. "간단히"가 다른 말과 함께 나오면 "간단히"를 따릅니다. 어느 경우에도 중단 규칙, 등급 규칙, 확인 표시는 그대로입니다([`overview.md`](skills/remorswarm/references/research/korea/overview.md) 4절).
 
 에이전트는 제품에서 주요 과업과 질문을 찾고, 관련 프로젝트 문서와 접근 가능한 의도 기록을 확인합니다. 확인한 결정은 수정 후에도 항목별로 점검합니다. 필수 접근 정보가 없거나 중요한 결정이 충돌하는 부분만 질문하고, 가능한 작업은 계속합니다. 하위 에이전트는 필요할 때 사용하며 현재 세션의 모델을 그대로 씁니다. 모델을 직접 고르고 싶다고 말할 때만 묻습니다.
 
 요청은 URL이나 저장소 하나로 충분합니다. 에이전트는 먼저 실제로 도달한 과업의 범위를 정한 기준 평가를 작성합니다. 이 평가만으로도 쓸모가 있습니다. 그다음 평가에서 나온 질문만 조사하고, 수정이 정당할 때만 고쳐서 다시 실행합니다. 선택 출처나 도구가 없으면 해당 결과만 제한됩니다. loop 패킷을 만들 때는 호스트가 관찰한 사실을 쓰고 기계적인 필드를 `@auto`로 표시합니다. `python3 scripts/ux_loop.py fill DRAFT.json --evidence-root EVIDENCE [--workspace PRODUCT] --out packet.json`는 해시, 다이제스트, 실행 연결과 수정 리비전만 계산합니다. 맥락, 의도, 권한, 결과, 심각도는 채우지 않으며 거부되거나 유효하지 않은 결과는 승인이 아닙니다. 통과한 과업은 그 과업만 보여 주며 제품 전체 준비 상태나 실제 사용자 이점의 측정이 아닙니다.
 
-기본 조사 후보는 당근, 디시인사이드, 유튜브 댓글, X, 인스타그램, Threads(쓰레드)입니다. 관찰한 과업에 맞는 곳을 선택하며 매번 모두 수집하지는 않습니다. 현재 접근 가능성이나 수집 성공도 보장하지 않습니다. 후보 URL을 찾은 뒤 포함된 insane-search 방법을 사용하되 기존 접근·근거 규칙을 따릅니다. [실행 안내](skills/remorsearch-ux-qa/references/loop/product-improvement.md)에 제품 탐색부터 재검증까지의 절차와 plan·bundle·loop 명령을 정리했습니다.
+기본 조사 후보는 당근, 디시인사이드, 유튜브 댓글, X, 인스타그램, Threads(쓰레드)입니다. 관찰한 과업에 맞는 곳을 선택하며 매번 모두 수집하지는 않습니다. 현재 접근 가능성이나 수집 성공도 보장하지 않습니다. 후보 URL을 찾은 뒤 포함된 insane-search 방법을 사용하되 기존 접근·근거 규칙을 따릅니다. [실행 안내](skills/remorswarm/references/loop/product-improvement.md)에 제품 탐색부터 재검증까지의 절차와 plan·bundle·loop 명령을 정리했습니다.
 
 ### 목표를 말하면 현재 QA 결과까지 연결
 
-여러 작은 모델로 수십~수백 페르소나를 실행하는 경로는 [대규모 큐 안내](skills/remorsearch-ux-qa/references/persona-qa/scale-run.md)에 연결했습니다. 호스트가 저장된 현재 프로필과 도구를 준비하고 세션 수·전송 대상·동시 요청·최대 비용을 먼저 보여 줍니다. 유료 실행은 그 계획에 대한 명시적 승인 후 시작하며 일시정지·재개는 저장된 응답과 예산을 유지합니다. 응답이 불확실한 요청을 자동 반복하지 않습니다. [이번 검증 기록](docs/validation/scalable-swarm-results-20261113.md)은 모의 확장 시험과 실제 모델 미검증 범위를 구분합니다.
+여러 작은 모델로 수십~수백 페르소나를 실행하는 경로는 [대규모 큐 안내](skills/remorswarm/references/persona-qa/scale-run.md)에 연결했습니다. 호스트가 저장된 현재 프로필과 도구를 준비하고 세션 수·전송 대상·동시 요청·최대 비용을 먼저 보여 줍니다. 유료 실행은 그 계획에 대한 명시적 승인 후 시작하며 일시정지·재개는 저장된 응답과 예산을 유지합니다. 응답이 불확실한 요청을 자동 반복하지 않습니다. [이번 검증 기록](docs/validation/scalable-swarm-results-20261113.md)은 모의 확장 시험과 실제 모델 미검증 범위를 구분합니다.
 
 대상 폴더와 확인할 사용자 목표를 평소 말투로 전달합니다. 호스트가 필요한 코드·기존 페르소나·실행 경로를 검토하므로 사용자가 복사 목록, JSON, 해시, lease를 작성할 필요가 없습니다. `start`로 준비한 새 작업공간에서 검토된 소유 단일 Python 어댑터가 있으면 `run`이 실제 코어 과제를 실행하고 관측을 기존 receipt 검증과 MD/JSON 보고서에 연결합니다. 이후 `status` 또는 같은 `start`로 목표별 실패, 미실행 조건, 정확한 페르소나 버전, 근거와 다음 행동을 확인합니다.
 
 지원 범위는 현재 PRD에 연결된 기존 가설 또는 검토한 연구 기반 합성 페르소나와 소유 로컬 어댑터입니다. 호스트가 정확한 연구 위치를 확인하면 현재 게이트·출처/캡처 보존·동기 근거 검증을 거쳐 같은 실행과 보고에 연결합니다. 원본 연구는 정리·복사·권한 변경 없이 읽습니다. 범용 브라우저·서비스 연결이나 OS·네트워크 샌드박스가 아닙니다. 페르소나를 자동 생성하거나 차단된 연구를 PRD 가설로 낮춰 재사용하지 않습니다. 원본·Library가 바뀌면 재사용을 막고, 중단된 실행 여부가 불확실하면 자동 재실행하지 않으며, 저장된 결과는 새 시도 없이 읽어 복구합니다. 코어 관측만으로 전체 통과, 실제 UI 관측 또는 실사용자 효과를 만들지 않습니다. 기존 저장된 실험 기준선은 이 경로로 초기화할 수 없습니다.
 
-[진입 안내](skills/remorsearch-ux-qa/references/persona-qa/start.md), [호스트 실행 계약](skills/remorsearch-ux-qa/references/persona-qa/local-run.md), [사전 기준](docs/validation/journey-run-protocol-20261112.md), [검증 결과](docs/validation/journey-run-results-20261112.md)에 범위와 복구 절차를 기록합니다. 설치물의 `examples/journey/run_fixture.py`는 알려진 결함이 있는 합성 진단이며 실제 사용자 연구가 아닙니다. 추출 배포물 검사에서도 실행하고, 진단 소프트웨어 검사 성공과 대상 과제의 실패·보류 판정을 구분합니다.
+[진입 안내](skills/remorswarm/references/persona-qa/start.md), [호스트 실행 계약](skills/remorswarm/references/persona-qa/local-run.md), [사전 기준](docs/validation/journey-run-protocol-20261112.md), [검증 결과](docs/validation/journey-run-results-20261112.md)에 범위와 복구 절차를 기록합니다. 설치물의 `examples/journey/run_fixture.py`는 알려진 결함이 있는 합성 진단이며 실제 사용자 연구가 아닙니다. 추출 배포물 검사에서도 실행하고, 진단 소프트웨어 검사 성공과 대상 과제의 실패·보류 판정을 구분합니다.
 
 추가 [swarm 증거 감사 기준](docs/validation/swarm-evidence-audit-protocol-20261112.md)과 [검증 결과](docs/validation/swarm-evidence-audit-results-20261112.md)는 receipt/실행 로그 재대조, 페르소나 간 중복·상충 관측 표시, 결정적 일관성 검사와 독립 검토의 차이를 설명합니다.
 
@@ -124,13 +126,13 @@ Ubuntu 26.04 정식 지원이 아닌 호환성 우회입니다. Node.js 22는 �
 
 별도의 검토된 정적 브라우저 계획은 같은 저장 페르소나를 기존 Playwright 측정 드라이버에 연결합니다. 호스트가 실제 소스와 사용자 목표에서 행동·checkpoint를 구성하고, 소유 headless Chromium이 입력 보존·완료·복구를 관측합니다. 현재 과업·빌드·페르소나, native 로그와 PNG를 기존 receipt·감사에서 대조합니다. 앞선 실패는 나중 복구로 지워지지 않으며, 화면 밖·가림·미방문 조건은 미관측으로 남깁니다. 완료 재조회는 브라우저를 실행하거나 시도를 추가하지 않습니다.
 
-지원 대상은 검토한 소유 정적 파일과 합성 입력입니다. 임의 제품 URL·backend·계정·사용자 브라우저는 지원하지 않습니다. 선택 과업이 통과해도 `real_user_evidence`·`product_ready`는 거짓입니다. 설치물의 브라우저 진단은 알려진 입력 손실 경로와 정상 대조 경로로 실패 1·통과 1을 기대하며 제품 준비 완료를 뜻하지 않습니다. [브라우저 실행 계약](skills/remorsearch-ux-qa/references/persona-qa/browser-run.md), [사전 기준](docs/validation/browser-journey-protocol-20261112.md), [검증 기록](docs/validation/browser-journey-results-20261112.md)에 범위와 실제 결과를 기록합니다.
+지원 대상은 검토한 소유 정적 파일과 합성 입력입니다. 임의 제품 URL·backend·계정·사용자 브라우저는 지원하지 않습니다. 선택 과업이 통과해도 `real_user_evidence`·`product_ready`는 거짓입니다. 설치물의 브라우저 진단은 알려진 입력 손실 경로와 정상 대조 경로로 실패 1·통과 1을 기대하며 제품 준비 완료를 뜻하지 않습니다. [브라우저 실행 계약](skills/remorswarm/references/persona-qa/browser-run.md), [사전 기준](docs/validation/browser-journey-protocol-20261112.md), [검증 기록](docs/validation/browser-journey-results-20261112.md)에 범위와 실제 결과를 기록합니다.
 
 ### 조사 페르소나를 다음 QA에 보관
 
 현재 실행 보고서에는 주장·출처 ID, 게이트 상태, 정확한 페르소나 버전·내보내기 지문이 실제 제품 관측과 구분되어 연결됩니다. [연구 재사용 사전 기준](docs/validation/research-journey-protocol-20261112.md)과 [연구 재사용 검증](docs/validation/research-journey-results-20261112.md)을 참고합니다. 추출본의 `--research` 진단은 소유한 가상 자료로 로컬 계약을 검증하며, 기존 공개 파일럿의 재수집이나 출처 진위 검증이 아닙니다.
 
-호스트는 `ux_personas.py import-research`로 현재 검증된 연구 내보내기를 영속 라이브러리에 직접 연결합니다. PRD 인용과 페르소나 ID 연결을 준비하면 행동·예상 결정·반증 기준·가정·미확인을 다시 작성하지 않고 보존합니다. 동일 재시도는 버전을 늘리지 않고, 기존 내용을 바꾸려면 확인한 현재 버전을 명시합니다. 과업이나 실행 결과를 자동으로 만들지는 않습니다. [가져오기 계약](skills/remorsearch-ux-qa/references/persona-qa/persona-library-swarm.md#13-import-a-current-research-export-into-the-library)과 [공개 근거 파일럿](docs/validation/public-evidence-pilot-20261111.md)에 실제 수집·합성 가설·CLI 검증·실사용자 UX 근거의 차이를 기록했습니다.
+호스트는 `ux_personas.py import-research`로 현재 검증된 연구 내보내기를 영속 라이브러리에 직접 연결합니다. PRD 인용과 페르소나 ID 연결을 준비하면 행동·예상 결정·반증 기준·가정·미확인을 다시 작성하지 않고 보존합니다. 동일 재시도는 버전을 늘리지 않고, 기존 내용을 바꾸려면 확인한 현재 버전을 명시합니다. 과업이나 실행 결과를 자동으로 만들지는 않습니다. [가져오기 계약](skills/remorswarm/references/persona-qa/persona-library-swarm.md#13-import-a-current-research-export-into-the-library)과 [공개 근거 파일럿](docs/validation/public-evidence-pilot-20261111.md)에 실제 수집·합성 가설·CLI 검증·실사용자 UX 근거의 차이를 기록했습니다.
 
 ### 다음 빌드에서 같은 여정 재사용
 
@@ -140,7 +142,7 @@ Ubuntu 26.04 정식 지원이 아닌 호환성 우회입니다. Node.js 22는 �
 python3 scripts/ux_personas.py replay --library LIBRARY --baseline BEFORE_RUN --run AFTER_RUN --build-id build-2 --artifact build-2.bin --isolation-id fixture-v2 --confirm-starting-state --confirm-isolation
 ```
 
-출력에는 격리 자료의 배정과 다음 claim·관찰 초안·record·report·compare 명령이 나옵니다. 현재 근거와 정확한 페르소나 버전·검토된 여정을 유지하면서 내용이 바뀐 빌드의 미실행 과업을 준비합니다. 과거 결과나 권한을 복사하거나 작업자를 실행하지 않습니다. 실제 행동과 새 관찰은 호스트가 수행합니다. 같은 기준 실행·후보 빌드의 재호출은 기존 목적지를 유지하며 진행 중·불확실한 기준 작업은 원래 실행·점검 절차를 따라야 합니다. 격리·재시작·근거의 범위는 [재실행 계약](skills/remorsearch-ux-qa/references/persona-qa/persona-library-swarm.md#12-prepare-the-next-build-without-rewriting-the-journey-plan)에 정리했습니다.
+출력에는 격리 자료의 배정과 다음 claim·관찰 초안·record·report·compare 명령이 나옵니다. 현재 근거와 정확한 페르소나 버전·검토된 여정을 유지하면서 내용이 바뀐 빌드의 미실행 과업을 준비합니다. 과거 결과나 권한을 복사하거나 작업자를 실행하지 않습니다. 실제 행동과 새 관찰은 호스트가 수행합니다. 같은 기준 실행·후보 빌드의 재호출은 기존 목적지를 유지하며 진행 중·불확실한 기준 작업은 원래 실행·점검 절차를 따라야 합니다. 격리·재시작·근거의 범위는 [재실행 계약](skills/remorswarm/references/persona-qa/persona-library-swarm.md#12-prepare-the-next-build-without-rewriting-the-journey-plan)에 정리했습니다.
 
 여정 결과는 분리한 같은 입력 사본을 검증·저장하고, 근거 검사와 직렬화가 끝난 뒤 원자적 저장 직전에 원래 lease를 다시 확인합니다. 늦은 결과는 실행 상태·근거를 보존하여 명시적 점검·복구로 연결합니다.
 
@@ -156,8 +158,8 @@ python3 scripts/ux_personas.py replay --library LIBRARY --baseline BEFORE_RUN --
 조사와 QA 실행은 기계가 읽을 수 있는 **증거 번들**(evidence bundle, `schemas/ux-evidence-bundle.v1.schema.json`)을 주고받을 수 있습니다. 오프라인 검증기가 ID, 상호 참조, 권한 기록, 합성 페르소나 오용, 근거 없는 "검증됨" 발견, 지난 보관 기한을 확인합니다. 스킬에 작은 유효 번들 예시가 들어 있어 검증기를 바로 시험해 볼 수 있습니다.
 
 ```sh
-python3 ~/.claude/skills/remorsearch-ux-qa/scripts/validate_bundle.py bundle.json
-python3 ~/.claude/skills/remorsearch-ux-qa/scripts/validate_bundle.py ~/.claude/skills/remorsearch-ux-qa/examples/bundle/minimal.json
+python3 ~/.claude/skills/remorswarm/scripts/validate_bundle.py bundle.json
+python3 ~/.claude/skills/remorswarm/scripts/validate_bundle.py ~/.claude/skills/remorswarm/examples/bundle/minimal.json
 ```
 
 ## 공개 페이지 읽기
@@ -170,11 +172,11 @@ research와 persona-qa는 계정 없이 누구나 읽을 수 있는 것만 읽�
 - **제3자 사본.** 아카이브, 번역·리더 프록시, AMP 캐시, 대체 프런트엔드는 `third_party_copy`로 거절합니다. 브리프가 허용한 제품 공식 페이지의 과거 웨이백 사본만 예외입니다.
 - **개인정보.** 인용은 짧게 하고, 작성자는 솔트 키로 바꾸며, 임시 페이지 텍스트는 프로젝트 밖에 두었다가 실행을 닫을 때 지웁니다. 전화번호, 이메일 주소, 주민등록번호, 카드·계좌 번호, IP 주소는 에이전트가 보기 전에 지웁니다. 로그인해서 읽는 일은 실행마다 사용자가 승인한 커뮤니티에서만 하고 요약만 남깁니다.
 
-자세한 내용은 [`public-page-access.md`](skills/remorsearch-ux-qa/references/research/public-page-access.md)(영문)에 있습니다.
+자세한 내용은 [`public-page-access.md`](skills/remorswarm/references/research/public-page-access.md)(영문)에 있습니다.
 
 ## 한국어 리서치
 
-한국 제품, 한국어를 쓰는 사용자, 한국어 보고서를 다룰 때 research 모드는 한국 리서치 팩도 함께 따릅니다. 시작 문서는 [`overview.md`](skills/remorsearch-ux-qa/references/research/korea/overview.md)입니다. persona-qa는 접근성 점검에 [`kwcag-2.2.md`](skills/remorsearch-ux-qa/references/persona-qa/kwcag-2.2.md)를 더합니다. 팩은 한국어로 쓰여 있고 다음을 더합니다.
+한국 제품, 한국어를 쓰는 사용자, 한국어 보고서를 다룰 때 research 모드는 한국 리서치 팩도 함께 따릅니다. 시작 문서는 [`overview.md`](skills/remorswarm/references/research/korea/overview.md)입니다. persona-qa는 접근성 점검에 [`kwcag-2.2.md`](skills/remorswarm/references/persona-qa/kwcag-2.2.md)를 더합니다. 팩은 한국어로 쓰여 있고 다음을 더합니다.
 
 - 한국 채널 27곳의 지도: 공개 범위, 정당한 읽기 경로, 예상되는 중단, 약관 상태
 - 한국어 검색어 짜기와 사용자 언어 읽기(초성체, 비꼼, 말투)
@@ -189,9 +191,9 @@ research와 persona-qa는 계정 없이 누구나 읽을 수 있는 것만 읽�
 
 확인의 `host`는 항목의 호스트이거나 더 좁고 읽을 URL을 포함해야 합니다. `terms_url`은 항목에 등록된 약관 문서여야 합니다. `checked_on`은 `effective_from`이 있으면 그날부터 허용되며 오늘 기준 365일 이내여야 합니다. 미래 날짜는 허용하지 않습니다. 열린 실행의 명령마다 두 날짜 조건을 다시 확인하고, 만료되면 새 실행을 요구합니다. 이전 정책으로 만든 실행은 재개를 거부하며 저장된 파일을 고쳐 옮기지 않습니다.
 
-유튜브는 공식 API만 씁니다. Hacker News 페이지는 멈추며 공식 API도 어댑터가 생기기 전까지 `official_route_unavailable`로 남습니다. X oEmbed 경로는 2026-09-30 무인증 요청에 HTML을 반환한 뒤 제거했습니다. 공식 폐지 공지는 확인하지 못했습니다. 팀 자기 앱의 리뷰는 App Store Connect에서 내보낸 자료를 `team_provided`로 받습니다. [항목과 확인 조건](skills/remorsearch-ux-qa/references/research/public-page-access.md#171-entries)을 따릅니다.
+유튜브는 공식 API만 씁니다. Hacker News 페이지는 멈추며 공식 API도 어댑터가 생기기 전까지 `official_route_unavailable`로 남습니다. X oEmbed 경로는 2026-09-30 무인증 요청에 HTML을 반환한 뒤 제거했습니다. 공식 폐지 공지는 확인하지 못했습니다. 팀 자기 앱의 리뷰는 App Store Connect에서 내보낸 자료를 `team_provided`로 받습니다. [항목과 확인 조건](skills/remorswarm/references/research/public-page-access.md#171-entries)을 따릅니다.
 
-**유튜브 댓글**은 YouTube Data API로만 받습니다. 본인의 키를 환경 변수 `REMORSEARCH_YOUTUBE_API_KEY`에 두면 됩니다(`YOUTUBE_API_KEY`도 받습니다). 키는 환경 변수로만 읽고 파일에 두지 않습니다. 키가 없으면 수집 공백으로 적고 사용자에게 묻습니다. 페이지를 대신 읽지 않습니다. 키 보유자로서 사용자가 YouTube API Services Terms of Service와 Developer Policies를 따릅니다. 승인 없이 API Data로 새 데이터·파생 데이터·지표를 만드는 제한과 시청자 감정 분석·콘텐츠 분류 예시는 `미확인(요약)`이며 적용은 법률가 판단입니다. 그동안 API 항목은 정성 근거(풀어 쓰기, 짧은 인용의 존재 근거)로만 쓰고 감정·분류·개수 지표를 계산하지 않습니다.
+**유튜브 댓글**은 YouTube Data API로만 받습니다. 본인의 키를 환경 변수 `REMORSWARM_YOUTUBE_API_KEY`에 두면 됩니다(`YOUTUBE_API_KEY`도 받습니다). 키는 환경 변수로만 읽고 파일에 두지 않습니다. 키가 없으면 수집 공백으로 적고 사용자에게 묻습니다. 페이지를 대신 읽지 않습니다. 키 보유자로서 사용자가 YouTube API Services Terms of Service와 Developer Policies를 따릅니다. 승인 없이 API Data로 새 데이터·파생 데이터·지표를 만드는 제한과 시청자 감정 분석·콘텐츠 분류 예시는 `미확인(요약)`이며 적용은 법률가 판단입니다. 그동안 API 항목은 정성 근거(풀어 쓰기, 짧은 인용의 존재 근거)로만 쓰고 감정·분류·개수 지표를 계산하지 않습니다.
 
 [YouTube 개발자 정책 III.E.4.d](https://developers.google.com/youtube/terms/developer-policies)는 저장한 Non-Authorized Data를 30일 뒤 삭제하거나 갱신하도록 정합니다(관찰됨 2026-09-30). reader는 각 항목에 받은 시각에서 30일 뒤인 `retention_until`을 적고, 실행을 닫을 때 자기 페이지 텍스트를 지웁니다. 번들이나 보고서에 남긴 각 항목은 사용자가 그 보관 기한까지 삭제하거나 다시 받아야 합니다(`validate_bundle.py`가 지난 기한을 오류로 알립니다). 번들 항목을 자동으로 지우는 기능은 아직 없습니다.
 
@@ -203,7 +205,7 @@ research와 persona-qa는 계정 없이 누구나 읽을 수 있는 것만 읽�
 VERSION                      배포 버전 단일 출처
 scripts/install.sh           원커맨드 릴리즈 설치·업데이트 스크립트
 scripts/build_release_assets.py 릴리즈 ZIP·매니페스트 빌더
-skills/remorsearch-ux-qa/    설치하는 스킬(이 폴더를 복사함)
+skills/remorswarm/           설치하는 스킬(이 폴더를 복사함)
   VERSION                    설치된 스킬 버전
   SKILL.md                   진입점: 모드, 공통 규칙, 도구
   references/                모드별 흐름과 참고 문서
@@ -229,12 +231,12 @@ README.md, README.ko.md      이 문서의 영어판과 한국어판
 
 ```sh
 python3 -m unittest discover -s tests -p 'test_*.py'
-python3 skills/remorsearch-ux-qa/scripts/smoke_loop.py
-(cd skills/remorsearch-ux-qa/drivers/web && npm ci && node selftest.mjs)
-python3 skills/remorsearch-ux-qa/scripts/ergo_bench.py --suite benchmarks/heldout-mixed --out .ergo-bench/heldout
+python3 skills/remorswarm/scripts/smoke_loop.py
+(cd skills/remorswarm/drivers/web && npm ci && node selftest.mjs)
+python3 skills/remorswarm/scripts/ergo_bench.py --suite benchmarks/heldout-mixed --out .ergo-bench/heldout
 ```
 
-loop CLI의 전체 설명(재개, 종료 코드, 신뢰 한계 포함)은 [`references/loop/cli.md`](skills/remorsearch-ux-qa/references/loop/cli.md)(영문)에 있습니다.
+loop CLI의 전체 설명(재개, 종료 코드, 신뢰 한계 포함)은 [`references/loop/cli.md`](skills/remorswarm/references/loop/cli.md)(영문)에 있습니다.
 
 테스트는 네트워크에 나가지 않습니다. reader 테스트는 127.0.0.1의 로컬 서버에서 페이지를 내려 줍니다.
 
@@ -263,6 +265,6 @@ python3 scripts/check_release.py --output dist/release-check
 
 ## 라이선스
 
-MIT 라이선스입니다. [`LICENSE`](LICENSE)를 보십시오. 서드파티 자료와 참고 자료는 [`THIRD_PARTY_NOTICES.md`](skills/remorsearch-ux-qa/THIRD_PARTY_NOTICES.md)에 있습니다.
+MIT 라이선스입니다. [`LICENSE`](LICENSE)를 보십시오. 서드파티 자료와 참고 자료는 [`THIRD_PARTY_NOTICES.md`](skills/remorswarm/THIRD_PARTY_NOTICES.md)에 있습니다.
 
 출처 표시: 공개 페이지 reader와 리서치 게이트는 fivetaku의 [insane-search](https://github.com/fivetaku/insane-search)와 [insane-research](https://github.com/fivetaku/insane-research)(둘 다 MIT)를 살펴본 뒤 설계했습니다. insane-search 원문과 참조 자료는 스킬 안에 포함되어 리서치 수집 단계에서 사용합니다. 원문, 파일 해시, 출처와 upstream 라이선스를 보존했습니다. insane-research는 게이트 설계의 아이디어만 참고했습니다. 한국 팩과 이중 언어 README 구성은 [K-skill](https://github.com/NomaDamas/k-skill)(MIT), DaleSeo의 [korean-skills](https://github.com/DaleSeo/korean-skills)(MIT), [SoDam-Persona-Codex](https://github.com/sodam-ai/SoDam-Persona-Codex)(Apache-2.0), fivetaku의 [gptaku_plugins](https://github.com/fivetaku/gptaku_plugins)(MIT)에서도 생각을 얻었습니다. 이 역시 생각만 참고했습니다. 플랫폼 이름은 설명을 위해 썼으며 어느 곳과도 제휴 관계가 없습니다.

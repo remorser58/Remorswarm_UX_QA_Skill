@@ -2,7 +2,7 @@
 
 ## 범위와 실제 기준
 
-사용자 원문 14개 요구를 기존 Remorsearch 제품에 연결한다. 기준 소스는 원격에서 확인한
+사용자 원문 14개 요구를 기존 Remorswarm 제품에 연결한다. 기준 소스는 원격에서 확인한
 `f60d79d3c31aff57a51d82ab041cb68da1fb2ff0`이다. 작업 브랜치는
 `rem/ux-product-controls-20261119`이며 다른 worktree와 그 뒤의 미푸시 커밋은 보존한다.
 변경 전 `test_loop_*.py` 139개가 Python 3.15.2에서 통과했다.

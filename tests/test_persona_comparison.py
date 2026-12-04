@@ -1,7 +1,7 @@
 """Offline CLI workflow and paired journey comparison regressions.
 
 The evidence, people, screenshots and application builds here are invented.
-These checks exercise Remorsearch's real local persistence and CLI, not public
+These checks exercise Remorswarm's real local persistence and CLI, not public
 collection, browser behavior, independent evidence authenticity or UX benefit.
 """
 from __future__ import annotations
@@ -29,13 +29,13 @@ from test_persona_library import profile_input
 
 
 ENTRYPOINT = Path(os.environ.get(
-    "REMORSEARCH_PERSONA_TEST_ENTRYPOINT", str(_paths.SKILL / "scripts/ux_personas.py")
+    "REMORSWARM_PERSONA_TEST_ENTRYPOINT", str(_paths.SKILL / "scripts/ux_personas.py")
 ))
 
 
 class PersonaComparisonTests(unittest.TestCase):
     def setUp(self):
-        temp = tempfile.TemporaryDirectory(prefix="remorsearch-comparison-")
+        temp = tempfile.TemporaryDirectory(prefix="remorswarm-comparison-")
         self.addCleanup(temp.cleanup)
         self.root = Path(temp.name).resolve()
         self.library_path = self.root / "library"
@@ -80,7 +80,7 @@ class PersonaComparisonTests(unittest.TestCase):
 
     def command(self, command, *args, expected=0, decode=True):
         result = subprocess.run(
-            [sys.executable, str(ENTRYPOINT), *(["personas"] if ENTRYPOINT.name == "remorsearch.py" else []),
+            [sys.executable, str(ENTRYPOINT), *(["personas"] if ENTRYPOINT.name == "remorswarm.py" else []),
              command, "--library", str(self.library_path),
             *map(str, args)], capture_output=True, text=True, timeout=20, cwd=self.root,
             env=dict(os.environ, PYTHONDONTWRITEBYTECODE="1"),
@@ -152,7 +152,7 @@ class PersonaComparisonTests(unittest.TestCase):
                 for path in self.root.rglob("*") if path.is_file()}
 
     def research_command(self, root, *args):
-        packaged = ENTRYPOINT.name == "remorsearch.py"
+        packaged = ENTRYPOINT.name == "remorswarm.py"
         entrypoint = ENTRYPOINT if packaged else ENTRYPOINT.with_name("ux_research.py")
         result = subprocess.run(
             [sys.executable, str(entrypoint), *(["research"] if packaged else []),

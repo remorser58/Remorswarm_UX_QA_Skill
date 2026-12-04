@@ -18,4 +18,4 @@ variants of one flow; `keys/<slug>.json` names the defect variant),
 scenarios, independent verification); Opus planned and verified, and the
 civil and lms scenario stage ran on Sonnet.
 
-Run: `python3 skills/remorsearch-ux-qa/scripts/ergo_eval.py record|analyse|score --suite benchmarks/dev-2 --out .ergo-bench/d2`.
+Run: `python3 skills/remorswarm/scripts/ergo_eval.py record|analyse|score --suite benchmarks/dev-2 --out .ergo-bench/d2`.

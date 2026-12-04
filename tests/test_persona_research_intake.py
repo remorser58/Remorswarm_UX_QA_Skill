@@ -85,7 +85,7 @@ class PersonaResearchIntakeTests(unittest.TestCase):
     def process(self, mapping=None, *, library=None, research=None):
         path = self.write_input("request-" + str(id(mapping)) + ".json", mapping or self.mapping)
         return subprocess.run(
-            [sys.executable, str(ENTRYPOINT), *(["personas"] if ENTRYPOINT.name == "remorsearch.py" else []),
+            [sys.executable, str(ENTRYPOINT), *(["personas"] if ENTRYPOINT.name == "remorswarm.py" else []),
              "import-research", "--library", str(library or self.library_path),
              "--research-run", str(research or self.research), "--input", str(path)],
             capture_output=True, text=True, timeout=20, cwd=self.root,
