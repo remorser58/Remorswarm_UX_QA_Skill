@@ -72,6 +72,94 @@ OS/network sandbox. A stateful tool context resumed after restart requires
 attestation that the original owned state exists. Never recreate empty state and
 claim it is a resumed session.
 
+### Observation brief and review
+
+Newly prepared plans seal the `ux-observation.v1` protocol, one job per selected
+saved persona revision and one reviewed checklist per job. A host can choose an
+applicable design check using `ux_loop.py design-checks --surface SURFACE` and
+inspect its reference using `ux_loop.py design-checks ID`. Put the applicable
+inspection and counterexample into `criteria_catalog[requirement_id]["steps"]`
+before preparing the plan. The worker receives those steps within the approved
+scope. The host keeps the reference lookup and any source access.
+
+On each model turn the runner revalidates the assigned revision and sends a
+short excerpt of its first context and behavior, its current research-claim
+IDs and the first requirement still lacking a conclusive native check. The
+full approved profile in the same request carries assumptions and unknowns.
+Claim links motivate the persona as a whole. The worker uses its own observed
+state to decide whether there is still a safe step. It compares the cue, input,
+transition and recovery, inspects target geometry when available, and records
+a visible defect, a scoped correction and the step that could verify it. A PNG
+identifier alone gives the model no pixels. Missing measurements belong in the
+criterion observation. A missing applicable verdict remains `not_run`.
+
+The first admitted failure stays in the receipt if a same-persona review retracts
+it without new evidence. The result retains the sealed judgment, the review and
+each changed criterion status. After current-source and artifact validation,
+`requirement_observation_review` lists opposing outcomes for the same declared
+criterion, unobserved receipt slots with their reasons, and unavailable jobs.
+Follow each job, criterion kind and index to that job's receipt and artifacts.
+Inspect both paths before choosing a correction. A count of synthetic outcomes
+does not estimate user preference. Earlier plan formats keep their original
+request and receipt contracts. Code-manifest checks still apply to every run.
+
+The offline regression in `tests/test_scale_run.py` runs actual queue preparation,
+dispatch, receipt admission and status readback. In the baseline, one synthetic
+persona lost its draft after rejection. Its same-persona reviewer called the
+criterion passed and left recovery unobserved. With no native verdict, the
+reported outcome became inconclusive and the failed criterion disappeared from
+the receipt. On the same authored trace the updated receipt retains the failure
+and the unobserved recovery. The other persona retained its draft. The host
+shows the two outcomes for the same PRD criterion with pointers to both jobs.
+Damaging the failing job's fixture PNG removes both its outcome and its gap
+from the current comparison while preserving the historical receipt. Another
+fixture withdraws a bound research capture before dispatch and observes zero
+send intents. Both use invented sources and generated captures.
+
+To repeat the two cases from the repository's `tests/` directory, run
+
+~~~sh
+PYTHONDONTWRITEBYTECODE=1 python3 -m unittest \
+  test_scale_run.ScaleRunTests.test_review_preserves_observed_input_loss_and_unobserved_recovery \
+  test_scale_run.ScaleRunTests.test_gated_brief_uses_current_persona_claims_without_source_paths
+~~~
+
+### Static implementation study
+
+The installed AGY builtin skills and its `swarm_board` version 1.0.0 informed
+the division of responsibilities. The following observations come from shipped
+files. No conversation, board, user transcript or running AGY process was read.
+
+| AGY source | Observed role | Remorswarm decision |
+| --- | --- | --- |
+| `native_swarm/SKILL.md`, sections on coordination and channels | The coordinator splits work by ownership, routes relevant references, then accepts or returns results. It can assign a separate verifier. | Use one exact persona/PRD task, its own observations and admitted criterion references. Compare across personas only in the final host report. |
+| `swarm_monitor/SKILL.md`, stall rules | The monitor reads progress and addresses a stalled owner. It has no task-adjudication role. | Queue leases, deadlines, remaining turns and checkpoint status govern admission. A missing observation or uncertain send grants no retry. |
+| `swarm_narrator/SKILL.md` and `swarm_pane/SKILL.md` | The optional narrator projects progress to a view. The pane also describes an overview derived from the coordinator plan, board, roster and flagged captures. | Render execution state separately from source-validated UX outcomes. Follow a receipt reference to the capture and log for each conflicting path. |
+| `sidecar.json` and `main.mjs` lines 20–22, 898–946; `channels.mjs` memberView; `board_cache.mjs` computeDerivedBoard | The entry point is Node with `main.mjs`. The server imports scoped visibility and cached board projections and combines the derived board with the plan. | Keep projection and evidence admission separate. Sidebar status cannot establish whether a UX criterion passed. |
+
+REA `analyze_javascript_application` analyzed the sidecar as inert directory
+sources in summary mode. The selected files were `main.mjs`, `channels.mjs`,
+`board_cache.mjs` and `app.js`. Four JavaScript files parsed with zero parse
+failures. REA reported partial application and semantic graph coverage and six
+unselected relevant files. Static bindings support the view relationships above.
+Runtime delivery, model quality, throughput and user impact remain unmeasured.
+
+- Artifact SHA-256 `24ad2efe45c53744c0ec251065b22873a2368ae0752a1502310706b4e350ce37`
+- Parent graph `ev_5141515ce41ffb76c75c0a21eca019d22338f413e61deca76e54877eedc1d951`
+- Summary evidence `ev_100e28f82a2dcec8f8aa607b0274e10a5bc3562f64c5e1350caed194c21b8c29`
+
+| Local source | SHA-256 |
+| --- | --- |
+| native_swarm/SKILL.md | `9193e18e748c351bfee97cabe95bd563f08dcde802670e37eb0b29c73d980032` |
+| swarm_monitor/SKILL.md | `462cd202225cb08e7ee8f3891940de91c44a61021869ed388f46767dda2cdf87` |
+| swarm_narrator/SKILL.md | `beb1c6b476ca499a2f12eba18c5e15572dea9bbe84b425d0456eddc50498c8a6` |
+| swarm_pane/SKILL.md | `64d9281a62c2568a54dffb5b446a93e580250611faeeb8fb0482f461e504e361` |
+| sidecar.json | `025741e4fcff65af30ef0be5fd823a77387d636827e9582e7ff715242a8c2ca4` |
+| main.mjs | `ba7af5366f0bc38faacf806c18c76dcaa7eefa572d6e2fcfd6ddba849a71307a` |
+| channels.mjs | `30d0a8f646ef69fa3e07a16197e95dae9f90bd4002fc2be09ef3f78ab16bfc02` |
+| board_cache.mjs | `d37f15926bc5801af333913f88def587f68e574bd969df3c809fef139d757615` |
+| app.js | `f71d0b310da15e34294136ceed062b3a3e323da40e076ea21a6f1911bef9d56e` |
+
 ## Providers and cost
 
 Implemented HTTP wire formats are OpenAI-compatible Chat Completions (including

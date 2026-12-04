@@ -17,6 +17,8 @@ Remorswarm(리모스웜, *ree-mor-swarm*) UX QA는 어느 정도 완성된 제�
 
 제품 이해부터 수정·재검증까지 이어지는 호스트 에이전트 지침을 구현했습니다. CLI는 전달받은 근거를 검증하고 범위가 정해진 로컬 텍스트 패치를 적용하며, 검토된 단일 Python 어댑터로 소유 로컬 코어 과제를 실행할 수 있습니다. 브라우저 조작, Figma 작업과 빌드 실행은 호스트가 수행합니다. 실제 제품에서 요청부터 개선 완료까지 이어지는 전체 실행은 별도 검증이 필요합니다. 기존 픽스처와 구성 요소 검사만으로 전체 실행을 검증했다고 주장하지 않습니다.
 
+반응형 React 화면을 개선할 때는 `python3 skills/remorswarm/scripts/ux_loop.py design-checks --surface form`처럼 과업에 맞는 검사와 출처를 조회할 수 있습니다. 같은 페르소나가 모바일·태블릿·데스크톱에서 목표를 달성하는지, Storybook의 키보드 조작과 접근성 검사 및 공개 페이지의 공유 메타데이터가 해당 빌드에서 통과하는지 확인합니다. [React UI 재실행 계약](skills/remorswarm/references/loop/provider-contract.md#8-react-ui-replay-across-responsive-layouts) · [화면 검증 결과](docs/validation/react-ui-replay-20261204.md) · [영상 분석 범위](docs/validation/uxuidesign-coverage.json)
+
 ## 설치
 
 이전 저장소 주소 `github.com/remorser58/Remorsearch_UX_QA_Skill`로 접속하면 GitHub가 [Remorswarm UX QA](https://github.com/remorser58/Remorswarm_UX_QA_Skill)로 연결합니다.

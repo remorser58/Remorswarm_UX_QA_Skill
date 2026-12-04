@@ -33,6 +33,8 @@
   - Global **Light / Dark theme** and **`data-platform` (`web`/`desktop`/`mobile`)** toolbar toggles plus Mobile (`320px`/`375px`), Tablet (`768px`/`1024px`), Desktop (`1280px`/`1440px`) viewports
   - Explicit stories covering `Default`, `Variants & Sizes`, `Interactive States` (`hover`, `focus-visible`, `disabled`, `error`), `Skeleton / Loading`, `Long / Empty Stress Content`, and `play` interaction checks (`storybook/test`) on interactive controls (Dialog, Menu, Tabs, Select, Form validation).
 
+Use `assets/templates/route-disclosure.stories.tsx` and its sibling `route-disclosure.tsx` as a pair. The keyboard story checks visible content, dismissal and retained focus. The 320px story uses a long Korean label. Adapt the arguments to the reproduced task and place the same `RouteDisclosure` on the product route. Its panel consumes the shared `motion-collapse` utility and reduced-motion rule. Re-run the story and the route separately.
+
 - RDS-C-7: **Zero Hidden Site-Only Controls**. Do not build undocumented one-off UI controls inside app feature folders; promote reusable controls into `src/design-system/` and document them in Storybook first.
 
 - RDS-C-8: **Touch-Safe Coarse Floor**. Always include unlayered `@media (pointer: coarse) { input, textarea, select { font-size: max(16px, 1em); } }` in global design-system CSS so iOS Safari never auto-zooms on focus.

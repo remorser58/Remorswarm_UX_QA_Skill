@@ -7,10 +7,11 @@ import sys
 from pathlib import Path
 
 from .contracts import merge_packet, require_packet, validate_packet
+from .design_checks import DesignChecks
 from .engine import report, run
 from .evidence import Evidence
 from .fill import fill
-from .io import ContractError, GateStop, atomic_bytes, atomic_json, code_snapshot, digest, load_json, within
+from .io import ContractError, GateStop, atomic_bytes, atomic_json, load_json, scoped_revision, within
 from .storage import PHASES, load as load_checkpoint
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -51,6 +52,10 @@ def execution_options(parser: argparse.ArgumentParser) -> None:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
+    design = commands.add_parser("design-checks", help="Look up a design check or browse checks for a surface")
+    design.add_argument("id", nargs="?", help="One UXD, PAT or VID check ID")
+    design.add_argument("--surface", help="Filter the index by a surface tag, such as form or navigation")
+    design.add_argument("--offset", type=int, default=0, help="Continue an index page at its next_offset")
     validator = commands.add_parser("validate", help="Validate packet graph; optional local artifact hash checks")
     validator.add_argument("packet", type=Path)
     validator.add_argument("--evidence-root", type=Path)
@@ -88,6 +93,12 @@ def main(argv: list[str] | None = None) -> int:
     undo.add_argument("--reason", default="")
     args = parser.parse_args(argv)
     try:
+        if args.command == "design-checks":
+            catalog = DesignChecks()
+            if args.id and (args.surface is not None or args.offset):
+                raise ContractError("Choose one check ID or use index filters")
+            emit(catalog.get(args.id) if args.id else catalog.page(args.surface, args.offset))
+            return 0
         if args.command == "next":
             from .iteration import next_action
             output_path(args.checkpoint)
@@ -106,7 +117,7 @@ def main(argv: list[str] | None = None) -> int:
             emit(result)
             return 0 if result["valid"] else 1
         if args.command == "revision":
-            emit({"code_revision": digest(code_snapshot(args.workspace, args.path)), "code_scope": args.path})
+            emit({"code_revision": scoped_revision(args.workspace, args.path), "code_scope": args.path})
             return 0
         if args.command == "validate":
             packet = load_json(args.packet)
@@ -148,8 +159,11 @@ def main(argv: list[str] | None = None) -> int:
         effective_workspace = args.workspace or (Path(existing["workspace"]) if existing else None)
         effective_root = args.evidence_root or (Path(existing["evidence_root"]) if existing else None)
         protected = set()
+        product_inputs = []
         if effective_workspace and effective:
-            protected.update(within(effective_workspace, name).resolve() for name in effective["goal"]["code_paths"])
+            goal = effective["goal"]
+            product_inputs = [*goal["code_paths"], *goal.get("react_audit_read_paths", [])]
+            protected.update(within(effective_workspace, name).resolve() for name in product_inputs)
         if effective_root and effective:
             protected.update(within(effective_root, item["path"]).resolve() for item in effective["artifacts"])
         source = getattr(args, "packet", None) or getattr(args, "input", None)
@@ -157,7 +171,7 @@ def main(argv: list[str] | None = None) -> int:
             protected.add(source.resolve())
         if args.intent_decisions:
             protected.add(args.intent_decisions.resolve())
-        if args.checkpoint.resolve() in protected:
+        if {args.checkpoint.resolve(), args.checkpoint.with_suffix(".lock").resolve()} & protected:
             raise ContractError("Checkpoint cannot overwrite input, code or evidence")
         if args.report:
             output_path(args.report)
@@ -179,9 +193,9 @@ def main(argv: list[str] | None = None) -> int:
             state = continue_with_host(state, args.checkpoint, reserved, pause_after=args.pause_after, max_steps=args.max_steps)
         result = report(state)
         if args.report:
-            protected = {within(Path(state["workspace"]), name).resolve() for name in state["packet"]["goal"]["code_paths"]}
-            if args.report.resolve() in protected:
-                raise ContractError("Report cannot overwrite product code")
+            output_path(args.report)
+            if args.report.resolve() in {within(Path(state["workspace"]), name).resolve() for name in product_inputs}:
+                raise ContractError("Report cannot overwrite product inputs")
             atomic_json(args.report, result)
         emit(result, exchange=args.exchange)
         return EXIT[state["status"]]

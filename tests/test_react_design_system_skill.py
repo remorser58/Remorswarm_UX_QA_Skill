@@ -12,6 +12,7 @@ import tempfile
 import unittest
 
 import _paths
+from uxloop.io import code_snapshot, digest
 
 REPO = _paths.REPO
 PRIMARY_SKILL = _paths.SKILL
@@ -36,7 +37,7 @@ class ReactDesignSystemIntegrationTests(unittest.TestCase):
             "https://github.com/remorser58/react-design-system-skill",
         )
         expected = provenance["files"]
-        self.assertEqual(len(expected), 22)
+        self.assertIn("scripts/audit_heads.py", expected)
         actual = {
             p.relative_to(COMPANION_SKILL).as_posix()
             for p in COMPANION_SKILL.rglob("*")
@@ -75,7 +76,6 @@ class ReactDesignSystemIntegrationTests(unittest.TestCase):
             clean = root / "clean"
             (clean / "src" / "design-system" / "motion").mkdir(parents=True)
             (clean / "src" / "design-system" / "patterns").mkdir(parents=True)
-            (clean / "src" / "design-system" / "stories").mkdir(parents=True)
             (clean / ".storybook").mkdir()
             shutil.copy2(COMPANION_SKILL / "assets" / "templates" / "index.html", clean / "index.html")
             shutil.copy2(
@@ -86,10 +86,8 @@ class ReactDesignSystemIntegrationTests(unittest.TestCase):
                 "export function Skeleton(){return <div className='min-h-dvh' />}\n",
                 encoding="utf-8",
             )
-            (clean / "src" / "design-system" / "stories" / "button.stories.tsx").write_text(
-                "export default { title: 'Button' };\n",
-                encoding="utf-8",
-            )
+            for filename in ("route-disclosure.tsx", "route-disclosure.stories.tsx"):
+                shutil.copy2(COMPANION_SKILL / "assets/templates" / filename, clean / "src/design-system/patterns" / filename)
             (clean / "package.json").write_text(
                 json.dumps(
                     {
@@ -114,7 +112,23 @@ class ReactDesignSystemIntegrationTests(unittest.TestCase):
                 text=True,
             )
             self.assertEqual(res.returncode, 0, res.stderr)
-            self.assertTrue(json.loads(res.stdout)["ok"])
+            clean_report = json.loads(res.stdout)
+            self.assertTrue(clean_report["ok"], clean_report["violations"])
+            self.assertEqual(clean_report["sourceSignals"], {"tokenDeclarations": True, "baseUiImport": True, "storyPlay": True})
+            self.assertEqual(clean_report["routes"]["intro"]["status"], "not_verified")
+            self.assertNotIn("canonicalPath", clean_report["routes"]["intro"])
+            self.assertEqual(clean_report["routes"]["landing"]["status"], "checked")
+            self.assertEqual(clean_report["routes"]["landing"]["canonicalPath"], "/")
+
+            writes = ["src/design-system/patterns/route-disclosure.tsx"]
+            reads = sorted(p.relative_to(clean).as_posix() for p in clean.rglob("*")
+                           if p.is_file() and p.relative_to(clean).as_posix() not in writes)
+            binding = root / "replay.json"
+            binding.write_text(json.dumps({"replay_id": "replay-control", "code_paths": writes,
+                                           "read_paths": reads, "code_revision": digest(code_snapshot(clean, writes))}))
+            bound = json.loads(subprocess.check_output(["bash", str(script), "--root", str(clean), "--loop-binding", str(binding)]))
+            self.assertTrue(bound["ok"], bound["violations"])
+            self.assertEqual(bound["capture"]["audit_revision"], digest(code_snapshot(clean, writes + reads)))
 
             # Keep the clean control intact; remove only the reduced-motion fallback.
             dirty = root / "dirty"
@@ -137,6 +151,34 @@ class ReactDesignSystemIntegrationTests(unittest.TestCase):
                 [v["code"] for v in report["violations"] if v["severity"] == "error"],
                 ["REDUCED_MOTION_MISSING"],
             )
+
+            # A second entry point must serve its own first-response head.
+            intro = clean / "intro" / "index.html"
+            intro.parent.mkdir()
+            landing = (clean / "index.html").read_text(encoding="utf-8")
+            intro.write_text(landing, encoding="utf-8")
+            command = ["bash", str(script), "--root", str(clean), "--strict", "--json"]
+            duplicate = json.loads(subprocess.check_output(command))
+            self.assertEqual([v["code"] for v in duplicate["violations"]], ["HEAD_INTRO_DUPLICATES_LANDING"])
+            distinct = landing.replace("Concise Value Proposition", "Introduction").replace(
+                'https://example.com/"', 'https://example.com/intro/?preview=local#guide"'
+            )
+            intro.write_text(distinct, encoding="utf-8")
+            checked = json.loads(subprocess.check_output(command))
+            self.assertTrue(checked["ok"], checked["violations"])
+            self.assertEqual(checked["routes"]["intro"]["status"], "checked")
+            self.assertEqual(checked["routes"]["intro"]["canonicalPath"], "/intro/")
+            self.assertNotIn("preview=local", json.dumps(checked))
+
+            # Neither commented-out metadata nor client-only metadata counts for a crawler.
+            intro.write_text(distinct.replace('property="og:title"', 'property="unused"').replace(
+                "</head>", '<!-- <meta property="og:title" content="Intro"> --></head>'
+            ).replace("</body>", '<meta property="og:title" content="Client title"></body>'), encoding="utf-8")
+            (clean / "src" / "intro.jsx").write_text('import { motion } from "motion/react";\n', encoding="utf-8")
+            regressed = json.loads(subprocess.check_output(command))
+            self.assertFalse(regressed["ok"])
+            self.assertEqual(regressed["routes"]["intro"]["status"], "failed")
+            self.assertEqual({v["code"] for v in regressed["violations"]}, {"HEAD_OG_MISSING", "MOTION_IMPORT_OUTSIDE_LAYER"})
 
     def test_loop_reference_is_registered_lookup_only_and_bounded(self):
         self.assertTrue(LOOP_REFERENCE.is_file())

@@ -14,6 +14,10 @@
 
 - RDS-R-3: **Stage 3 — Originality & Copyright Guard**: Extract layout geometry, proportions, typographic rhythm, and interaction mechanics only. Replace every third-party logo, trademark, mascot, illustration, and proprietary copy with project-owned assets.
 
+Keep one extraction row per proposed change: product route and task criterion, before capture, reference URL and access date, observed pattern or access limit, source measurement versus proposed target value, semantic token and Storybook story ID. Use the product-owned Figma node/version and preserve its constraints. If the project requires Figma approval and access is missing, retain the proposal and record the blocker. Public examples cannot establish persona need.
+
+Start the Storybook story in the failed state (long label, empty result, invalid form or open sheet). Define the expected keyboard action, focus return and recovery. Implement the behavior in an unstyled Base UI primitive, style it with shared tokens and keep optional animation in the existing Motion layer. Render a single-column flow before adding desktop columns. Use whitespace, typography and dividers between items. Apply the same component to the product route and replay the original criterion plus the adjacent action.
+
 ## 2. Compiler-Locked No-Card, No-Shadow Surface Discipline
 
 - RDS-R-4: **No Card-Soup (`<Card>` elimination)**. Never wrap page sections, KPIs, settings groups, feature items, pricing columns, or list rows in generic boxed `<Card>` / `<CardHeader>` / `<CardContent>` containers. Apply these flat replacements:

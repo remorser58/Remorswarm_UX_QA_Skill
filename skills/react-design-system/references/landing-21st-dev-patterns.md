@@ -11,17 +11,18 @@
 
 ## 1. Cross-Platform Reference Mining Matrix
 
-Combine 2 UX/IA refs (Mobbin/UIBowl) + 1 Token/System ref (Figma/`horon-ai/design`) + 1–2 Craft refs (Dribbble/Behance/Pinterest) + `21st.dev` for landing/intro:
+Public routes checked on 2026-12-04. Record the route, observation date and access limit alongside each original note. These observations describe site structure. The product task and its before-state determine which pattern to try.
 
-| Source | What to Mine | How to Translate to React + Base UI | What Never to Copy |
-|---|---|---|---|
-| **Mobbin** | Production mobile/web flows, onboarding sequences, navigation bars, bottom sheets, empty/error states | Map screen IA -> `@tanstack/react-router` route tree + Base UI `BottomSheet` / `Dialog` / `Tabs` | Brand colors, proprietary mascots, boxed iOS table cells with heavy shadows |
-| **UIBowl** | Korean mobile product patterns, fintech/commerce density, filter bars, action rows | Adopt concise Korean microcopy rhythm, `keep-all` wrapping, sticky 44px touch action bars | Stacked card borders around every list item |
-| **Figma** | Design token collections (Color, Scale, Type, Glass), auto-layout spacing, component variant props | Export directly into `src/design-system/tokens/*.ts` + `@theme static` | Hardcoded pixel frames (`390px` fixed width) without responsive fluid bounds |
-| **Dribbble** | Display typography contrast, editorial asymmetry, subtle tonal canvas shifts | Replicate headline-to-body scale ratios and open negative space | Unreadable ultra-thin weights (<400) or non-responsive fixed artboards |
-| **Behance** | Storytelling cadence, chapter transitions, case-study visual pacing | Structure intro pages into alternating full-bleed / editorial grid chapters | Heavy scroll-jacking that breaks native scrolling or `prefers-reduced-motion` |
-| **Pinterest** | Color mood boards, grid proportions, editorial composition | Translate into clean 12-column CSS Grid separated by 1px hairlines | Decorative drop shadows and cluttered card-inside-card nesting |
-| **21st.dev** | Hero sections, animated text reveals, shader/aurora backdrops, interactive feature tabs, pricing toggles, FAQ | Port to React + Vite + `@base-ui/react` + isolated `motion/react` + flat/glass surfaces | Next.js-only `next/link` / `next/image`, `@radix-ui/*` / shadcn wrappers, `shadow-lg` cards |
+| Source | Observable structure or limit | Use in the target |
+|---|---|---|
+| [Mobbin](https://mobbin.com/) | Catalog distinguishes an individual screen from an ordered flow such as account setup. The public page describes full flow access as plan-limited. | Record the step before a failure and the recovery step. Do not infer their contents from a thumbnail. |
+| [UIBowl](https://uibowl.io/) | Korean catalog groups filters by UI pattern and category, shows the selection count and explains the MAU filter. | For dense filters, preserve selection and the ability to clear it across a breakpoint. Popularity supplies no task-success evidence. |
+| [Figma Design](https://www.figma.com/design/) | Variables and modes are presented alongside components and auto layout. This public page exposes no target product file. | With a grant for the product file, record its version, changed node, resizing behavior and token role. |
+| [Dribbble](https://dribbble.com/) | Explore branches into product design, mobile and typography shots, separately from hiring. | A shot can suggest a type hierarchy. Verify focus, reading order and recovery in the product. |
+| Behance | Authors can reorder modules and adjust spacing. File-picker order sets the initial photo-grid sequence. The public gallery returned HTTP 400, so individual case studies remain unobserved. [Layout guide](https://help.behance.net/hc/en-us/articles/360034537613-Guide-Editing-Styles-Layout) · [Photo grids](https://help.behance.net/hc/en-us/articles/360034537973-Guide-Photo-Grids) | Set a meaningful reading order for the product's own introduction. Verify the same sequence when columns collapse. |
+| [Pinterest](https://www.pinterest.com/) | Public introduction leads from topic search to visual refinement and group-board examples, then sign-up. | Use a project-owned topic/filter hierarchy. Keep boards, pins and member data out of the handoff. |
+| [21st landing catalog](https://21st.dev/community/templates) | Whole-site templates link to detail pages with a preview action. A [voice-agent landing](https://21st.dev/@kedhareswer/templates/ai-voice-agent-landing-page) describes features, wait-time evidence and a call to action. | Put the product's verified evidence near the decision. Omit empty proof sections. |
+| [21st Agent Elements introduction](https://agent-elements.21st.dev/docs) | The introduction explains the audience, groups parts by role, then offers a quick start and composition recipes. | Give the introduction a first achievable action and link back to the landing. Implement with project-owned components. |
 
 ## 2. Quantitative Reference Extraction Sheet (Stage 2)
 
@@ -38,7 +39,7 @@ Fill this concrete sheet before authoring tokens or JSX:
 
 ## 3. `21st.dev` Landing & Intro Archetypes + Shader Guardrails
 
-Analysis of `https://21st.dev/` (`hero`, `animated-hero`, `features`, `pricing-section`, `templates`, `shaders`):
+Choose an adaptation only when it supports an observed task. The measurements and section sequences below are design examples.
 
 1. **Text-Forward Editorial Hero**: Compact announcement pill (glass or 1px hairline border) -> high-contrast `display-lg` (`-0.03em`) -> 1–2 line `body-lg` lead -> primary CTA + `glass`/`link` secondary CTA -> logo strip.
 2. **Split Copy + Live Interactive Product Stage**: Left (`lg:col-span-5`) eyebrow, value prop, 2 CTAs, 3 `tabular-nums` proof metrics; right (`lg:col-span-7`) live React interactive preview framed only by a 1px hairline or `LiquidGlass` frame.

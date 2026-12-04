@@ -85,13 +85,18 @@ def _stop(reason):
     raise GateStop("unknown", reason)
 
 
-def _priority_capture(evidence, finding, j, ui, observation):
+def _priority_review(finding):
     review = finding.get("second_pass") or {}
-    receipt = observation.get("receipt") or {}
     if (review.get("finding_id") != finding["id"] or review.get("task_completed") is not True
             or review.get("inconclusive") is not False or review.get("severity") not in ("agree", "disagree")
             or (review["severity"] == "disagree" and not review.get("resolution"))):
         _stop("Priority persona finding lacks an identity-matched resolved review")
+
+
+def _baseline_capture(evidence, j, ui, observation):
+    receipt = observation.get("receipt")
+    if not isinstance(receipt, dict):
+        _stop("Persona finding lacks its original UI capture in the baseline")
     for check in evidence.packet["visual_checks"]:
         if check["run_id"] != ui["id"]:
             continue
@@ -99,11 +104,11 @@ def _priority_capture(evidence, finding, j, ui, observation):
         if (artifact.get("kind") == "screenshot" and receipt.get("sha256") == artifact["sha256"]
                 and receipt.get("artifact_path") == artifact["path"] and receipt.get("build_id") == j["build_id"]
                 and receipt.get("surface_url") == evidence.records["runs"][ui["id"]].get("surface_ref")
-                and timestamp(receipt["captured_at"]) == timestamp(artifact["created_at"])):
+                and isinstance(receipt.get("captured_at"), str) and timestamp(receipt["captured_at"]) == timestamp(artifact["created_at"])):
             evidence.capture_time(artifact["id"], ui)
             evidence.artifact(artifact["id"])
             return
-    _stop("Priority persona finding lacks its original UI capture in the baseline")
+    _stop("Persona finding lacks its original UI capture in the baseline")
 
 
 def check_baseline(evidence, round_: dict, revision: str) -> None:
@@ -135,6 +140,16 @@ def check_baseline(evidence, round_: dict, revision: str) -> None:
                 or scenario.get("persona_id") != j["source_persona_id"]
                 or observation.get("run_id") != ui["id"] or observation.get("epistemic_status") != "observed"):
             _stop("Persona journey lacks its matching observed UI baseline, persona, scenario or scoped revision")
+        full_identity = {"product_id", "build_id", "build_sha256", "code_revision", "started_at", "ended_at"}
+        if "scale_reproduction_sha256" in observation:
+            if (not matches(HASH, observation["scale_reproduction_sha256"]) or not full_identity <= legacy.keys()
+                    or not isinstance(observation.get("receipt"), dict)
+                    or observation["receipt"].get("device") != ui["environment"]["device"]):
+                _stop("Scale reproduction needs its bound product, device, build and independent UI interval")
+        if full_identity <= legacy.keys() and "receipt" in observation:
+            if any(timestamp(legacy[k]) != timestamp(ui[k]) for k in ("started_at", "ended_at")):
+                _stop("The declared product UI interval differs from the original baseline")
+            _baseline_capture(evidence, j, ui, observation)
     fixes = {f["id"]: f for f in evidence.packet["fixes"]}
     for fix_id in round_["fix_ids"]:
         for fid in fixes[fix_id]["finding_ids"]:
@@ -159,7 +174,8 @@ def check_baseline(evidence, round_: dict, revision: str) -> None:
                         or not criteria[0]["requirement_ids"]):
                     _stop("Finding does not cite its exact failed persona criterion, PRD requirements and UI observation")
                 if finding["severity"] in ("P0", "P1"):
-                    _priority_capture(evidence, finding, j, evidence.runs[j["baseline_run_id"]], observations[j["baseline_observation_id"]])
+                    _priority_review(finding)
+                    _baseline_capture(evidence, j, evidence.runs[j["baseline_run_id"]], observations[j["baseline_observation_id"]])
 
 
 def _fields(row, *keys):

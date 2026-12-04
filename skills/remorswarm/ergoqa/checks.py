@@ -30,7 +30,7 @@ SEVERITY_ORDER = {"P0": 0, "P1": 1, "P2": 2, "P3": 3}
 # Single-element geometry/readability rules can share a component-level finding.
 # Interaction, timing, task-state and multi-element relations remain separate.
 REPEATED_ELEMENT_CHECKS = frozenset({
-    "RH-01", "PT-01", "PT-02", "PT-04", "PC-01", "PC-02", "PC-04", "PC-05",
+    "RH-01", "PT-01", "PT-02", "PT-04", "PT-07", "PC-01", "PC-02", "PC-04", "PC-05",
     "GM-01", "GM-02", "GM-05", "LY-01",
 })
 
@@ -73,7 +73,7 @@ TI01 = _register(CheckSpec(
 
 
 RH01 = _register(CheckSpec(
-    "RH-01", "reach", "model", "한 손 엄지 도달이 어려운 위치의 조작 대상",
+    "RH-01", "reach", "model", "한 손 엄지로 닿기 어려운 위치의 조작 대상",
     "Action target outside the comfortable thumb zone for this grip",
     ("REF-bergstrom2014", "REF-hoober2013"), ("web", "android", "ios", "game"), "interaction",
     "주요 조작을 파지 손 엄지의 편한 영역(화면 하단 중앙부)으로 옮기거나 하단 고정 바/대체 경로를 제공하세요. 좌우 대칭 배치 또는 손잡이 설정을 검토하세요.",
@@ -85,22 +85,22 @@ RH02 = _register(CheckSpec(
     "삭제/탈퇴 같은 파괴적 동작은 편한 영역에서 빼고 확인 단계나 실행 취소를 두세요.",
 ))
 PT01 = _register(CheckSpec(
-    "PT-01", "pointing", "measured", "WCAG 2.5.8 최소 타깃 크기(24px) 미달",
-    "Target smaller than WCAG 2.5.8 minimum without spacing exception",
+    "PT-01", "pointing", "measured", "웹 포인터 타깃 크기 또는 간격 검토",
+    "Web target below the 24 CSS px size and spacing tests",
     ("REF-wcag22-258",), fix_layer="accessibility",
-    recommendation_ko="타깃을 최소 24×24 CSS px 이상(권장 44–48)으로 키우거나 주변 간격을 확보하세요.",
+    recommendation_ko="같은 행동을 받는 영역을 24×24 CSS px로 확보하거나 간격 예외를 확인하세요. 인라인·동등한 조작 등 나머지 예외도 검토하세요.",
 ))
 PT02 = _register(CheckSpec(
-    "PT-02", "pointing", "measured", "터치 타깃 물리 크기가 플랫폼 권장치 미만",
-    "Touch target physically smaller than platform guidance",
+    "PT-02", "pointing", "measured", "기기 축척으로 추정한 터치 영역이 선별 기준 미만",
+    "Estimated physical touch size below the screening threshold",
     ("REF-apple-hig-44pt", "REF-material-48dp", "REF-parhi2006"), ("web", "android", "ios", "game"), "visual",
-    "터치 타깃을 44pt/48dp(약 7–9mm) 이상으로 키우세요.",
+    "화면의 아이콘과 실제 입력 영역을 구분하고, 확대 후 옆 조작을 가로채지 않는지 같은 기기에서 확인하세요.",
 ))
 PT03 = _register(CheckSpec(
     "PT-03", "pointing", "model", "주요 동작 옆 파괴적 동작 오터치 위험",
     "Accidental activation risk: destructive action adjacent to a primary/path action",
     ("REF-bi-zhai2013", "REF-henze2011"), fix_layer="interaction",
-    recommendation_ko="주요 동작과 파괴적 동작 사이 간격을 충분히 두고(최소 8mm 권장) 파괴적 동작에는 확인/실행 취소를 두세요.",
+    recommendation_ko="같은 기기에서 두 입력 영역과 간격을 확인하고 파괴적 동작의 확인 또는 실행 취소를 유지하세요.",
 ))
 PT04 = _register(CheckSpec(
     "PT-04", "pointing", "model", "예측 오터치 확률이 높은 조작 대상",
@@ -214,7 +214,7 @@ GM05 = _register(CheckSpec(
     "GM-05", "game", "measured", "터치 게임 조작부가 작거나 화면 가장자리에 붙어 있음",
     "Touch game control below platform size or flush against the screen edge",
     ("REF-apple-hig-game-controls", "REF-parhi2006"), ("game", "web", "android", "ios"), "interaction",
-    "가상 조이스틱·액션 버튼을 44pt(약 7mm) 이상, 연속 입력용은 9.6mm 이상으로 키우고 화면 가장자리·시스템 제스처 영역에서 떼어 두세요.",
+    "기기 축척과 입력 빈도를 확인해 게임 조작 영역을 넓히고, 화면 가장자리의 시스템 제스처와 함께 재검사하세요.",
 ))
 GM06 = _register(CheckSpec(
     "GM-06", "game", "measured", "진행에 빠른 반복 입력(연타)이 필요함",
@@ -227,6 +227,11 @@ PT06 = _register(CheckSpec(
     "Destructive action placed against a primary/path action without separation (pointer devices)",
     ("REF-win32-touch", "REF-apple-hig-44pt"), ("web", "desktop"), "interaction",
     "파괴적 동작을 주요 동작과 떨어뜨리고(8px 이상, 권장 더 멀리) 확인/실행 취소를 두세요.",
+))
+PT07 = _register(CheckSpec(
+    "PT-07", "pointing", "measured", "Android 입력 영역 확장 여부 검토", "Android node bounds below the touch-target recommendation",
+    ("REF-material-48dp",), ("android",), "interaction",
+    "같은 화면 밀도에서 실제 터치 영역을 확인하세요. 48×48dp보다 작으면 패딩이나 TouchDelegate로 넓히고 인접 조작을 가로채지 않는지 재검사하세요.",
 ))
 SM01 = _register(CheckSpec(
     "SM-01", "semantics", "measured", "이름 없는 조작 요소(스크린리더·음성 제어로 식별 불가)",
@@ -418,6 +423,12 @@ class Context:
         return getattr(self.device, "input", "touch") == "touch"
 
     @property
+    def touch_scale_matches(self) -> bool:
+        captured = self.snapshot.get("device", {})
+        return (captured.get("id") == self.device.id and captured.get("orientation") == self.device.orientation
+                and captured.get("dpr") == self.device.dpr)
+
+    @property
     def attrs(self) -> dict[str, Any]:
         return self.profile.get("attributes", {})
 
@@ -494,9 +505,8 @@ def _easiest_point(ctx: Context, box: dict[str, float], geom: Any, grip: str, th
     return best[1]
 
 
-def _gm02_target_point(element: dict[str, Any], viewport: tuple[float, float]) -> tuple[tuple[float, float], str] | None:
-    """A model point, not a hit test: score only known viewport-edge clipping."""
-    raw = element.get("box")
+def _reach_box(element: dict[str, Any], raw: dict[str, float], viewport: tuple[float, float]) -> tuple[dict[str, float], str] | None:
+    """Rectangle available to the reach model at this scroll position."""
     if not isinstance(raw, dict) or not all(is_number(raw.get(k)) for k in "xywh"):
         return None
     x, y, w, h = (raw[k] for k in "xywh")
@@ -507,7 +517,9 @@ def _gm02_target_point(element: dict[str, Any], viewport: tuple[float, float]) -
     complete = (left, top, right, bottom) == (x, y, x + w, y + h)
     geometry = element.get("visible_geometry")
     if geometry is None and "visible_box" not in element:
-        return (pointing.centre(raw), "authored_fully_in_viewport") if complete else None
+        return (raw, "authored_fully_in_viewport") if complete else None
+    if raw != element["box"]:
+        return None  # Label bounds have no independent visibility measurement.
     if geometry != "measured":
         return None  # ancestor/nonrectangular clipping is not a verified hit region
     visible = element.get("visible_box")
@@ -522,8 +534,8 @@ def _gm02_target_point(element: dict[str, Any], viewport: tuple[float, float]) -
     if not all(math.isclose(a, b, rel_tol=0, abs_tol=0.02) for a, b in zip(observed, expected)):
         return None
     if complete:
-        return pointing.centre(raw), "authored_fully_in_viewport"
-    return ((left + right) / 2, (top + bottom) / 2), "measured_viewport_visible_center"
+        return raw, "authored_fully_in_viewport"
+    return {"x": left, "y": top, "w": right - left, "h": bottom - top}, "measured_viewport_visible"
 
 
 def check_reach(ctx: Context) -> list[Observation]:
@@ -544,7 +556,7 @@ def check_reach(ctx: Context) -> list[Observation]:
         roles = _roles(element)
         is_game = "game_control" in roles
         on_path = element.get("id") in ctx.path_element_ids
-        if not (element.get("interactive") or is_game) or not _visible(element):
+        if not (element.get("interactive") or is_game) or not element.get("enabled", True) or not _visible(element):
             continue
         if not (roles & {"primary", "destructive", "game_control"} or on_path):
             continue
@@ -556,14 +568,15 @@ def check_reach(ctx: Context) -> list[Observation]:
             continue
         model = "landscape-thumb-rest-v1" if game_control else reach.MODEL_ID
         metric = "thumb_travel_mm" if game_control else "reach_difficulty"
-        gm02_point = _gm02_target_point(element, ctx.viewport) if game_control and mapped is not None else None
-        if mapped is None or (game_control and gm02_point is None):
+        target_box = element["box"] if game_control else _target_box(element)
+        region = _reach_box(element, target_box, ctx.viewport)
+        if mapped is None or region is None:
             check_id = "GM-02" if game_control else "RH-02" if destructive_off_path else "RH-01"
             extra = {"verdict": "inconclusive"}
             if mapped is None:
                 reason = "뷰포트의 실제 또는 에뮬레이션 화면 내 위치를 확인할 수 없어 엄지 도달 위치를 판정하지 않았습니다."
             else:
-                reason = "게임 조작의 뷰포트 내 표시 영역을 확인할 수 없어 엄지 이동 거리를 판정하지 않았습니다."
+                reason = "조작의 뷰포트 내 표시 영역을 확인할 수 없어 이 위치에서의 엄지 도달을 판정하지 않았습니다."
                 extra["reason"] = "target_geometry_unverified"
             out.append(Observation(
                 check_id, *base, [element["id"]], element_key(element),
@@ -571,13 +584,14 @@ def check_reach(ctx: Context) -> list[Observation]:
                 False, None, reason, model, extra,
             ))
             continue
+        visible_box, box_basis = region
         if not game_control:
             # Users tap wherever the target is easiest to reach, so a full-width bottom
             # button is scored at its reachable end, not its centre (cross-review 2026-09-28).
-            pt = _easiest_point(ctx, _target_box(element), geom, grip, thumb, mapped)
+            pt = _easiest_point(ctx, visible_box, geom, grip, thumb, mapped)
         else:
-            point_css, point_basis = gm02_point
-            pt = css_to_display_mm_point(mapped, *point_css)
+            point_basis = "measured_viewport_visible_center" if box_basis == "measured_viewport_visible" else box_basis
+            pt = css_to_display_mm_point(mapped, *pointing.centre(visible_box))
             cost = reach.landscape_control_cost(pt[0], pt[1], geom, *params.LANDSCAPE_REST_INSET_MM)
             far = cost["travel_mm"] > params.LANDSCAPE_TRAVEL_MAX_MM
             # Apple HIG: frequent controls near the thumbs, secondary controls (pause, menus)
@@ -601,6 +615,7 @@ def check_reach(ctx: Context) -> list[Observation]:
         difficulty = score["difficulty"]
         extra = {"point_mm": [round(pt[0], 1), round(pt[1], 1)], "zone": score["zone"], "rho": score["rho"], "theta_deg": score["theta_deg"],
                  "screen_mm": [round(geom.screen_w, 1), round(geom.screen_h, 1)], "calibration": "uncalibrated"}
+        extra["point_basis"] = box_basis + "_easiest"
         if grip.startswith("one_hand"):
             extra["asymmetry_L_minus_R"] = round(reach.asymmetry(pt[0], pt[1], geom, thumb), 3)
         if destructive_off_path:
@@ -627,7 +642,7 @@ def check_reach(ctx: Context) -> list[Observation]:
             severity = "P2" if key_control else "P3"
         elif score["zone"] == "stretch" and key_control:
             severity = "P2" if difficulty >= params.REACH_HARD else "P3"
-        elif score["cramped"] and key_control and min(_box_mm(ctx, element["box"])) < params.TOUCH_TARGET_CORNER_MM:
+        elif score["cramped"] and key_control and min(_box_mm(ctx, visible_box)) < params.TOUCH_TARGET_CORNER_MM:
             severity = "P3"
         zone_ko = ZONE_KO[score["zone"]]
         out.append(Observation(
@@ -651,6 +666,15 @@ def _interactive(ctx: Context, whole_page: bool = False) -> list[dict[str, Any]]
     return [e for e in ctx.elements if (e.get("interactive") or "game_control" in _roles(e)) and present(e) and e.get("enabled", True)]
 
 
+def _rectangular_target(element: dict[str, Any]) -> bool:
+    geometry = element.get("visible_geometry")
+    if geometry in ("unsupported", "ancestor_clipped"):
+        return False
+    # Size checks cover scrollable content below the fold. An empty intersection
+    # *inside* the viewport has no usable rectangle at the recorded scroll position.
+    return geometry != "empty" or element.get("in_viewport") is False
+
+
 def _target_box(element: dict[str, Any]) -> dict[str, float]:
     """The largest region that accepts the element's click: its box or an associated <label>.
 
@@ -667,7 +691,7 @@ def _critical(ctx: Context, element: dict[str, Any]) -> bool:
 
 def check_target_size(ctx: Context) -> list[Observation]:
     out: list[Observation] = []
-    targets = _interactive(ctx, whole_page=True)
+    targets = [e for e in _interactive(ctx, whole_page=True) if _rectangular_target(e)]
     target_boxes = {t["id"]: _target_box(t) for t in targets}
     one_handed = str(ctx.attrs.get("grip", "")).startswith("one_hand")
     for element in targets:
@@ -676,17 +700,26 @@ def check_target_size(ctx: Context) -> list[Observation]:
         critical = _critical(ctx, element)
         label = element.get("name") or element.get("text") or element.get("selector")
         tbox = target_boxes[element["id"]]
+        if (ctx.surface_kind == "android" and ctx.is_touch and element.get("source") == "uiautomator"
+                and _visible(element) and min(tbox["w"], tbox["h"]) < 48):
+            out.append(Observation(
+                "PT-07", ctx.run["run_id"], ctx.profile["profile_id"], ctx.snapshot.get("snapshot_id"), ctx.snapshot.get("step_index"),
+                [element["id"]], element_key(element),
+                {"name": "android_node_bounds", "unit": "dp", "value": [tbox["w"], tbox["h"]], "threshold": 48,
+                 "comparator": ">=", "density_dpi": ctx.snapshot["device"]["dpr"] * 160, "hit_area": "unverified"},
+                False, "P3", f"'{label}' Android 노드가 {tbox['w']:g}×{tbox['h']:g}dp입니다. 확장된 입력 영역을 확인하세요.",
+            ))
         others = [b for tid, b in target_boxes.items() if tid != element["id"] and b is not tbox]
         ok, reason = pointing.wcag_target_size_ok(tbox, others, params.WCAG_TARGET_MIN_CSS_PX)
-        if not ok:
+        if not ok and ctx.surface_kind in ("web", "game"):
             out.append(Observation(
                 "PT-01", ctx.run["run_id"], ctx.profile["profile_id"], ctx.snapshot.get("snapshot_id"), ctx.snapshot.get("step_index"),
                 [element["id"]], element_key(element),
                 {"name": "target_css_px", "value": [round(tbox["w"], 1), round(tbox["h"], 1)], "unit": "css_px", "threshold": params.WCAG_TARGET_MIN_CSS_PX, "comparator": ">=", "reason": reason},
                 False, "P1" if critical else "P2",
-                f"'{label}' 크기 {tbox['w']:.0f}×{tbox['h']:.0f}px로 WCAG 2.5.8 최소 24px 미달, 간격 예외도 불충족({reason}).",
+                f"'{label}' 입력 영역 {tbox['w']:.0f}×{tbox['h']:.0f} CSS px, 24 CSS px 크기와 간격 검사 미충족({reason}). 다른 예외는 별도 검토하세요.",
             ))
-        if ctx.is_touch and "game_control" not in _roles(element):
+        if ctx.is_touch and ctx.touch_scale_matches and "game_control" not in _roles(element):
             # Scan secondary controls too: passing WCAG's 24 px spacing exception
             # does not imply comfortable touch size. Their platform-size advice is
             # P3; stronger and one-thumb rules still require a critical/path target.
@@ -709,9 +742,9 @@ def check_target_size(ctx: Context) -> list[Observation]:
                     "PT-02", ctx.run["run_id"], ctx.profile["profile_id"], ctx.snapshot.get("snapshot_id"), ctx.snapshot.get("step_index"),
                     [element["id"]], element_key(element),
                     {"name": "target_mm", "value": [round(w_mm, 2), round(h_mm, 2)], "unit": "mm", "threshold": threshold, "comparator": ">=",
-                     "criterion": criterion},
+                     "criterion": criterion, "scale_basis": "device_catalog", "device_id": ctx.device.id},
                     False, severity,
-                    f"'{label}' 물리 크기 {w_mm:.1f}×{h_mm:.1f}mm (기준 {threshold}mm 이상).",
+                    f"'{label}' 기기 카탈로그 기반 추정 크기 {w_mm:.1f}×{h_mm:.1f}mm (선별 기준 {threshold}mm 이상).",
                 ))
     return out
 
@@ -762,11 +795,11 @@ def check_touch_accuracy(ctx: Context) -> list[Observation]:
     declared assumption: it adds findings only for targets below the one-thumb
     research size (9.2 mm) and is capped at P2.
     """
-    if not ctx.is_touch:
+    if not ctx.is_touch or not ctx.touch_scale_matches:
         return []
     out: list[Observation] = []
     k = float(ctx.attrs.get("motor", {}).get("touch_sigma_multiplier") or 1.0)
-    targets = _interactive(ctx)
+    targets = [e for e in _interactive(ctx) if _rectangular_target(e)]
     destructive = [t for t in targets if "destructive" in _roles(t)]
     for element in targets:
         roles = _roles(element)
@@ -832,7 +865,7 @@ def check_touch_accuracy(ctx: Context) -> list[Observation]:
             bad_rect = _box_mm_rect(ctx, bad["box"])
             p_bad_base = pointing.dual_gaussian_neighbour_probability(rect, bad_rect, 1.0)
             p_bad = pointing.dual_gaussian_neighbour_probability(rect, bad_rect, k)
-            gap_mm = _lengths_mm(ctx, pointing.box_gap(element["box"], bad["box"]), 0)[0]
+            gap_mm = pointing.box_gap(rect, bad_rect)
             if gap_mm > 20 and p_bad < 1e-4:
                 continue
             irreversible = "irreversible" in _roles(bad)
@@ -859,7 +892,7 @@ def check_pointer_separation(ctx: Context) -> list[Observation]:
     if ctx.is_touch:
         return []
     out: list[Observation] = []
-    targets = _interactive(ctx, whole_page=True)
+    targets = [e for e in _interactive(ctx, whole_page=True) if _rectangular_target(e)]
     for bad in [t for t in targets if "destructive" in _roles(t)]:
         for good in targets:
             if good is bad or "destructive" in _roles(good) or not _critical(ctx, good):
@@ -902,24 +935,26 @@ def _tap_count(run: dict[str, Any], element: dict[str, Any]) -> int:
 
 def check_game_controls(ctx: Context) -> list[Observation]:
     """GM-05: touch game controls below platform size or flush to the screen edge (HGR-11)."""
-    if not ctx.is_touch:
+    if not ctx.is_touch or not ctx.touch_scale_matches:
         return []
     out: list[Observation] = []
     vw, vh = ctx.viewport
     for element in ctx.elements:
-        if "game_control" not in _roles(element) or not _visible(element):
+        if ("game_control" not in _roles(element) or not _visible(element) or not element.get("enabled", True)
+                or not _rectangular_target(element)):
             continue
         box = element["box"]
         w_mm, h_mm = _box_mm(ctx, box)
         side = min(w_mm, h_mm)
-        edge_css = min(box["x"], box["y"], vw - (box["x"] + box["w"]), vh - (box["y"] + box["h"]))
-        edge_mm = _lengths_mm(ctx, max(0.0, edge_css), 0)[0]
+        horizontal = min(box["x"], vw - box["x"] - box["w"])
+        vertical = min(box["y"], vh - box["y"] - box["h"])
+        edge_mm = max(0.0, min(_lengths_mm(ctx, horizontal, vertical)))
         severity = None
         reasons = []
         serial = not _secondary_control(element) or "timed" in _roles(element) or _tap_count(ctx.run, element) >= 2
         if side < params.TOUCH_TARGET_MIN_MM:
             severity = "P2"
-            reasons.append(f"{side:.1f}mm < 44pt(약 {params.TOUCH_TARGET_MIN_MM}mm)")
+            reasons.append(f"{side:.1f}mm < 선별 기준 {params.TOUCH_TARGET_MIN_MM}mm")
         elif side < params.TOUCH_TARGET_SERIAL_MM and serial:
             # Parhi's 9.6 mm is for serial thumb tapping; an occasional control (pause) is not serial.
             severity = "P3"
@@ -1515,7 +1550,9 @@ def check_colour_only(ctx: Context) -> list[Observation]:
     kind = ctx.attrs.get("vision", {}).get("cvd", "none")
     if kind in (None, "none"):
         return []
-    severity_level = float(ctx.attrs.get("vision", {}).get("cvd_severity") or 1.0)
+    severity_level = float(ctx.attrs["vision"].get("cvd_severity", 1.0))
+    if severity_level == 0:
+        return []
     out: list[Observation] = []
     seen: set[tuple[str, str]] = set()
     for group in _colour_groups(ctx):
@@ -1550,7 +1587,8 @@ def check_colour_only(ctx: Context) -> list[Observation]:
                         "PC-03", ctx.run["run_id"], ctx.profile["profile_id"], ctx.snapshot.get("snapshot_id"), ctx.snapshot.get("step_index"),
                         [a["id"], b["id"]], element_key(a),
                         {"name": "cvd_delta_e2000", "value": round(simulated, 1), "unit": "dE00", "threshold": params.CVD_MARGINAL_DE, "comparator": ">=",
-                         "normal_delta_e2000": round(normal, 1), "cvd": kind, "channel": channel, "state_contrast": round(state_contrast, 2),
+                         "normal_delta_e2000": round(normal, 1), "cvd": kind, "cvd_severity": severity_level, "channel": channel,
+                         "state_contrast": round(state_contrast, 2),
                          "confidence": "low" if kind == "tritan" else "model"},
                         False, "P2" if (not marginal or status_like) else "P3",
                         f"'{text_a or a.get('selector')}'와 '{text_b or b.get('selector')}'의 상태 표시 색 차이가 {kind} 시뮬레이션에서 ΔE00 {simulated:.1f}로 사라집니다(색 외 상태 단서 확인 필요).",
@@ -3049,11 +3087,11 @@ SNAPSHOT_CHECKS: tuple[Callable[[Context], list[Observation]], ...] = (
 # development suites (STF-22).
 # GM-06 is registered but emits nothing until a press-rate sweep exists (GQA-13); it
 # stays in this set so that a future rule starts as a hypothesis.
-HYPOTHESIS_CHECKS = frozenset({"GZ-01", "GZ-04", "PC-05", "PT-05", "GM-06"})
+HYPOTHESIS_CHECKS = frozenset({"GZ-01", "GZ-04", "PC-05", "PT-05", "PT-07", "GM-06"})
 
 # Checks that read no profile attribute: one verdict per snapshot, reported as
 # "profile-independent" instead of a k/n coverage (STF-08).
-PROFILE_INVARIANT_CHECKS = frozenset({"TI-01", "PT-01", "PT-05", "PT-06", "PC-01", "PC-02", "CG-01", "CG-03", "GZ-03", "GM-05", "GM-06",
+PROFILE_INVARIANT_CHECKS = frozenset({"TI-01", "PT-01", "PT-05", "PT-06", "PT-07", "PC-01", "PC-02", "CG-01", "CG-03", "GZ-03", "GM-05", "GM-06",
                                       "SM-01", "SM-02", "SM-03", "SM-04", "SM-05", "SM-06", "SM-07", "SM-08", "LY-01", "LY-02", "LY-03",
                                       "LY-04", "LY-05", "UI-01", "RF-01", "RF-02", "RF-03",
                                       "FM-02"})

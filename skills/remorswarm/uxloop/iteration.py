@@ -105,6 +105,9 @@ def next_action(state: dict) -> dict:
         journey = runs[run_id]["persona_journey"]
         tasks.append({"run_id": run_id, "scenario_id": runs[run_id]["scenario_id"],
                       "task_id": journey["task_id"], "persona_id": journey["persona_id"]})
-    return {"action": action, "round_number": number, "phase": state["phase"], "reason": state["reason"],
-            "auto_iterate": state.get("auto_iterate", False), "max_iterations": packet["goal"]["max_iterations"],
-            "scenario_ids": packet["goal"]["scenario_ids"], "persona_run_ids": run_ids, "persona_tasks": tasks}
+    result = {"action": action, "round_number": number, "phase": state["phase"], "reason": state["reason"],
+              "auto_iterate": state.get("auto_iterate", False), "max_iterations": packet["goal"]["max_iterations"],
+              "scenario_ids": packet["goal"]["scenario_ids"], "persona_run_ids": run_ids, "persona_tasks": tasks}
+    if "react_ui_journeys" in packet["goal"]:
+        result["react_ui_journeys"] = packet["goal"]["react_ui_journeys"]
+    return result

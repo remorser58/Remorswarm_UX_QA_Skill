@@ -86,6 +86,8 @@ Use `references/ergonomics/report-template.md` by section. Decision first, findi
 
 Writes need design/test-data/code grants separately. Replay identical scenario/device/profiles after a fix; compare baseline/change/replay and adjacent states. For P0/P1 use persona-qa's fresh capture receipt and second-pass rules. Generated report wording can be English or Korean without changing measured outputs.
 
+For comparison fields and capture checks, see [Same-condition replay](validation-and-limits.md#same-condition-replay).
+
 ## Failure ladder
 
 | Missing/failing | Next step; ask boundary |

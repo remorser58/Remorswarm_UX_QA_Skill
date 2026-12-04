@@ -59,21 +59,25 @@ def _criteria(snapshot, task, quotations):
     return criteria
 
 
+def _baseline_capture(build_id, anchor, ui, captures):
+    receipt = anchor.get("receipt") or {}
+    if (not receipt or receipt.get("build_id") != build_id or receipt.get("surface_url") != ui.get("surface_ref")
+            or not ui.get("started_at") or not ui.get("ended_at")
+            or not timestamp(ui["started_at"]) <= timestamp(receipt["captured_at"]) <= timestamp(ui["ended_at"])):
+        refuse("A same-build UI capture receipt is required within the recorded baseline interval.")
+    # Never resolve/open receipt.artifact_path. Only CLI-selected files may supply capture bytes.
+    relative = Path(safe_relative(receipt["artifact_path"]))
+    if not any(path.parts[-len(relative.parts):] == relative.parts and sha == receipt["sha256"] for path, sha in captures):
+        refuse("Supply the original UI capture with --capture; its digest and relative location must match.")
+
+
 def _priority(j, fid, anchor, ui, reviews, captures, quotations):
     review = reviews.pop(fid, None)
     if not review or review["inconclusive"] or not review["task_completed"]:
         refuse(f"Priority finding {fid} requires its own completed, conclusive second pass.")
     for text in [review["control_name"], *review["omitted"], review.get("resolution", "")]:
         _public_text(text, quotations)
-    receipt = anchor.get("receipt") or {}
-    if (not receipt or receipt.get("build_id") != j["build_id"] or receipt.get("surface_url") != ui.get("surface_ref")
-            or not ui.get("started_at") or not ui.get("ended_at")
-            or not timestamp(ui["started_at"]) <= timestamp(receipt["captured_at"]) <= timestamp(ui["ended_at"])):
-        refuse("Priority finding needs a same-build UI capture receipt within its recorded baseline interval.")
-    # Never resolve/open receipt.artifact_path. Only CLI-selected files may supply capture bytes.
-    relative = Path(safe_relative(receipt["artifact_path"]))
-    if not any(path.parts[-len(relative.parts):] == relative.parts and sha == receipt["sha256"] for path, sha in captures):
-        refuse("Supply the original priority UI capture with --capture; its SHA-256 and relative location must match.")
+    _baseline_capture(j["build_id"], anchor, ui, captures)
     return review
 
 
@@ -112,8 +116,16 @@ def _project(snapshot, record, bundle, selection, revision, reviews, captures, q
     binding = row["binding"]
     origin = record["provenance"].get("research_export")
     source = selection.get("source_persona_id", row["persona_id"])
+    handoff = state.get("scale_reproduction")
+    same_goal = scenario.get("task") == task["goal"]
+    if handoff is not None:
+        # The worker checklist remains part of the paired journey. Only the
+        # original goal verified at preparation can name the UI scenario.
+        from .scale_handoff import matches_scenario_goal
+        same_goal = (matches_scenario_goal(task["goal"], scenario.get("task"))
+                     and digest(scenario["task"]) == handoff["scenario_goal_sha256"])
     if (source != scenario.get("persona_id") or source != (origin["source_persona_id"] if origin else row["persona_id"])
-            or scenario.get("task") != task["goal"]):
+            or not same_goal):
         refuse("Scenario must match the selected verified source persona and recorded task goal.")
     motivation = record["provenance"]["claim_ids"]
     if origin:
@@ -134,6 +146,11 @@ def _project(snapshot, record, bundle, selection, revision, reviews, captures, q
             or ui.get("product_id", state["product_id"]) != state["product_id"]
             or ui.get("code_revision", revision) != revision):
         refuse("Bind the independent, observed baseline UI run on this exact scenario and build.")
+    if handoff is not None:
+        if ("scale_reproduction_sha256" in anchor or any((r.get("persona_journey") or {}).get("baseline_observation_id") == anchor["id"]
+                for r in records["runs"])):
+            refuse("Select a fresh independent observation for this queue reproduction.")
+        anchor["scale_reproduction_sha256"] = digest(handoff)
     j = dict(product_id=state["product_id"], task_id=task_id, attempt=row["attempts"], status=row["status"],
              claimed_at_epoch=comparison.claimed_at_epoch(entry, state),
              persona_id=row["persona_id"], persona_revision=binding["revision"], source_persona_id=source,
@@ -160,6 +177,16 @@ def _project(snapshot, record, bundle, selection, revision, reviews, captures, q
             or len(set(selected)) != len(selected)):
         refuse("Select unique criteria with current, observed evidence on this task.")
     failed = {k for k in selected if observed[k]["status"] == "failed"}
+    if handoff is not None:
+        key = handoff["criterion"]
+        if (handoff["scenario_id"] != scenario["id"] or selected != [key] or key not in failed
+                or digest(observed[key]["description"]) != handoff["criterion_sha256"]
+                or sorted(handoff["requirement_ids"]) != observed[key]["requirement_ids"]
+                or digest(ui["surface_ref"]) != handoff["surface_sha256"]
+                or any(ui.get(k) != j[k] for k in ("product_id", "build_id", "build_sha256", "code_revision"))
+                or not ui.get("started_at") or timestamp(ui["started_at"]).timestamp() < state["created_at"]):
+            refuse("The handoff needs the selected failure reproduced independently on its fresh, matching product UI baseline.")
+        _baseline_capture(j["build_id"], anchor, ui, captures)
     if j["status"] == "failed" and not failed:
         refuse("Select at least one observed failed criterion for a failed journey.")
     levels = selection.get("severities")

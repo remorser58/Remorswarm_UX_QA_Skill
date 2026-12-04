@@ -19,6 +19,41 @@ answer, or `None` for cancellation. This library does not render a dialog.
 A returned proposal has `ui_rendered: false`, makes no cost grant, and starts nothing.
 The host must independently verify rendered labels, focus/keyboard behavior and cancellation.
 
+### Suggest a roster within the reviewed budget
+
+Add the existing private Library and any exact research folders the host has
+reviewed to the usual configure command. The same optional inputs are available
+to `propose` and `request_selection` as `library_path` and `reviewed_research_runs`.
+
+~~~sh
+python3 scripts/ux_personas.py configure --input reviewed-controls.json \
+  --library LIBRARY --reviewed-research-run CURRENT_RESEARCH
+~~~
+
+The returned `recommendation` names exact revisions, their behavioral context,
+research claim IDs or exploratory PRD basis, and which requirements each adds.
+It favors additional PRD coverage, then current research support, then stable ID.
+Two personas with the same normalized behavior and context can both earn a slot
+when each covers a different requirement. The later row names the earlier one
+in `shares_behavior_with`, and both count as one distinct behavioral profile.
+Duplicates adding no requirement are omitted. The host reviews paraphrases and
+other semantic overlaps. Check uncovered IDs and omission reasons. A research persona
+whose folder has not been reviewed is omitted.
+
+For a route recommendation, the host can add a `pricing` object to a reviewed
+model row. Supply the exact `input_token_cap` and `output_token_cap`,
+`input_price_per_million` and `output_price_per_million` in micro-USD,
+`source`, `checked_at` and `no_unpriced_features: true`. A free route needs both
+prices set to zero, `free_tier: true`, `billing_source: "free"` and the exact
+`requested_model`. The existing live preparation checks still apply.
+Among permitted `none` and `low` reasoning routes with reviewed prices, the
+recommendation minimizes the full per-call reservation. Ties prefer `none` and
+then route key. The calculation reserves all allowed turns and one review per
+persona for one build. When prices are unknown the roster remains provisional,
+its cost is null and it has no suggested assignments. Price, model and requested
+reasoning must match the selected adapter at binding. Continue with the host's
+explicit selection, current price preview and separate cost consent.
+
 The strict `ux-product-controls.v1` input contains:
 
 | Field | Required content |

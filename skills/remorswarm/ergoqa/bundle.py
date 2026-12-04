@@ -111,6 +111,11 @@ def to_evidence_bundle(
                 "cross_profile_evaluation": pid != owner_profile_id,
                 "coverage": [key for key, pids in analysis.get("coverage", {}).items() if pid in pids],
             }
+            profile_sha = analysis.get("evaluated_profile_sha256", {}).get(pid)
+            if profile_sha:
+                runs[run_record_id]["evaluated_profile_sha256"] = profile_sha
+            if analysis.get("analysis_model_revision_sha256"):
+                runs[run_record_id]["analysis_model_revision_sha256"] = analysis["analysis_model_revision_sha256"]
         for obs in analysis["observations"]:
             if obs["passed"] or (obs.get("extra") or {}).get("verdict") == "inconclusive":
                 continue
@@ -127,6 +132,7 @@ def to_evidence_bundle(
                 "run_id": run_record_id,
                 "epistemic_status": obs["epistemic_status"],
                 "basis": obs["basis"],
+                "capture_run_id": obs.get("run_id", analysis["run_id"]),
                 "analysis_kind": kind,
                 "check_id": obs["check_id"],
                 "element_key": obs["element_key"],
@@ -136,6 +142,11 @@ def to_evidence_bundle(
                 "severity": obs["severity"],
                 "summary": obs["message_ko"],
             }
+            for key in ("capture_condition", "capture_sha256", "model"):
+                if obs.get(key) is not None:
+                    observations[obs["id"]][key] = obs[key]
+            if (obs.get("extra") or {}).get("point_basis"):
+                observations[obs["id"]]["point_basis"] = obs["extra"]["point_basis"]
             obs_pair[obs["id"]] = pair_id
             obs_run_status[obs["id"]] = runs[run_record_id]["status"]
             obs_profile[obs["id"]] = obs["profile_id"]

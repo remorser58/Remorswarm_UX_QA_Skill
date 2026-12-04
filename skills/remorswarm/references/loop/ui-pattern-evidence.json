@@ -1,0 +1,377 @@
+{
+  "sources": {
+    "m3-adaptive": {
+      "url": "https://m3.material.io/foundations/layout/layout-overview/adaptive-design",
+      "locator": "Adaptive layouts > Adapting components",
+      "terms": "Google Terms of Service, linked from the Material site footer: https://policies.google.com/terms",
+      "sitemap_last_modified": "2026-08-18",
+      "observed": "2026-12-04",
+      "rendered_text_sha256": "10c21f3fec1b8aa9c783cb0cdbdbc04be5045a2f927e34f33d237f63c9d348a0"
+    },
+    "m3-navigation": {
+      "url": "https://m3.material.io/components/navigation-bar/guidelines",
+      "locator": "Usage, Navigation items, Active indicator, Label text, and Adaptive design",
+      "terms": "Google Terms of Service, linked from the Material site footer: https://policies.google.com/terms",
+      "sitemap_last_modified": "2026-11-23",
+      "observed": "2026-12-04",
+      "rendered_text_sha256": "0213ef76a0b650ec483e0763d2031f8f7e6a0f534a376337810009470c2512be"
+    },
+    "m3-icon-buttons": {
+      "url": "https://m3.material.io/components/icon-buttons/accessibility",
+      "locator": "Keyboard navigation, Labeling elements, and Layout & density",
+      "terms": "Google Terms of Service, linked from the Material site footer: https://policies.google.com/terms",
+      "sitemap_last_modified": "2026-07-17",
+      "observed": "2026-12-04",
+      "rendered_text_sha256": "42079ddb8b59ae14916d765ed13a558a73360d0c478f6e2ce80e572a37b6c1e8"
+    },
+    "m3-states": {
+      "url": "https://m3.material.io/foundations/interaction/states/overview",
+      "locator": "Overview, Disabled, Focused, Pressed, and Dragged",
+      "terms": "Google Terms of Service, linked from the Material site footer: https://policies.google.com/terms",
+      "sitemap_last_modified": "2026-07-17",
+      "observed": "2026-12-04",
+      "rendered_text_sha256": "870b61ff002780e6cd53913a525d9558b6837a28d08f915a8d9404df97886498"
+    },
+    "m3-focus": {
+      "url": "https://m3.material.io/foundations/designing/flow",
+      "locator": "Focus order & key traversal > Define initial focus and component-level focus",
+      "terms": "Google Terms of Service, linked from the Material site footer: https://policies.google.com/terms",
+      "sitemap_last_modified": "2026-07-17",
+      "observed": "2026-12-04",
+      "rendered_text_sha256": "7bcf33ed87313c244106eab899591c9cb4d10077eda376d814a71eddba313962"
+    },
+    "m3-labels": {
+      "url": "https://m3.material.io/foundations/designing/elements",
+      "locator": "Labeling elements > Text elements need labels to add additional context",
+      "terms": "Google Terms of Service, linked from the Material site footer: https://policies.google.com/terms",
+      "sitemap_last_modified": "2026-07-17",
+      "observed": "2026-12-04",
+      "rendered_text_sha256": "0c8e15ec7f7149bb1784e9d44fb3113776ccd06240b02102cea18aa3c5903b46"
+    },
+    "atlas-modal": {
+      "url": "https://github.com/ydj515/ui-pattern-atlas/blob/5c5338566aacc21f8107faa05c0446daf48f13fc/src/entities/pattern/i18n/en/guides/modal-dialog.json",
+      "locator": "whenToUse, whenNotToUse, accessibility",
+      "license": "MIT (ydj515, 2026)",
+      "revision": "5c5338566aacc21f8107faa05c0446daf48f13fc",
+      "blob": "4bd9bd3e0295cda0cfcf164f6d4b2434699d18ad",
+      "example": {
+        "path": "src/shared/ui/patterns/modal-dialog/ModalDialog.tsx",
+        "blob": "73b3c0c83d0dac37e4742c0c7152a262cb60b854",
+        "inspect": "ModalDialog synchronizes open with native dialog showModal and close."
+      }
+    },
+    "atlas-validation": {
+      "url": "https://github.com/ydj515/ui-pattern-atlas/blob/5c5338566aacc21f8107faa05c0446daf48f13fc/src/entities/pattern/i18n/en/guides/inline-validation.json",
+      "locator": "whenToUse, whenNotToUse, accessibility",
+      "license": "MIT (ydj515, 2026)",
+      "revision": "5c5338566aacc21f8107faa05c0446daf48f13fc",
+      "blob": "ba715d082532845fcc9da79e54a09ad7d9c1fa26",
+      "example": {
+        "path": "src/shared/ui/patterns/inline-validation/TextField.tsx",
+        "blob": "7f38580c546995e5691e19fa8a5ea7f2caf9c946",
+        "inspect": "TextField associates its input with a persistent label and attaches the error to its description."
+      }
+    },
+    "atlas-empty": {
+      "url": "https://github.com/ydj515/ui-pattern-atlas/blob/5c5338566aacc21f8107faa05c0446daf48f13fc/src/entities/pattern/i18n/en/guides/empty-state.json",
+      "locator": "whenToUse, whenNotToUse, accessibility",
+      "license": "MIT (ydj515, 2026)",
+      "revision": "5c5338566aacc21f8107faa05c0446daf48f13fc",
+      "blob": "e2574c0d949bb42f054b0399ecf2a44e3f78409c",
+      "example": {
+        "path": "src/entities/pattern/catalog/empty-state/EmptyStateDemo.tsx",
+        "blob": "02e59687457b523eb41938b90def6451b337941a",
+        "inspect": "EmptyStateDemo replaces its empty-project prompt with a list when the user adds the first project."
+      }
+    },
+    "atlas-optimistic": {
+      "url": "https://github.com/ydj515/ui-pattern-atlas/blob/5c5338566aacc21f8107faa05c0446daf48f13fc/src/entities/pattern/i18n/en/guides/optimistic-ui.json",
+      "locator": "whenToUse, whenNotToUse, accessibility",
+      "license": "MIT (ydj515, 2026)",
+      "revision": "5c5338566aacc21f8107faa05c0446daf48f13fc",
+      "blob": "229ee56b97dd428139f4a3d8e33425fd0f3c1b13",
+      "example": {
+        "path": "src/shared/ui/patterns/optimistic-ui/OptimisticLikeButton.tsx",
+        "blob": "50e56269bd2d369539b83868a29daf8ff3c86a5f",
+        "inspect": "OptimisticLikeButton exposes tentative selection and a status message when saving rejects."
+      }
+    },
+    "apple-focus": {
+      "url": "https://github.com/dickwu/apple-design-skill/blob/ab027f02f51572fcf494cbc182dd26b888a1d2bd/references/hig/focus-and-selection.md",
+      "locator": "Introduction and Best practices",
+      "revision": "ab027f02f51572fcf494cbc182dd26b888a1d2bd",
+      "blob": "d0158f25243ba8928b2ed92050aa1c21aa155a0c",
+      "terms": "Guideline text belongs to Apple Inc. Repository README excludes references/hig/ from its MIT license.",
+      "original": "https://developer.apple.com/design/human-interface-guidelines/focus-and-selection"
+    },
+    "apple-layout": {
+      "url": "https://github.com/dickwu/apple-design-skill/blob/ab027f02f51572fcf494cbc182dd26b888a1d2bd/references/hig/layout.md",
+      "locator": "Adaptability, Guides and safe areas",
+      "revision": "ab027f02f51572fcf494cbc182dd26b888a1d2bd",
+      "blob": "ca2d0ddc17aef3a04790b12f79e6357082165949",
+      "terms": "Guideline text belongs to Apple Inc. Repository README excludes references/hig/ from its MIT license.",
+      "original": "https://developer.apple.com/design/human-interface-guidelines/layout"
+    },
+    "apple-gestures": {
+      "url": "https://github.com/dickwu/apple-design-skill/blob/ab027f02f51572fcf494cbc182dd26b888a1d2bd/references/hig/gestures.md",
+      "locator": "Best practices, Custom gestures",
+      "revision": "ab027f02f51572fcf494cbc182dd26b888a1d2bd",
+      "blob": "fedb274b2d9d577ab9858661220394eb56156e7b",
+      "terms": "Guideline text belongs to Apple Inc. Repository README excludes references/hig/ from its MIT license.",
+      "original": "https://developer.apple.com/design/human-interface-guidelines/gestures"
+    },
+    "apple-sheet": {
+      "url": "https://github.com/dickwu/apple-design-skill/blob/ab027f02f51572fcf494cbc182dd26b888a1d2bd/references/hig/action-sheets.md",
+      "locator": "Best practices and iOS, iPadOS platform considerations",
+      "revision": "ab027f02f51572fcf494cbc182dd26b888a1d2bd",
+      "blob": "978f53637b873b77a540418caf6ac29736db8eb2",
+      "terms": "Guideline text belongs to Apple Inc. Repository README excludes references/hig/ from its MIT license.",
+      "original": "https://developer.apple.com/design/human-interface-guidelines/action-sheets"
+    },
+    "apple-platform": {
+      "url": "https://github.com/dickwu/apple-design-skill/blob/ab027f02f51572fcf494cbc182dd26b888a1d2bd/references/cross-platform.md",
+      "locator": "Vocabulary and Conventions to check",
+      "revision": "ab027f02f51572fcf494cbc182dd26b888a1d2bd",
+      "blob": "5363f2daceb38d7bed82801568690ae3e3295760",
+      "license": "MIT (Peilin Wu, 2026), hand-written repository companion."
+    },
+    "atlas-built-modal": {
+      "url": "https://ui-pattern-atlas.pages.dev/assets/ModalDialog-BLXfyULO.js",
+      "locator": "Native dialog open/close calls and cancel handler.",
+      "terms": "Public deployed Atlas example. The source repository declares MIT. The deployed revision was not published in the inspected asset.",
+      "observed": "2026-12-04",
+      "sha256": "eebb07968ce921cec6d38ddfec6aa69c94fd8e51ebe00f76b0ce28cbf2ddc80a"
+    },
+    "atlas-built-validation": {
+      "url": "https://ui-pattern-atlas.pages.dev/assets/InlineValidationDemo-DQOQJC2X.js",
+      "locator": "Blur and form submit trigger validation in the email example.",
+      "terms": "Public deployed Atlas example. The source repository declares MIT. The deployed revision was not published in the inspected asset.",
+      "observed": "2026-12-04",
+      "sha256": "6a2ee94bbd8d7be8ec1a066fe8e7debb731d37c5fdcb41bc8dd1f49326858214"
+    },
+    "atlas-built-empty": {
+      "url": "https://ui-pattern-atlas.pages.dev/assets/EmptyStateDemo-CjMNveBX.js",
+      "locator": "Empty list branch and new-project button handler.",
+      "terms": "Public deployed Atlas example. The source repository declares MIT. The deployed revision was not published in the inspected asset.",
+      "observed": "2026-12-04",
+      "sha256": "7004e88b5a685d83e3eadca12e379873ec157ca1e6caa3243c57e6fb99cc3c5e"
+    },
+    "atlas-built-optimistic": {
+      "url": "https://ui-pattern-atlas.pages.dev/assets/OptimisticUiDemo-CF6ajnzx.js",
+      "locator": "Optimistic toggle, rejection handler, pressed state and status message.",
+      "terms": "Public deployed Atlas example. The source repository declares MIT. The deployed revision was not published in the inspected asset.",
+      "observed": "2026-12-04",
+      "sha256": "54d11e7723b25f3ec8e22b2f1aceeaaed537eb0f912153c092ba621631be6dd2"
+    }
+  },
+  "checks": {
+    "PAT-01": {
+      "title": "Keep the open item when panes rearrange",
+      "surfaces": [
+        "list and detail",
+        "resizable window",
+        "foldable"
+      ],
+      "inspect": "Open a named list item. With it still open, resize or rotate through a supported one-pane/two-pane transition. Record the item title and how to return to its list at each size.",
+      "acceptable": "The same item stays identifiable and readable. The list is available beside it or through a working return control.",
+      "counterexample": "After narrowing, the app silently opens the first item in the list and Back exits the workspace.",
+      "sources": [
+        "m3-adaptive",
+        "apple-layout"
+      ]
+    },
+    "PAT-02": {
+      "title": "Keep destination identity across navigation layouts",
+      "surfaces": [
+        "navigation bar",
+        "navigation rail",
+        "sidebar"
+      ],
+      "inspect": "Select a top-level destination other than the landing page. Compare its content heading, navigation label and active marker before and after resizing. Switch to a neighboring destination.",
+      "acceptable": "The current section and its marker agree before and after reflow. A neighboring control still leads to the section its label describes.",
+      "counterexample": "The content still shows Saved after a bar changes into a rail, but the active marker moves to Home.",
+      "sources": [
+        "m3-navigation",
+        "m3-adaptive"
+      ]
+    },
+    "PAT-03": {
+      "title": "Test the hit area around a compact icon",
+      "surfaces": [
+        "touch toolbar",
+        "row actions",
+        "icon button"
+      ],
+      "inspect": "On a supported touch layout, choose adjacent harmless actions with distinguishable results. Record the active hit bounds and the declared platform target guidance with its units. Tap the intended target near its edge facing the neighbor and replay at the same coordinates.",
+      "acceptable": "The intended action receives the tap, including in usable padding around the glyph. Its target remains distinguishable from the adjacent control.",
+      "counterexample": "The padding visibly belongs to Bookmark, but a tap there repeatedly opens Share. A screenshot of the glyph alone would miss the overlap.",
+      "sources": [
+        "m3-icon-buttons",
+        "apple-platform"
+      ]
+    },
+    "PAT-04": {
+      "title": "Distinguish focus, activation and persistent selection",
+      "surfaces": [
+        "keyboard toolbar",
+        "toggle button",
+        "selection control"
+      ],
+      "inspect": "With a toggle off, focus it using the keyboard, activate it, then move focus away. Compare the visible indicator, accessible state and affected content after each step.",
+      "acceptable": "Focus shows where the next keystroke will act. Activation changes selection, and the selected state remains identifiable after focus leaves.",
+      "counterexample": "Tabbing onto the button shows the same treatment as activation. When focus leaves, no visual or accessible state reveals whether the option is on.",
+      "sources": [
+        "m3-states",
+        "m3-icon-buttons",
+        "apple-focus"
+      ]
+    },
+    "PAT-05": {
+      "title": "Return keyboard focus after a modal decision",
+      "surfaces": [
+        "web modal",
+        "confirmation dialog"
+      ],
+      "inspect": "From a known button, open its modal with the keyboard. Traverse its actions in both directions, cancel, and record the focused element. Repeat from another row if the opener is repeated.",
+      "acceptable": "The open dialog has a meaningful name, focus stays within it, and cancel returns focus to the initiating control while it still exists.",
+      "counterexample": "The overlay covers the table, but Tab reaches a hidden row action, or cancel returns focus to the first row instead of the row being edited.",
+      "sources": [
+        "atlas-modal",
+        "atlas-built-modal",
+        "m3-focus"
+      ]
+    },
+    "PAT-06": {
+      "title": "Recover from a field-specific validation error",
+      "surfaces": [
+        "form",
+        "inline validation"
+      ],
+      "inspect": "Enter a malformed value in a field with a stated format, complete an unrelated field, and trigger validation by leaving the field or submitting. Return to the invalid field, inspect its description, correct it and retry.",
+      "acceptable": "The message identifies the affected field and gives enough information to fix it. Correcting the value clears the error and preserves the other input.",
+      "counterexample": "The form reports “Invalid” at the top. Returning to the field exposes no error, and re-entry is required for values that were already valid.",
+      "sources": [
+        "atlas-validation",
+        "atlas-built-validation"
+      ]
+    },
+    "PAT-07": {
+      "title": "Give a filtered empty view a way back",
+      "surfaces": [
+        "search results",
+        "filtered collection"
+      ],
+      "inspect": "Start with a known item visible. Apply a filter that excludes every item, read the empty state, then use its offered recovery or the existing filter control.",
+      "acceptable": "The view explains the absence of matches. Relaxing the filter restores the known item without creating data or leaving the collection.",
+      "counterexample": "A no-match filter offers to create a first project, implying that the collection itself is empty.",
+      "sources": [
+        "atlas-empty"
+      ]
+    },
+    "PAT-08": {
+      "title": "Make a first-use empty state lead into the task",
+      "surfaces": [
+        "new collection",
+        "project list"
+      ],
+      "inspect": "Open a disposable, genuinely empty collection. Follow its creation action, create a sample item, then return to the collection.",
+      "acceptable": "The empty view explains what belongs here and offers a usable first action. The list then shows the item the user created.",
+      "counterexample": "The creation form succeeds but returns to the same first-use prompt, leaving the new item unreachable from the collection.",
+      "sources": [
+        "atlas-empty",
+        "atlas-built-empty"
+      ]
+    },
+    "PAT-09": {
+      "title": "Explain a reversed optimistic update",
+      "surfaces": [
+        "favorite button",
+        "bookmark",
+        "reversible toggle"
+      ],
+      "inspect": "In a test environment with a supported failure case, record the confirmed state, toggle a sample item, and let the save fail. Inspect the selected state, count if present, status announcement and state after reopening.",
+      "acceptable": "The control settles on the confirmed value. A perceivable message explains the reversal, and a later visit agrees with the settled state.",
+      "counterexample": "The count drops by one without an explanation while the button remains marked as selected until reload.",
+      "sources": [
+        "atlas-optimistic",
+        "atlas-built-optimistic"
+      ]
+    },
+    "PAT-10": {
+      "title": "Offer an alternative to a shortcut gesture",
+      "surfaces": [
+        "swipe action",
+        "touch list",
+        "gesture navigation"
+      ],
+      "inspect": "Perform a reversible action on a sample item with its shortcut gesture. Restore the starting state and attempt the same task using visible controls or the supported assistive input for that platform.",
+      "acceptable": "A user who cannot perform the gesture can discover an alternative and obtain the same result on the same item.",
+      "counterexample": "A swipe reveals Archive, but the row menu and accessible actions omit it. Users navigating by switch can open the item but cannot archive it.",
+      "sources": [
+        "apple-gestures",
+        "apple-platform"
+      ]
+    },
+    "PAT-11": {
+      "title": "Reflow labels and actions when text grows",
+      "surfaces": [
+        "settings row",
+        "form",
+        "dialog"
+      ],
+      "inspect": "Increase text size using a supported platform setting. Reopen the same screen at the same window size and activate the action beside its longest task-critical label.",
+      "acceptable": "The key text can be read and the intended control operated. Wrapping, stacking and scrolling can all preserve this result.",
+      "counterexample": "The label grows across the switch. Its final words disappear and tapping them changes the setting unexpectedly.",
+      "sources": [
+        "apple-layout",
+        "apple-platform"
+      ]
+    },
+    "PAT-12": {
+      "title": "Identify repeated icon actions by their object",
+      "surfaces": [
+        "icon-only toolbar",
+        "row actions",
+        "screen reader"
+      ],
+      "inspect": "Use the supported screen reader or accessibility inspector on the same icon in two different rows. Record each control’s name and available row context. Activate the harmless action on the second item.",
+      "acceptable": "The action and affected item can be established before activation. The observed result affects that item only.",
+      "counterexample": "Both controls are announced as “button” without item context. The user must activate one to discover which object it affects.",
+      "sources": [
+        "m3-labels",
+        "m3-icon-buttons"
+      ]
+    },
+    "PAT-13": {
+      "title": "Dismiss a draft decision without losing work",
+      "surfaces": [
+        "iOS action sheet",
+        "iPadOS confirmation popover",
+        "draft editor"
+      ],
+      "inspect": "In a disposable draft, type a distinctive edit and invoke the close action. Read the available choices, use the platform’s cancellation path, and inspect the editor and text.",
+      "acceptable": "Choices distinguish keeping, discarding and continuing the draft where those outcomes are offered. Cancellation returns to editing with the text intact.",
+      "counterexample": "Dismissing the sheet drops the draft even though the user never chose Discard.",
+      "sources": [
+        "apple-sheet",
+        "atlas-modal"
+      ]
+    },
+    "PAT-14": {
+      "title": "Keep the current task reachable above system UI",
+      "surfaces": [
+        "mobile form",
+        "composer",
+        "bottom action bar"
+      ],
+      "inspect": "Focus the lowest editable field to open the on-screen keyboard. At the supported orientation and text size, scroll as needed and use the intended next action. Record which element receives it and whether entered text survives.",
+      "acceptable": "The field and next action are reachable in the available area, either while typing or through a discoverable keyboard-dismiss action that preserves the draft.",
+      "counterexample": "The fixed footer sits beneath the keyboard and scrolling never exposes it. Leaving the editor is the only way to dismiss the keyboard, and doing so clears the field.",
+      "sources": [
+        "apple-layout",
+        "apple-platform",
+        "m3-navigation"
+      ]
+    }
+  }
+}

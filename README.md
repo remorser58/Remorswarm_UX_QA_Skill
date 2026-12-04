@@ -28,6 +28,8 @@ browser actions, Figma work and builds. Whole-product execution from request to
 verified improvement still needs a separate live acceptance run. Existing fixture
 and component tests do not establish that result.
 
+For a responsive React task, the swarm can select a sourced check with `python3 skills/remorswarm/scripts/ux_loop.py design-checks --surface form`. A host can bind the same task to mobile, tablet and desktop, test its Storybook interaction and accessibility, and verify the affected public page's sharing metadata. [React UI replay contract](skills/remorswarm/references/loop/provider-contract.md#8-react-ui-replay-across-responsive-layouts) · [Rendered fixture results](docs/validation/react-ui-replay-20261204.md) · [Video study coverage](docs/validation/uxuidesign-coverage.json)
+
 ## Install
 
 GitHub redirects the former repository at `github.com/remorser58/Remorsearch_UX_QA_Skill` to [Remorswarm UX QA](https://github.com/remorser58/Remorswarm_UX_QA_Skill).

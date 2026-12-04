@@ -9,6 +9,7 @@ from urllib.parse import urlsplit
 from scripts.validate_bundle import RECORD_NAMES, validate_bundle
 from .io import ContractError, digest, load_json, safe_relative, timestamp
 from .persona import run_errors
+from .responsive import matrix_errors
 from .schema import validate
 
 SCHEMA = Path(__file__).resolve().parents[1] / "schemas" / "ux-loop.v1.schema.json"
@@ -59,6 +60,7 @@ def validate_packet(packet: Any) -> list[str]:
         artifact(context_binding, {"product_context"}, "goal.product_context_artifact_id")
     if set(goal["scenario_ids"]) != set(maps["scenarios"]):
         errors.append("goal.scenario_ids must exactly cover the explicit scenario matrix")
+    errors.extend(matrix_errors(packet, maps["scenarios"], records))
     for name in goal["code_paths"]:
         try:
             safe_relative(name)

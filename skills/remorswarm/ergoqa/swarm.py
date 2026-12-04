@@ -17,7 +17,7 @@ from .profiles import _get_path
 
 DIFFERENTIAL_ATTRIBUTES = (
     "handedness", "grip", "age_band", "device_id", "orientation",
-    "vision.cvd", "vision.presbyopia", "vision.acuity", "motor.tremor", "context.mobility",
+    "vision.cvd", "vision.cvd_severity", "vision.presbyopia", "vision.acuity", "motor.tremor", "context.mobility",
     "context.lighting", "cognition.familiarity", "cognition.time_pressure", "hand_percentile",
 )
 
@@ -35,8 +35,8 @@ DIFFERENTIAL_ATTRIBUTES = (
 _GRIP_KO = {"one_hand_right": "오른손 한 손(엄지) 파지", "one_hand_left": "왼손 한 손(엄지) 파지", "two_thumbs": "양손 두 엄지 파지"}
 
 _PT02_CRITERION_KO = {
-    "platform_floor": "플랫폼 최소 하한(iOS HIG 28pt 유래)",
-    "platform_min": "플랫폼 권장 최소(44pt/48dp 상당)",
+    "platform_floor": "프로젝트 선별 하한",
+    "platform_min": "프로젝트 터치 크기 기준",
     "one_hand_reference": "한 손 엄지 조작 기준(Parhi 2006)",
 }
 
@@ -102,6 +102,10 @@ def _advice_segment(check_id: str, worst: dict[str, Any]) -> str:
         return _pt04_segment(measurement)
     if check_id == "RH-01":
         return _rh01_segment(measurement, worst)
+    if check_id in ("PC-01", "PC-02") and _num(measurement.get("value")) and _num(measurement.get("threshold")):
+        part = measurement.get("kind", "text")
+        return (f"기록된 {part}의 대비는 {measurement['value']:.2f}:1(반올림), 기준은 {measurement['threshold']:g}:1입니다. "
+                "같은 화면 상태에서 해당 부분의 색이나 인접 배경색을 조정하고 원본 색으로 대비를 다시 계산하세요.")
     return ""
 
 

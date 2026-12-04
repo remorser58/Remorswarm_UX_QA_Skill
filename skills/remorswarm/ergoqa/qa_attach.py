@@ -109,7 +109,7 @@ def _receipt_for_snapshot(run: dict[str, Any], snapshot: dict[str, Any]) -> dict
     width, height = device["viewport_css"]
     return {
         "artifact_path": f"{run['run_id']}/{shot['path']}",
-        "sha256": shot.get("sha256") or sha256_file(shot["resolved_path"]),
+        "sha256": shot.get("verified_sha256") or shot.get("sha256") or sha256_file(shot["resolved_path"]),
         "captured_at": snapshot["captured_at"],
         "surface_url": surface_url,
         "build_id": snap_build or run_build or "unknown",
@@ -318,6 +318,8 @@ def attach_run(
             "owner_profile_id": owner_id,
             "verified_owner_profile_id": condition_owner,
             "profile_binding_status": profile_status if pid == owner_id else "analytical",
+            "evaluated_profile_sha256": analysis["evaluated_profile_sha256"][pid],
+            "analysis_model_revision_sha256": analysis["analysis_model_revision_sha256"],
             "cross_profile_evaluation": pid != condition_owner,
             "surface_ref": snapshots[-1]["surface"]["url"],
             "device_id": device_id,
@@ -369,11 +371,14 @@ def attach_run(
             "severity": obs["severity"],
             "summary": obs["message_ko"],
             "analysis_kind": kind,
+            "capture_run_id": obs["run_id"],
             "selectors": list(obs.get("selectors") or []),
         }
         if obs.get("model"):
             record["model"] = obs["model"]
-        snapshot = snapshots_by_id.get(obs.get("snapshot_id") or "")
+        if (obs.get("extra") or {}).get("point_basis"):
+            record["point_basis"] = obs["extra"]["point_basis"]
+        snapshot = snapshots_by_id.get(obs.get("snapshot_id") or "") if obs["run_id"] == run_id else None
         if snapshot is not None:
             receipt = copy.deepcopy(receipts_by_snapshot[snapshot["snapshot_id"]])
             receipt["quoted_ui_text"] = _quoted_ui_text(snapshot, obs.get("element_ids") or [])
@@ -383,9 +388,8 @@ def attach_run(
             record["receipt"] = receipt
             record["snapshot_id"] = snapshot["snapshot_id"]
             record["snapshot_device"] = copy.deepcopy(snapshot["device"])
-        record["build_identity_status"] = "recorded" if (
-            record.get("receipt", {}).get("build_id", _build_id(run) or "unknown") != "unknown"
-        ) else "unknown"
+        build_id = record.get("receipt", {}).get("build_id") or (_build_id(run) if obs["run_id"] == run_id else None)
+        record["build_identity_status"] = "recorded" if build_id not in (None, "unknown") else "unknown"
         new_observations[obs_id] = record
 
     new_findings: list[dict[str, Any]] = []

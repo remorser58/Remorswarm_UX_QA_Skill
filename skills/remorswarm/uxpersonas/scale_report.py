@@ -10,8 +10,8 @@ import json
 import re
 from contextlib import contextmanager
 
-from uxresearch.canonical import EngineError, digest
-from uxresearch.storage import Store, safe_path
+from uxresearch.canonical import EngineError, canonical, digest
+from uxresearch.storage import Store, read_bytes, safe_path
 from . import swarm
 from .library import Library
 
@@ -30,9 +30,26 @@ def _issue(exc):
                 next_step="Inspect the original source or evidence and its binding. Do not redispatch or overwrite the historical run.")
 
 
+class VerifiedLibraryReader(Library):
+    """Reuse decoded data only after comparing current bytes under this reader's own lock."""
+
+    def __init__(self, root, *, envelopes=None, reference_guard=None):
+        super().__init__(root, reference_guard=reference_guard)
+        self._envelopes = {} if envelopes is None else envelopes
+
+    def _state(self):
+        path = self.root / "library.json"
+        previous = self._envelopes.get(self.root)
+        if self.lock is not None and previous is not None and path.exists():
+            if read_bytes(path, private=True) == previous[0]:
+                return previous[1]
+        state = super()._state()
+        self._envelopes[self.root] = (canonical({"state": state, "sha256": digest(state)}), state)
+        return state
+
+
 @contextmanager
-def _library_view(path):
-    library = Library(path, reference_guard=lambda record: None)
+def _library_view(library):
     # A non-None guard selects the existing Library's read-only research
     # validation path. The authoritative PRD/persona/research checks still run.
     # Store inspection never creates a missing lock or changes its permissions.
@@ -141,6 +158,7 @@ def current_report(queue):
             swarm._build(queue.plan["build"])
         except Exception as exc:
             build_problem = _issue(exc)
+    library = None
     for row in report["tasks"]:
         row.update(current_valid=None, current_issue=None, current_ux_outcome=None)
         result = row["result"]
@@ -153,7 +171,9 @@ def current_report(queue):
                 row["current_issue"] = copy.deepcopy(build_problem)
                 raise EngineError(build_problem["code"], "Current build validation failed.")
             job = queue.jobs[row["job_id"]]
-            with _library_view(queue.plan["library_path"]) as library:
+            if library is None:
+                library = VerifiedLibraryReader(queue.plan["library_path"], reference_guard=lambda record: None)
+            with _library_view(library):
                 swarm._binding(library, queue.plan["product_id"], job["task"], expected=job["binding"])
             outcome = _receipt(queue, row, receipt, result, checkpoints[row["job_id"]])
         except Exception as exc:
@@ -166,6 +186,9 @@ def current_report(queue):
             counts["ux_outcomes"][outcome] += 1
     report["evidence_validation"] = counts
     report["completed_receipt_summary"] = completed_receipt_summary(report)
+    if queue.plan.get("worker_protocol") == "ux-observation.v1":
+        from .scale_entry import requirement_observation_review
+        report["requirement_observation_review"] = requirement_observation_review(queue, report)
     if counts["blocked_sessions"]:
         report["next_action"] = ("Historical completion is preserved, but current source or evidence validation is blocked. "
                                  "Review each current_issue; stale outcomes are excluded from current UX totals.")

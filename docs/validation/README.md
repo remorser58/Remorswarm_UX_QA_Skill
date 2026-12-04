@@ -2,6 +2,15 @@
 
 Each record names the suite, the detector or skill version it measured, and the command that produces it. Prepare the browser driver once before any benchmark command: `(cd skills/remorswarm/drivers/web && npm ci && npx playwright install chromium)`, plus `npx playwright install-deps chromium` on Linux. A benchmark whose recordings fail exits with an error instead of reporting a score. Benchmark answer keys live in `benchmarks/`; they are read only by the scorer.
 
+## Research-driven swarm and React UI replay
+
+| Record | Verified scope |
+| --- | --- |
+| [Swarm coordinator performance](swarm-scale-performance-20261204.md) | Paired queue creation, current-status reads and complete offline persona runs. |
+| [UI pattern sources](ui-pattern-source-observations-20261204.md) | Material 3, UI Pattern Atlas and Apple Design Skill references and their provenance. |
+| [UXUIDesign channel coverage](uxuidesign-coverage.json) | Indexed video IDs, timed content review, sampled frames and missing material. |
+| [React UI replay](react-ui-replay-20261204.md) | Rendered route and Storybook checks across the desktop, tablet and mobile fixture. |
+
 ## Rendered-layout detector
 
 | Record | What it measures | Reproduce |

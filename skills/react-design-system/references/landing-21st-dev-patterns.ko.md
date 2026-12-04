@@ -11,17 +11,18 @@
 
 ## 1. 크로스 플랫폼 레퍼런스 분해 매트릭스
 
-UX/IA 레퍼런스 2건(Mobbin/UIBowl) + 토큰/시스템 1건(Figma/`horon-ai/design`) + 시각/에디토리얼 1~2건(Dribbble/Behance/Pinterest) + 랜딩용 `21st.dev`를 조합해 추출합니다:
+2026-12-04에 확인한 공개 경로입니다. 각 관찰에는 URL·확인일·접근 한계를 남깁니다. 적용할 패턴은 대상 제품의 과업과 수정 전 관찰로 정합니다.
 
-| 출처 | 분석 대상 | React + Base UI 변환 방식 | 절대 복제 금지 항목 |
-|---|---|---|---|
-| **Mobbin** | 실제 출시된 웹/앱 플로우, 온보딩, 내비게이션 바, 바텀 시트, 빈/오류 상태 | 화면 IA -> `@tanstack/react-router` 라우트 트리 + Base UI `BottomSheet` / `Dialog` / `Tabs` | 브랜드 컬러, 고유 마스코트, 무거운 그림자 박스 셀 |
-| **UIBowl** | 한국어 모바일 프로덕트 패턴, 핀테크/커머스 정보 밀도, 필터 바, 액션 행 | 간결한 한국어 마이크로카피 리듬, `keep-all` 줄바꿈, 44px 스티키 터치 액션 바 | 모든 목록 행을 감싸는 카드 테두리 |
-| **Figma** | 토큰 변수 컬렉션(Color, Scale, Type, Glass), 오토 레이아웃 간격, variant prop | `src/design-system/tokens/*.ts` + `@theme static`으로 직접 매핑 | 반응형 제약 없는 고정 픽셀 프레임(`390px` 고정) |
-| **Dribbble** | 디스플레이 타이포 대비, 에디토리얼 비대칭, 미세한 톤 배경 전환 | 헤드라인-본문 비율과 넉넉한 네거티브 스페이스 재현 | 가독성 떨어지는 Thin 굵기(<400) 또는 비반응형 아트보드 |
-| **Behance** | 스토리텔링 리듬, 챕터 전환, 케이스 스터디 호흡 | 소개 페이지를 풀블리드/에디토리얼 그리드 챕터로 구성 | 네이티브 스크롤이나 `prefers-reduced-motion`을 깨는 과도한 스크롤 재킹 |
-| **Pinterest** | 컬러 무드 보드, 그리드 비율, 에디토리얼 배치 | 1px 헤어라인으로 구분된 12열 CSS Grid로 치환 | 장식용 드롭 섀도우와 카드 안의 카드 중첩 |
-| **21st.dev** | 히어로 섹션, 애니메이션 텍스트 리빌, 셰이더/오로라 배경, 탭형 기능 소개, 요금제 토글, FAQ | React + Vite + `@base-ui/react` + 독립 `motion/react` + 플랫/글래스 표면으로 이식 | Next.js 전용 `next/link`·`next/image`, `@radix-ui/*` / shadcn 래퍼, `shadow-lg` 카드 |
+| 출처 | 관찰한 구조 또는 접근 한계 | 대상 제품에 적용할 때 |
+|---|---|---|
+| [Mobbin](https://mobbin.com/) | 개별 화면과 계정 설정 같은 순차 플로우를 구분하며 전체 플로우는 요금제에 따라 접근을 제한합니다. | 실패 직전 단계와 복구 단계를 따로 기록합니다. 썸네일만 보고 단계를 추정하지 않습니다. |
+| [UIBowl](https://uibowl.io/) | UI 패턴·카테고리·MAU 필터, MAU 설명과 선택 개수가 보입니다. | 화면 폭을 바꾼 뒤에도 필터 선택과 해제 경로를 유지합니다. 인기 순위로 과업 성공을 추정하지 않습니다. |
+| [Figma Design](https://www.figma.com/design/) | 변수·모드·컴포넌트·오토 레이아웃을 소개합니다. 공개 페이지에서는 대상 제품 파일을 확인할 수 없습니다. | 승인된 제품 파일의 버전·노드·크기 변경 동작·토큰 역할을 기록합니다. |
+| [Dribbble](https://dribbble.com/) | 탐색 메뉴는 제품·모바일·타이포그래피 작품으로 나뉘며 채용 흐름과 구분됩니다. | 정지 화면에서 글자 위계 가설을 얻고 키보드 포커스·읽기 순서·복구는 제품에서 검증합니다. |
+| Behance | 제작자는 모듈 순서와 간격을 바꿀 수 있고 사진 그리드의 처음 순서는 파일 선택 순서를 따릅니다. 공개 갤러리는 HTTP 400을 반환해 개별 작품의 전개는 확인하지 못했습니다. [레이아웃 안내](https://help.behance.net/hc/en-us/articles/360034537613-Guide-Editing-Styles-Layout) · [사진 그리드 안내](https://help.behance.net/hc/en-us/articles/360034537973-Guide-Photo-Grids) | 제품 소개에 맞는 읽기 순서를 정하고 여러 열이 한 열로 줄었을 때도 순서가 유지되는지 확인합니다. |
+| [Pinterest](https://www.pinterest.com/) | 주제 검색·이미지 안에서 좁혀 찾기·공동 보드 예시 뒤에 가입 양식이 나옵니다. | 제품 자체의 주제·필터 구조만 설계합니다. 핀·보드·회원 정보는 전달하지 않습니다. |
+| [21st 랜딩 카탈로그](https://21st.dev/community/templates) | 사이트 단위 템플릿에서 상세 설명과 미리보기로 이동합니다. [음성 에이전트 랜딩](https://21st.dev/@kedhareswer/templates/ai-voice-agent-landing-page)은 기능·대기시간 지표·행동 유도를 소개합니다. | 근거가 있는 제품 지표만 의사결정 지점에 배치합니다. |
+| [21st Agent Elements 소개](https://agent-elements.21st.dev/docs) | 대상을 설명하고 구성 요소를 역할별로 나눈 뒤 빠른 시작과 조합 예시를 제공합니다. | 소개 화면에 사용자가 처음 완수할 행동과 랜딩으로 돌아갈 길을 두고 자체 컴포넌트로 구현합니다. |
 
 ## 2. 정량 레퍼런스 추출 시트 (2단계)
 
@@ -38,7 +39,7 @@ UX/IA 레퍼런스 2건(Mobbin/UIBowl) + 토큰/시스템 1건(Figma/`horon-ai/d
 
 ## 3. `21st.dev` 랜딩·소개 아키텍처 및 셰이더 가드레일
 
-`https://21st.dev/` (`hero`, `animated-hero`, `features`, `pricing-section`, `templates`, `shaders`) 구조 분석:
+아래 수치와 섹션 순서는 설계 예시입니다. 실제 과업에서 근거가 확인된 부분만 적용합니다.
 
 1. **텍스트 중심 에디토리얼 히어로**: 컴팩트 공지 필(글래스 또는 1px 헤어라인) -> 고대비 `display-lg`(`-0.03em`) -> 1~2줄 `body-lg` 리드 -> 주 CTA + `glass`/`link` 보조 CTA -> 로고 스트립.
 2. **좌우 분할 카피 + 라이브 인터랙티브 데모**: 좌측(`lg:col-span-5`) 아이브로우, 핵심 가치, CTA 2개, `tabular-nums` 지표 3개; 우측(`lg:col-span-7`) 1px 헤어라인 또는 `LiquidGlass` 프레임 안에 배치한 라이브 React 인터랙티브 프리뷰.

@@ -39,13 +39,15 @@ Load `references/research/workflow.md` and its access/evidence cards only when r
 
 Add Naver Cafes, reviews, Reddit or official sources as relevant. Selection implies no access. Discover URLs, then invoke bundled insane-search under the research card's access/privacy rules. Unsupported output stays a lead; unread content stays a gap. Retain calls, source URL, dates, version, summary, read scope, firsthand/promotion/inference labels, counters and duplicates. A missing optional source or key does not stop other research or reproduced product QA; report it separately from missing required QA. Never invent callback receipts.
 
-Turn scrubbed research into hypotheses and rerun related tasks. Persona reuse/workers: lookup `references/persona-qa/persona-library-swarm.md` by section. Unreproduced complaints stay hypotheses; sparse community evidence does not block reproduced defects. Never fabricate statuses.
+Use scrubbed research to select behavioral personas. For a budgeted set, use `ux_personas.py configure` with the reviewed Library and research. For a queue failure, run `ux_swarm.py handoff` and reproduce it on the product before attachment. See `references/persona-qa/persona-library-swarm.md` §15. Unreproduced complaints remain hypotheses. Sparse research permits work on reproduced defects.
 
 ## Fix and verify in the same scope
 
 Keep fixes within the granted paths. Resolve material intent conflicts before editing the affected UI.
 
 When design lives in Figma (`policy.figma_first: true`), create screen composition and UX changes in editable Figma first, preserving existing design and recording file URL, nodes, version and readback before implementing. Missing Figma connection blocks only that change (a screenshot or local plan does not substitute); continue discovery and QA. A code-first project (`figma_first: false`) changes code directly with before/after captures. Follow the project's design rules; proposals follow `policy.allow_side_accents` and React UI fixes lookup `references/loop/react-design-system.md` by section.
+
+For React web UI fixes, plan mobile, tablet and desktop and declare `goal.react_ui_journeys` before dispatch. Respect an explicitly narrower task. Follow the React UI replay section of the provider contract, give each worker a relevant `ux_loop.py design-checks` observation and counterexample, and collect strict source, Storybook play/a11y and rendered viewport evidence on the new build.
 
 For each fix round, author the target task behavior and its observable replay result from the PRD, research and reproduced failures. Use the preserved UI baseline. Look up `references/persona-qa/persona-library-swarm.md` section 14 for attachment, and `references/loop/provider-contract.md` section 7 for the UX definition and design questions. The host authors the design and patch and collects new evidence until the goal stops.
 

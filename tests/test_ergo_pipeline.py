@@ -664,7 +664,7 @@ class AttachIntegrityTests(unittest.TestCase):
         self.assertFalse(self.receipts.exists())
 
     def test_known_build_and_probe_context_survive_without_relabeling(self) -> None:
-        bind_fixture_profile(self.run_dir, self.profiles[0])
+        binding = bind_fixture_profile(self.run_dir, self.profiles[0])
         self.edit_run(surface={"kind": "web", "build_id": "owned-fixture-v2"},
                       reflow=[{"snapshot_id": "S-R-1-001", "width": 320}],
                       focus_walks=[{"snapshot_id": "S-R-1-000", "where": "load"}])
@@ -681,6 +681,8 @@ class AttachIntegrityTests(unittest.TestCase):
         path.write_text(json.dumps(snap))
         out = self.attach(second_pass=self.reviews())
         attached_run = next(r for r in out["records"]["runs"] if str(r["id"]).startswith("ERGO-"))
+        self.assertEqual(attached_run["evaluated_profile_sha256"], binding["profile_sha256"])
+        self.assertEqual(attached_run["analysis_model_revision_sha256"], binding["model_revision_sha256"])
         self.assertEqual(attached_run["reflow"], [{"snapshot_id": "S-R-1-001", "width": 320}])
         self.assertEqual(attached_run["focus_walks"], [{"snapshot_id": "S-R-1-000", "where": "load"}])
         captures = {o["snapshot_id"]: o for o in out["records"]["observations"] if o.get("kind") == "capture_coverage"}

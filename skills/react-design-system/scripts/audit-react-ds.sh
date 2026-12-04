@@ -8,20 +8,26 @@ ROOT_DIR="."
 JSON_OUT=0
 STRICT=0
 HELP=0
+LANDING_REL=""
+INTRO_REL=""
+LOOP_BINDING=""
 
 print_help() {
   cat <<'EOF'
-Usage: bash scripts/audit-react-ds.sh [--root <project-dir>] [--strict] [--json] [--help]
+Usage: bash scripts/audit-react-ds.sh [--root <dir>] [--landing-html <file>] [--intro-html <file>] [--strict] [--json]
 
 Audits a React + Vite (or paired Expo) project against the react-design-system contract.
   --root <dir>  Target project directory (defaults to current directory)
+  --landing-html  Root-relative server/prerendered HTML (default index.html or public/index.html)
+  --intro-html    Root-relative introduction HTML (auto-detect intro/index.html or intro.html)
+  --loop-binding <file>  Emit minimized strict JSON bound to a reviewed replay and scoped code revision
   --strict      Promote missing Safe Area CSS, dvh, coarse 16px floor, reduced-motion,
                 dedicated motion dir, Skeleton UI, Storybook stories, and useEffect fetch
                 warnings to error severity
   --json        Emit structured JSON output
   --help        Show this help
 
-Requires bash 3.2+ and jq.
+Requires bash 3.2+, jq and Python 3.10+. Read JSON ok for the static verdict.
 EOF
 }
 
@@ -33,6 +39,24 @@ while [ "$#" -gt 0 ]; do
         exit 2
       fi
       ROOT_DIR="$2"
+      shift 2
+      ;;
+    --landing-html|--intro-html)
+      if [ "$#" -lt 2 ] || [ -z "${2:-}" ]; then
+        printf '%s requires a root-relative HTML path\n' "$1" >&2
+        exit 2
+      fi
+      if [ "$1" = "--landing-html" ]; then LANDING_REL="$2"; else INTRO_REL="$2"; fi
+      shift 2
+      ;;
+    --loop-binding)
+      if [ "$#" -lt 2 ] || [ -z "$2" ]; then
+        printf '%s\n' '--loop-binding requires a reviewed JSON file' >&2
+        exit 2
+      fi
+      LOOP_BINDING="$2"
+      JSON_OUT=1
+      STRICT=1
       shift 2
       ;;
     --strict)
@@ -76,14 +100,20 @@ VIOLATIONS_FILE="$WORK/violations.jsonl"
 
 ROOT_ABS=$(CDPATH='' cd -- "$ROOT_DIR" && pwd -P)
 
-HTML_FILE=""
-HTML_REL=""
-if [ -f "$ROOT_ABS/index.html" ]; then
-  HTML_FILE="$ROOT_ABS/index.html"
-  HTML_REL="index.html"
-elif [ -f "$ROOT_ABS/public/index.html" ]; then
-  HTML_FILE="$ROOT_ABS/public/index.html"
-  HTML_REL="public/index.html"
+if [ -z "$LANDING_REL" ]; then
+  for candidate in index.html public/index.html; do
+    if [ -f "$ROOT_ABS/$candidate" ]; then LANDING_REL="$candidate"; break; fi
+  done
+fi
+if [ -z "$INTRO_REL" ]; then
+  for candidate in intro/index.html intro.html public/intro/index.html public/intro.html; do
+    if [ -f "$ROOT_ABS/$candidate" ]; then INTRO_REL="$candidate"; break; fi
+  done
+fi
+HTML_FILE="$ROOT_ABS/$LANDING_REL"
+SCRIPT_DIR=$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd -P)
+if [ -n "$LOOP_BINDING" ]; then
+  python3 "$SCRIPT_DIR/loop_binding.py" begin "$LOOP_BINDING" "$ROOT_ABS" "$LANDING_REL" "$INTRO_REL" > "$WORK/binding.json" || exit 2
 fi
 
 PKG_FILE=""
@@ -114,7 +144,7 @@ has_pattern_in_file() {
 has_pattern_in_src() {
   local pat=$1
   if [ -d "$ROOT_ABS/src" ]; then
-    grep -rqE --include="*.ts" --include="*.tsx" --include="*.css" "$pat" "$ROOT_ABS/src" 2>/dev/null
+    grep -rqE --include="*.ts" --include="*.tsx" --include="*.js" --include="*.jsx" --include="*.css" "$pat" "$ROOT_ABS/src" 2>/dev/null
   else
     return 1
   fi
@@ -125,7 +155,7 @@ scan_src_violations() {
   local count=0 matches_file="$WORK/matches.txt"
   : > "$matches_file"
   if [ -d "$ROOT_ABS/src" ]; then
-    (grep -rnE --include="*.ts" --include="*.tsx" --include="*.css" "$pat" "$ROOT_ABS/src" 2>/dev/null || true) > "$matches_file"
+    (grep -rnE --include="*.ts" --include="*.tsx" --include="*.js" --include="*.jsx" --include="*.css" "$pat" "$ROOT_ABS/src" 2>/dev/null || true) > "$matches_file"
   fi
   while IFS= read -r hit; do
     [ -n "$hit" ] || continue
@@ -154,57 +184,21 @@ pkg_has_prefix_dep() {
 }
 
 # 1. HTML & Head checks
-html_present=false
-viewport_fit_cover=false
-no_zoom_lock=true
-og_title=false
-og_description=false
-og_image=false
-twitter_card=false
-theme_color=false
-
-if [ -n "$HTML_FILE" ]; then
-  html_present=true
-  if has_pattern_in_file 'viewport-fit=cover' "$HTML_FILE"; then
-    viewport_fit_cover=true
-  else
-    add_violation "HEAD_VIEWPORT_FIT_MISSING" "error" "$HTML_REL" 1 "Missing viewport-fit=cover in viewport meta tag"
-  fi
-  if has_pattern_in_file 'user-scalable=no|maximum-scale=1([.,;"'\'' ]|$)' "$HTML_FILE"; then
-    no_zoom_lock=false
-    add_violation "HEAD_ZOOM_LOCK" "error" "$HTML_REL" 1 "Forbidden pinch-zoom lock (user-scalable=no or maximum-scale=1)"
-  fi
-  has_pattern_in_file 'property=["'\'']og:title["'\'']' "$HTML_FILE" && og_title=true
-  has_pattern_in_file 'property=["'\'']og:description["'\'']' "$HTML_FILE" && og_description=true
-  has_pattern_in_file 'property=["'\'']og:image["'\'']' "$HTML_FILE" && og_image=true
-  if [ "$og_title" != "true" ] || [ "$og_description" != "true" ] || [ "$og_image" != "true" ]; then
-    add_violation "HEAD_OG_MISSING" "error" "$HTML_REL" 1 "Missing required OpenGraph tags (og:title, og:description, og:image)"
-  fi
-  if has_pattern_in_file 'name=["'\'']twitter:card["'\'']' "$HTML_FILE"; then
-    twitter_card=true
-  else
-    add_violation "HEAD_TWITTER_MISSING" "error" "$HTML_REL" 1 "Missing twitter:card meta tag"
-  fi
-  if has_pattern_in_file 'name=["'\'']theme-color["'\'']' "$HTML_FILE"; then
-    theme_color=true
-  else
-    add_violation "HEAD_THEME_COLOR_MISSING" "error" "$HTML_REL" 1 "Missing theme-color meta tag"
-  fi
-else
-  add_violation "HEAD_MISSING" "error" "index.html" 0 "Missing index.html or public/index.html"
-fi
+python3 "$SCRIPT_DIR/audit_heads.py" "$ROOT_ABS" "$LANDING_REL" "$INTRO_REL" > "$WORK/heads.json" || exit 2
+jq -c '.violations[]' "$WORK/heads.json" >> "$VIOLATIONS_FILE" || exit 2
 
 # 2. CSS / TSX Surface, Responsive & Motion checks
-safe_area_css=false
 dvh_used=false
 coarse_16px_floor=false
 reduced_motion_css=false
 
-if has_pattern_in_src 'env\(safe-area-inset-'; then
-  safe_area_css=true
-else
-  add_violation "SAFE_AREA_CSS_MISSING" "$(strict_sev)" "src" 0 "No env(safe-area-inset-*) utilities found in src/"
-fi
+safe_area_css=true
+for edge in top right bottom left; do
+  if ! has_pattern_in_src "env\([[:space:]]*safe-area-inset-$edge([[:space:]]|,|\))"; then
+    safe_area_css=false
+    add_violation "SAFE_AREA_CSS_MISSING" "$(strict_sev)" "src" 0 "Missing CSS environment inset for $edge edge"
+  fi
+done
 
 if has_pattern_in_src '(min-h-dvh|100dvh|dvh)' || has_pattern_in_file '(min-h-dvh|100dvh)' "$HTML_FILE"; then
   dvh_used=true
@@ -229,6 +223,7 @@ inline_box_shadow_violations=$(scan_src_violations "SURFACE_INLINE_BOX_SHADOW" "
 card_soup_violations=$(scan_src_violations "SURFACE_CARD_SOUP" "error" '<Card(Header|Content|Footer|Title|Description)?([^A-Za-z0-9_]|>)' "Generic <Card> wrapper violates no-card surface rule")
 glass_opacity_zero=$(scan_src_violations "GLASS_OPACITY_ZERO" "error" 'GlassView[^>]*opacity:[[:space:]]*0' "Setting opacity: 0 on GlassView breaks native UIVisualEffectView rendering")
 raw_100vh_violations=$(scan_src_violations "RAW_100VH_WITHOUT_DVH" "$(strict_sev)" '(^|[^A-Za-z0-9_-])(100vh|h-screen|min-h-screen)([^A-Za-z0-9_-]|$)' "Static 100vh/h-screen risks mobile address-bar clipping; prefer dvh/min-h-dvh")
+motion_import_violations=$(scan_src_violations "MOTION_IMPORT_OUTSIDE_LAYER" "$(strict_sev)" 'from[[:space:]]+["'\''](motion/react|framer-motion)["'\'']' "Move Motion imports into the dedicated motion layer" '^src/(design-system/)?motion/')
 
 # 3. useEffect fetch waterfall scan (4-line window around useEffect)
 effect_waterfall_hits=0
@@ -327,7 +322,16 @@ if [ -d "$ROOT_ABS/src" ]; then
   if find "$ROOT_ABS/src" -type f -iname '*skeleton*' 2>/dev/null | grep -q .; then
     skeleton_present=true
   fi
-  stories_count=$(find "$ROOT_ABS/src" -type f \( -name '*.stories.tsx' -o -name '*.stories.ts' \) 2>/dev/null | wc -l | tr -d ' ')
+  stories_count=$(find "$ROOT_ABS/src" -type f \( -name '*.stories.tsx' -o -name '*.stories.ts' -o -name '*.stories.jsx' -o -name '*.stories.js' \) 2>/dev/null | wc -l | tr -d ' ')
+fi
+
+token_declarations=false
+base_ui_import=false
+story_play=false
+has_pattern_in_src '(@theme[[:space:]]+static|--color-[[:alnum:]-]+[[:space:]]*:)' && token_declarations=true
+has_pattern_in_src 'from[[:space:]]+["'\'']@base-ui/react(/|["'\''])' && base_ui_import=true
+if [ -d "$ROOT_ABS/src" ] && grep -rqE --include='*.stories.tsx' --include='*.stories.ts' --include='*.stories.js' --include='*.stories.jsx' 'play[[:space:]]*[:=]' "$ROOT_ABS/src"; then
+  story_play=true
 fi
 
 if [ "$skeleton_present" != "true" ]; then
@@ -340,7 +344,11 @@ fi
 error_count=$(jq -s '[.[] | select(.severity == "error")] | length' "$VIOLATIONS_FILE")
 warning_count=$(jq -s '[.[] | select(.severity == "warning")] | length' "$VIOLATIONS_FILE")
 total_violations=$(jq -s 'length' "$VIOLATIONS_FILE")
-violations_json=$(jq -s -c '.[:50]' "$VIOLATIONS_FILE")
+if [ -n "$LOOP_BINDING" ]; then
+  jq -c '{code,severity}' "$VIOLATIONS_FILE" > "$WORK/public.jsonl" || exit 2
+else
+  head -n 50 "$VIOLATIONS_FILE" > "$WORK/public.jsonl" || exit 2
+fi
 
 all_ok=true
 if [ "$error_count" -gt 0 ]; then
@@ -354,15 +362,9 @@ report_json=$(jq -cn \
   --argjson errors "$error_count" \
   --argjson warnings "$warning_count" \
   --argjson total "$total_violations" \
-  --argjson violations "$violations_json" \
-  --argjson htmlPresent "$html_present" \
-  --argjson viewportFitCover "$viewport_fit_cover" \
-  --argjson noZoomLock "$no_zoom_lock" \
-  --argjson ogTitle "$og_title" \
-  --argjson ogDescription "$og_description" \
-  --argjson ogImage "$og_image" \
-  --argjson twitterCard "$twitter_card" \
-  --argjson themeColor "$theme_color" \
+  --slurpfile violations "$WORK/public.jsonl" \
+  --slurpfile heads "$WORK/heads.json" \
+  --argjson motionImportViolations "$motion_import_violations" \
   --argjson safeAreaCss "$safe_area_css" \
   --argjson dvhUsed "$dvh_used" \
   --argjson coarse16pxFloor "$coarse_16px_floor" \
@@ -388,6 +390,9 @@ report_json=$(jq -cn \
   --argjson storiesCount "$stories_count" \
   --argjson forbiddenFramework "$forbidden_framework" \
   --argjson forbiddenUiKit "$forbidden_ui_kit" \
+  --argjson tokenDeclarations "$token_declarations" \
+  --argjson baseUiImport "$base_ui_import" \
+  --argjson storyPlay "$story_play" \
   '{
     ok: $ok,
     strict: $strict,
@@ -398,16 +403,12 @@ report_json=$(jq -cn \
       totalViolations: $total
     },
     violations: $violations,
-    head: {
-      htmlPresent: $htmlPresent,
-      viewportFitCover: $viewportFitCover,
-      noZoomLock: $noZoomLock,
-      ogTitle: $ogTitle,
-      ogDescription: $ogDescription,
-      ogImage: $ogImage,
-      twitterCard: $twitterCard,
-      themeColor: $themeColor
-    },
+    evidenceScope: "static_source",
+    sourceSignals: { tokenDeclarations: $tokenDeclarations, baseUiImport: $baseUiImport, storyPlay: $storyPlay },
+    routes: $heads[0].routes,
+    head: ({htmlPresent: false, viewportFitCover: false, noZoomLock: true, ogTitle: false,
+            ogDescription: false, ogImage: false, twitterCard: false, themeColor: false}
+           + ($heads[0].routes.landing | del(.file, .status))),
     surfaceAndResponsive: {
       safeAreaCss: $safeAreaCss,
       dvhUsed: $dvhUsed,
@@ -433,11 +434,18 @@ report_json=$(jq -cn \
       storybook: $storybookPresent,
       motionDirPresent: $motionDirPresent,
       skeletonPresent: $skeletonPresent,
+      motionImportViolations: $motionImportViolations,
       storiesCount: $storiesCount,
       forbiddenFramework: $forbiddenFramework,
       forbiddenUiKit: $forbiddenUiKit
     }
-  }')
+  }') || exit 2
+
+if [ -n "$LOOP_BINDING" ]; then
+  python3 "$SCRIPT_DIR/loop_binding.py" finish "$LOOP_BINDING" "$ROOT_ABS" "$LANDING_REL" "$INTRO_REL" "$WORK/binding.json" > "$WORK/capture.json" || exit 2
+  jq -c --slurpfile capture "$WORK/capture.json" 'del(.root) + {capture: $capture[0]}' <<< "$report_json"
+  exit $?
+fi
 
 if [ "$JSON_OUT" -eq 1 ]; then
   printf '%s\n' "$report_json"

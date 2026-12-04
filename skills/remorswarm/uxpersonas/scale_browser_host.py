@@ -14,6 +14,7 @@ from pathlib import Path
 import re
 import signal
 import time
+from types import MappingProxyType
 import zipfile
 
 from uxresearch.canonical import byte_digest, canonical
@@ -136,6 +137,21 @@ class ScaleBrowserHost:
             raise ValueError("A frozen synthetic fixture directory and manifest are required.")
         adapter = Path(adapter_path).resolve()
         manifest_bytes = (self.fixtures / "fixture-manifest.json").read_bytes()
+        manifest = json.loads(manifest_bytes)
+        # Project only memberships from the same bytes bound into the adapter
+        # identity. The driver still validates files before every upload.
+        groups = {}
+        if manifest.get("schema_version") == "ux-synthetic-fixtures.v1":
+            files = {row["name"] for row in manifest["files"]}
+            seed = (manifest.get("coverage", {}).get("legacy_seed") or {}).get("fixture")
+            for name, members in manifest.get("groups", {}).items():
+                if (not re.fullmatch(r"[A-Za-z0-9._-]{1,80}", name) or not isinstance(members, list)
+                        or not 2 <= len(members) <= 513 or seed in members):
+                    continue
+                if all(isinstance(member, str) and re.fullmatch(r"[A-Za-z0-9._-]{1,128}", member)
+                       and member in files for member in members) and len(set(members)) == len(members):
+                    groups["@group:" + name] = tuple(members)
+        self.fixture_groups = MappingProxyType(groups)
         self.adapter_sha256 = hashlib.sha256(adapter.read_bytes() + self.driver.read_bytes() + manifest_bytes).hexdigest()
         self.info = dict(name="owned-headless-chrome-cdp", mode="model_tools",
             model="Configured local model gateway via RoutedScaleProvider",

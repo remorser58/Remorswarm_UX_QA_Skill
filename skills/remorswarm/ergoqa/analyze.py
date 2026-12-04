@@ -16,11 +16,13 @@ from pathlib import Path
 from typing import Any, Callable, Iterable
 from urllib.parse import urlsplit, urlunsplit
 
+from uxresearch.canonical import digest
+
 from . import checks, png
 from .devices import device_for_snapshot, get_device, rotate
 from .hf import gaze
 from .profiles import profile_index
-from .profile_binding import match_status
+from .profile_binding import match_status, model_revision
 from .snapshot import load_run_dir, resolve_within
 
 SEVERITY_RANK = checks.SEVERITY_ORDER
@@ -263,6 +265,15 @@ def run_health(run: dict[str, Any], snapshots: list[dict[str, Any]], scenario: d
     return health, notes
 
 
+def _matches_capture_condition(capture: dict[str, Any] | None, pinned: dict[str, Any]) -> bool:
+    if capture is None:
+        return False
+    device = capture["device"]
+    # ID, orientation, viewport and DPR are required snapshot fields. Some
+    # older recorders omit input and form factor, so compare those when present.
+    return all(device[key] == value for key, value in pinned.items() if key in device)
+
+
 def analyze_run(
     run_dir: str | Path,
     profiles: Iterable[dict[str, Any]],
@@ -320,12 +331,18 @@ def analyze_run(
         ]
     binding = run.get("profile_binding")
     profile_status = "no_profile" if no_profile else match_status(binding, own)
+    live_snapshots = [s for s in snapshots if not s.get("device", {}).get("probe")]
+    if binding is not None and profile_status == "matched":
+        pinned_device = binding["device"]
+        for snap in live_snapshots:
+            if not _matches_capture_condition(snap, pinned_device):
+                profile_status = "capture_condition_mismatch"
+                break
     if binding is not None and profile_status != "matched" and not analytical_rescore:
         raise ValueError(f"run {run['run_id']}: recorded profile binding {profile_status}; "
                          "use --analytical-rescore for an analytical comparison")
     verified_owner = own if profile_status == "matched" else None
     snapshots_by_id = {s["snapshot_id"]: s for s in snapshots}
-    live_snapshots = [s for s in snapshots if s.get("device", {}).get("probe") != "adaptation"]
     if not live_snapshots:
         raise ValueError(f"run {run['run_id']} has no live task captures")
     live_by_id = {s["snapshot_id"]: s for s in live_snapshots}
@@ -355,6 +372,7 @@ def analyze_run(
         for snap in live_snapshots:
             conspicuity[snap["snapshot_id"]] = conspicuity_for_snapshot(snap)
     observations: list[checks.Observation] = []
+    touch_gaps: set[str] = set()
     for profile in evaluated:
         previous = None
         for snap in live_snapshots:
@@ -366,11 +384,13 @@ def analyze_run(
                 path_element_ids=path_ids,
                 clicked_element_ids={e["id"] for e in snap.get("elements", []) if e.get("selector") in clicked},
             )
+            if ctx.is_touch and not ctx.touch_scale_matches:
+                touch_gaps.add(f"{run['run_id']} {snap['snapshot_id']}: PT-02/03/04 and GM-05 physical scale unavailable (catalog and capture differ)")
             observations.extend(checks.run_snapshot_checks(ctx))
             previous = snap
         device = _device_for(live_snapshots[-1], profile)
-        run_obs = (checks.check_run_timing(run, profile, device, live_by_id, scenario) + checks.check_focus_walks(run, profile, live_by_id)
-                   + checks.check_reflow(run, profile, live_by_id) + checks.check_adaptation(run, profile, snapshots_by_id)
+        run_obs = (checks.check_run_timing(run, profile, device, live_by_id, scenario) + checks.check_focus_walks(run, profile, snapshots_by_id)
+                   + checks.check_reflow(run, profile, snapshots_by_id) + checks.check_adaptation(run, profile, snapshots_by_id)
                    + checks.check_clicked_controls(run, profile, live_by_id)
                    + checks.check_task_integrity(run, profile, live_by_id))
         if profile is not verified_owner:
@@ -378,6 +398,11 @@ def analyze_run(
         observations.extend(run_obs)
         for probe_run, probe_snapshots, replay in probes:
             for observation in checks.check_focus_walks(probe_run, profile, probe_snapshots):
+                if verified_owner and not _matches_capture_condition(probe_snapshots.get(observation.snapshot_id), binding["device"]):
+                    if not analytical_rescore:
+                        raise ValueError(f"focus replay {probe_run['run_id']} capture {observation.snapshot_id}: "
+                                         "capture_condition_mismatch; use --analytical-rescore for an analytical comparison")
+                    observation.extra["profile_binding_status"] = "capture_condition_mismatch"
                 observation.extra.update({"probe_kind": "intermediate_focus", "source_run_id": run["run_id"],
                                           "source_snapshot_id": replay["source_snapshot_id"], "probe_path": replay["run_path"]})
                 observations.append(observation)
@@ -390,7 +415,7 @@ def analyze_run(
         screen = screen_identity(snap)
         by_id = {e["id"]: e for e in elements}
         for obs in observations:
-            if obs.snapshot_id != snap["snapshot_id"]:
+            if obs.run_id != run["run_id"] or obs.snapshot_id != snap["snapshot_id"]:
                 continue
             obs.extra["screen"] = screen
             if obs.check_id not in checks.REPEATED_ELEMENT_CHECKS or len(obs.element_ids) != 1:
@@ -403,30 +428,39 @@ def analyze_run(
             }
     observations = _dedupe(observations)
     evidence_snapshots = snapshots + [s for _, probe_snapshots, _ in probes for s in probe_snapshots.values()]
+    captures = {(s.get("run_id", run["run_id"]), s["snapshot_id"]): s for s in evidence_snapshots}
     selector_of = {
-        (snap["snapshot_id"], e.get("id")): e.get("selector")
+        (snap.get("run_id", run["run_id"]), snap["snapshot_id"], e.get("id")): e.get("selector")
         for snap in evidence_snapshots for e in snap.get("elements", []) if e.get("selector")
     }
     context_of = {
-        (snap["snapshot_id"], e.get("id")): [f"#{a}" for a in (e.get("ancestor_ids") or []) if isinstance(a, str) and a]
-        for snap in snapshots for e in snap.get("elements", [])
+        (snap.get("run_id", run["run_id"]), snap["snapshot_id"], e.get("id")): [f"#{a}" for a in (e.get("ancestor_ids") or []) if isinstance(a, str) and a]
+        for snap in evidence_snapshots for e in snap.get("elements", [])
     }
-    estimated = {snap["snapshot_id"] for snap in snapshots if snap.get("geometry_basis") == "estimated"}
-    vision_elements = {(snap["snapshot_id"], e.get("id")) for snap in snapshots for e in snap.get("elements", []) if e.get("source") == "vision"}
+    estimated = {key for key, snap in captures.items() if snap.get("geometry_basis") == "estimated"}
+    vision_elements = {(*key, e.get("id")) for key, snap in captures.items() for e in snap.get("elements", []) if e.get("source") == "vision"}
     dicts = []
     for index, obs in enumerate(observations):
         record = obs.to_dict(index)
-        if obs.snapshot_id in estimated or any((obs.snapshot_id, eid) in vision_elements for eid in obs.element_ids):
+        capture_key = (obs.run_id, obs.snapshot_id)
+        if capture_key in estimated or any((*capture_key, eid) in vision_elements for eid in obs.element_ids):
             # Geometry or colours estimated from a screenshot (spec section 11): never observed.
             record["epistemic_status"] = "inferred"
             record["geometry_basis"] = "estimated"
-        record["selectors"] = [s for s in (selector_of.get((obs.snapshot_id, eid)) for eid in obs.element_ids) if s] or list(obs.extra.get("anchor_selectors") or [])
-        record["context_selectors"] = sorted({c for eid in obs.element_ids for c in context_of.get((obs.snapshot_id, eid), [])}
+        record["selectors"] = [s for s in (selector_of.get((*capture_key, eid)) for eid in obs.element_ids) if s] or list(obs.extra.get("anchor_selectors") or [])
+        record["context_selectors"] = sorted({c for eid in obs.element_ids for c in context_of.get((*capture_key, eid), [])}
                                              | set(obs.extra.get("context_selectors") or []))
         record["scenario_id"] = run.get("scenario_id")
         record["analysis_kind"] = ("captured_task" if obs.check_id == "TI-01" else
                                    "owner_execution" if verified_owner and obs.profile_id == verified_owner["profile_id"]
+                                   and obs.extra.get("profile_binding_status") != "capture_condition_mismatch"
                                    else "analytical_cross_profile")
+        capture = captures.get(capture_key)
+        if capture is not None:
+            record["capture_condition"] = {key: capture["device"][key] for key in
+                                           ("id", "orientation", "viewport_css", "dpr", "input", "probe") if key in capture["device"]}
+            shot = capture.get("screenshot", {})
+            record["capture_sha256"] = shot.get("verified_sha256", shot.get("sha256")) if verify_screenshots else shot.get("sha256")
         dicts.append(record)
     coverage: dict[str, list[str]] = {}
     for obs in observations:
@@ -442,6 +476,12 @@ def analyze_run(
     if profile_status not in ("matched", "no_profile"):
         limitations.append(f"{run['run_id']}: profile condition {profile_status}; captured task evidence is separate")
     limitations += probe_gaps
+    limitations += sorted(touch_gaps)
+    limitations += sorted({
+        f"{run['run_id']} {snap['snapshot_id']} {e.get('selector') or e['id']}: target rectangle unverified ({e.get('visible_geometry')})"
+        for snap in live_snapshots for e in snap.get("elements", []) if (e.get("interactive") or "game_control" in (e.get("roles") or []))
+        and e.get("visible") and e.get("enabled", True) and not checks._rectangular_target(e)
+    })
     if probe_gaps and health == "ok":
         health = "degraded"
     limitations += sorted({
@@ -476,6 +516,8 @@ def analyze_run(
         "recorded_profile_binding": binding,
         "recorded_build_id": (run.get("surface") or {}).get("build_id", run.get("build_id")),
         "profiles_evaluated": [p["profile_id"] for p in evaluated],
+        "evaluated_profile_sha256": {p["profile_id"]: digest(p) for p in evaluated},
+        "analysis_model_revision_sha256": model_revision(),
         "observations": dicts,
         "coverage": coverage,
         "temporal_candidates": run.get("temporal_candidates", []),
