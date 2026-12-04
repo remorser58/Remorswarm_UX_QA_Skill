@@ -1,6 +1,6 @@
 # Local swarm coordinator performance, 2026-12-04
 
-The complete 32-persona authored workflow took **6.206 s before and 6.352 s after**. A separate paired run measured 6.101 s and 5.866 s. The ranges overlap in both comparisons. Overall workflow acceleration, a 1,000× improvement, live provider throughput and UX improvement remain unproven. All runs used offline fixtures with zero external model or browser calls.
+The complete 32-persona offline workflow took a median of **7.029 s on the original engine and 5.007 s on the final candidate** (1.404×). Both produced the same 24 passes and eight deliberate failures. The earlier queue and status changes alone measured 6.206 s before and 6.352 s after, with overlapping ranges. All measurements used authored local callbacks. Live provider throughput, cost and product UX outcomes remain unmeasured.
 
 ## Paired measurements
 
@@ -41,6 +41,19 @@ Each dispatch still obtains its own Library lock and verifies the current privat
 
 Reproduce the current comparison in a fresh directory with `python3.12 scripts/benchmark_swarm_scale.py --dispatch-only --out dist/dispatch-comparison --pipeline-sessions 32 --trials 3`. A separate directory and `--pipeline-sessions 16` exercise the smaller workload.
 
+## Complete engines on the same workload
+
+Both comparisons used Python 3.12.14, the same fixture bytes and delays, eight worker slots and a fresh process and output directory for every run. The timer covered preparation, execution, readback and report writing. Each pair ran three times in alternating order.
+
+| Comparison | Before, median (range) | After, median (range) | Before / after |
+| --- | ---: | ---: | ---: |
+| Original engine at `4abc52e` and final candidate | 7.029 s (6.961–7.547) | 5.007 s (4.845–5.149) | 1.404× |
+| Release candidate at `e8a33ab` and the same code with direct system-alias lookup | 5.639 s (5.555–5.840) | 4.501 s (4.424–4.531) | 1.253× |
+
+Every run completed 32 distinct sessions, made 128 authored model callbacks and 96 tool and close callbacks, and added zero calls on readback. Both comparisons produced identical per-persona criteria, observations, validation counts and PNG hashes. The path change identifies `/tmp` and `/var` from their first two POSIX path components and still checks the path and its parents for symlinks each time. Nineteen path cases returned identical normalized paths or error payloads, including lookalike prefixes, broken links, ancestor links, traversal and a symlinked root.
+
+A 1,000× reduction from 7.029 s would require the entire command to complete in 7.03 ms. On this host, 15 separate launches of `python3.12 -c pass` took a median of 20.9 ms. These figures apply to the measured fresh-process entry point.
+
 ## Reproduce
 
 Run from the repository root with Python 3.10+. The driver builds two private runtime copies and writes all samples, work counts, report digests and equivalence results to `results/measurements.json` in the new study directory. Paths, clocks and lease tokens vary between studies. Equality is checked within each pair. [Benchmark driver](../../scripts/benchmark_swarm_scale.py)
@@ -61,3 +74,25 @@ PYTHONDONTWRITEBYTECODE=1 python3 scripts/benchmark_swarm_scale.py \
 ```
 
 The benchmark and the 38 targeted queue/report tests exited 0. Candidate SHA-256 values were `a6c7159de66e6b8d025ce6e58629ac7596ebc525788f74b073c5c95439667a53` for the queue and `5867745eeeccdeb810f74fecc0d396a01ac66c16a1af0a0c88ea4a3626775271` for the report. [Queue](../../skills/remorswarm/uxpersonas/swarm_queue.py) · [Report](../../skills/remorswarm/uxpersonas/scale_report.py) · [Freshness regressions](../../tests/test_swarm_queue_current_sources.py)
+
+To reproduce the full-engine row, use the unmodified baseline extracted above. The comparison checks that the same work finishes before reporting the times.
+
+```sh
+PYTHONDONTWRITEBYTECODE=1 python3.12 - "$study" <<'PY'
+import json
+import sys
+import tempfile
+from pathlib import Path
+
+sys.path.insert(0, "scripts")
+from benchmark_swarm_scale import SKILL, copy_runtime, pipeline
+
+study = Path(sys.argv[1]).resolve()
+with tempfile.TemporaryDirectory(dir=study) as temporary:
+    root = Path(temporary)
+    arms = {name: root / name for name in ("before", "after")}
+    copy_runtime(study / "base/skills/remorswarm", arms["before"])
+    copy_runtime(SKILL, arms["after"])
+    print(json.dumps(pipeline(arms, root, 32, 3), indent=2))
+PY
+```

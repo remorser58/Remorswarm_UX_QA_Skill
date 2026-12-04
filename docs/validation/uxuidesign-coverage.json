@@ -1437,6 +1437,7 @@
     "The retained visual observations came from pausing the native YouTube player in Aside and reading the frame with the matching player time. Frames are point observations of demonstrated designs. Controls, scrolling and recovery described in checks require replay on the product under review.",
     "The sample follows acquisition order and is not designed to estimate how often these issues occur. Every check is an original test hypothesis with a source locator. Findings do not measure user preference or a redesign outcome."
   ],
+  "access_review": "The 18-item development sample used yt-dlp captions and native-player frames. Those routes fall outside the shipped research policy in references/research/public-page-access.md, which permits the official Data API for video metadata and comments. Caption and visual files supplied for offline analysis could support further review.",
   "external_stop": {
     "id": "rw--h1T6GYI",
     "kind": "short",

@@ -23,8 +23,10 @@ def scenario_output(name):
 def safe_path(path, root=None):
     path = Path(path).absolute()
     # POSIX system aliases on macOS are outside the artifact boundary.
-    for alias in (Path("/tmp"), Path("/var")):
-        if path.is_relative_to(alias) and alias.is_symlink():
+    prefix = path.parts[:2]
+    if prefix in (("/", "tmp"), ("/", "var")):
+        alias = Path(*prefix)
+        if alias.is_symlink():
             path = alias.resolve() / path.relative_to(alias)
     if ".." in path.parts or any(p.is_symlink() for p in (path, *path.parents)):
         raise EngineError("unsafe_path", "Symlinks and traversal are refused.")
