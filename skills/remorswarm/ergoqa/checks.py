@@ -505,8 +505,9 @@ def _easiest_point(ctx: Context, box: dict[str, float], geom: Any, grip: str, th
     return best[1]
 
 
-def _reach_box(element: dict[str, Any], raw: dict[str, float], viewport: tuple[float, float]) -> tuple[dict[str, float], str] | None:
-    """Rectangle available to the reach model at this scroll position."""
+def _reach_box(element: dict[str, Any], raw: dict[str, float], viewport: tuple[float, float], *,
+               needs_visible_center: bool) -> tuple[dict[str, float], str] | None:
+    """Return nominal or viewport-clipped bounds usable by the specified reach model."""
     if not isinstance(raw, dict) or not all(is_number(raw.get(k)) for k in "xywh"):
         return None
     x, y, w, h = (raw[k] for k in "xywh")
@@ -520,13 +521,17 @@ def _reach_box(element: dict[str, Any], raw: dict[str, float], viewport: tuple[f
         return (raw, "authored_fully_in_viewport") if complete else None
     if raw != element["box"]:
         return None  # Label bounds have no independent visibility measurement.
-    if geometry != "measured":
-        return None  # ancestor/nonrectangular clipping is not a verified hit region
+    if geometry not in ("measured", "ancestor_clipped"):
+        return None  # Unsupported transforms or masks provide no reliable rectangle.
     visible = element.get("visible_box")
     if not isinstance(visible, dict) or not all(is_number(visible.get(k)) for k in "xywh"):
         return None
     if min(visible["w"], visible["h"]) <= 0:
         return None
+    if geometry == "ancestor_clipped":
+        # An ancestor's paint clip does not measure the effective hit area. Ordinary
+        # reach can model the authored box; travel to a visible center cannot.
+        return (raw, "authored_fully_in_viewport") if complete and not needs_visible_center else None
     # Compare with the plain viewport intersection, allowing the recorder's
     # rounding of coordinates and lengths to hundredths of a CSS pixel.
     observed = (visible["x"], visible["y"], visible["w"], visible["h"])
@@ -569,7 +574,7 @@ def check_reach(ctx: Context) -> list[Observation]:
         model = "landscape-thumb-rest-v1" if game_control else reach.MODEL_ID
         metric = "thumb_travel_mm" if game_control else "reach_difficulty"
         target_box = element["box"] if game_control else _target_box(element)
-        region = _reach_box(element, target_box, ctx.viewport)
+        region = _reach_box(element, target_box, ctx.viewport, needs_visible_center=game_control)
         if mapped is None or region is None:
             check_id = "GM-02" if game_control else "RH-02" if destructive_off_path else "RH-01"
             extra = {"verdict": "inconclusive"}
@@ -668,7 +673,7 @@ def _interactive(ctx: Context, whole_page: bool = False) -> list[dict[str, Any]]
 
 def _rectangular_target(element: dict[str, Any]) -> bool:
     geometry = element.get("visible_geometry")
-    if geometry in ("unsupported", "ancestor_clipped"):
+    if geometry == "unsupported":
         return False
     # Size checks cover scrollable content below the fold. An empty intersection
     # *inside* the viewport has no usable rectangle at the recorded scroll position.

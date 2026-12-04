@@ -24,13 +24,13 @@ orientation. A full driver-controlled emulation may establish zero offset;
 a real capture needs independent landmarks locating the viewport. Screenshot
 dimensions alone do not locate it. With missing or incompatible alignment,
 RH-01/RH-02 and GM-02 are inconclusive; size/spacing checks remain independent.
-For RH-01/RH-02, sample the easiest inset point inside the recorded viewport
-intersection. GM-02 uses its center. Both require the captured rectangle to
-agree with the viewport-only intersection or a legacy target to fit entirely
-inside the viewport. Disabled controls are excluded. Ancestor clipping, rotated
-or masked bounds, and separately positioned labels without verified visible
-geometry leave reach inconclusive. A model point estimates travel under the
-declared grip. Confirm activation on the current build before moving a control.
+For RH-01/RH-02, sample the easiest inset point in the rectangular target.
+For a viewport-edge clip use the measured viewport intersection. An ancestor
+paint clip leaves gaze inconclusive. RH can still estimate nominal travel to
+the authored box when it fits entirely in the viewport. GM-02 measures travel
+to the visible center and stays inconclusive after an ancestor clip. Disabled
+controls are excluded. Rotated, masked, offscreen or unlocated regions leave
+reach inconclusive. Confirm actual activation before moving a control.
 The reach heatmap additionally needs a hash-bound PNG and a
 `screenshot.viewport_raster_reference` identifying independent evidence that
 the entire PNG is the CSS viewport, at CSS or device scale. A CSS origin alone
@@ -81,9 +81,9 @@ uses 44 points. The iOS importer retains the XCUI point frame and records visual
 visibility as unknown. Check the visible hit region on-device before scoring it.
 PT-02 and PT-03 use catalog-estimated mm and project policy. Their 7 mm and
 1.27 mm thresholds do not establish either native recommendation. Keep a
-control's full size for a viewport-only clip; scroll and check the exposed
-portion separately. Unsupported transformed or ancestor-clipped rectangles
-provide a gap for size and separation checks, including comparisons to a neighbour.
+control's authored size for a viewport or ancestor paint clip. Scroll to the
+control and test activation over its exposed area and any associated label.
+Unsupported transforms and masks leave a gap in size and separation checks.
 
 Reference values (derived): 3.8 mm (≈ 24 CSS px on a phone) → P(hit) 0.74;
 7 mm → 0.975; 9.6 mm → 0.997. Passing WCAG never implies ergonomic adequacy.

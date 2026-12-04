@@ -103,8 +103,8 @@ Inspect both paths before choosing a correction. A count of synthetic outcomes
 does not estimate user preference. Earlier plan formats keep their original
 request and receipt contracts. Code-manifest checks still apply to every run.
 
-The offline regression in `tests/test_scale_run.py` runs actual queue preparation,
-dispatch, receipt admission and status readback. In the baseline, one synthetic
+The repository test `tests/test_scale_run.py` is not installed with the skill. It exercises
+queue preparation, dispatch, receipt admission and status readback. In the baseline, one synthetic
 persona lost its draft after rejection. Its same-persona reviewer called the
 criterion passed and left recovery unobserved. With no native verdict, the
 reported outcome became inconclusive and the failed criterion disappeared from
@@ -116,7 +116,7 @@ from the current comparison while preserving the historical receipt. Another
 fixture withdraws a bound research capture before dispatch and observes zero
 send intents. Both use invented sources and generated captures.
 
-To repeat the two cases from the repository's `tests/` directory, run
+To repeat the two cases, run the following from the repository's test directory:
 
 ~~~sh
 PYTHONDONTWRITEBYTECODE=1 python3 -m unittest \
