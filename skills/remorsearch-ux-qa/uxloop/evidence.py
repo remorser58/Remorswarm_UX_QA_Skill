@@ -1,6 +1,7 @@
 """Artifact integrity and scoped completion gates; never infer proof from a URL."""
 from __future__ import annotations
 
+from contextlib import contextmanager
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from xml.etree import ElementTree
@@ -24,6 +25,25 @@ class Evidence:
         self.runs = index(packet["browser_runs"])
         self.scenarios = index(packet["scenarios"])
         self.records = {key: index(value) for key, value in packet["bundle"]["records"].items()}
+        self._replay_failures: list[str] | None = None
+
+    @contextmanager
+    def adjudicate_replay(self):
+        """Defer observed failures until every required receipt has been checked."""
+        failures = []
+        self._replay_failures = failures
+        try:
+            yield
+        finally:
+            self._replay_failures = None
+        if failures:
+            raise GateStop("failed", "\n".join(sorted(set(failures))))
+
+    def outcome(self, status: str, reason: str) -> None:
+        if status == "failed" and self._replay_failures is not None:
+            self._replay_failures.append(reason)
+        else:
+            raise GateStop(status, reason)
 
     def artifact(self, artifact_id: str | None) -> bytes:
         if artifact_id not in self.artifacts:
@@ -143,7 +163,7 @@ class Evidence:
                 if x < 0 or y < 0 or w <= 0 or h <= 0 or x + w > width or y + h > height:
                     raise GateStop("unknown", f"Inspection {key} is outside its screenshot: {check['id']}")
             if status != "passed" and "passed" in (check["checks"][aspect], check["status"]):
-                raise GateStop(status, f"Visual pass contradicts {aspect} observation: {check['id']}")
+                self.outcome(status, f"Visual pass contradicts {aspect} observation: {check['id']}")
             covered.add(aspect)
         if not set(VISUAL_ASPECTS) <= covered:
             raise GateStop("unknown", f"Inspection is missing required aspect coverage: {check['id']}")
@@ -182,7 +202,7 @@ class Evidence:
             changed = sum(r or g or b for r, g, b in zip(channels, channels, channels))
         fraction = changed / (actual.width * actual.height)
         if fraction > maximum and check["status"] == "passed":
-            raise GateStop("failed", f"Pixel comparison changed fraction {fraction:.6f} exceeds {maximum}: {check['id']}")
+            self.outcome("failed", f"Pixel comparison changed fraction {fraction:.6f} exceeds {maximum}: {check['id']}")
 
     def visual(self, run: dict, must_pass: bool) -> None:
         checks = [x for x in self.packet["visual_checks"] if x["run_id"] == run["id"]]
@@ -202,18 +222,21 @@ class Evidence:
             if payload.get("comparison") != check:
                 raise GateStop("unknown", f"Visual report disagrees with declared comparison: {check['id']}")
             self.inspection(payload, check)
+            if must_pass:
+                for aspect, status in check["checks"].items():
+                    if status in {"unknown", "blocked"}:
+                        raise GateStop(status, f"Missing {aspect} evidence for {check['id']}")
+                for row in payload["inspection"]["observations"]:
+                    if row["status"] in {"unknown", "blocked"}:
+                        raise GateStop(row["status"], f"Unassessed region in comparison {check['id']}")
             if check["method"] == "pixel_diff":
                 self.pixel_diff(check)
             if must_pass and check["status"] != "passed":
-                raise GateStop("failed", f"Visual comparison failed: {check['id']}: {check['reason']}")
+                self.outcome("failed", f"Visual comparison failed: {check['id']}: {check['reason']}")
 
     def browser(self, run_id: str, revision: str, must_pass: bool,
                 grants: dict[str, dict], after: str | None = None) -> None:
         run = self.runs[run_id]
-        if run["outcome"] in {"unknown", "blocked"}:
-            raise GateStop(run["outcome"], f"Browser run {run_id}: {run['reason']}")
-        if run["code_revision"] != revision:
-            raise GateStop("unknown", f"Browser run {run_id} captured a different scoped code revision")
         if after and self.packet["mode"] == "live" and timestamp(run["started_at"]) < timestamp(after):
             raise GateStop("unknown", f"Replay {run_id} predates the last code change")
         scenario = self.scenarios[run["scenario_id"]]
@@ -223,6 +246,15 @@ class Evidence:
                 raise GateStop("blocked", f"Scenario {scenario['id']} requires ungranted {capability}")
             if capability != "read_only" and self.packet["mode"] == "live" and timestamp(grants[capability]["at"]) > timestamp(run["started_at"]):
                 raise GateStop("blocked", f"{capability} was not granted before live run {run_id}")
+        self.browser_receipts(run_id, revision, must_pass)
+
+    def browser_receipts(self, run_id: str, revision: str, must_pass: bool) -> None:
+        """Validate imported observations without operating tools or granting a future execution."""
+        run = self.runs[run_id]
+        if run["outcome"] in {"unknown", "blocked"}:
+            raise GateStop(run["outcome"], f"Browser run {run_id}: {run['reason']}")
+        if run["code_revision"] != revision:
+            raise GateStop("unknown", f"Browser run {run_id} captured a different scoped code revision")
         for kind, artifact_id in run["evidence"].items():
             payload = self.payload(artifact_id)
             self.identity(payload, run, kind)
@@ -230,8 +262,12 @@ class Evidence:
             if not isinstance(payload.get("unexpected_errors"), list):
                 raise GateStop("unknown", f"{kind} must explicitly record unexpected_errors")
             if must_pass and payload["unexpected_errors"]:
-                raise GateStop("failed", f"Unexpected {kind} errors in replay {run_id}")
+                self.outcome("failed", f"Unexpected {kind} errors in replay {run_id}")
         for step in run["steps"]:
+            if must_pass and step["outcome"] in {"unknown", "blocked"}:
+                raise GateStop(step["outcome"], f"Missing step result: {run_id}/{step['step_id']}")
+            if must_pass and step["outcome"] == "failed" and not step["artifact_ids"]:
+                raise GateStop("unknown", f"Failed step lacks a transcript: {run_id}/{step['step_id']}")
             for artifact_id in step["artifact_ids"]:
                 payload = self.payload(artifact_id)
                 self.identity(payload, run, "steps")
@@ -247,21 +283,28 @@ class Evidence:
             if payload.get("results") != run["accessibility"]:
                 raise GateStop("unknown", f"Accessibility report mismatch for {run_id}")
             if must_pass and check["status"] != "passed":
-                raise GateStop(check["status"], f"Accessibility {check['name']} did not pass for {run_id}")
+                self.outcome(check["status"], f"Accessibility {check['name']} did not pass for {run_id}")
         self.visual(run, must_pass)
         if must_pass and run["outcome"] != "passed":
-            raise GateStop("failed", f"Original scenario replay failed: {run_id}")
+            failed_steps = sorted(step["step_id"] for step in run["steps"] if step["outcome"] == "failed")
+            detail = ", ".join(failed_steps) if failed_steps else run["reason"]
+            self.outcome("failed", f"Original scenario replay failed: {run_id}: {detail}")
 
     def regression(self, replay: dict, revision: str) -> None:
         check = replay["regression"]
-        if check["status"] != "passed":
+        if check["status"] in {"blocked", "unknown"}:
             raise GateStop(check["status"], f"Regression is {check['status']}: {check['detail']}")
         payload = self.payload(check["artifact_id"])
         expected = {"kind": "regression", "replay_id": replay["id"], "code_revision": revision,
                     "run_ids": replay["run_ids"], "scenario_ids": check["scenario_ids"],
-                    "status": "passed", "failed_checks": []}
-        if check["code_revision"] != revision or any(payload.get(k) != v for k, v in expected.items()):
-            raise GateStop("unknown", "Regression receipt is stale, incomplete or contradicts pass")
+                    "status": check["status"]}
+        failures = payload.get("failed_checks")
+        if (check["code_revision"] != revision or any(payload.get(k) != v for k, v in expected.items())
+                or not isinstance(failures, list) or any(not isinstance(x, str) or not x.strip() for x in failures)
+                or bool(failures) != (check["status"] == "failed")):
+            raise GateStop("unknown", "Regression receipt is stale, incomplete or contradicts the declared outcome")
         capture_at = timestamp(self.artifacts[check["artifact_id"]]["created_at"])
         if capture_at < max(timestamp(self.runs[x]["ended_at"]) for x in replay["run_ids"]):
             raise GateStop("unknown", "Regression report predates its scenario runs")
+        if failures:
+            self.outcome("failed", f"Regression is failed: {', '.join(sorted(failures))}")

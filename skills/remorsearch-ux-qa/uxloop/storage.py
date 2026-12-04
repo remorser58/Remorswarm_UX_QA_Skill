@@ -10,7 +10,7 @@ from pathlib import Path
 from .contracts import require_packet
 from .io import ContractError, GateStop, atomic_bytes, digest, load_json, now, timestamp
 
-PHASES = ("research", "plan", "browser", "fix", "replay", "decision")
+PHASES = ("research", "plan", "browser", "redefine", "fix", "replay", "decision")
 STATUSES = {"running", "interrupted", "blocked", "unknown", "failed", "iteration_limit", "complete"}
 
 
@@ -32,13 +32,22 @@ def lock(path: Path):
         os.close(fd)  # Kernel releases flock even after a process crash.
 
 
+def phases_for(state: dict) -> tuple[str, ...]:
+    if state.get("require_redefinition") or any(
+        row["number"] == state["iteration"] and row.get("redefinition_artifact_id") for row in state["packet"]["rounds"]
+    ):
+        return PHASES
+    return tuple(phase for phase in PHASES if phase != "redefine")
+
+
 def event(state: dict, phase: str, status: str, reason: str, *, completed_gate: bool = False) -> None:
     if phase not in PHASES or status not in STATUSES:
         raise ContractError("Invalid phase/status transition")
     if status == "complete" and not (phase == "decision" and state["phase"] == "decision" and completed_gate):
         raise ContractError("Only a successful decision gate can complete a goal")
     if phase != state["phase"]:
-        normal = PHASES.index(phase) == PHASES.index(state["phase"]) + 1
+        phases = phases_for(state)
+        normal = phase in phases and state["phase"] in phases and phases.index(phase) == phases.index(state["phase"]) + 1
         retry = phase == "plan" and state["status"] in {"failed", "unknown"}
         if not (normal or retry):
             raise ContractError(f"Illegal transition {state['phase']} -> {phase}")
@@ -76,10 +85,14 @@ def load(path: Path) -> dict:
     required = {"schema_version", "packet", "phase", "status", "iteration", "run_id", "workspace",
                 "evidence_root", "permissions", "permission_events", "events", "applied_fixes",
                 "accepted_fix_ids", "pending_intent", "reason", "prioritized_findings"}
-    optional = {"intent_decisions", "rollback_events", "pending_rollback"}
+    optional = {"intent_decisions", "rollback_events", "pending_rollback", "auto_iterate", "require_redefinition"}
     if (not required <= set(value) or set(value) - required - optional
             or value["schema_version"] != "ux-loop-checkpoint.v1"):
         raise ContractError("Unsupported or malformed checkpoint")
+    if "auto_iterate" in value and type(value["auto_iterate"]) is not bool:
+        raise ContractError("Checkpoint auto_iterate must be a boolean operator setting")
+    if "require_redefinition" in value and type(value["require_redefinition"]) is not bool:
+        raise ContractError("Invalid checkpoint UX redefinition policy")
     history = value.get("rollback_events", [])
     if not isinstance(history, list) or any(not isinstance(row, dict) for row in history):
         raise ContractError("Invalid rollback history")

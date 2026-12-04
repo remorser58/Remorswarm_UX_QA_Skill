@@ -119,11 +119,18 @@ settle a conflicting product decision or permit deployment/publication.
 A provider can later append a replay to a blocked checkpoint with `resume --input
 /path/to/extended-packet.json`. Old arrays must remain identical prefixes, and the
 goal, scenario matrix, mode, privacy policy and historical permission record are
-immutable. A failed/unknown attempt is not automatically retried: append a new
-numbered round and new evidence/run/artifact IDs, then explicitly use `--retry`.
+immutable. New `improve` goals require a UX redefinition for each fix round and automatically advance after an observed replay failure. Existing checkpoints and `run` keep their previous policy. Use `--auto-iterate` or `--no-auto-iterate` to set the checkpoint policy. Explicit `--retry` is available after inspecting a failed or unknown outcome.
 Maximum iterations are 1–10, chosen in the original goal. Old failed receipts
 remain visible. A changed goal, scenario, Figma baseline or required evidence
 identity requires a new goal/checkpoint rather than overwriting history.
+
+### Continuing after the UI changes
+
+`ux_loop.py next --checkpoint CHECKPOINT` shows the action, original iteration limit and relevant scenarios. The host gathers the evidence and supplies the next packet in the same goal. After a patch, use `fill DRAFT.json --evidence-root EVIDENCE --checkpoint CHECKPOINT --out NEW.json` to compute only the outstanding patch revisions. Historical packet records must remain byte-equivalent as JSON values. With a confirmed failed replay, the engine consumes a fresh numbered round in the same call when available. Missing input leaves the checkpoint ready to receive it. An unknown or blocked result, pending write or second consecutive identical replay failure requires inspection. The per-call phase budget still applies.
+
+The replay gate checks the full set of required UI and persona observations before allowing the next corrective patch. A missing or stale mandatory observation takes precedence over a failure elsewhere. Repeated failures are compared by scenario, failed steps and checks, across newly identified runs. If a proposed corrective design fails intake, correct the draft and resubmit it under the same checkpoint.
+
+Interactive hosts can keep one foreground process attached with `--exchange` on `improve`, `run` or `resume`. Read one JSON object per stdout line. For `type=request`, use the supplied `action` and `round_number` to collect current evidence and write one JSON line to stdin containing the returned `request_id` and the complete append-only `packet`. The host owns its browser, redesign and build tools. The coordinator releases its locks while waiting, rechecks the checkpoint on receipt and emits `type=result` with the final report. Closing stdin preserves the current outcome. The ordinary CLI interface works with separate invocations and the same evidence.
 
 Exit codes: **0** completed (read `mode` and `product_complete`); **1** invalid
 packet in `validate`; **2** malformed input/CLI/integrity error; **3** blocked;

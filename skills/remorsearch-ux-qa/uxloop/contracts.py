@@ -8,6 +8,7 @@ from urllib.parse import urlsplit
 
 from scripts.validate_bundle import RECORD_NAMES, validate_bundle
 from .io import ContractError, digest, load_json, safe_relative, timestamp
+from .persona import run_errors
 from .schema import validate
 
 SCHEMA = Path(__file__).resolve().parents[1] / "schemas" / "ux-loop.v1.schema.json"
@@ -190,6 +191,11 @@ def validate_packet(packet: Any) -> list[str]:
                 errors.append(f"run {run['id']}: pass contradicts failed/unknown step")
         for check in run["accessibility"]:
             artifact(check["artifact_id"], {"accessibility"}, "accessibility", check["status"] in {"passed", "failed"})
+    persona_runs = {key: row for key, row in records["runs"].items() if "persona_journey" in row}
+    for run_id, row in persona_runs.items():
+        errors.extend(run_errors(row))
+        if run_id in maps["browser_runs"] or row["scenario_id"] not in maps["scenarios"]:
+            errors.append(f"Persona run {run_id}: expected a distinct in-scope journey")
     for finding in records["findings"].values():
         if finding["scenario_id"] not in maps["scenarios"]:
             errors.append(f"finding {finding['id']}: outside goal scenario scope")
@@ -197,6 +203,8 @@ def validate_packet(packet: Any) -> list[str]:
             errors.append(f"finding {finding['id']}: severity P0-P3 required")
         for obs_id in finding["observation_ids"]:
             obs = records["observations"][obs_id]
+            if obs["run_id"] in persona_runs:
+                continue  # Checked against the round's corroborating browser observation before a fix.
             run = need(obs["run_id"], maps["browser_runs"], "finding browser observation")
             if run and finding.get("verification_status") == "verified" and run["outcome"] not in {"passed", "failed"}:
                 errors.append(f"finding {finding['id']}: unexecuted run cannot verify finding")
@@ -257,9 +265,16 @@ def validate_packet(packet: Any) -> list[str]:
     if numbers != list(range(1, len(numbers) + 1)) or len(numbers) > goal["max_iterations"]:
         errors.append("rounds must be contiguous, ordered and within max_iterations")
     used_fixes: set[str] = set()
+    used_runs: set[str] = set()
     for round_ in packet["rounds"]:
         for run_id in round_["baseline_run_ids"]:
-            need(run_id, maps["browser_runs"], "round baseline")
+            run = need(run_id, maps["browser_runs"], "round baseline")
+            if run and (run["phase"] != "baseline" or run_id in used_runs):
+                errors.append(f"Round {round_['id']}: each baseline must use a fresh baseline run")
+            used_runs.add(run_id)
+        for run_id in round_.get("persona_run_ids", []):
+            need(run_id, persona_runs, "round persona baseline")
+        artifact(round_.get("redefinition_artifact_id"), {"ux_redefinition"}, "round UX redefinition", required=False)
         for fix_id in round_["fix_ids"]:
             need(fix_id, maps["fixes"], "round fix")
             if fix_id in used_fixes:
@@ -271,6 +286,11 @@ def validate_packet(packet: Any) -> list[str]:
         if replay["round_id"] in replay_rounds:
             errors.append("one immutable replay per round; retry requires a new bounded round")
         replay_rounds.add(replay["round_id"])
+        for artifact_id in replay.get("persona_comparison_artifact_ids", []):
+            artifact(artifact_id, {"persona_comparison"}, "replay persona comparison")
+        if used_runs.intersection(replay["run_ids"]):
+            errors.append(f"Replay {replay['id']}: each round needs fresh replay runs")
+        used_runs.update(replay["run_ids"])
         review_id = replay.get("intent_review_artifact_id")
         if review_id is not None:
             artifact(review_id, {"intent_review"}, f"replay {replay['id']} intent review")

@@ -258,8 +258,8 @@ A replay's regression payload has `kind: regression`, replay ID, current scoped
 code revision, exact run IDs and complete scenario IDs, status, and
 `failed_checks`. A pass requires an explicitly empty failure list and a capture
 time after the tested runs. Every final browser/visual/accessibility check must
-pass and all unexpected log errors must be resolved. A failed comparison,
-unknown evidence or failed replay results in a nonzero stop, never completion.
+pass and all unexpected log errors must be resolved. Record each failed replay
+and the checks that failed even if a later round succeeds.
 
 ```sh
 python3 scripts/ux_loop.py resume --checkpoint /path/to/goal.json \
@@ -267,11 +267,16 @@ python3 scripts/ux_loop.py resume --checkpoint /path/to/goal.json \
   --report /path/to/final-report.json
 ```
 
-Failure recovery uses another numbered round and new run/visual/artifact IDs.
-Append them to the old packet and pass `--retry`; old failed records remain in the
-report. Changing immutable scenarios, required evidence identities or Figma
-baselines instead requires a new goal. No indefinite retry or silent correction
-of an old failed receipt is supported.
+New `improve` runs advance automatically after a confirmed replay failure
+when a fresh numbered round is available within `goal.max_iterations`. If the
+next round is missing, the host uses the reported next action to gather its
+baseline and append the new round and evidence. A repeated failure, exhausted
+budget, missing grant, unknown evidence or pending write stops automatic
+advancement. Reconcile the specific gap before continuing. Legacy runs default
+to manual `--retry`, which can start another bounded round after a failed or
+unknown result. Each round needs new run, visual and artifact IDs. Preserve
+earlier failed receipts and use a new goal for a changed immutable scenario or
+required evidence identity.
 
 The final report exposes mode, decision/reason, evidence IDs and epistemic status,
 permissions, prioritized findings, applied versus accepted fixes, browser/version
@@ -404,3 +409,107 @@ or real assistive-technology behavior. Unsupported device models remain unsuppor
 Safe relative source and artifact paths permit `+`, including Swift extension
 filenames. Traversal, absolute paths, protected directories and symlinks remain
 forbidden; the existing explicit code scope still applies.
+
+## 7. Redefine the affected UX before writing a fix
+
+For a new improvement run, the host saves one JSON artifact of kind
+`ux_redefinition` and assigns its ID to `round.redefinition_artifact_id`.
+Author it after reviewing the round's baseline runs, visual comparison and
+product context. Include one item per (fix, finding) pair. A round without
+fixes needs no redefinition. Legacy runs that supply this artifact also validate it.
+
+Start with the affected decision. Read the linked finding observations, the
+scenario's motivation claims, the finding's claims and their evidence status.
+If another claim from the goal's evidence affects this decision, add its ID
+to the item's optional `claim_ids`. The report resolves those references.
+Describe the present behavior and the smallest change in what the actor can
+see, decide, do or recover. Record how the evidence informed that choice in
+`research_basis`. When no product research claim applies, record the gap and
+ground the change in the reproduced failure and PRD. Use the UXD catalogue's
+question to explain the mechanism in `principles[].application`. For example,
+UXD-17 asks whether a cue predicts its destination. For recovery, UXD-12 asks
+what went wrong, what input survives and how the actor can continue.
+
+Use the on-demand [design questions](design-principles.json) for UXD-01–24.
+For decision-critical facts, plan their placement and disclosure using the
+[information architecture guide](../persona-qa/information-architecture.md).
+For controls, identify which component states, geometry and local tokens must
+survive the change using the [UI quality guide](../persona-qa/ui-quality.md).
+These references motivate a design choice. Product observations and replay
+establish what happened in the tested scenario.
+
+The existing verified product context holds the reviewed PRD source once.
+Record the byte hash of the inspected PRD in `sha256` and its applicable
+requirement excerpts in `requirements[].text` under stable IDs. `ref` and
+`version` identify the reviewed document and allow others to inspect its scope.
+For the synthetic example below, the test PRD consists of one UTF-8 line,
+`REQ-detail: Identify the detail destination before activating the result link.`,
+ending in a newline. Its `sources` entry is
+
+```json
+{"id":"prd","kind":"project_doc","ref":"fixture-prd.txt","version":"fixture-1",
+ "checked_at":"2026-09-13","sha256":"6b064cf994dc1d7f582a7af2a0600a95c6c14b9723c6a4912e0d0d0837e92080",
+ "requirements":[{"id":"REQ-detail","text":"Identify the detail destination before activating the result link."}]}
+```
+
+Here the existing goal, fix and baseline match the loop fixture. The targeted
+scenario saves the expected outcome shown below on `step-keyboard`. Its
+baseline observation names that `step_id` and the transcript reports
+`Link name: 다음. Enter opens the detail.`. The reference hash names the
+fixture's actual reference export. The host registers the following payload
+with its own byte SHA-256, relative path, matching provenance and creation time.
+
+```json
+{
+  "kind": "ux_redefinition", "goal_id": "goal-action-label", "round_id": "round-1", "prd_source_id": "prd",
+  "items": [{
+    "fix_id": "fix-1", "finding_id": "finding-1", "requirement_ids": ["REQ-detail"],
+    "current_behavior": "The focused result link says 다음 before opening the detail.",
+    "target_behavior": "Name the detail destination in the link before the keyboard user commits.",
+    "flow": "Search results → choose a product → product detail", "layer": "Result link accessible and visible name",
+    "research_basis": "claim-1 is an inferred fixture hypothesis that naming the destination could clarify the next action.",
+    "principles": [{"id": "UXD-17", "application": "Use the destination name as the cue at the decision point."}],
+    "visual_baseline": {"check_id": "visual-baseline", "reference_sha256": "ad32e1652f460749332db47ef969fbb4bcf577074d24c08c1644baddc3bb4ca9",
+                        "preserve_aspects": ["alignment", "spacing"]},
+    "allowed_code_paths": ["index.html"],
+    "acceptance": [{"step_id": "step-keyboard", "expected": "The focused link names the product detail destination and Enter opens it.",
+                    "expected_actual": "Link name: 상품 상세 보기. Enter opens the detail."}]
+  }]
+}
+```
+
+Use existing scenario step IDs and their exact expected text. Anchor a UI
+observation to the affected step with `step_id` or its exact recorded actual
+value. For a persona finding, use the failed criterion's original description
+as the matching scenario step expectation and cover its PRD requirement IDs.
+The persona run must cite the same PRD byte hash. Inspect the exact role,
+state or value the driver will read and specify its expected rendering in
+`expected_actual` before the patch. Record what the driver actually reads
+in replay. A check passes only with the pinned value on the specified step.
+
+Choose the preserved aspects from passing regional observations in the actual
+baseline comparison. Use the same region, aspect and expected constraint in the
+replay inspection against the same reference bytes and Figma nodes. Product
+intent constraints come from the scoped context in section 6. The fix's allowed
+paths, actual patch paths and goal write scope must agree. The local permission
+grant, editable Figma readback where required, visual checks and adjacent replay
+still apply. Later candidate replays recheck each earlier applied design.
+
+If a replay actually observes the wrong target value, a later fix may
+substitute a different value for that same step. In the new acceptance check,
+keep the saved scenario, step, expected outcome, PRD source and requirement
+set. Set the revised `expected_actual` and identify each target being replaced.
+For example, this member names a failed predecessor in the sample's first round.
+
+```json
+{"supersedes":[{"round_id":"round-1","fix_id":"fix-1","finding_id":"finding-1","failed_replay_id":"replay-set-1"}]}
+```
+
+The coordinator must have recorded a failed replay for the cited round. Its
+hash-verified step transcript, from the tested revision after the patch, must
+show a different value from the one the old design required. The corrective
+round needs its own later baseline and findings. The original design and
+actual results remain in the history. Every current replay must still pass
+the saved step, the prior visual constraints, and the applicable intent,
+persona and adjacent scenario checks. A conflicting target without an
+eligible predecessor link blocks the next write.

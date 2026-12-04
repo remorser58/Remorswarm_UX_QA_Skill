@@ -108,9 +108,11 @@ def build(root):
         checks = [
             dict(id="draft-after-error", selector="#note", property="value",
                  from_step=1, after_step=2, severity="P1",
+                 basis=dict(kind="task", reference=task["success_criteria"][0]),
                  consequence="Losing a draft forces the user to enter it again."),
             dict(id="saved-after-retry", selector="#saved", property="text",
                  from_step=3, after_step=4, severity="P1",
+                 basis=dict(kind="task", reference=task["recovery_criteria"][0]),
                  consequence="The saved result must match the corrected input."),
         ]
         scenario = dict(

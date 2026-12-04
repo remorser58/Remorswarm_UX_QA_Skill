@@ -18,7 +18,7 @@ Browser: `references/persona-qa/browser-run.md`.
 | research | User experience and audience questions | `references/research/workflow.md` |
 | persona-qa | Rendered UI, Figma, task and accessibility QA | `references/persona-qa/workflow.md` |
 | ergonomics | Experimental reach, perception, timing and layout checks | `references/ergonomics/workflow.md` |
-| loop | Authorized fixes and same-scenario replay | `references/loop/workflow.md` |
+| loop | Redefine task behavior from research and reproduced persona failures, patch the UI and repeat same-journey QA within the goal budget | `references/loop/workflow.md` |
 
 ## Phase 0, every run
 

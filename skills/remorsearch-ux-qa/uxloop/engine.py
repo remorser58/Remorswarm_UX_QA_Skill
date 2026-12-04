@@ -5,12 +5,14 @@ import copy
 import uuid
 from pathlib import Path
 
+from . import iteration, persona, redefinition
 from .contracts import index, merge_packet, require_packet
 from .evidence import Evidence
-from .io import ContractError, GateStop, code_snapshot, digest, now, timestamp
+from .io import ContractError, GateStop, now
 from .patching import finish_intent, plan_intent, rollback_snapshot
-from .product_context import context_binding, context_summary, load_context, prewrite_gate, verify_intent_review, record_operator_decisions
-from .storage import PHASES, event, load, lock, save
+from .product_context import context_binding, context_summary, load_context, prewrite_gate, record_operator_decisions
+from .rounds import baseline, current_round, design_report, plan, replay_gate, revision
+from .storage import PHASES, event, load, lock, phases_for, save
 
 WRITE_CAPABILITIES = {"code_write", "design_write", "test_data_write"}
 
@@ -51,56 +53,6 @@ def permissions(state: dict, grants: list[str], revokes: list[str], actor: str, 
                   completed_gate=state["status"] == "complete")
 
 
-def current_round(state: dict) -> dict:
-    for item in state["packet"]["rounds"]:
-        if item["number"] == state["iteration"]:
-            return item
-    raise GateStop("blocked", f"Round {state['iteration']} is missing: supply QA baseline/plan receipts; no live browser launcher is configured")
-
-
-def current_replay(state: dict) -> dict:
-    round_id = current_round(state)["id"]
-    for replay in state["packet"]["replays"]:
-        if replay["round_id"] == round_id:
-            return replay
-    applied = state["applied_fixes"]
-    start = f", starting after the last applied fix ({applied[-1]['at']})" if applied else ""
-    raise GateStop("blocked", f"No replay receipt for {round_id}; run the same scenarios against the changed build{start}, then append evidence")
-
-
-def revision(state: dict) -> str:
-    return digest(code_snapshot(Path(state["workspace"]), state["packet"]["goal"]["code_paths"]))
-
-
-def require_matrix(packet: dict, run_ids: list[str], label: str) -> None:
-    runs = index(packet["browser_runs"])
-    scenarios = [runs[x]["scenario_id"] for x in run_ids]
-    if len(scenarios) != len(set(scenarios)) or set(scenarios) != set(packet["goal"]["scenario_ids"]):
-        raise GateStop("blocked", f"{label} must exercise every goal scenario exactly once; missing/duplicate coverage")
-
-
-def plan(state: dict) -> None:
-    records = state["packet"]["bundle"]["records"]
-    state["prioritized_findings"] = [x["id"] for x in sorted(records["findings"], key=lambda x: (x["severity"], x["id"]))]
-
-
-def baseline(state: dict, evidence: Evidence) -> None:
-    round_ = current_round(state)
-    require_matrix(state["packet"], round_["baseline_run_ids"], "Baseline")
-    rev = revision(state)
-    for run_id in round_["baseline_run_ids"]:
-        evidence.browser(run_id, rev, False, state["permissions"])
-    fixes = index(state["packet"]["fixes"])
-    for fix_id in round_["fix_ids"]:
-        for finding_id in fixes[fix_id]["finding_ids"]:
-            finding = evidence.records["findings"][finding_id]
-            if finding.get("verification_status") != "verified" or finding["epistemic_status"] != "observed":
-                raise GateStop("unknown", f"Fix requires verified observed finding: {finding_id}")
-            observed_run_ids = {evidence.records["observations"][x]["run_id"] for x in finding["observation_ids"]}
-            if not observed_run_ids <= set(round_["baseline_run_ids"]):
-                raise GateStop("unknown", f"Finding {finding_id} lacks this round's baseline reproduction")
-
-
 def apply_fixes(state: dict, evidence: Evidence, checkpoint: Path) -> None:
     fixes = index(state["packet"]["fixes"])
     findings = evidence.records["findings"]
@@ -111,6 +63,11 @@ def apply_fixes(state: dict, evidence: Evidence, checkpoint: Path) -> None:
     # pretending their pre-fix revision describes the now-modified source tree.
     for run_id in current_round(state)["baseline_run_ids"]:
         evidence.browser(run_id, evidence.runs[run_id]["code_revision"], False, state["permissions"])
+    round_ = current_round(state)
+    if queue:
+        baseline_revision = evidence.runs[round_["baseline_run_ids"][0]]["code_revision"]
+        persona.check_baseline(evidence, round_, baseline_revision)
+        redefinition.resolve_targets(state, evidence, round_, prewrite=True)
     # The opt-in product-context binding protects only writes; a context gap never
     # stops research, planning or QA, and a no-write round reads no context here.
     context = load_context(evidence) if context_binding(state["packet"]) and queue else None
@@ -156,60 +113,41 @@ def apply_fixes(state: dict, evidence: Evidence, checkpoint: Path) -> None:
         raise GateStop("blocked", "; ".join(deferred))
 
 
-def replay_gate(state: dict, evidence: Evidence) -> None:
-    replay = current_replay(state)
-    packet = state["packet"]
-    require_matrix(packet, replay["run_ids"], "Replay")
-    rev = revision(state)
-    baseline_ids = current_round(state)["baseline_run_ids"]
-    if set(baseline_ids) & set(replay["run_ids"]):
-        raise GateStop("unknown", "A baseline run cannot also serve as its own replay")
-    baseline_end = max((timestamp(evidence.runs[x]["ended_at"]) for x in baseline_ids), default=None)
-    if baseline_end and any(timestamp(evidence.runs[x]["started_at"]) < baseline_end for x in replay["run_ids"]):
-        raise GateStop("unknown", "Replay predates the round's baseline execution")
-    if state["pending_intent"] is not None:
-        raise GateStop("blocked", "Interrupted code write has not been reconciled")
-    after = state["applied_fixes"][-1]["at"] if state["applied_fixes"] else None
-    if state["applied_fixes"] and rev != state["applied_fixes"][-1]["after_revision"]:
-        raise GateStop("unknown", "Scoped source changed after the recorded fix; old replay cannot complete")
-    for run_id in replay["run_ids"]:
-        evidence.browser(run_id, rev, True, state["permissions"], after)
-    evidence.regression(replay, rev)
-    if context_binding(packet):
-        # No-change rounds and retries obey the same intent checks: completion always
-        # needs a fresh, same-round replay-linked review of every preserved constraint.
-        verify_intent_review(state, evidence, replay, rev, load_context(evidence))
-    fixes = index(packet["fixes"])
-    covered_findings: set[str] = set()
-    for applied in state["applied_fixes"]:
-        fix = fixes[applied["fix_id"]]
-        authorization = next((x for x in state["permission_events"] if x["id"] == applied["authorization_event"]), {})
-        if authorization.get("capability") != fix["kind"] or authorization.get("decision") != "grant" or timestamp(authorization["at"]) > timestamp(applied["at"]):
-            raise GateStop("blocked", f"Fix {fix['id']} has no preceding explicit authorization")
-        evidence.artifact(fix["patch_artifact_id"])
-        for finding_id in fix["finding_ids"]:
-            for observation_id in evidence.records["findings"][finding_id]["observation_ids"]:
-                run_id = evidence.records["observations"][observation_id]["run_id"]
-                evidence.browser(run_id, evidence.runs[run_id]["code_revision"], False, state["permissions"])
-        covered_findings.update(fix["finding_ids"])
-        affected = {evidence.records["findings"][x]["scenario_id"] for x in fix["finding_ids"]}
-        for run_id in replay["run_ids"]:
-            if fix["figma_id"] is not None and evidence.runs[run_id]["scenario_id"] in affected:
-                compared = {x["figma_id"] for x in packet["visual_checks"] if x["run_id"] == run_id}
-                if fix["figma_id"] not in compared:
-                    raise GateStop("unknown", f"Replay does not use fix {fix['id']}'s approved Figma baseline")
-    missing = set(evidence.records["findings"]) - covered_findings
-    if missing:
-        raise GateStop("blocked", "Unresolved scoped findings: " + ", ".join(sorted(missing)))
+def _step(state: dict, evidence: Evidence, checkpoint: Path) -> None:
+    phase = state["phase"]
+    if phase == "research":
+        evidence.research()
+    elif phase == "plan":
+        plan(state)
+    elif phase == "browser":
+        baseline(state, evidence)
+    elif phase == "redefine":
+        redefinition.resolve_targets(state, evidence, current_round(state), prewrite=True)
+    elif phase == "fix":
+        apply_fixes(state, evidence, checkpoint)
+    elif phase == "replay":
+        replay_gate(state, evidence)
+    else:
+        evidence.research()
+        replay_gate(state, evidence)
+        state["accepted_fix_ids"] = [row["fix_id"] for row in state["applied_fixes"]]
+        event(state, "decision", "complete", "All scoped evidence-backed stop conditions passed", completed_gate=True)
+        return
+    phases = phases_for(state)
+    next_phase = phases[phases.index(phase) + 1]
+    event(state, next_phase, "running", f"{phase} gate finished; next: {next_phase}")
 
 
 def run(packet: dict | None, checkpoint: Path, workspace: Path | None = None,
         evidence_root: Path | None = None, *, grants: list[str] | None = None,
         revokes: list[str] | None = None, actor: str = "", reason: str = "",
         intent_decisions: list | None = None, require_product_context: bool = False,
-        pause_after: str | None = None, retry: bool = False, max_steps: int = 12) -> dict:
+        pause_after: str | None = None, retry: bool = False, max_steps: int = 12,
+        auto_iterate: bool | None = None, expected_event: str | None = None) -> dict:
     if type(max_steps) is not int or not 1 <= max_steps <= 20:
         raise ContractError("max_steps must be an integer from 1 to 20")
+    if auto_iterate is not None and type(auto_iterate) is not bool:
+        raise ContractError("auto_iterate must be a boolean")
     if pause_after is not None and pause_after not in PHASES:
         raise ContractError("Unknown pause-after phase")
     # Load first only to resolve the workspace lock; reload under both locks below.
@@ -219,8 +157,12 @@ def run(packet: dict | None, checkpoint: Path, workspace: Path | None = None,
     if workspace is None or evidence_root is None or not workspace.is_dir() or not evidence_root.is_dir():
         raise ContractError("An existing workspace and evidence-root are required")
     with lock(workspace / ".ux-loop" / "workspace.lock"), lock(checkpoint.with_suffix(".lock")):
+        previous_round_count = 0
         if checkpoint.exists():
             state = load(checkpoint)
+            previous_round_count = len(state["packet"]["rounds"])
+            if expected_event is not None and state["events"][-1]["hash"] != expected_event:
+                raise ContractError("Checkpoint advanced while the host was collecting evidence")
             if str(workspace.resolve()) != state["workspace"] or str(evidence_root.resolve()) != state["evidence_root"]:
                 raise ContractError("Resume workspace/evidence root mismatch")
             if packet is not None and packet != state["packet"]:
@@ -229,40 +171,42 @@ def run(packet: dict | None, checkpoint: Path, workspace: Path | None = None,
                 status = "running" if state["status"] == "complete" else state["status"]
                 event(state, state["phase"], status, "Appended immutable provider evidence; completion must be revalidated")
         else:
+            if expected_event is not None:
+                raise ContractError("The checkpoint for this host response is missing")
             if packet is None:
                 raise ContractError("A packet is required for the first run")
             state = create_state(packet, workspace, evidence_root)
+            if require_product_context:
+                state["require_redefinition"] = True
+                state["auto_iterate"] = True
         if require_product_context and not context_binding(state["packet"]):
             raise GateStop("blocked", "Product improvement requires goal.product_context_artifact_id; legacy run does not verify intent")
         evidence = Evidence(state["packet"], evidence_root)
+        if auto_iterate is not None and state.get("auto_iterate", False) != auto_iterate:
+            state["auto_iterate"] = auto_iterate
+            event(state, state["phase"], state["status"], f"Operator set automatic iteration to {auto_iterate}",
+                  completed_gate=state["status"] == "complete")
         prior_decisions = len(state.get("intent_decisions", []))
         record_operator_decisions(state, evidence, [] if intent_decisions is None else intent_decisions, actor, reason)
         if len(state.get("intent_decisions", [])) > prior_decisions:
             event(state, state["phase"], state["status"], "Operator recorded specific context-bound intent decisions",
                   completed_gate=state["status"] == "complete")
         permissions(state, grants or [], revokes or [], actor, reason)
+        if len(state["packet"]["rounds"]) > previous_round_count:
+            redefinition.preflight_rounds(state, evidence, previous_round_count)
         save(checkpoint, state)
         if state.get("pending_rollback") or state.get("rollback_events"):
             event(state, state["phase"], "blocked",
                   "Rollback invalidated this goal; reconcile pending rollback, then prepare a new baseline")
             save(checkpoint, state)
             return state
-        evidence = Evidence(state["packet"], evidence_root)
+        # A stopped goal stays stopped unless the operator or the recorded iteration policy can advance it.
         if state["status"] == "iteration_limit":
             return state
-        if retry:
-            if state["status"] not in {"failed", "unknown"}:
-                raise ContractError("Explicit retry is only valid after failed/unknown evidence")
-            if state["iteration"] >= state["packet"]["goal"]["max_iterations"]:
-                event(state, state["phase"], "iteration_limit", "Iteration limit reached; no automatic continuation")
+        if retry or state["status"] in {"failed", "unknown"}:
+            if not iteration.advance(state, explicit=retry):
                 save(checkpoint, state)
                 return state
-            if state["pending_intent"] is not None:
-                raise ContractError("Resolve pending write intent before starting a new round")
-            state["iteration"] += 1
-            event(state, "plan", "running", "Operator requested next bounded round; previous evidence retained")
-        elif state["status"] in {"failed", "unknown"}:
-            return state  # Failure is never silently converted into another attempt.
         if state["status"] == "complete":
             try:
                 evidence.research()
@@ -274,40 +218,28 @@ def run(packet: dict | None, checkpoint: Path, workspace: Path | None = None,
             return state
         event(state, state["phase"], "running", "Foreground continuation; existing IDs and operational grants retained")
         save(checkpoint, state)
-        try:
-            for _ in range(max_steps):
-                phase = state["phase"]
-                if phase == "research":
-                    evidence.research()
-                elif phase == "plan":
-                    plan(state)
-                elif phase == "browser":
-                    baseline(state, evidence)
-                elif phase == "fix":
-                    apply_fixes(state, evidence, checkpoint)
-                elif phase == "replay":
-                    replay_gate(state, evidence)
-                else:
-                    evidence.research()
-                    replay_gate(state, evidence)
-                    state["accepted_fix_ids"] = [x["fix_id"] for x in state["applied_fixes"]]
-                    event(state, "decision", "complete", "All scoped evidence-backed stop conditions passed",
-                          completed_gate=True)
-                    save(checkpoint, state)
-                    return state
-                next_phase = PHASES[PHASES.index(phase) + 1]
-                event(state, next_phase, "running", f"{phase} gate finished; next: {next_phase}")
-                if pause_after == phase:
-                    event(state, next_phase, "interrupted", f"Requested checkpoint pause after {phase}")
-                    save(checkpoint, state)
-                    return state
+        for _ in range(max_steps):
+            phase = state["phase"]
+            try:
+                _step(state, evidence, checkpoint)
+            except KeyboardInterrupt:
+                event(state, phase, "interrupted", "Interrupted; durable pending write intent preserved")
+                break
+            except (GateStop, ContractError, OSError, UnicodeError) as exc:
+                status = exc.status if isinstance(exc, GateStop) else "blocked"
+                event(state, phase, status, str(exc))
                 save(checkpoint, state)
+                if not iteration.advance(state):
+                    break
+            else:
+                if state["status"] == "complete":
+                    break
+                if pause_after == phase:
+                    event(state, state["phase"], "interrupted", f"Requested checkpoint pause after {phase}")
+                    break
+            save(checkpoint, state)
+        else:
             event(state, state["phase"], "interrupted", "Foreground step budget reached; resume explicitly")
-        except KeyboardInterrupt:
-            event(state, state["phase"], "interrupted", "Interrupted; durable pending write intent preserved")
-        except (GateStop, ContractError, OSError, UnicodeError) as exc:
-            status = exc.status if isinstance(exc, GateStop) else "blocked"
-            event(state, state["phase"], status, str(exc))
         save(checkpoint, state)
         return state
 
@@ -333,6 +265,8 @@ def report(state: dict) -> dict:
             "product_complete": complete and packet["mode"] == "live",
             "decision": ("scoped_pass_from_imported_evidence" if packet["mode"] == "live" else "fixture_only_pass_not_product_verification") if complete else "stop_without_completion",
             "live_execution_performed_by_cli": False, "iteration": state["iteration"],
+            "auto_iterate": state.get("auto_iterate", False), "next_action": iteration.next_action(state),
+            "redefinitions": design_report(state),
             "max_iterations": packet["goal"]["max_iterations"], "code_scope": packet["goal"]["code_paths"],
             "permissions": state["permissions"], "permission_events": state["permission_events"],
             "historical_bundle_permissions": packet["bundle"]["permissions"],

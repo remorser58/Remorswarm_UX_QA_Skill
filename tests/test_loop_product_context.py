@@ -620,6 +620,8 @@ class ProductContextIntentTests(unittest.TestCase):
         self.assertIn('requires goal.product_context_artifact_id', result.stdout)
         self.assertFalse(self.checkpoint.exists())
         bind_context(self.packet, self.evidence_root)
+        from test_loop_redefinition import attach_redefinition
+        attach_redefinition(self.packet, self.evidence_root)
         acknowledge(self.packet, decision='authorized_change')
         attach_changed_review(self.packet, self.evidence_root)
         packet_path.write_text(json.dumps(self.packet))

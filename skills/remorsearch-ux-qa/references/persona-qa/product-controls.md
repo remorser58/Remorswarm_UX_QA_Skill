@@ -152,3 +152,28 @@ No image analysis SDK or model is included by this change.
 This release's tests use owned synthetic fixtures. They establish contracts and failure
 handling; actual host dialogs, actual model execution, camera analysis, browser UX and human
 benefit each need their own current observations.
+
+## 6. Fresh persona attempts on the same candidate build
+
+Prepare the first candidate with `ux_personas.py replay`, execute each assigned task,
+and export its comparison for that round's UI replay. If the loop needs another
+round on the same bytes, append the new round and its baseline to the checkpoint.
+Keep its replay record for submission after evidence collection. Use
+`ux_loop.py resume --checkpoint CURRENT.json --input NEXT-ROUND.json --pause-after fix`
+to reach the replay phase. Include `--retry` when explicitly advancing from an
+unknown outcome or a manually controlled failure.
+
+```sh
+python3 scripts/ux_personas.py replay --library LIBRARY --baseline BASELINE \
+  --run NEW-ROUND-RUN --build-id CANDIDATE --artifact CANDIDATE-ARTIFACT \
+  --loop-checkpoint CURRENT.json --isolation-id REVIEWED-FIXTURE \
+  --confirm-starting-state --confirm-isolation
+```
+
+The checkpoint supplies the goal, round and scoped revision. The prior comparison
+must identify the original failed baseline and the completed reserved candidate
+attempts. Each round has one destination and retains the source task limits.
+Verify the new fixture assignments, claim and record fresh observations, then
+use `compare --loop-receipt` with the new UI replay ID. Append that receipt and
+the completed replay to the same checkpoint. The original run and its receipts
+remain available through their existing report and comparison commands.

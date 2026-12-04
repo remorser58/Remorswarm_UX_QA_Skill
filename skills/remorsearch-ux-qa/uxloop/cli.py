@@ -17,8 +17,9 @@ ROOT = Path(__file__).resolve().parents[1]
 EXIT = {"complete": 0, "blocked": 3, "unknown": 4, "failed": 5, "interrupted": 6, "iteration_limit": 7}
 
 
-def emit(value: dict) -> None:
-    print(json.dumps(value, indent=2, ensure_ascii=False, allow_nan=False))
+def emit(value: dict, *, exchange: bool = False) -> None:
+    record = {"type": "result", "report": value} if exchange else value
+    print(json.dumps(record, indent=None if exchange else 2, ensure_ascii=False, allow_nan=False), flush=True)
 
 
 def output_path(path: Path) -> None:
@@ -41,6 +42,9 @@ def execution_options(parser: argparse.ArgumentParser) -> None:
     parser.add_argument("--pause-after", choices=PHASES[:-1])
     parser.add_argument("--max-steps", type=int, default=12)
     parser.add_argument("--retry", action="store_true")
+    parser.add_argument("--auto-iterate", action=argparse.BooleanOptionalAction, default=None,
+                        help="Automatically advance confirmed replay failures within the same goal budget (default for new improve goals)")
+    parser.add_argument("--exchange", action="store_true", help="Exchange fresh round/replay packets as JSON lines with a foreground host")
     parser.add_argument("--report", type=Path)
 
 
@@ -54,8 +58,9 @@ def main(argv: list[str] | None = None) -> int:
     filler.add_argument("draft", type=Path)
     filler.add_argument("--evidence-root", type=Path, required=True)
     filler.add_argument("--workspace", type=Path)
+    filler.add_argument("--checkpoint", type=Path, help="Derive new fixes against the already-patched, checkpoint-bound workspace")
     filler.add_argument("--out", type=Path, required=True)
-    fresh = commands.add_parser("run", aliases=["improve"], help="Research intake -> plan -> QA -> authorized fixes -> replay -> decision")
+    fresh = commands.add_parser("run", aliases=["improve"], help="Research intake, baseline QA, UX redefinition, scoped fixes and replay")
     fresh.add_argument("packet", type=Path)
     fresh.add_argument("--checkpoint", type=Path, required=True)
     fresh.add_argument("--workspace", type=Path, required=True)
@@ -67,6 +72,8 @@ def main(argv: list[str] | None = None) -> int:
     resume.add_argument("--workspace", type=Path)
     resume.add_argument("--evidence-root", type=Path)
     execution_options(resume)
+    following = commands.add_parser("next", help="Read the next host action from a persisted checkpoint")
+    following.add_argument("--checkpoint", type=Path, required=True)
     demo = commands.add_parser("demo", help="Fixture-only pipeline with an actual patch to a disposable local site")
     demo.add_argument("--output", type=Path, required=True)
     execution_options(demo)
@@ -81,6 +88,11 @@ def main(argv: list[str] | None = None) -> int:
     undo.add_argument("--reason", default="")
     args = parser.parse_args(argv)
     try:
+        if args.command == "next":
+            from .iteration import next_action
+            output_path(args.checkpoint)
+            emit(next_action(load_checkpoint(args.checkpoint)))
+            return 0
         if args.command == "rollback":
             from . import rollback
             output_path(args.checkpoint)
@@ -90,7 +102,7 @@ def main(argv: list[str] | None = None) -> int:
             emit(result)
             return 0
         if args.command == "fill":
-            result = fill(args.draft, args.evidence_root, args.out, workspace=args.workspace)
+            result = fill(args.draft, args.evidence_root, args.out, workspace=args.workspace, checkpoint=args.checkpoint)
             emit(result)
             return 0 if result["valid"] else 1
         if args.command == "revision":
@@ -158,20 +170,26 @@ def main(argv: list[str] | None = None) -> int:
                     grants=args.grant, revokes=args.revoke, actor=args.actor, reason=args.reason,
                     intent_decisions=load_json(args.intent_decisions) if args.intent_decisions else None,
                     require_product_context=args.command == "improve",
-                    pause_after=args.pause_after, retry=args.retry, max_steps=args.max_steps)
+                    pause_after=args.pause_after, retry=args.retry, max_steps=args.max_steps, auto_iterate=args.auto_iterate)
+        if args.exchange:
+            from .exchange import continue_with_host
+            reserved = {args.checkpoint.resolve(), args.checkpoint.with_suffix(".lock").resolve(),
+                        Path(state["workspace"]) / ".ux-loop" / "workspace.lock"}
+            reserved.update(path.resolve() for path in (source, args.report, args.intent_decisions) if path)
+            state = continue_with_host(state, args.checkpoint, reserved, pause_after=args.pause_after, max_steps=args.max_steps)
         result = report(state)
         if args.report:
             protected = {within(Path(state["workspace"]), name).resolve() for name in state["packet"]["goal"]["code_paths"]}
             if args.report.resolve() in protected:
                 raise ContractError("Report cannot overwrite product code")
             atomic_json(args.report, result)
-        emit(result)
+        emit(result, exchange=args.exchange)
         return EXIT[state["status"]]
     except GateStop as exc:
-        emit({"status": exc.status, "reason": exc.reason, "product_complete": False})
+        emit({"status": exc.status, "reason": exc.reason, "product_complete": False}, exchange=getattr(args, "exchange", False))
         return EXIT.get(exc.status, 2)
     except (ContractError, OSError, UnicodeError, RecursionError) as exc:
-        emit({"status": "invalid", "reason": str(exc), "product_complete": False})
+        emit({"status": "invalid", "reason": str(exc), "product_complete": False}, exchange=getattr(args, "exchange", False))
         return 2
 
 

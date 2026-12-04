@@ -495,6 +495,35 @@ screenshot requirement. Do not create a fake image, weaken the receipt or
 represent CLI contract checks as completed browser UX QA. Report the actual CLI
 checks separately and keep affected journey results incomplete.
 
+## 14. Attach a current journey to a UI fix round
+
+The host matches the product, Library, current swarm run and its build artifact to the actual scoped source revision reported by the loop. Select only relevant tasks in a local binding file. Each row names the destination bundle scenario and an independent observed UI baseline observation. Its completed run must use the same scenario. The scenario's task text must equal the declared journey goal, and the scenario's persona ID must match the saved persona. When import renamed an exported persona, include its original `source_persona_id`. The adapter checks the saved Library projection and original scenario.
+
+For a research persona, start with its current QA export or the research run’s minimized bundle. Keep the bundle identity, permissions and research records, including support and counterevidence. Add the corresponding exported persona and scenario when starting from the minimized bundle. A directly authored Library persona uses its own product scenario and recorded task goal. Append the product UI runs, observations, findings, proposals and Figma readback metadata needed for this round. Include an observation’s `step_id` when its result refers to a specific recorded UI step.
+
+The adapter opens the research run recorded in the current Library binding under a read-only lock, rechecks the gate and verifies the supplied research records. It builds the loop bundle from the research minimizer’s output and adds the bound QA records. Each research finding carries its original motivating claim IDs. Each journey expires at the earlier of its Library review deadline and the gate’s retention or policy deadline, including terms review.
+
+```json
+[
+  {"task_id":"T1","scenario_id":"SC-return","baseline_observation_id":"O-return","severities":{"recovery.0":"P2"}}
+]
+```
+
+To project only specific observed criteria, add `"criteria":["recovery.0"]`. The full journey stays bound for replay, including any other failed criteria. A failed criterion requires an explicit, recorded PRD obligation mapping. A legacy task without this mapping keeps its requirement coverage unassessed.
+
+Use `severity` when all failed criteria of the selected task have the same reviewed impact. Omit severity on a passed coverage row. Criterion keys use their recorded success/recovery kind and zero-based index. For P0/P1, supply the existing capture receipt on the named UI observation (including the baseline build ID and the run interval), the actual file using repeatable `--capture`, and an identity-matched resolved review with `--second-pass REVIEWS.json`. The command reports the required finding ID when a review is missing. The capture must also be the actual screenshot of a baseline visual check at the recorded capture time. Keep its existing relative path in the loop evidence root.
+
+```sh
+python3 scripts/ux_personas.py attach --library LIB --run BASE --bundle bundle.json --binding selected.json --product PRODUCT --code-revision BASELINE_SCOPED_SHA256 --out attached.json
+python3 scripts/ux_personas.py compare --library LIB --baseline BASE --run CANDIDATE --baseline-code-revision BASELINE_SCOPED_SHA256 --code-revision CHANGED_SCOPED_SHA256 --replay-id REPLAY_ID --loop-receipt comparison.json
+```
+
+Use the new bundle as packet.bundle. Put the returned run IDs in `round.persona_run_ids`. Link the generated finding IDs to the host-reviewed proposal and fix. Execute the original journeys and UI scenarios on the changed build. Register each comparison file as an immutable `persona_comparison` artifact with the returned SHA-256, actual creation time, mode and evidence-root-relative path. Put one artifact ID per applied baseline swarm source in `replay.persona_comparison_artifact_ids`. Generate the comparison after the matching UI replay. Old baselines remain identifiable across rounds.
+
+Every replay set requires freshly executed candidate attempts, including a retry on identical fixed build bytes. The comparison derives each claim time from the persisted lease deadline and that run’s configured lease duration. For live runs the candidate claims must follow the last applied fix, the current round’s UI baseline and the preceding round’s UI replay. Export time alone cannot establish execution time. A recovery condition recorded as `not_applicable` on both builds stays untriggered with empty evidence on both sides. A one-sided condition, missing execution or `not_run` blocks comparison. The ordinary comparison report keeps its historical transition counts.
+
+Each output requires a new file. The swarm retains original logs, screenshots, steps and leases. The bundle retains the selected criteria, observations, PRD mappings and evidence hashes. The comparison exports IDs, scoped revisions, paired attempt and evidence hashes, and outcomes. An incomplete comparison cannot close a loop. A synthetic task failure requires a corroborating failed UI scenario on the same scoped build. A recorded regression, changed criterion or stale receipt keeps the affected fix unverified. Figma, replay, access and adjacent-flow gates still apply.
+
 ## Deliverable
 
 Report persona IDs/versions and behavioral coverage; sourced facts versus assumptions/unknowns; research gaps and current reuse checks; task assignment outcomes with actual evidence; reproduced findings with impact and priority review; same-task replay and adjacent checks; retired/blocked versions and remaining work. Keep “planned,” “recorded,” “validated,” and “actually exercised” distinct. No number of synthetic personas or completed rows establishes whole-product readiness.

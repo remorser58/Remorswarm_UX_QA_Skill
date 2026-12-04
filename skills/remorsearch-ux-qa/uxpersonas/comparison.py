@@ -51,6 +51,8 @@ def _snapshot(root, library):
                 or receipt["build_sha256"] != state["build"]["sha256"]
                 or receipt["persona_revision"] != entry["binding"]["revision"]
                 or receipt["profile_sha256"] != entry["binding"]["profile_sha256"]
+                or receipt["outcome"] != attempt["status"]
+                or any(receipt[k] != attempt["lease"][k] for k in ("worker_id", "lease_token"))
             ):
                 raise EngineError("comparison_receipt_binding", "Recorded evidence does not match its run and persona.")
     return dict(root=root, state=state, report=report,
@@ -82,6 +84,11 @@ def _issue(code, reason, next_step, fields=None):
     if fields:
         result["fields"] = fields
     return result
+
+
+def claimed_at_epoch(entry, state):
+    # claim() fixes the deadline once, using this run's immutable lease interval.
+    return entry["lease"]["expires_at"] - state["lease_seconds"]
 
 
 def _pair(task_id, before, after, changed_limits):
@@ -132,6 +139,9 @@ def _pair(task_id, before, after, changed_limits):
     row["comparable"] = True
     row["change"] = _transition(left["status"], right["status"])
     row["journey_sha256"] = digest({key: a["task"].get(key) for key in JOURNEY_FIELDS})
+    row["receipt_sha256"] = dict(baseline=digest(a["receipt"]), candidate=digest(b["receipt"]))
+    row["claimed_at_epoch"] = dict(baseline=claimed_at_epoch(a, before["state"]),
+                                   candidate=claimed_at_epoch(b, after["state"]))
     for kind in ("success", "recovery"):
         for index, description in enumerate(a["task"][kind + "_criteria"]):
             first = _observation(left, kind, index, before["root"])
