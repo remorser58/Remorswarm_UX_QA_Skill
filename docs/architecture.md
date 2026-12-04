@@ -51,8 +51,7 @@ The normalized v1 bundle remains embedded without changing its record IDs.
 Phases advance only in this order:
 
 ```text
-research -> plan -> browser -> fix -> replay -> decision
-                         checkpoint at every boundary
+research -> plan -> browser -> redefine -> fix -> replay -> decision
 ```
 
 | Status | Meaning and continuation |
@@ -61,7 +60,7 @@ research -> plan -> browser -> fix -> replay -> decision
 | `interrupted` | Explicit pause, Ctrl-C or per-invocation step limit; resume that phase. |
 | `blocked` | Permission/integration/artifact/matrix missing, unsafe path, conflicting workspace or unresolved design. Supply missing authorized input and resume. |
 | `unknown` | Required evidence is inferred/unknown, inconsistent, stale or untrustworthy. Never accept. An explicit new bounded round is needed to retry. |
-| `failed` | Actual declared comparison, accessibility, scenario or regression check failed. Preserve receipt and explicitly retry a new round. |
+| `failed` | Preserve the failed check. A new improvement goal automatically takes a fresh bounded round after a confirmed replay failure. The host supplies missing evidence. |
 | `iteration_limit` | Budget exhausted; terminal without completion. A new scope/goal needs operator review. |
 | `complete` | The decision gate rechecks every required stop condition; no direct skip from another phase. |
 

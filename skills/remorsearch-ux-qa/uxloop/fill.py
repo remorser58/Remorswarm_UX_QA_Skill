@@ -10,10 +10,11 @@ from collections.abc import Mapping
 from pathlib import Path
 from typing import TypeAlias
 
-from .contracts import SCHEMA, validate_packet
+from .contracts import SCHEMA, merge_packet, validate_packet
 from .io import ContractError, atomic_bytes, code_snapshot, digest, load_json, parse_json, safe_relative, sha, within
 from .patching import apply_text_patch
 from .schema import validate
+from .storage import load, lock
 
 KINDS = {"console", "network", "runtime", "steps", "accessibility", "visual_report"}
 REVISIONS = ("before_revision", "after_revision", "changed_paths")
@@ -82,7 +83,8 @@ def safe_path(path: Path) -> Path:
     return path.resolve()
 
 
-def stage(packet: JsonRecord, root: Path, workspace: Path | None) -> tuple[dict[Path, bytes], list[str]]:
+def stage(packet: JsonRecord, root: Path, workspace: Path | None,
+          applied: frozenset[str] = frozenset()) -> tuple[dict[Path, bytes], list[str]]:
     """Resolve only marked fields and return all payload writes, without I/O writes."""
     maps = {key: indexed(packet[key]) for key in ("scenarios", "browser_runs", "artifacts", "fixes", "rounds", "visual_checks")}
     records = indexed(object_value(object_value(packet["bundle"])["records"])["runs"])
@@ -90,8 +92,8 @@ def stage(packet: JsonRecord, root: Path, workspace: Path | None) -> tuple[dict[
     allowed = {f"/{group}/{i}/{field}" for group, names in fields.items()
                for i, item in enumerate(maps[group].values()) for field in names
                if group != "fixes" or item["kind"] == "code_write"}
-    allowed.update(f"/bundle/records/runs/{i}/{field}" for i in range(len(records))
-                   for field in ("scenario_id", "surface_ref"))
+    allowed.update(f"/bundle/records/runs/{i}/{field}" for i, record in enumerate(records.values())
+                   if "persona_journey" not in record for field in ("scenario_id", "surface_ref"))
     forbidden = sentinels(packet) - allowed
     if forbidden:
         raise ContractError(f"Forbidden packet sentinel: {sorted(forbidden)}")
@@ -123,6 +125,8 @@ def stage(packet: JsonRecord, root: Path, workspace: Path | None) -> tuple[dict[
                 raise ContractError("Malformed visual report owner")
             owners.setdefault(text(artifact_id), set()).add((text(check["run_id"]), "visual_report", text(check["id"])))
     for i, record in enumerate(records.values()):
+        if "persona_journey" in record:
+            continue
         run = maps["browser_runs"][text(record["id"])]
         scenario = maps["scenarios"][text(run["scenario_id"])]
         filled.extend(replace(record, {"scenario_id": run["scenario_id"],
@@ -181,7 +185,7 @@ def stage(packet: JsonRecord, root: Path, workspace: Path | None) -> tuple[dict[
                 if fix_id in attempted:
                     raise ContractError("Ambiguous repeated fix in declared round order")
                 attempted.add(fix_id)
-                if fix["kind"] != "code_write":
+                if fix_id in applied or fix["kind"] != "code_write":
                     continue
                 patch_id = text(fix["patch_artifact_id"])
                 if maps["artifacts"][patch_id]["kind"] != "code_patch":
@@ -199,8 +203,32 @@ def stage(packet: JsonRecord, root: Path, workspace: Path | None) -> tuple[dict[
     return staged, filled
 
 
-def fill(source: Path, evidence_root: Path, out: Path, *, workspace: Path | None = None) -> dict[str, bool | list[str]]:
-    """The four paths are independent CLI boundaries, not a new configuration model."""
+def fill(source: Path, evidence_root: Path, out: Path, *, workspace: Path | None = None,
+         checkpoint: Path | None = None) -> dict[str, bool | list[str]]:
+    if checkpoint is None:
+        return _fill(source, evidence_root, out, workspace)
+    checkpoint = safe_path(checkpoint)
+    initial = load(checkpoint)
+    product = safe_path(Path(initial["workspace"]))
+    if workspace and safe_path(workspace) != product:
+        raise ContractError("Fill must use the checkpoint's workspace")
+    with lock(product / ".ux-loop" / "workspace.lock"), lock(checkpoint.with_suffix(".lock")):
+        state = load(checkpoint)
+        if str(product) != state["workspace"] or str(safe_path(evidence_root)) != state["evidence_root"]:
+            raise ContractError("Fill must use the checkpoint's workspace and evidence root")
+        if state["pending_intent"] or state.get("pending_rollback") or state.get("rollback_events"):
+            raise ContractError("Reconcile the current write or rollback before preparing another round")
+        applied = state["applied_fixes"]
+        if applied and digest(code_snapshot(product, state["packet"]["goal"]["code_paths"])) != applied[-1]["after_revision"]:
+            raise ContractError("Workspace changed since the last applied patch")
+        reserved = {checkpoint, checkpoint.with_suffix(".lock")}
+        if {safe_path(source), safe_path(out)} & reserved:
+            raise ContractError("Fill input/output cannot use the checkpoint or its lock")
+        return _fill(source, evidence_root, out, product, state, reserved)
+
+
+def _fill(source: Path, evidence_root: Path, out: Path, workspace: Path | None,
+          state: dict | None = None, reserved: set[Path] | None = None) -> dict[str, bool | list[str]]:
     source, root, out = safe_path(source), safe_path(evidence_root), safe_path(out)
     workspace = safe_path(workspace) if workspace is not None else None
     if not root.is_dir() or not out.is_relative_to(root) or out == root or out.exists():
@@ -217,8 +245,15 @@ def fill(source: Path, evidence_root: Path, out: Path, *, workspace: Path | None
         protected = {within(root, text(a["path"])) for a in artifacts.values()}
         if source in protected or out in protected:
             raise ContractError("Input/output collides with an artifact")
-        staged, filled = stage(packet, root, workspace)
+        if reserved and reserved & protected:
+            raise ContractError("A packet artifact collides with the checkpoint or its lock")
+        applied = frozenset(row["fix_id"] for row in state["applied_fixes"]) if state else frozenset()
+        staged, filled = stage(packet, root, workspace, applied)
         errors = validate_packet(packet)
+        if state:
+            merge_packet(state["packet"], packet)
+            if staged.keys() & {within(root, row["path"]) for row in state["packet"]["artifacts"]}:
+                raise ContractError("Cannot rewrite evidence already bound to the checkpoint")
     except (KeyError, TypeError, AttributeError, IndexError) as exc:
         raise ContractError(f"Malformed needed fill structure: {exc}") from exc
     raw = ((json.dumps(packet, ensure_ascii=False, indent=2, allow_nan=False) + "\n").encode()

@@ -421,7 +421,9 @@
             "regression",
             "code_patch",
             "product_context",
-            "intent_review"
+            "intent_review",
+            "ux_redefinition",
+            "persona_comparison"
           ]
         },
         "provenance": {
@@ -1109,6 +1111,23 @@
           "minItems": 0,
           "maxItems": 500,
           "uniqueItems": true
+        },
+        "redefinition_artifact_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+        },
+        "persona_run_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+          },
+          "minItems": 0,
+          "maxItems": 128,
+          "uniqueItems": true
         }
       },
       "additionalProperties": false
@@ -1146,6 +1165,15 @@
             "null"
           ],
           "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+        },
+        "persona_comparison_artifact_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+          },
+          "maxItems": 128,
+          "uniqueItems": true
         },
         "regression": {
           "type": "object",

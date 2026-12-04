@@ -7,8 +7,8 @@ Improve a working product from one URL or repository with available tools and th
 1. Runtime: use `python3` if it is 3.10+; otherwise run `python3 scripts/find_runtime.py` and reuse the paths it prints. Missing Node 22 gaps only the bundled driver; host-browser QA continues.
 2. Product and intent discovery.
 3. Baseline: real product QA; after first observation, check `references/persona-qa/generated-ui-preflight.md` sections 1–4 and replay affected checks after fixes. Report baseline even without changes or a loop packet.
-4. Research PRD needs and QA questions; build/revalidate behavioral personas and bounded task assignments.
-5. A warranted reversible fix, then fill, strict improve and replay.
+4. Research observed questions. Author or revalidate behavioral personas and run their PRD tasks.
+5. Attach reproduced failures, redefine the target behavior, patch the UI and repeat QA on the changed build.
 
 Access gaps or exhausted limits can leave partial work; continue every feasible step of an improvement request.
 
@@ -43,11 +43,11 @@ Turn scrubbed research into hypotheses and rerun related tasks. Persona reuse/wo
 
 ## Fix and verify in the same scope
 
-The improvement request, actor and scope authorize ordinary reversible fixes; do not ask again at a CLI permission stop. Review paths and concurrent edits, then make a minimal fix. Unresolved intent conflicts, scope expansion, deployment, publication and real account changes need their own authority.
+Keep fixes within the granted paths. Resolve material intent conflicts before editing the affected UI.
 
 When design lives in Figma (`policy.figma_first: true`), create screen composition and UX changes in editable Figma first, preserving existing design and recording file URL, nodes, version and readback before implementing. Missing Figma connection blocks only that change (a screenshot or local plan does not substitute); continue discovery and QA. A code-first project (`figma_first: false`) changes code directly with before/after captures. Follow the project's design rules; proposals follow `policy.allow_side_accents` and React UI fixes lookup `references/loop/react-design-system.md` by section.
 
-Use `references/loop/workflow.md` for patch/replay records and look up `references/loop/provider-contract.md` by section for packet fields. Host browser and Figma tools act; the CLI validates imported evidence and applies authorized local text patches. When it stops for missing receipts, continue feasible collection and resume with appended evidence.
+For each fix round, author the target task behavior and its observable replay result from the PRD, research and reproduced failures. Use the preserved UI baseline. Look up `references/persona-qa/persona-library-swarm.md` section 14 for attachment, and `references/loop/provider-contract.md` section 7 for the UX definition and design questions. The host authors the design and patch and collects new evidence until the goal stops.
 
 Rebuild with project tools; replay the current build with matching start state, fixture, viewport and input: task completion, values, recovery, accessibility, adjacent regressions, Figma and each preserved decision. Failed/missing/stale checks prevent completion; correct within the remaining rounds and keep prior evidence. Do not restart budgets.
 
@@ -57,9 +57,9 @@ Rebuild with project tools; replay the current build with matching start state, 
 
 1. Inspect the target and intent sources; save build identity, task scope, preserved decisions and unknowns. Run baseline QA and keep actual traces. Deliver that assessment even if later stages stop.
 2. When questions warrant research, author `brief.json` and `plan.draft.json`. From the skill folder run `python3 scripts/ux_research.py start --brief brief.json`, then `python3 scripts/ux_research.py plan --run RUN --manifest plan.draft.json`. Capture, merge and gate as the research card specifies; retain gaps.
-3. Collect real QA evidence for related scenarios and run `python3 scripts/validate_bundle.py QA_BUNDLE.json`. Prioritize reproduced task harm and intent-compatible fixes.
-4. Author `DRAFT.json` from observed facts only: `goal.product_context_artifact_id` bound to the inspected context (provider-contract section 6) and real capture-time revisions. Mark mechanical hashes, digests, IDs and revisions `@auto`, then run `python3 scripts/ux_loop.py fill DRAFT.json --evidence-root EVIDENCE [--workspace PRODUCT] --out packet.json`. Fill never invents context, intent, grants, outcomes, severity or observations; exit 2 writes nothing, exit 1 is invalid, neither is acceptance (`references/loop/cli.md`).
+3. Use `ux_personas.py attach` for current failed journeys with corroborating UI observations. Validate the minimized QA bundle.
+4. Bind `goal.product_context_artifact_id` and each fix round’s `redefinition_artifact_id`. Use `python3 scripts/ux_loop.py fill DRAFT.json --evidence-root EVIDENCE --workspace PRODUCT --out packet.json` for mechanical fields. For later rounds add `--checkpoint CHECKPOINT`. Exit 1 is invalid, exit 2 writes nothing.
 5. Run `python3 scripts/ux_loop.py validate packet.json --evidence-root EVIDENCE`, then `python3 scripts/ux_loop.py improve packet.json --workspace PRODUCT --evidence-root EVIDENCE --checkpoint CHECKPOINT --grant code_write --actor OPERATOR --reason 'Existing UX improvement request; reviewed reversible scope'`. Only changed/conflicting intent needs specific `--intent-decisions`; preserved acknowledgements need none. `resume --input` appends missing evidence. Examples are not observations.
-6. Link each replay to `intent_review_artifact_id`, covering every scoped constraint including unchanged ones (`fix_id: null`). `intent_verified` must be true for acceptance. Deliver changed locations, before/after evidence, intent results, regressions and gaps.
+6. Follow `next_action` until the goal stops. Collect fresh UI and same-persona replays, compare against the baseline, and append the receipts, including `intent_review_artifact_id`. Report changed behavior, preserved intent, regressions and gaps.
 
 Complete only after original failures, adjacent regressions, preserved intent and required design checks pass on the current scoped build, with no known material in-scope issue or required evidence gap. An exhausted limit is partial. If scoped QA finds nothing reproducible to change, report the completed inspection with no changes, its evidence and coverage; do not manufacture a fix. A passed task proves that task only, never measured satisfaction, conversion, time savings, human accuracy or whole-product readiness.
