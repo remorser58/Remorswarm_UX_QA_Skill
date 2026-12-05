@@ -1471,6 +1471,12 @@
     "method": "Each line identifies a video by feed and one-based inventory index. The player supplies measured ranges in media seconds. A decoded frame carries its own presentation timestamp and JPEG SHA-256. The ledger records what the reviewer could see at the cited times. The capture interval, playback speed and any gaps limit which visual details can be observed.",
     "scope": "Gaps between the recorded ranges are unreviewed. Caption analysis and player timing tests alone do not establish visual coverage. A complete audiovisual review requires evidence of both the picture and the audio across the video."
   },
+  "native_playback_checkpoint": {
+    "last_partial": {"id": "RGFAGMRHzFU", "feed": "videos", "feed_index": 44, "measured_to_s": 869.169185, "duration_s": 869.241},
+    "next_without_frames": {"id": "suzkaiYaAfg", "feed": "videos", "feed_index": 45},
+    "observed": "The visible player changed media near the end of video 44. Subsequent attempts to open video 45 and the channel page in the same Aside profile returned an empty document at about:blank. Explicit navigation to the watch URL timed out. A neutral page loaded with HTTP 200 in that profile.",
+    "scope": "No player or media range was obtained for video 45. The source of the navigation failure is unknown."
+  },
   "access_review": "The 18-item development sample used yt-dlp captions and native-player frames. Those routes fall outside the shipped research policy in references/research/public-page-access.md, which permits the official Data API for video metadata and comments. Caption and visual files supplied for offline analysis could support further review.",
   "publisher_site": {
     "url": "https://madia.co.kr/",
