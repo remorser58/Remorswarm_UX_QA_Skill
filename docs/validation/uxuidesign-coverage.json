@@ -1472,12 +1472,26 @@
     "scope": "Gaps between the recorded ranges are unreviewed. Caption analysis and player timing tests alone do not establish visual coverage. A complete audiovisual review requires evidence of both the picture and the audio across the video."
   },
   "native_playback_checkpoint": {
+    "as_of_release": "v2.0.1",
     "last_partial": {"id": "RGFAGMRHzFU", "feed": "videos", "feed_index": 44, "measured_to_s": 869.169185, "duration_s": 869.241},
     "next_without_frames": {"id": "suzkaiYaAfg", "feed": "videos", "feed_index": 45},
     "observed": "The visible player changed media near the end of video 44. Subsequent attempts to open video 45 and the channel page in the same Aside profile returned an empty document at about:blank. Explicit navigation to the watch URL timed out. A neutral page loaded with HTTP 200 in that profile.",
     "scope": "No player or media range was obtained for video 45. The source of the navigation failure is unknown."
   },
-  "access_review": "The 18-item development sample used yt-dlp captions and native-player frames. Those routes fall outside the shipped research policy in references/research/public-page-access.md, which permits the official Data API for video metadata and comments. Caption and visual files supplied for offline analysis could support further review.",
+  "offline_review_checkpoint": {
+    "as_of_release": "v2.0.2",
+    "source_material": "Retained player receipts and JPEGs from the two public course and style-guide previews (videos 79 and 207), plus a four-second embedded-player sample of video 45.",
+    "interrupted_video_tails": [
+      {"id": "RGFAGMRHzFU", "feed_index": 44, "unplayed_gaps_s": [[869.169185, 869.241]]},
+      {"id": "suzkaiYaAfg", "feed_index": 45, "unplayed_gaps_s": [[4.003778, 1053.581]]}
+    ],
+    "first_without_visual_observations": [
+      {"id": "2GdjtbPSQTs", "feed": "videos", "feed_index": 46},
+      {"id": "rw--h1T6GYI", "feed": "shorts", "feed_index": 10}
+    ],
+    "remaining_source_material": "The study caches retain decoded frames for 39 of the 57 videos with visual observations. They cover 1,460 distinct frame times, and observations are recorded for 107 of them. The other 1,353 frames are available for offline review. The caches contain no frames or footage for the 1,341 videos without visual observations. Reviewing those videos needs original footage or timestamped screen recordings supplied for offline review."
+  },
+  "access_review": "The initial 18-video development sample used downloaded captions and native-player frames. Later development sessions also captured frames from YouTube watch pages and embedded players. These acquisition methods fall outside the shipped research policy in references/research/public-page-access.md. The research component uses the official Data API for video metadata and public comments. The offline ledger attributes each retained visual observation to its recorded time and source.",
   "publisher_site": {
     "url": "https://madia.co.kr/",
     "observed_date": "2026-12-04",

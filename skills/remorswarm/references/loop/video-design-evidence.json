@@ -189,6 +189,26 @@
       "url": "https://www.youtube.com/watch?v=ng_XUF1UaDE&t=1554s",
       "locator": "25:54.8 decoded frame. A compact editorial archive panel places two pill-shaped actions beneath its image and copy. One is for subscribing and the other for reading an article.",
       "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-UhL8mZdExHU-241": {
+      "url": "https://www.youtube.com/watch?v=UhL8mZdExHU&t=241s",
+      "locator": "04:01.15 decoded frame of the public course preview. The page lists a weekly class time and a separate tax-inclusive monthly fee. The curriculum later identifies a distinct additional support period.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-_7wO8CZEwBw-1524": {
+      "url": "https://www.youtube.com/watch?v=_7wO8CZEwBw&t=1524s",
+      "locator": "25:24.9 decoded frame. A three-by-three grid compares light, dark and outlined callouts. The right column has a trailing X in each row.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-_7wO8CZEwBw-2016": {
+      "url": "https://www.youtube.com/watch?v=_7wO8CZEwBw&t=2016s",
+      "locator": "33:36.52 decoded frame. A magnifier, shopping bag and heart overlay the blurred image of the left product card. The neighboring cards keep their sharp photographs.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-_7wO8CZEwBw-3540": {
+      "url": "https://www.youtube.com/watch?v=_7wO8CZEwBw&t=3540s",
+      "locator": "59:00.88 decoded frame of a mobile style-guide example. A phone photo appears above a wallet description. The adjacent 40% claim, 365,000 won price and crossed-out 400,000 won price appear together.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
     }
   },
   "checks": {
@@ -626,6 +646,46 @@
       "acceptable": "Reading opens the chosen article and preserves the user’s subscription choice. Starting a subscription takes the user through the labeled subscription flow.",
       "counterexample": "The two adjacent buttons share a handler, so choosing Read starts a subscription instead of opening the article.",
       "sources": ["yt-ng_XUF1UaDE-1554"]
+    },
+    "VID-39": {
+      "title": "Separate tuition installments from class and support dates",
+      "surfaces": ["course", "pricing", "checkout"],
+      "inspect": "Read a multi-month course offer and identify the taught dates, any additional support period, the charge per installment and the number of payable installments. Follow the selected offering to the last review step using test data and compare these details before payment.",
+      "acceptable": "The offer and the review step agree on the billing unit and payable period. Any included support weeks are identified clearly enough to determine whether they change the amount due.",
+      "counterexample": "The course page describes three paid months and an included support month, but the review step multiplies the monthly fee by four without explaining another charge.",
+      "sources": ["yt-UhL8mZdExHU-241"]
+    },
+    "VID-40": {
+      "title": "Match the catalog photograph and name to the same product",
+      "surfaces": ["catalog", "product-card", "product-detail"],
+      "inspect": "Use two products with distinguishable images and known names. Match each card’s photo and name to the corresponding product detail, then reorder or filter the list and repeat. If the design uses a fallback image, include an item with missing media.",
+      "acceptable": "The photograph, visible name and opened product identify the same item after each list change. A fallback does not depict a different identifiable product.",
+      "counterexample": "A catalog card shows a smartphone above a wallet description and opens the wallet detail page.",
+      "sources": ["yt-_7wO8CZEwBw-3540"]
+    },
+    "VID-41": {
+      "title": "Reconcile the discount percentage with its stated price basis",
+      "surfaces": ["pricing", "product-card", "promotion"],
+      "inspect": "For one item and variant, identify the price the promotion uses as its basis and the amount actually payable. Compute the reduction as a percentage of that basis and compare it with the badge using the product’s rounding rule. Check any stated coupon or membership conditions.",
+      "acceptable": "The badge agrees with the applicable prices and rounding rule. If a different reference price or an extra condition explains the rate, the offer identifies it where the shopper compares the amounts.",
+      "counterexample": "A card displays 40% next to 365,000 won and a crossed-out 400,000 won with no other basis shown. Those two prices yield an 8.75% reduction.",
+      "sources": ["yt-_7wO8CZEwBw-3540"]
+    },
+    "VID-42": {
+      "title": "Dismiss an anchored hint without activating the control underneath",
+      "surfaces": ["tooltip", "callout", "disclosure"],
+      "inspect": "Open a dismissible hint over a harmless interactive element. Activate its trailing close control with a pointer and the supported keyboard path. Check what closed, where focus went and whether the underlying element also received the action.",
+      "acceptable": "Dismissing the hint closes it once and leaves the underlying product state intact. Keyboard focus remains on a usable control in the same context.",
+      "counterexample": "Tapping the X hides the hint and also follows the product link beneath it.",
+      "sources": ["yt-_7wO8CZEwBw-1524"]
+    },
+    "VID-43": {
+      "title": "Keep product quick actions usable when the photo overlay opens",
+      "surfaces": ["product-card", "quick actions", "keyboard", "touch"],
+      "inspect": "Open the quick actions on one card with the supported pointer, keyboard and touch inputs. Move focus from the image into those actions and toggle a test favorite. Check which card changed and whether the card’s detail page also opened.",
+      "acceptable": "Each supported input can reach the actions. The overlay stays open long enough to move into and operate a control, and the favorite action affects only the intended item.",
+      "counterexample": "Tab reveals the overlay, but moving focus onto its heart hides the overlay and activates the parent card instead.",
+      "sources": ["yt-_7wO8CZEwBw-2016"]
     }
   }
 }
