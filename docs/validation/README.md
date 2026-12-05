@@ -8,7 +8,7 @@ Each record names the suite, the detector or skill version it measured, and the 
 | --- | --- |
 | [Swarm coordinator performance](swarm-scale-performance-20261204.md) | Paired queue creation, current-status reads and complete offline persona runs. |
 | [UI pattern sources](ui-pattern-source-observations-20261204.md) | Material 3, UI Pattern Atlas and Apple Design Skill references and their provenance. |
-| [UXUIDesign channel coverage](uxuidesign-coverage.json) | Indexed video IDs, timed content review, sampled frames and missing material. |
+| [UXUIDesign channel inventory](uxuidesign-coverage.json) and [native-player observations](uxuidesign-player-reviews.jsonl) | Run `python3 scripts/check_video_study.py` for current counts of videos with visual observations, complete player timelines, and sourced checks. Each new observation records a frame time and digest. |
 | [React UI replay](react-ui-replay-20261204.md) | Rendered route and Storybook checks across the desktop, tablet and mobile fixture. |
 
 ## Rendered-layout detector
