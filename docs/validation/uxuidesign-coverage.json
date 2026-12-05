@@ -1438,6 +1438,23 @@
     "The sample follows acquisition order and is not designed to estimate how often these issues occur. Every check is an original test hypothesis with a source locator. Findings do not measure user preference or a redesign outcome."
   ],
   "access_review": "The 18-item development sample used yt-dlp captions and native-player frames. Those routes fall outside the shipped research policy in references/research/public-page-access.md, which permits the official Data API for video metadata and comments. Caption and visual files supplied for offline analysis could support further review.",
+  "publisher_site": {
+    "url": "https://madia.co.kr/",
+    "observed_date": "2026-12-04",
+    "route": "Packaged anonymous reader (ux_research.py read), robots.txt allowed every sitemap path",
+    "identity": "The brand page footer links to channel UCxRnfrmJAkRLarzeBJETB5g. The channel's videos are credited to Madia Designer.",
+    "sitemap_urls": 22,
+    "read": 20,
+    "unread": 2,
+    "stopped": 0,
+    "linked_videos": [
+      {"id": "_7wO8CZEwBw", "page": "/product/uiux_Styleguide_2", "feed": "videos", "feed_index": 207},
+      {"id": "UhL8mZdExHU", "page": "/product/2026OnlineClass", "feed": "videos", "feed_index": 79},
+      {"id": "KQMKvsV-9Ys", "page": "/product/uiux_Styleguide_2", "feed": null, "feed_index": null}
+    ],
+    "pages": "All 15 blog posts are titled as a web-design benchmarking gallery marked not for sale; every post read, except untitled-6, says the design is in preparation. The Figma style guide (450,000 KRW) and the 2026 online class (280,000 KRW) are paid products, so only their public descriptions were read.",
+    "content_review": "None. The site adds three video IDs and no captions, transcripts or video files, so the 1,380 unreviewed videos remain unreviewed."
+  },
   "external_stop": {
     "id": "rw--h1T6GYI",
     "kind": "short",
