@@ -13,8 +13,9 @@ from .profiles import profile_index, resolve_thumb_input
 BINDING_SCHEMA = "ergo-profile-binding.v1"
 HASH_FIELDS = ("profile_file_sha256", "profile_sha256", "condition_sha256", "model_revision_sha256")
 _SHA = re.compile(r"[0-9a-f]{64}")
-_REACH_FILES = ("profile_binding.py", "profiles.py", "params.py", "devices.py", "analyze.py", "checks.py",
-                "hf/pointing.py", "hf/reach.py")
+_MODEL_FILES = ("profile_binding.py", "profiles.py", "params.py", "devices.py", "analyze.py", "checks.py",
+                "hf/pointing.py", "hf/reach.py", "hf/perception.py", "hf/machado_data.py", "hf/gaze.py",
+                "hf/cognition.py", "hf/game.py")
 
 
 def validate_binding(binding, device) -> bool:
@@ -38,7 +39,7 @@ def validate_binding(binding, device) -> bool:
 def model_revision() -> str:
     root = Path(__file__).parent
     return digest({"model_id": reach.MODEL_ID,
-                   "files": {name: byte_digest((root / name).read_bytes()) for name in _REACH_FILES}})
+                   "files": {name: byte_digest((root / name).read_bytes()) for name in _MODEL_FILES}})
 
 
 def condition(profile):

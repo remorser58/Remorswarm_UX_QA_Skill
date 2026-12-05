@@ -235,7 +235,7 @@ def cmd_analyze(args: argparse.Namespace) -> int:
     scenarios = _load_scenarios(args.scenario or [])
     analyses = _analyses(args, profiles, scenarios)
     _write_json(Path(args.out), {"analyses": analyses})
-    failed = sum(1 for a in analyses for o in a["observations"] if not o["passed"])
+    failed = sum(1 for a in analyses for o in a["observations"] if not o["passed"] and o.get("severity"))
     print(f"{len(analyses)} run(s), {failed} failing observation(s) -> {args.out}")
     return EXIT_OK
 
@@ -383,12 +383,21 @@ def cmd_heatmap(args: argparse.Namespace) -> int:
 
 def cmd_view(args: argparse.Namespace) -> int:
     from . import png
+    from .snapshot import resolve_within, sha256_file
     from .view import profile_view
 
     snapshot = load_json(args.snapshot)
     profiles = {p["profile_id"]: p for p in _load_profiles(args.profiles)}
-    shot = Path(args.snapshot).parent / snapshot["screenshot"]["path"]
-    image, applied = profile_view(png.read_png(shot), profiles[args.profile], float(snapshot["device"].get("dpr") or 1.0))
+    profile = profiles[args.profile]
+    device = snapshot["device"]
+    for field, attr in (("id", "device_id"), ("orientation", "orientation")):
+        if field in device and device[field] != profile["attributes"][attr]:
+            raise ValueError(f"profile view: capture {field} differs from the requested profile")
+    shot = resolve_within(Path(args.snapshot).parent, snapshot["screenshot"]["path"])
+    expected = snapshot["screenshot"].get("sha256")
+    if expected is not None and sha256_file(shot) != expected:
+        raise ValueError("profile view: screenshot SHA-256 mismatch")
+    image, applied = profile_view(png.read_png(shot), profile, float(device.get("dpr") or 1.0))
     png.write_png(args.out, image)
     print(f"profile view -> {args.out} ({'; '.join(applied) or 'no transform'}) [illustrative, not a measurement]")
     return EXIT_OK

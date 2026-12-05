@@ -17,32 +17,32 @@
       "sha256": "cc389f5449df800a9e6964b39579890a94f42281f509a837aac43a82bac28df8"
     },
     "assets/templates/index.html": {
-      "bytes": 2537,
-      "sha256": "a2b79f0e64d17549daf6a831ae0720deda26c05761ef3ef053cff4a26322ae33"
+      "bytes": 2569,
+      "sha256": "58dbceb11a0b552fca4efd86d5bd2bb89f4e2103950f30a50ac94eede036e1f6"
     },
     "assets/templates/storybook-preview.tsx": {
       "bytes": 2117,
       "sha256": "aa0704d2a66c0a4922ff268e562169d2ebeb151bea7cf3503981bda78d5dc5a8"
     },
     "assets/templates/visual-qa-probe.js": {
-      "bytes": 4018,
-      "sha256": "d5f1035041d8af5421cf8cea35dce79011960d7a708c715da85703a6c48d3b22"
+      "bytes": 6879,
+      "sha256": "0bcd0101cac3284c4e7e0315561222615b5a42d6e5eaad0001a381bff98234ad"
     },
     "references/horon-and-glass-patterns.ko.md": {
-      "bytes": 10253,
-      "sha256": "440cc1f12201931a6750f02522edaee45c7e1523ad69c86f7102a93ba96912df"
+      "bytes": 5443,
+      "sha256": "8f81f5a1774d30ea27c581d4c68628cdaac24229ff6a91681b9d6fbf891b3d9b"
     },
     "references/horon-and-glass-patterns.md": {
-      "bytes": 9682,
-      "sha256": "a12aeff6b39e92cccd81728c6ee6c7eb6e9e5ed9b16baee8e8c7bd37c4988eaf"
+      "bytes": 5236,
+      "sha256": "69d32c906e7923ac91ee11958d893037693eac228bd5be52fa99292f28f8ef33"
     },
     "references/landing-21st-dev-patterns.ko.md": {
-      "bytes": 8285,
-      "sha256": "d7050e2fe9ad929fb647bdd5ef8bb14ded225750e946f2e1bb02f9c94f74570a"
+      "bytes": 9147,
+      "sha256": "8728ab9a5188e52bc2b3efe780e80434759478acdc4ce13fce847246c013dc86"
     },
     "references/landing-21st-dev-patterns.md": {
-      "bytes": 7885,
-      "sha256": "48b30b59ed18eb742d0aa8c971de58c805faf2a539e48e8d1595882d0b4baf73"
+      "bytes": 8655,
+      "sha256": "9756b42549dcb1b50be533371e4ecbb1aab806ac577375de35028449a73b1d69"
     },
     "references/react-vite-stack-blueprint.ko.md": {
       "bytes": 8208,
@@ -53,12 +53,12 @@
       "sha256": "91fd43a5f7ce1976b58035429d0b1299428b3f403aec0a96e433bc62de228a77"
     },
     "rules/base-ui-motion-and-storybook.ko.md": {
-      "bytes": 7279,
-      "sha256": "aa648345f007f24912a90d1117b2700e2cc9740be7895329cb0a135e756c7f93"
+      "bytes": 7779,
+      "sha256": "5b7d9bc1ae7763f4bee1ed96ba0d1008df2573ae17d624ad5d35bd76b73b7c53"
     },
     "rules/base-ui-motion-and-storybook.md": {
-      "bytes": 6746,
-      "sha256": "ac0c37105b07cda1c01db01ffcdc744afc9208c4f6c9b5c2f7283f718c26dc37"
+      "bytes": 7190,
+      "sha256": "9d1e571cf40e86f0c4ee439f852a9b33005d27b803268cef482f2335d6101442"
     },
     "rules/react-vite-optimization.ko.md": {
       "bytes": 6136,
@@ -69,26 +69,44 @@
       "sha256": "2fde160305c12d98e7ee1c1540fca1c89795d00a8e8a27a59d71ee68d5299792"
     },
     "rules/reference-mining-and-surface.ko.md": {
-      "bytes": 5046,
-      "sha256": "5ba5f8713559720bf7465b7ac7645af077cccb045395e8158778efe0e16d5cc6"
+      "bytes": 6136,
+      "sha256": "c0b892db9f5b53d9b1d1657d22afba276715a1a926aa992cc2d51f0eedb931f7"
     },
     "rules/reference-mining-and-surface.md": {
-      "bytes": 4640,
-      "sha256": "c6d730005b1de2858a2b9e69646d3c35cfdf427eae4b4f9661614d69b6347b67"
+      "bytes": 5643,
+      "sha256": "b7db628b70cb13654525a9add899d3d925d29cfec423a5b25c8c3bedcb040315"
     },
     "rules/responsive-safe-area-and-visual-qa.ko.md": {
-      "bytes": 6549,
-      "sha256": "4fa136414f7246b0becd27e5a1acfc8570f605915ee306bcdc0fbf89a99ade74"
+      "bytes": 10417,
+      "sha256": "2a29f8a44f2fd1f1aeca4ba09700842c54d5a30b8141e9af26c03dc9ea2a1d25"
     },
     "rules/responsive-safe-area-and-visual-qa.md": {
-      "bytes": 6009,
-      "sha256": "7672d898391e59b6e8b04fd56097924ef56ad6e7e27c6ea9ce2b28474ab1d4e4"
+      "bytes": 9629,
+      "sha256": "4a71487688db78567a5f65f56900eb55a89e2c2152e687ded80cf111f62bb471"
+    },
+    "assets/templates/route-disclosure.stories.tsx": {
+      "bytes": 1300,
+      "sha256": "99370028dd5e65764b588e9727bf034c1c026470ebe6e7540caddb912d476d6a"
+    },
+    "assets/templates/route-disclosure.tsx": {
+      "bytes": 709,
+      "sha256": "3c0d62ecd2c7bd57aefc179a994ae5df52411d9c029f05f1aeb5f6379e8f519f"
+    },
+    "scripts/audit_heads.py": {
+      "bytes": 6365,
+      "sha256": "d9d9e96a6a1e5ee55743f80162ad97ba0cd86dbc90986fb96838b5de382184a0"
+    },
+    "scripts/loop_binding.py": {
+      "bytes": 7466,
+      "sha256": "6fbcce522eae3c6613db2bd1be4af3c0343c5f7c932bbc35af35e2c2c6c106d7"
     },
     "scripts/audit-react-ds.sh": {
-      "bytes": 15843,
-      "sha256": "07b27ac35d7dd1420ad075de5a4ddeee088619ba1cd4ef70d056859937c720ed"
+      "bytes": 17150,
+      "sha256": "04efaf660ff80210d4ae482efe82130e0486e0bed3d994e65c34df6d0cb1c0ec"
     }
   },
+  "files_scope": "Installed companion files, including local adaptations. Source repository, commit, snapshot date and license identify the original companion snapshot.",
+  "original_provenance_sha256": "2adbdf7e550310c2d9e4a18675add6f48b936e866b26bbb504f968a44c8edd2c",
   "license": "MIT",
   "snapshot_date": "2026-11-26",
   "source_commit": "8a4a27b99a66058fd22f44965f8bdd85bb011839",

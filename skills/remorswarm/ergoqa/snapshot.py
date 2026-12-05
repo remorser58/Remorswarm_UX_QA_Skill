@@ -17,7 +17,7 @@ import math
 import re
 from datetime import datetime
 from pathlib import Path, PurePosixPath
-from typing import Any, Iterable, Literal, Sequence, TypedDict
+from typing import Any, BinaryIO, Iterable, Literal, Sequence, TypedDict
 
 SNAPSHOT_SCHEMA = "ergo-snapshot.v1"
 RUN_SCHEMA = "ergo-run.v1"
@@ -1184,12 +1184,16 @@ def resolve_within(root: str | Path, relative: str) -> Path:
     return current
 
 
-def sha256_file(path: str | Path) -> str:
-    digest = hashlib.sha256()
-    with open(path, "rb") as stream:
-        for block in iter(lambda: stream.read(1 << 20), b""):
-            digest.update(block)
+def _stream_sha256(stream: BinaryIO, prefix: bytes = b"") -> str:
+    digest = hashlib.sha256(prefix)
+    for block in iter(lambda: stream.read(1 << 20), b""):
+        digest.update(block)
     return digest.hexdigest()
+
+
+def sha256_file(path: str | Path) -> str:
+    with open(path, "rb") as stream:
+        return _stream_sha256(stream)
 
 
 def _verify_screenshot(run_dir: Path, snapshot: dict) -> Path:
@@ -1200,15 +1204,19 @@ def _verify_screenshot(run_dir: Path, snapshot: dict) -> Path:
     sid = snapshot["snapshot_id"]
     if not path.is_file():
         raise SnapshotError(f"{sid}: screenshot not found: {shot['path']}")
-    if shot.get("sha256") is not None and sha256_file(path) != shot["sha256"]:
+    with path.open("rb") as stream:
+        prefix = stream.read(64)
+        actual_sha = _stream_sha256(stream, prefix)
+    if shot.get("sha256") is not None and actual_sha != shot["sha256"]:
         raise SnapshotError(f"{sid}: screenshot SHA-256 mismatch: {shot['path']}")
     try:
-        header = read_header(path)
+        header = read_header(prefix)
     except (PNGError, OSError) as exc:
         raise SnapshotError(f"{sid}: screenshot is not a readable PNG: {exc}") from exc
     if (header.width, header.height) != (shot["width_px"], shot["height_px"]):
         raise SnapshotError(f"{sid}: screenshot is {header.width}x{header.height}, snapshot declares "
                             f"{shot['width_px']}x{shot['height_px']}")
+    shot["verified_sha256"] = actual_sha
     return path
 
 
@@ -1216,7 +1224,7 @@ def load_run_dir(path: str | Path, *, verify_screenshots: bool = True) -> tuple[
     """Load ``run.json`` and every ``S-*.json`` snapshot in a run directory.
 
     Snapshots are returned sorted by (step_index, snapshot_id); each screenshot
-    block gains ``resolved_path`` (absolute path inside the run directory).
+    block gains ``resolved_path`` and, when verified, ``verified_sha256`` from the PNG bytes.
     Raises :class:`SnapshotError` on any invalid document, cross-run snapshot,
     dangling step reference, unsafe path or screenshot mismatch.
     """

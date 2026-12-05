@@ -6,8 +6,9 @@ from pathlib import Path
 from . import persona, redefinition
 from .contracts import index
 from .evidence import Evidence
-from .io import ContractError, GateStop, code_snapshot, digest, timestamp
+from .io import ContractError, GateStop, scoped_revision, timestamp
 from .product_context import context_binding, load_context, verify_intent_review
+from .responsive import verify_replay as verify_responsive_replay
 
 
 def current_round(state: dict) -> dict:
@@ -28,7 +29,7 @@ def current_replay(state: dict) -> dict:
 
 
 def revision(state: dict) -> str:
-    return digest(code_snapshot(Path(state["workspace"]), state["packet"]["goal"]["code_paths"]))
+    return scoped_revision(Path(state["workspace"]), state["packet"]["goal"]["code_paths"])
 
 
 def require_matrix(packet: dict, run_ids: list[str], label: str) -> None:
@@ -96,6 +97,7 @@ def _verify_replay(state: dict, evidence: Evidence) -> set[str]:
     for run_id in replay["run_ids"]:
         evidence.browser(run_id, rev, True, state["permissions"], after)
     evidence.regression(replay, rev)
+    verify_responsive_replay(evidence, replay, baseline_end, after, workspace=Path(state["workspace"]))
     if context_binding(packet):
         # No-change rounds and retries obey the same intent checks: completion always
         # needs a fresh, same-round replay-linked review of every preserved constraint.

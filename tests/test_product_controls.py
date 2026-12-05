@@ -296,6 +296,145 @@ class ProductControlsTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(report["actual_model_calls"], 0)
         self.assertEqual(sorted(row["result"]["ux_outcome"] for row in report["tasks"]), ["failed","passed"])
 
+    def test_configure_suggests_a_budgeted_research_roster_without_granting_execution(self):
+        from test_persona_evidence_admission import research_fixture
+
+        invented = self.root / "authored-research"
+        invented.mkdir()
+        research, _, _, doc = research_fixture(invented)
+        context = doc["context"]
+        context["requirements"].append(dict(id="R-RECOVER", source_anchor="Product", excerpt="Allow cancellation and recovery."))
+        context["requirements"].append(dict(id="R-EXCLUDED", source_anchor="Product", excerpt="Keep results on device."))
+        persona = doc["personas"][0]
+        local = persona["requirement_ids"][0]
+        doc["personas"].extend([dict(persona, persona_id="PER-z-menu", behaviors=["Check the local menu"]),
+                                dict(persona, persona_id="PER-z-help", behaviors=["Inspect the help text"])])
+        with Library(self.root / "library") as library:
+            library.import_profiles(doc)
+            exploratory = dict(doc, mode="prd_hypothesis")
+            del exploratory["research"]
+            exploratory["personas"] = [dict(persona, persona_id="PER-A", label="Another label", claim_ids=[]),
+                dict(persona, persona_id="PER-B", behaviors=["Recover after interruption"], claim_ids=[], requirement_ids=["R-RECOVER"]),
+                dict(persona, persona_id="PER-C", behaviors=["Pause before entering data"], claim_ids=[]),
+                dict(persona, persona_id="PER-X", claim_ids=[], requirement_ids=["R-EXCLUDED"])]
+            library.import_profiles(exploratory)
+            library.import_profiles(dict(exploratory, personas=[dict(exploratory["personas"][0], persona_id="PER-stale")]))
+        self.spec.update(product_id=doc["product_id"], context=context,
+            personas=[dict(persona_id=r["persona_id"], revision=1) for r in [*doc["personas"], *exploratory["personas"]]],
+            excluded_requirements=[dict(requirement_id="R-EXCLUDED", reason="Outside this pass")])
+        self.spec["personas"].append(dict(persona_id="PER-stale", revision=2))
+        self.spec["tasks"][0]["requirement_ids"] = [local, "R-RECOVER"]
+        self.spec["style"]["components"][0]["requirement_ids"] = [local]
+        pricing = dict(input_token_cap=1000, output_token_cap=1000, input_price_per_million=1000,
+                       output_price_per_million=1000, no_unpriced_features=True,
+                       source="Authored rate-sheet fixture", checked_at="2026-12-04")
+        self.spec["models"] = [dict(key="unpriced", label="Cheap", model="model-u", reasoning_effort="none"),
+            dict(key="deep", label="Deep", model="model-d", reasoning_effort="high", pricing=pricing),
+            dict(key="bounded", label="Reviewed", model="model-b", reasoning_effort="low", pricing=pricing)]
+        self.spec["limits"].update(max_personas=5, max_turns=2, budget_microusd=12, allowed_models=["bounded", "deep", "unpriced"])
+        path = self.root / "reviewed.json"
+        atomic(path, json.dumps(self.spec).encode())
+        library_before = (self.root / "library/library.json").read_bytes()
+        proc = subprocess.run([sys.executable, str(_paths.SKILL / "scripts/ux_personas.py"), "configure",
+            "--input", str(path), "--library", str(self.root / "library"), "--reviewed-research-run", str(research)],
+            capture_output=True, text=True, timeout=10)
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+        proposal = json.loads(proc.stdout)
+        advice = proposal["recommendation"]
+        self.assertEqual([(p["persona_id"], p["basis"], p["newly_covered"]) for p in advice["personas"]],
+            [(persona["persona_id"], "gated_research", [local]), ("PER-B", "prd_hypothesis", ["R-RECOVER"])])
+        self.assertEqual(advice["personas"][0]["claim_ids"], persona["claim_ids"])
+        self.assertEqual(advice["uncovered_requirement_ids"], [])
+        self.assertEqual(advice["suggested_assignments"], {persona["persona_id"]: "bounded", "PER-B": "bounded"})
+        self.assertEqual(advice["full_session_microusd"], 6)
+        self.assertEqual(advice["roster_microusd"], 12)
+        self.assertEqual(advice["unpriced_low_effort_routes"], ["unpriced"])
+        self.assertEqual(advice["capacity_by"]["budget"], 2)
+        self.assertEqual(advice["excluded_higher_effort_routes"], ["deep"])
+        self.assertEqual({r["persona_id"]: r["reason"] for r in advice["omitted"]}, {"PER-A": "equivalent_behavior",
+            "PER-C": "roster_limit", "PER-X": "controls_prd", "PER-stale": "stale_persona_revision",
+            "PER-z-menu": "roster_limit", "PER-z-help": "roster_limit"})
+        self.assertEqual((self.root / "library/library.json").read_bytes(), library_before)
+        self.assertFalse((self.root / "selected-run").exists())
+        self.assertTrue(proposal["requires_explicit_response"])
+        self.assertFalse(proposal["cost_approval_granted"])
+        self.assertFalse(proposal["model_execution_started"])
+        self.assertEqual(self.host.calls, [])
+
+        self.spec["limits"]["budget_microusd"] = 5  # Too little for even one full session.
+        none = controls.propose(self.spec, library_path=self.root / "library", reviewed_research_runs=[research])["recommendation"]
+        self.assertEqual(none["personas"], [])
+        self.assertEqual(set(none["uncovered_requirement_ids"]), {local, "R-RECOVER"})
+
+    def test_shared_behavior_can_cover_a_different_requirement(self):
+        context = self.spec["context"]
+        context["requirements"].append(dict(id="R-SAVE", source_anchor="PRD", excerpt="Save corrected input."))
+        self.spec["tasks"][0]["requirement_ids"].append("R-SAVE")
+        with Library(self.root / "library") as library:
+            first = library.get("agent-fixture", "PER-CAUTIOUS")["profile"]
+            library.import_profiles(dict(schema_version="ux-persona-library-input.v1", product_id="agent-fixture",
+                mode="prd_hypothesis", context=context, personas=[
+                    dict(first, persona_id="PER-RETURN", requirement_ids=["R-SAVE"], claim_ids=[])]))
+            self.spec["personas"][1]["revision"] = library.get("agent-fixture", "PER-RETURN")["revision"]
+        advice = controls.propose(self.spec, library_path=self.root / "library")["recommendation"]
+        self.assertEqual([p["newly_covered"] for p in advice["personas"]], [["R-STATE"], ["R-SAVE"]])
+        self.assertEqual(advice["uncovered_requirement_ids"], [])
+        self.assertEqual(advice["distinct_behavioral_profiles"], 1)
+        self.assertEqual(advice["personas"][1]["shares_behavior_with"], "PER-CAUTIOUS")
+        self.assertEqual(advice["suggested_assignments"], {})
+
+    def test_selected_recommended_route_still_requires_a_separate_paid_call_grant(self):
+        price = dict(input_token_cap=1000, output_token_cap=1000, input_price_per_million=1000,
+            output_price_per_million=1000, source="Authored price fixture", checked_at="2026-12-04", no_unpriced_features=True)
+        model = self.spec["models"][0]
+        model.update(key="reviewed", model="exact-model", reasoning_effort="low", pricing=price)
+        self.spec["limits"].update(allowed_models=["reviewed"], budget_microusd=26)
+        proposal = controls.propose(self.spec, library_path=self.root / "library")
+        advice = proposal["recommendation"]
+        ids = [row["persona_id"] for row in advice["personas"]]
+        self.assertEqual(len(ids), 1)
+        choice = dict(self.choice, proposal_sha256=proposal["proposal_sha256"], budget_microusd=26,
+                      assignments=advice["suggested_assignments"], persona_ids=ids)
+        with self.assertRaises(EngineError):
+            controls.select(self.spec, dict(choice, confirmed=False))
+        selection = controls.select(self.spec, choice)
+        spec = ProviderSpec(key="reviewed", protocol="callback", model="exact-model",
+            input_token_cap=1000, output_token_cap=1000, input_price_per_million=1000, output_price_per_million=1000)
+        async def forbidden(request):
+            self.fail("Preparing and displaying prices must never dispatch the adapter")
+        provider = CallbackProvider(spec, forbidden, mode="live", adapter_sha256="a" * 64)
+        provider.reasoning_effort = "low"
+        self.host.info["mode"] = "model_tools"
+        with Library(self.root / "library") as library:
+            queue = prepare_scale_goal(library, self.root / "cost-preview", {"reviewed": provider}, self.host,
+                fixture.TOOLS, product_id=self.spec["product_id"], target="owned-fixture", goal="Review the recovery path",
+                build=dict(id="fixture", artifact_path=str(self.root / "build.txt"), sha256=byte_digest((self.root / "build.txt").read_bytes())),
+                limits=ScaleLimits(parallel=2, turns=12, max_model_calls=100, budget_microusd=26), persona_ids=ids,
+                assignments=choice["assignments"], selection=selection, reviewed=True, credential_scopes={"reviewed":"fixture"},
+                billing_reviews={"reviewed": price}, provider_destinations={"reviewed": "offline test boundary"})
+        self.assertEqual(preview(queue)["full_run_conservative_microusd"], advice["roster_microusd"])
+        with self.assertRaises(EngineError) as unapproved:
+            queue.control("resume")
+        self.assertEqual(unapproved.exception.issue["code"], "approval_required")
+        self.assertFalse(queue.report()["approved"])
+        self.assertEqual(queue.report()["model_dispatch_intents"], 0)
+
+    def test_unpriced_routes_give_an_unassigned_roster_and_pricing_changes_block_binding(self):
+        offered = controls.propose(self.spec, library_path=self.root / "library")["recommendation"]
+        self.assertEqual(offered["route"], None)
+        self.assertIsNone(offered["roster_microusd"])
+        self.assertEqual(offered["suggested_assignments"], {})
+        self.assertEqual(len(offered["personas"]), 2)
+        model = self.spec["models"][0]
+        model["pricing"] = dict(input_token_cap=1000, output_token_cap=500, input_price_per_million=1000,
+            output_price_per_million=500, source="Authored fixture", checked_at="2026-12-04", no_unpriced_features=True)
+        self.provider.reasoning_effort = "none"
+        self.choice["proposal_sha256"] = controls.propose(self.spec)["proposal_sha256"]
+        with self.assertRaises(EngineError) as changed:
+            self.prepare()
+        self.assertEqual(changed.exception.issue["code"], "controls_pricing")
+        self.assertFalse((self.root / "selected-run").exists())
+
     def test_configure_cli_returns_proposal_without_starting_execution(self):
         path = self.root / "controls.json"
         atomic(path, json.dumps(self.spec).encode())

@@ -25,14 +25,14 @@ DEFAULT_VIEWING_DISTANCE_MM = {
 # ------------------------------------------------------------------ pointing
 WCAG_TARGET_MIN_CSS_PX = 24.0          # [standard] WCAG 2.2 SC 2.5.8 (AA)
 WCAG_TARGET_ENHANCED_CSS_PX = 44.0     # [standard] WCAG 2.2 SC 2.5.5 (AAA)
-TOUCH_TARGET_MIN_MM = 7.0              # [standard] ~44 pt (Apple HIG) / 48 dp (7.6 mm nominal) / Windows 7.5 mm
-TOUCH_TARGET_PLATFORM_FLOOR_MM = 4.4   # [derived] iOS HIG minimum 28 pt at ~0.157 mm/pt
+TOUCH_TARGET_MIN_MM = 7.0              # [policy] estimated physical-size screen; Apple pt and Android dp are separate units
+TOUCH_TARGET_PLATFORM_FLOOR_MM = 4.4   # [policy] historical lower severity tier, estimated in mm
 TOUCH_TARGET_ONE_HAND_MM = 9.2         # [paper] Parhi, Karlson & Bederson 2006 (discrete thumb taps)
 TOUCH_TARGET_MOTOR_IMPAIRED_MM = 18.0  # [paper] Findlater et al. 2017 (upper-body motor impairment)
-PLATFORM_SPACING_MM = 1.27             # [standard] Material 8 dp between targets (8/160 in)
+PLATFORM_SPACING_MM = 1.27             # [policy] historical physical-gap screen (8/160 inch nominal)
 TOUCH_TARGET_SERIAL_MM = 9.6           # [paper] Parhi et al. 2006 (serial thumb taps)
 GAME_CONTROL_EDGE_MIN_MM = 2.0         # [policy] HGR-11/MP-05: small non-zero edge gaps and system-gesture insets
-POINTER_DESTRUCTIVE_MIN_GAP_CSS_PX = 8.0  # [standard] Material 8 dp spacing; Win32: separate destructive commands
+POINTER_DESTRUCTIVE_MIN_GAP_CSS_PX = 8.0  # [policy] project pointer-spacing screen in CSS px
 
 # Dual-Gaussian tap model constants (Bi & Zhai 2016): sigma^2 = a*W^2 + b (mm^2).
 DUAL_GAUSSIAN = {"x": (0.0075, 1.68), "y": (0.0108, 1.33)}  # [paper]

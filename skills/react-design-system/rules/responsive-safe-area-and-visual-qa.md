@@ -39,6 +39,20 @@
 
 - RDS-V-8: **Honest Degradation**. If no live browser tool is available in the session, run `scripts/audit-react-ds.sh --strict --json` and `vite build`, and explicitly mark rendered browser & probe checks as `not_verified` rather than guessing.
 
+For landing and introduction, pass the two saved server/prerendered HTML files to `bash scripts/audit-react-ds.sh --root PROJECT --landing-html dist/index.html --intro-html dist/intro/index.html --strict --json`. Paths are relative to the project. A missing auto-discovered intro yields `routes.intro.status=not_verified`. Inspect each `routes.*.status`, `ok` and `violations`; exit 0 means the report was emitted. Use the product’s real canonical, title, description and absolute social image, and check the delivered image and original HTML separately. The template’s example URLs are scaffolding. A client-side head change alone does not demonstrate what a crawler receives.
+
+For a loop replay, pass `--loop-binding FILE` to the normal audit. It emits strict JSON. The host supplies `replay_id`, expected `code_revision` and the exact `goal.code_paths` patch allowlist. Additional inspected HTML, package manifests and source files belong in optional `read_paths`, copied from `goal.react_audit_read_paths`. Keep the lists disjoint. The limit is 500 patch paths and 4,096 additional read-only paths.
+
+`capture.code_revision` hashes only the patch allowlist, using the loop’s canonical JSON mapping paths to UTF-8 text or null. With read-only inputs, `capture.audit_revision` hashes the union by the same rule and `capture.audit_scope_sha256` hashes the sorted union of names as a canonical JSON list. Match both to the current reviewed scope. A stale write revision, excluded audit input or detected source change during collection yields an error without a receipt. Save the emitted report as `regression.react_audit`. The capture includes `replay_id` and UTC `collected_at`. Each violation exposes only `code` and `severity`.
+
+Match an inspected `routes[role].file`, `canonicalOrigin` and `canonicalPath` to the reviewed HTML and public route. The canonical identity remains observable when OpenGraph disagrees. An unverified route carries only its status. `sourceSignals` records textual indicators for tokens, Base UI imports and Storybook interactions.
+
+For browser binding, supply exactly `run_id`, `scenario_digest` and `code_revision` in trusted `RUN.json`. Run `python3 scripts/loop_binding.py probe RUN.json` and evaluate the emitted expression in the pinned HTTP(S) document using the host’s isolated execution context for untrusted pages. Store its returned object as `runtime.design_probe`. The expression embeds reviewed identifiers and measures `origin`, `pathname` and UTC `collected_at` at evaluation. Keep a missing bound capture unverified. The standalone console probe remains available for unbound diagnostics.
+
+For each tested state mark the action expected to stay in view (e.g. the button inside a sticky footer) with `data-qa-safe-target`. Run the probe in the actual route document after interaction. It measures physical CSS env insets, visual viewport size and target bounds. `safeArea.status=not_verified` means no visible target or no positive inset was observed. Check a device or supported cutout simulation for notch coverage; a resized desktop window alone only checks reflow. Check scrollable controls when in view.
+
+Save a redacted evidence receipt per observation: build/revision, route, persona/task/criterion and state, actual viewport, theme, pointer, probe JSON and screenshot hashes, action and visible result. Retain each failed row. Replay the same tuple after the patch and test a neighboring task on the adjacent breakpoint. Missing captures, pointer modes, device geometry, story interactions, image fetches or contrast measurements stay explicitly unverified.
+
 ## Sources
 
 > Checked 2026-11-26.

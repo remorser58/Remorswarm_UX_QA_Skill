@@ -524,6 +524,34 @@ Every replay set requires freshly executed candidate attempts, including a retry
 
 Each output requires a new file. The swarm retains original logs, screenshots, steps and leases. The bundle retains the selected criteria, observations, PRD mappings and evidence hashes. The comparison exports IDs, scoped revisions, paired attempt and evidence hashes, and outcomes. An incomplete comparison cannot close a loop. A synthetic task failure requires a corroborating failed UI scenario on the same scoped build. A recorded regression, changed criterion or stale receipt keeps the affected fix unverified. Figma, replay, access and adjacent-flow gates still apply.
 
+## 15. Reproduce a scalable queue failure on the product
+
+Use `ux_swarm.py handoff` after reviewing one failed criterion in a finished, blocked or cancelled queue job. Select the original private queue and Library, exact PRD and build artifact, product and job IDs, criterion, reviewed surface URL and product UI scenario ID. Supply the exact reviewed research directory for a gated persona. An exported scenario must belong to that persona and match the original task goal. A PRD hypothesis or directly authored research persona uses the reviewed product scenario and recorded goal.
+
+The host can locate eligible rows in the private activity report with the command below. It prints only the job ID, persona ID, criterion and queue status. Check the selected criterion’s own evidence before preparing the reproduction.
+
+```sh
+python3 scripts/ux_swarm.py status --run QUEUE --format json | jq -r '
+  .tasks[] | select(.current_valid == true and .current_ux_outcome == "failed") as $job
+  | ($job.result.receipt // $job.receipt_preview).criteria[] | select(.status == "failed")
+  | [$job.job_id, $job.persona_id, (.kind + "." + (.index | tostring)), $job.status] | @tsv'
+```
+
+```sh
+python3 scripts/ux_swarm.py handoff --run QUEUE --library LIB --product PRODUCT \
+  --prd PRODUCT_PRD --build-artifact ORIGINAL_BUILD --job JOB --criterion success.0 \
+  --surface https://example.test/product --scenario SCENARIO --reviewed-research-run RESEARCH \
+  --baseline-out NEW_PRIVATE_BASELINE --format json
+```
+
+Omit `--reviewed-research-run` for PRD-only hypotheses. Choose a new baseline directory outside the product input folders, Library, research and queue. The handoff checks the selected receipt, evidence bytes, current persona revision and source gate. A capture-backed log from that session must identify the exact reviewed HTTP(S) surface. For a model judgment citing multiple routes, a native failed check must identify the selected route. Queries, fragments and private locators are unsupported. Missing observations, unmapped PRD criteria and stale bindings block preparation.
+
+The new directory contains one pending classic task with separate isolation IDs, its full criteria and PRD mappings. Its source record retains the queue mode, job status, operational completion flag, original criterion statuses and evidence digests. A stopped session can retain a genuine failure while the rest stays unassessed. The command makes no provider or browser calls and grants no additional access. Use the existing claim and record flow to exercise this journey independently. A missing or unreproduced failure stays open.
+
+Collect a fresh, separate product UI observation after preparation. Preserve the actual run’s `product_id`, `build_id`, `build_sha256`, `code_revision`, `surface_ref`, `started_at` and `ended_at` in its bundle record. The observation’s `receipt` carries the original relative `artifact_path`, PNG `sha256`, `captured_at`, `surface_url`, `build_id`, `device` and privacy-reviewed `quoted_ui_text`. Use this same PNG as the actual artifact of the baseline visual check. Attach through section 14 with `--run NEW_PRIVATE_BASELINE --capture ORIGINAL_UI_PNG`. In the binding row, select the returned task ID, scenario and exact failed criterion, independent observation ID and reviewed severity. All severities require the capture on this path. P0/P1 also require their resolved second pass.
+
+Use the ordinary reviewed proposal, patch and fixed-build UI replay gates. Prepare a separate classic candidate with `ux_personas.py replay`, execute it, then export the paired comparison through section 14. Pair on the classic task and its persona/PRD bindings. The original queue stays untouched and its SQLite job ID is specific to that build.
+
 ## Deliverable
 
 Report persona IDs/versions and behavioral coverage; sourced facts versus assumptions/unknowns; research gaps and current reuse checks; task assignment outcomes with actual evidence; reproduced findings with impact and priority review; same-task replay and adjacent checks; retired/blocked versions and remaining work. Keep “planned,” “recorded,” “validated,” and “actually exercised” distinct. No number of synthetic personas or completed rows establishes whole-product readiness.

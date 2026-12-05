@@ -143,14 +143,27 @@ def atomic_json(path: Path, value: Any) -> None:
     atomic_bytes(path, raw)
 
 
+def _code_value(workspace: Path, name: str) -> str | None:
+    path = within(workspace, name)
+    if not path.exists():
+        return None
+    if not path.is_file() or path.stat().st_size > 2 * 1024 * 1024:
+        raise ContractError(f"Code path must be a regular UTF-8 file <=2 MiB: {name}")
+    return path.read_bytes().decode("utf-8")
+
+
 def code_snapshot(workspace: Path, paths: list[str]) -> dict[str, str | None]:
-    result: dict[str, str | None] = {}
-    for name in sorted(paths):
-        path = within(workspace, name)
-        if path.exists():
-            if not path.is_file() or path.stat().st_size > 2 * 1024 * 1024:
-                raise ContractError(f"Code path must be a regular UTF-8 file <=2 MiB: {name}")
-            result[name] = path.read_bytes().decode("utf-8")
-        else:
-            result[name] = None
-    return result
+    return {name: _code_value(workspace, name) for name in sorted(paths)}
+
+
+def scoped_revision(workspace: Path, paths: list[str]) -> str:
+    """Hash the canonical snapshot a file at a time, including missing reviewed paths."""
+    revision = hashlib.sha256(b"{")
+    for index, name in enumerate(sorted(set(paths))):
+        if index:
+            revision.update(b",")
+        revision.update(canonical(name))
+        revision.update(b":")
+        revision.update(canonical(_code_value(workspace, name)))
+    revision.update(b"}")
+    return revision.hexdigest()

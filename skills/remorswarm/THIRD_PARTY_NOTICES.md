@@ -221,3 +221,9 @@ clause sentences named below, quoted with attribution.
   repositories is claimed here: only their public pages were read.
 - Platform, agency and company names in the Korean pack are descriptive. There is
   no affiliation with any of them.
+
+## Design and coordination sources
+
+Original Remorswarm inspection questions cite individual Material Design 3, UI Pattern Atlas and Apple Design Skill sources in `references/loop/ui-pattern-evidence.json`. The source records distinguish upstream code licensing from Apple-owned guideline text. `references/loop/video-design-evidence.json` attributes observations to individual UX/UI Design videos and timestamps. The distributed questions describe checks to perform on the user's own product.
+
+The coordination study in `references/persona-qa/scale-run.md` identifies the installed Antigravity built-in swarm artifacts examined for task delegation and monitoring. Remorswarm's local queue, worker prompts and evidence checks are implemented in this project.

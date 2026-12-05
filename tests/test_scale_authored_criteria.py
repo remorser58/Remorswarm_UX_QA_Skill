@@ -123,8 +123,9 @@ class AuthoredCriterionScopeTests(unittest.TestCase):
         self.assertEqual(receipt["criteria"][1]["evidence_ids"], [])
         obligations = task["requirement_coverage"][0]["obligations"]
         self.assertEqual([o["criterion_refs"] for o in obligations],
-            [[dict(kind="success", index=0)], [dict(kind="success", index=1)]])
+            [[dict(kind="success", index=0)], [dict(kind="success", index=1)], [dict(kind="recovery", index=0)]])
         self.assertEqual(obligations[1]["description"], "The authored badge is visible")
+        self.assertEqual(obligations[2]["description"], "Recover only after a triggering failure")
 
     def test_interruption_preserves_native_pass_without_promoting_authored_success(self):
         receipt, _ = self.receipt(interrupted=True)
@@ -147,6 +148,8 @@ class AuthoredCriterionScopeTests(unittest.TestCase):
         self.assertEqual(len(task["success_criteria"]), 1)
         self.assertEqual(receipt["outcome"], "passed")
         self.assertEqual([c["status"] for c in receipt["criteria"]], ["passed", "not_applicable"])
+        self.assertEqual([o["criterion_refs"] for o in task["requirement_coverage"][0]["obligations"]],
+                         [[dict(kind="success", index=0)]])
 
 
 if __name__ == "__main__":

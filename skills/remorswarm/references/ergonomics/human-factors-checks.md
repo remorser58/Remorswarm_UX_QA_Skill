@@ -24,11 +24,13 @@ orientation. A full driver-controlled emulation may establish zero offset;
 a real capture needs independent landmarks locating the viewport. Screenshot
 dimensions alone do not locate it. With missing or incompatible alignment,
 RH-01/RH-02 and GM-02 are inconclusive; size/spacing checks remain independent.
-For GM-02, a verified viewport-only clip uses the center of the visible rectangle;
-the center of a fully visible control is unchanged. Unverified partial, ancestor,
-or unsupported clips are inconclusive. The point is a model input, not proof
-that an input hit or activated the control; target-size checks keep the authored box.
-Even with known alignment the thumb model is uncalibrated.
+For RH-01/RH-02, sample the easiest inset point in the rectangular target.
+For a viewport-edge clip use the measured viewport intersection. An ancestor
+paint clip leaves gaze inconclusive. RH can still estimate nominal travel to
+the authored box when it fits entirely in the viewport. GM-02 measures travel
+to the visible center and stays inconclusive after an ancestor clip. Disabled
+controls are excluded. Rotated, masked, offscreen or unlocated regions leave
+reach inconclusive. Confirm actual activation before moving a control.
 The reach heatmap additionally needs a hash-bound PNG and a
 `screenshot.viewport_raster_reference` identifying independent evidence that
 the entire PNG is the CSS viewport, at CSS or device scale. A CSS origin alone
@@ -62,12 +64,26 @@ phone use is left-thumb, so always keep a left-grip profile.
 
 | ID | Basis | Rule | Severity |
 | --- | --- | --- | --- |
-| PT-01 | measured | WCAG 2.2 SC 2.5.8: ≥ 24 × 24 CSS px, or the 24 px spacing-circle exception, over the whole rendered page. The target includes an associated `<label>` (it accepts the same click). Inline/equivalent/essential exceptions need judgment. | P1 on primary/destructive/path targets, else P2 |
-| PT-02 | measured | Physical size (label-extended target) on touch devices, over the whole rendered page. Primary/destructive/on-path controls: < 4.4 mm (derived iOS floor) → P1; < 7 mm (platform guidance) → P2; one-hand grip with a side < 9.2 mm **and** harder to hit than a 9.2 mm square (Parhi) → P3, so a full-width 60 × 8.8 mm field passes. Other controls < 7 mm → P3 even if never tapped or declared in the scenario. Hidden, disabled, covered and modal-inert controls are excluded; game controls use GM-05. This is device-calibrated physical-size guidance, not a 44 CSS px rule or a WCAG 2.5.8 failure. | as rule |
+| PT-01 | measured | Web pointer targets, including browser games. Check a 24 × 24 CSS px target or the spacing exception over the rendered page. Include associated label bounds. Review equivalent controls, inline text, user-agent sizing and essential presentation separately. | P1 on primary/destructive/path targets, else P2 |
+| PT-02 | measured geometry | Convert the label-extended bounds using the catalog display pitch when capture DPR matches. Project thresholds on estimated physical size are 4.4 mm and 7 mm. The 9.2 mm one-hand reference applies to critical controls when also harder to hit than a square of that size. Hidden, disabled, covered and modal-inert controls are excluded. Games use GM-05. | Critical < 4.4 mm P1, < 7 mm P2, missed one-hand reference P3. Other controls < 7 mm P3. |
 | PT-04 | model | Dual-Gaussian tap success (Bi & Zhai 2016): σx² = 0.0075·W² + 1.68, σy² = 0.0108·W² + 1.33 (mm²); P(hit) = erf(Wx/2√2σx)·erf(Wy/2√2σy), on the label-extended target. Severity from the baseline model (k = 1). Profile multipliers (one-hand thumb 1.3, walking 1.4, tremor 1.3/1.8, 60s 1.10, 70s+ 1.3; multiplied; derived or declared assumptions, see `params.py`) add findings only for targets harder to hit than a 9.2 mm square; profile-only severity is at most P2 for the primary action or a control the task used, otherwise P3 (MP-02), and P3 for any target of at least 7.0 mm (SIT-01: walking and tremor studies find such targets usable; critical targets below 7.0 mm already get P2 from PT-02). | baseline miss ≥ 10 % P1, ≥ 5 % P2, ≥ 3 % P3; profile-only ≤ P2 (path/primary, < 7.0 mm) or P3 |
-| PT-03 | model | Misfire: probability that a tap aimed at a primary/path target lands in a destructive neighbour (same Gaussian integrated over the neighbour box), plus gap. Same baseline/profile split as PT-04. | baseline ≥ 1 % and neighbour declared `irreversible` → P0; ≥ 5 % → P1; ≥ 1 % → P2; profile-only ≤ P2 (≤ P3 when the aimed target is at least 7.0 mm and the neighbour is not `irreversible`); gap < 8 dp (1.27 mm) → P3 |
-| PT-06 | measured | Pointer devices: a destructive control within 8 CSS px of a primary/path control (Material 8 dp; Win32 separation of destructive commands). | P2 |
+| PT-03 | model | Integrate the target-centered Gaussian over the destructive neighbour's bounds. Compute edge distance between those same rectangles, after scaling each axis to mm. Same baseline/profile split as PT-04. | Baseline ≥ 1% with a declared irreversible neighbour P0, ≥ 5% P1, ≥ 1% P2. Profile-only ≤ P2 and ≤ P3 for a target ≥ 7 mm with a reversible neighbour. A gap below the 1.27 mm project threshold is P3. |
+| PT-06 | measured | On pointer devices the project screens destructive and primary/path controls for a gap below 8 CSS px. | P2 |
+| PT-07 | measured bounds, hypothesis | Android UIAutomator control with an enabled, visible, in-viewport node and a side below 48 dp. Record the logical width/height, density and unknown delegated hit area. | P3 for review |
 | PT-05 | model | Fitts ID between consecutive pointer steps (mouse MT = −107 + 223·ID ms, MacKenzie, Sellen & Buxton 1991). Relative comparison only. | ID > 6 bits → P3 |
+
+Target-unit guidance reviewed 2026-12-04. For the web, review the actual
+pointer target and exceptions in [WCAG 2.2 SC 2.5.8](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html).
+[Android accessibility guidance](https://developer.android.com/guide/topics/ui/accessibility/apps#touch-targets)
+uses 48 dp and permits a larger touch delegate around a smaller visual control.
+Check where taps land before expanding a native control. [Apple UI Design Tips](https://developer.apple.com/design/tips/)
+uses 44 points. The iOS importer retains the XCUI point frame and records visual
+visibility as unknown. Check the visible hit region on-device before scoring it.
+PT-02 and PT-03 use catalog-estimated mm and project policy. Their 7 mm and
+1.27 mm thresholds do not establish either native recommendation. Keep a
+control's authored size for a viewport or ancestor paint clip. Scroll to the
+control and test activation over its exposed area and any associated label.
+Unsupported transforms and masks leave a gap in size and separation checks.
 
 Reference values (derived): 3.8 mm (≈ 24 CSS px on a phone) → P(hit) 0.74;
 7 mm → 0.975; 9.6 mm → 0.997. Passing WCAG never implies ergonomic adequacy.

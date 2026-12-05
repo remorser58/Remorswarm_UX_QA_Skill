@@ -15,6 +15,8 @@ from .agent_run import Tool, _host_info
 from . import swarm
 from .swarm_queue import Queue, SCHEMA, bounded, fail, quote
 
+OBSERVATION_PROTOCOL = "ux-observation.v1"
+
 
 @dataclass(frozen=True)
 class ScaleLimits:
@@ -63,6 +65,23 @@ def criterion_checklist(requirement_ids, *, criteria_catalog=None, fixture_requi
     return rows
 
 
+def _observation_catalog(requirement_ids, catalog, fixtures):
+    rows = criterion_checklist(requirement_ids, criteria_catalog=catalog, fixture_requirements=fixtures)
+    for row in rows:
+        if not (catalog.get(row["requirement_id"]) or {}).get("scope"):
+            row["scope"] = "Current observed surface"
+        prose = [row["precondition"], row["scope"], *row["steps"]]
+        # The manifest-group prefix is a fixture locator. All supplied names
+        # and text still pass the same privacy check as the approved task.
+        prose += [name.removeprefix("@group:") for name in row["required_fixtures"]]
+        for value in prose:
+            swarm.text(value)
+        if swarm.clean(prose) != prose:
+            fail("task_privacy", "Observation steps must contain only reviewed, privacy-safe task data.")
+    return {row["requirement_id"]: {key: row[key] for key in ("steps", "scope", "precondition", "required_fixtures")}
+            for row in rows}
+
+
 def required_fixture_keys(requirement_ids, *, fixture_requirements=None):
     fixtures = fixture_requirements if isinstance(fixture_requirements, dict) else {}
     return sorted({name for rid in requirement_ids
@@ -99,7 +118,7 @@ def _persona_journey_goal(base_goal, requirement_ids, *, criteria_catalog=None, 
             criteria.append(
                 f"- [{rid}] screen={spec.get('screen', 'current')}; selector={spec.get('selector', 'observed')}; "
                 f"text={text}; value={spec.get('value', '')}; precondition={spec.get('precondition', '')}; "
-                f"action={spec.get('action', '')}; timeout_seconds={spec.get('timeout_seconds', 30)}; scope={spec.get('scope', 'desktop')}"
+                f"action={spec.get('action', '')}; timeout_seconds={spec.get('timeout_seconds', 30)}; scope={spec.get('scope') or 'Current observed surface'}"
             )
     sections = [
         base_goal,
@@ -208,6 +227,7 @@ def prepare_scale_goal(library, run_path, providers, tool_host, tools, *, produc
     # Identical profiles retain independent execution but do not become diverse
     # research evidence merely through new IDs or labels.
     behavioral_hashes, jobs = [], []
+    catalog = criteria_catalog if isinstance(criteria_catalog, dict) else {}
     for pid in selected:
         profile = library.get(product_id, pid, eligible[pid]["revision"])
         requirements = [r for r in profile["context"]["requirements"] if r["id"] in profile["profile"]["requirement_ids"]]
@@ -217,7 +237,6 @@ def prepare_scale_goal(library, run_path, providers, tool_host, tools, *, produc
         # phone/account identifiers in the existing whole-task privacy gate.
         jid = scale_job_id(product_id, pid, profile["revision"], goal, build)
         requirement_ids = [r["id"] for r in requirements]
-        catalog = criteria_catalog if isinstance(criteria_catalog, dict) else {}
         task = dict(id=jid, persona_id=pid, requirement_ids=requirement_ids,
             goal=_persona_journey_goal(goal, requirement_ids, criteria_catalog=catalog, fixture_requirements=fixture_requirements),
             starting_state="Fresh isolated owned context for the reviewed product.",
@@ -238,20 +257,21 @@ def prepare_scale_goal(library, run_path, providers, tool_host, tools, *, produc
             task["goal"] += "\n\nReviewed project task goals:\n" + "\n".join(row["goal"] for row in controls)
             task["actions"] = list(dict.fromkeys([action for row in controls for action in row["actions"]]
                                                 + _criterion_actions(requirement_ids, criteria_catalog=catalog, fixture_requirements=fixture_requirements)))
-            task["recovery_criteria"] = [criterion for row in controls for criterion in row["recovery"]]
+            task["recovery_criteria"] = []
             # Native checks bind only the original requirement-index slots.
             # A selected task may add obligations those checks never evaluate;
             # keep them separate so a native pass cannot certify the whole task.
             for control_index, row in enumerate(controls):
-                for success_index, criterion in enumerate(row["success"]):
-                    index = len(task["success_criteria"])
-                    task["success_criteria"].append(f"[{row['id']}] {criterion}")
-                    for requirement_index, coverage in enumerate(task["requirement_coverage"]):
-                        if coverage["requirement_id"] in row["requirement_ids"]:
-                            coverage["obligations"].append(dict(
-                                id=f"O-CONTROL-{control_index+1}-{success_index+1}-{requirement_index+1}",
-                                description=criterion,
-                                criterion_refs=[dict(kind="success", index=index)], exclusion_reason=None))
+                for kind, prefix in (("success", "O-CONTROL"), ("recovery", "O-RECOVERY")):
+                    criteria = task[kind + "_criteria"]
+                    for slot, criterion in enumerate(row[kind]):
+                        index = len(criteria)
+                        criteria.append(f"[{row['id']}] {criterion}" if kind == "success" else criterion)
+                        for requirement_index, coverage in enumerate(task["requirement_coverage"]):
+                            if coverage["requirement_id"] in row["requirement_ids"]:
+                                coverage["obligations"].append(dict(
+                                    id=f"{prefix}-{control_index+1}-{slot+1}-{requirement_index+1}",
+                                    description=criterion, criterion_refs=[dict(kind=kind, index=index)], exclusion_reason=None))
         # Reuse the existing plan/PRD/research gates in bounded single-task chunks;
         # the new queue, not a raised old eight-worker constant, schedules them.
         prepared = swarm._prepare_plan(library, dict(schema_version=swarm.SCHEMA, product_id=product_id,
@@ -260,9 +280,17 @@ def prepare_scale_goal(library, run_path, providers, tool_host, tools, *, produc
         jobs.append(dict(id=jid, provider=assignments[pid], task=entry["task"], binding=entry["binding"]))
         behavioral_hashes.append(digest({k: v for k, v in profile["profile"].items() if k != "label"}))
     limits_dict["max_model_calls"] = min(limits.max_model_calls, len(jobs) * (limits.turns + 1))
+    reviewed_ids = sorted({rid for job in jobs for rid in job["task"]["requirement_ids"]})
+    observation_catalog = _observation_catalog(reviewed_ids, catalog, fixture_requirements)
+    required_groups = {key for row in observation_catalog.values() for key in row["required_fixtures"]
+                       if key.startswith("@group:")}
     plan = dict(schema_version=SCHEMA, mode=mode, library_path=str(library.root), product_id=product_id,
         target=target, goal=goal, build=build, limits=limits_dict, providers=specs, tools=tools,
         tool_host=host_info, tool_provenance=tool_provenance, jobs=jobs, engine_manifest=engine_manifest(),
+        worker_protocol=OBSERVATION_PROTOCOL,
+        observation_catalog=observation_catalog,
+        fixture_groups={key: list(members) for key, members in getattr(tool_host, "fixture_groups", {}).items()
+                        if key in required_groups},
         diversity=dict(distinct_saved_personas=len(jobs), distinct_behavioral_profiles=len(set(behavioral_hashes)),
                        population_representativeness=False),
         evidence_policy="current_sources_own_observations_png_and_native_checks_no_peer_answers")
@@ -324,6 +352,43 @@ def preview(queue):
                     else "유료 호출 없는 모의 실행입니다. 실제 모델 성능·사용자 효과를 입증하지 않습니다.")
 
 
+def requirement_observation_review(queue, report):
+    """Compare current receipt slots only after independent sessions report."""
+    groups, gaps, unavailable = {}, [], []
+    for row in report["tasks"]:
+        if row["current_valid"] is not True:
+            unavailable.append(dict(job_id=row["job_id"],
+                reason="current_validation_blocked" if row["current_valid"] is False else "unassessed"))
+            continue
+        job = queue.jobs[row["job_id"]]
+        task = job["task"]
+        receipt = row["result"]["receipt"] if row["result"] else row["receipt_preview"]
+        obligations = {}
+        for coverage in task["requirement_coverage"]:
+            for obligation in coverage["obligations"]:
+                for ref in obligation["criterion_refs"]:
+                    obligations.setdefault((ref["kind"], ref["index"]), []).append(
+                        [coverage["requirement_id"], obligation["description"]])
+        for criterion in receipt["criteria"]:
+            kind, index, status = criterion["kind"], criterion["index"], criterion["status"]
+            links = sorted(obligations.get((kind, index), []))
+            requirement_ids = sorted({rid for rid, _ in links})
+            ref = dict(job_id=row["job_id"], persona_id=row["persona_id"], kind=kind, index=index)
+            if status == "not_run":
+                gaps.append(dict(**ref, requirement_ids=requirement_ids, reason=criterion["observation"]))
+            elif links and status in {"passed", "failed"}:
+                # Slot indices are local to the persona. The PRD and declared
+                # obligations identify comparable criteria. Each requirement's
+                # reviewed steps and conditions are fixed once in this plan.
+                definition = task[kind + "_criteria"][index]
+                key = digest([job["binding"]["prd_sha256"], links, kind, definition])
+                group = groups.setdefault(key, dict(requirement_ids=requirement_ids, criterion=definition,
+                                                     passed=[], failed=[]))
+                group[status].append(ref)
+    return dict(disagreements=[g for g in groups.values() if g["passed"] and g["failed"]],
+                unobserved=gaps, unavailable=unavailable)
+
+
 def render_status(report):
     counts, budget = report["counts"], report["budget"]
     title = "모의 페르소나 실행" if report["mode"] == "fixture" else "실제 모델 페르소나 실행"
@@ -338,12 +403,24 @@ def render_status(report):
         outcomes = validation["ux_outcomes"]
         lines += [f"현재 근거: 유효 {validation['current_valid_sessions']} · 확인 필요 {validation['blocked_sessions']} · 미관측 {validation['unassessed_sessions']}",
                   f"현재 과업 관측: 통과 {outcomes['passed']} · 실패 {outcomes['failed']} · 판정 보류 {outcomes['inconclusive']}", ""]
+    comparison = report.get("requirement_observation_review")
+    if comparison:
+        lines.append(f"동일 기준의 서로 다른 관측 {len(comparison['disagreements'])}개 · 미관측 기준 {len(comparison['unobserved'])}개")
+        for group in comparison["disagreements"]:
+            passed = ", ".join(ref["persona_id"] for ref in group["passed"])
+            failed = ", ".join(ref["persona_id"] for ref in group["failed"])
+            lines.append(f"- {', '.join(group['requirement_ids'])} · {group['criterion']} (통과 {passed} / 실패 {failed})")
+        for gap in comparison["unobserved"]:
+            lines.append(f"- {gap['persona_id']} · {gap['kind']}[{gap['index']}] 미관측 · {gap['reason']}")
     status_names = {"queued": "대기", "running": "실행 중", "complete": "실행 완료", "blocked": "중단", "uncertain": "결과 확인 필요", "cancelled": "취소"}
     outcomes_ko = {"passed": "관측 기준 통과", "failed": "실패 관측", "inconclusive": "판정 보류", "blocked": "검증 중단", "skipped": "미실행"}
     for task in report["tasks"]:
         result = task.get("result") or {}
         verdict = ("원본 자료 또는 관측 근거를 다시 확인해야 합니다" if task.get("current_valid") is False
                    else outcomes_ko.get(result.get("ux_outcome"), "실행 상태 확인 필요" if task.get("problem") else "판정 대기"))
+        changes = result.get("review", {}).get("status_changes")
+        if task.get("current_valid") is True and changes:
+            verdict += f" · 동일 페르소나 재검토에서 판정 변경 {len(changes)}개"
         lines.append(f"- {task['persona_id']}: {status_names[task['status']]} · {verdict}")
     return "\n".join(lines) + "\n"
 

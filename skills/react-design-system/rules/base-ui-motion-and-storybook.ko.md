@@ -33,6 +33,8 @@
   - 전역 **Light / Dark 테마** 및 **`data-platform`(`web`/`desktop`/`mobile`)** 툴바 토글 + Mobile(`320px`/`375px`), Tablet(`768px`/`1024px`), Desktop(`1280px`/`1440px`) 뷰포트
   - `Default`, `Variants & Sizes`, `Interactive States`(`hover`, `focus-visible`, `disabled`, `error`), `Skeleton / Loading`, `Long / Empty Stress Content` 및 인터랙티브 컨트롤(Dialog, Menu, Tabs, Select, Form 검증)의 `play` 상호작용 테스트(`storybook/test`)
 
+`assets/templates/route-disclosure.stories.tsx`와 같은 폴더의 `route-disclosure.tsx`를 함께 사용합니다. 키보드 스토리는 내용 표시·닫기·포커스 유지를, 320px 스토리는 긴 한국어 레이블을 점검합니다. 실제 실패 과업의 입력으로 바꾸고 제품 경로에도 같은 `RouteDisclosure`를 적용합니다. 패널은 공용 `motion-collapse`와 동작 줄이기 규칙을 사용합니다. 스토리와 실제 경로를 각각 재실행합니다.
+
 - RDS-C-7: **문서화되지 않은 앱 전용 UI 컨트롤 금지**. 앱 피처 폴더에 일회성 기본 컨트롤을 숨겨 만들지 말고 `src/design-system/`으로 승격해 Storybook에 먼저 등록합니다.
 
 - RDS-C-8: **터치 안전 포커스 줌 방지**. 전역 디자인 시스템 CSS에 레이어 밖 `@media (pointer: coarse) { input, textarea, select { font-size: max(16px, 1em); } }`를 반드시 포함해 iOS Safari 포커스 자동 확대를 차단합니다.

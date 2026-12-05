@@ -19,6 +19,10 @@ def parser():
         control = commands.add_parser(name, help="PRD-bound choices and attributed Korean seed profiles; no execution")
         if name != "seed-catalog":
             control.add_argument("--input", type=Path, required=True)
+        if name == "configure":
+            control.add_argument("--library", type=Path, help="Inspect this existing private library to suggest a roster")
+            control.add_argument("--reviewed-research-run", action="append", type=Path, default=[],
+                                 help="Exact current research folder reviewed for recommendation; repeat for each permitted run")
         if name == "select":
             control.add_argument("--choice", type=Path, required=True)
     for name in ("start", "status"):
@@ -130,7 +134,8 @@ def main(argv=None):
             elif args.command == "select":
                 result = controls.select(read_json(args.input), read_json(args.choice))
             else:
-                result = controls.propose(read_json(args.input))
+                result = controls.propose(read_json(args.input), library_path=args.library,
+                                          reviewed_research_runs=args.reviewed_research_run)
             print(json.dumps(result, ensure_ascii=False, indent=2, allow_nan=False))
             return 0
         if args.command == "import-research":

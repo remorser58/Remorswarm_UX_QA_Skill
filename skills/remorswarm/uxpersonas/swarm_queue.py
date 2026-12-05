@@ -227,7 +227,8 @@ class Queue:
             fail("run_exists", "Existing runs are preserved; resume the original run or select a new workspace.")
         root.mkdir(parents=True, mode=0o700)
         (root / "sessions").mkdir(mode=0o700)
-        atomic(root / "plan.json", canonical(dict(plan=plan, sha256=digest(plan))))
+        plan_sha256 = digest(plan)
+        atomic(root / "plan.json", canonical(dict(plan=plan, sha256=plan_sha256)))
         path = root / "queue.sqlite"
         fd = os.open(path, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600)
         os.close(fd)
@@ -238,11 +239,12 @@ class Queue:
             db.executescript(SQL)
             db.execute("BEGIN IMMEDIATE")
             db.executemany("INSERT INTO meta VALUES (?, ?)", [("schema", SCHEMA),
-                ("plan_sha", digest(plan)), ("control", "paused" if plan["mode"] == "live" else "running")])
+                ("plan_sha", plan_sha256), ("control", "paused" if plan["mode"] == "live" else "running")])
+            empty_checkpoint_sha = digest({})
             for i, job in enumerate(jobs):
-                context = "ctx-" + digest([digest(plan), job["id"]])[:40]
+                context = "ctx-" + digest([plan_sha256, job["id"]])[:40]
                 db.execute("INSERT INTO jobs(id,ordinal,provider,context_id,status,checkpoint,checkpoint_sha) VALUES(?,?,?,?,?,?,?)",
-                    (job["id"], i, job["provider"], context, "queued", "{}", digest({})))
+                    (job["id"], i, job["provider"], context, "queued", "{}", empty_checkpoint_sha))
             db.commit()
         finally:
             db.close()

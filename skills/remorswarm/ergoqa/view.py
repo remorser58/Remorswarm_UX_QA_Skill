@@ -87,14 +87,15 @@ def profile_view(image: png.Image, profile: dict[str, Any], dpr: float = 1.0) ->
     vision = attrs.get("vision", {})
     kind = vision.get("cvd", "none")
     lighting = attrs.get("context", {}).get("lighting", "indoor")
-    matrix = _matrix_for(kind, float(vision.get("cvd_severity") or 1.0)) if kind in MACHADO_MATRICES else None
+    severity = float(vision.get("cvd_severity", 1.0))
+    matrix = _matrix_for(kind, severity) if kind in MACHADO_MATRICES and severity > 0 else None
     veil = 0.0
     if lighting == "bright_sun":
         # rho * E / pi over peak luminance: 0.02 * 50,000 lux / pi / 1000 nits ~ 0.32 [assumption]
         veil = 0.32
         applied.append("bright-sun veiling reflection (0.32 of peak, assumption)")
     if matrix is not None:
-        applied.append(f"Machado CVD {kind} severity {vision.get('cvd_severity', 1.0)}")
+        applied.append(f"Machado CVD {kind} severity {severity}")
     if matrix is not None or veil:
         data = rgb.data
         out = bytearray(len(data))

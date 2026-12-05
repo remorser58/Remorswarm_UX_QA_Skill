@@ -4,12 +4,14 @@ from __future__ import annotations
 import copy
 from pathlib import Path
 
-from uxresearch.canonical import byte_digest, canonical, digest
+from uxresearch.canonical import EngineError, byte_digest, canonical, digest
 from uxresearch.storage import read_bytes, read_json, safe_path
-from .library import exact_keys, fail, identifier, prd_context, strings, text_value
+from .library import Library, exact_keys, fail, identifier, prd_context, strings, text_value
 
 SCHEMA = "ux-product-controls.v1"
 SELECTION = "ux-product-selection.v1"
+PRICE_LIMITS = {"input_token_cap": (1, 100000000), "output_token_cap": (1, 100000000),
+                "input_price_per_million": (0, 10**15), "output_price_per_million": (0, 10**15)}
 
 
 def integer(value, name, low, high):
@@ -53,12 +55,26 @@ def validate(spec):
         fail("controls_models", "Supply the host's currently available model routes.")
     routes = set()
     for row in models:
-        exact_keys(row, {"key", "label", "model", "reasoning_effort"})
+        exact_keys(row, {"key", "label", "model", "reasoning_effort"}, {"pricing"})
         identifier(row["key"])
         text_value(row["label"], "model label", 160)
         text_value(row["model"], "model identity", 160)
         if row["reasoning_effort"] not in {"none", "low", "medium", "high", "xhigh", "max", "ultra"}:
             fail("controls_models", "Unknown reasoning effort.")
+        if "pricing" in row:
+            pricing = row["pricing"]
+            exact_keys(pricing, {*PRICE_LIMITS, "source", "checked_at", "no_unpriced_features"},
+                       {"free_tier", "billing_source", "requested_model"})
+            for field, bounds in PRICE_LIMITS.items():
+                integer(pricing[field], field, *bounds)
+            text_value(pricing["source"], "reviewed pricing source")
+            text_value(pricing["checked_at"], "price review date", 100)
+            if pricing["no_unpriced_features"] is not True:
+                fail("controls_pricing", "Use a reviewed upper bound covering every priced feature.")
+            prices = (pricing["input_price_per_million"], pricing["output_price_per_million"])
+            if 0 in prices and not (prices == (0, 0) and pricing.get("free_tier") is True
+                    and pricing.get("billing_source") == "free" and pricing.get("requested_model") == row["model"]):
+                fail("controls_pricing", "Zero prices require an explicitly reviewed free route for this exact model.")
         if row["key"] in routes:
             fail("controls_models", "Duplicate model route.")
         routes.add(row["key"])
@@ -128,12 +144,108 @@ def validate(spec):
     return result
 
 
-def propose(spec):
+def _roster_candidates(spec, library_path, research_runs, requirements):
+    from .research_access import ReferenceScope
+    from .scale_report import _library_view
+
+    prd = Path(spec["context"]["prd_path"])
+    scope = ReferenceScope({"source": str(prd.parent), "inputs": [prd.name]},
+                           [str(safe_path(path)) for path in research_runs])
+    library = Library(library_path, reference_guard=scope)
+    if not (library.root / "library.json").is_file() or library.root.stat().st_mode & 0o077:
+        fail("controls_personas", "Use an existing private reviewed persona library.")
+    candidates, omitted = [], []
+    definitions = {r["id"]: r for r in spec["context"]["requirements"]}
+    with _library_view(library):
+        entries = library._state()["entries"]
+        for ref in sorted(spec["personas"], key=lambda r: r["persona_id"]):
+            pid = ref["persona_id"]
+            history = entries.get(library._key(spec["product_id"], pid), [])
+            try:
+                if not history:
+                    fail("persona_missing", "The offered persona is missing from this library.")
+                if history[-1]["revision"] != ref["revision"]:
+                    fail("stale_persona_revision", "The offered persona revision is no longer current.")
+                record = history[-1]
+                library._validate(record)
+                ids = set(record["profile"]["requirement_ids"])
+                saved = {r["id"]: r for r in record["context"]["requirements"]}
+                if (record["context"]["prd_sha256"] != spec["context"]["prd_sha256"] or not ids <= requirements
+                        or any(saved.get(rid) != definitions[rid] for rid in ids)):
+                    fail("controls_prd", "The whole persona task must fit the current covered PRD scope.")
+            except EngineError as exc:
+                omitted.append(dict(**ref, reason=exc.issue["code"]))
+                continue
+            except OSError:
+                omitted.append(dict(**ref, reason="source_unavailable"))
+                continue
+            profile = record["profile"]
+            # Compare authored behaviors in context. Labels, demographics and
+            # different evidence IDs alone cannot add a new behavioral path.
+            signature = tuple(tuple(sorted({" ".join(v.casefold().split()) for v in profile[field]}))
+                              for field in ("behaviors", "contexts"))
+            candidates.append(dict(**ref, requirements=ids, signature=signature,
+                basis=record["provenance"]["mode"], claim_ids=record["provenance"]["claim_ids"],
+                behavior_excerpt=profile["behaviors"][0][:200], context_excerpt=profile["contexts"][0][:200]))
+    return candidates, omitted
+
+
+def _recommend(spec, library_path, research_runs):
+    from .swarm_queue import quote
+
+    limits = spec["limits"]
+    calls = limits["max_turns"] + 1  # One independent session, including its review.
+    capacity_by = dict(personas=limits["max_personas"], calls=limits["max_model_calls"] // calls)
+    routes = [r for r in spec["models"] if r["key"] in limits["allowed_models"]
+              and r["reasoning_effort"] in {"none", "low"}]
+    priced = [r for r in routes if "pricing" in r]
+    route = min(priced, key=lambda r: (quote(r["pricing"]), r["reasoning_effort"] != "none", r["key"]), default=None)
+    cost = calls * quote(route["pricing"]) if route else None
+    if cost is not None and cost > 0:
+        capacity_by["budget"] = limits["budget_microusd"] // cost
+    capacity = min(capacity_by.values())
+    requirements = {rid for task in spec["tasks"] for rid in task["requirement_ids"]}
+    candidates, omitted = _roster_candidates(spec, library_path, research_runs, requirements)
+    remaining, first_for_behavior, selected = set(requirements), {}, []
+    while candidates and len(selected) < capacity:
+        # Greedy marginal PRD coverage, then evidence basis, then stable ID.
+        best = min(candidates, key=lambda c: (-len(c["requirements"] & remaining),
+                   c["basis"] != "gated_research", c["persona_id"]))
+        candidates.remove(best)
+        added = best["requirements"] & remaining
+        shared_with = first_for_behavior.get(best["signature"])
+        if shared_with and not added:
+            omitted.append(dict(persona_id=best["persona_id"], revision=best["revision"], reason="equivalent_behavior"))
+            continue
+        first_for_behavior.setdefault(best["signature"], best["persona_id"])
+        row = {k: best[k] for k in ("persona_id", "revision", "basis", "claim_ids", "behavior_excerpt", "context_excerpt")}
+        row.update(requirement_ids=sorted(best["requirements"]), newly_covered=sorted(added), shares_behavior_with=shared_with)
+        selected.append(row)
+        remaining -= best["requirements"]
+    for candidate in candidates:
+        duplicates_coverage = candidate["signature"] in first_for_behavior and not candidate["requirements"] & remaining
+        omitted.append(dict(persona_id=candidate["persona_id"], revision=candidate["revision"],
+            reason="equivalent_behavior" if duplicates_coverage else "roster_limit"))
+    return dict(personas=selected, omitted=omitted, uncovered_requirement_ids=sorted(remaining),
+        distinct_behavioral_profiles=len(first_for_behavior),
+        route=({k: route[k] for k in ("key", "model", "reasoning_effort")} if route else None),
+        suggested_assignments={row["persona_id"]: route["key"] for row in selected} if route else {},
+        unpriced_low_effort_routes=[r["key"] for r in routes if "pricing" not in r],
+        excluded_higher_effort_routes=[r["key"] for r in spec["models"] if r["key"] in limits["allowed_models"]
+                                       and r["reasoning_effort"] not in {"none", "low"}],
+        capacity_by=capacity_by,
+        calls_per_session=calls, max_full_sessions=capacity if route else None, full_session_microusd=cost,
+        roster_microusd=cost * len(selected) if route else None,
+        budget_basis="reviewed_token_caps_and_rates" if route else "unknown_pending_route_review",
+        scope="One build and iteration using all allowed turns. Synthetic scenario coverage only.")
+
+
+def propose(spec, *, library_path=None, reviewed_research_runs=()):
     spec = validate(spec)
     maximum = min(len(spec["personas"]), spec["limits"]["max_personas"])
     counts = sorted(set([min(8, maximum), min(16, maximum), maximum]))
     models = [m for m in spec["models"] if m["key"] in spec["limits"]["allowed_models"]]
-    return {
+    proposal = {
         "schema_version": "ux-product-choice.v1",
         "proposal_sha256": digest(spec),
         "spec": spec,
@@ -149,6 +261,11 @@ def propose(spec):
         "cost_approval_granted": False, "model_execution_started": False,
         "ui_rendered": False,
     }
+    if library_path is not None:
+        proposal["recommendation"] = _recommend(spec, library_path, reviewed_research_runs)
+    elif reviewed_research_runs:
+        fail("controls_personas", "Supply the reviewed library for a roster recommendation.")
+    return proposal
 
 
 def select(spec, choice):
@@ -187,15 +304,24 @@ def revalidate(selection):
     return current
 
 
-def request_selection(spec, ask):
+def request_selection(spec, ask, *, library_path=None, reviewed_research_runs=()):
     """The existing host renders the proposal; no external UI/runtime is installed."""
-    proposal = propose(spec)
+    proposal = propose(spec, library_path=library_path, reviewed_research_runs=reviewed_research_runs)
     if not callable(ask):
         fail("controls_ui", "The current host must provide its existing choice renderer.")
     answer = ask(proposal)
     if answer is None:
         return {"status": "cancelled", "model_execution_started": False}
     return select(proposal["spec"], answer)
+
+
+def _check_route(route, provider):
+    verify_effort = route["reasoning_effort"] != "none" or "pricing" in route
+    if (provider is None or provider.spec.model != route["model"]
+            or (verify_effort and getattr(provider, "reasoning_effort", None) != route["reasoning_effort"])):
+        fail("controls_models", "Host model identity/reasoning effort is unverified or changed.")
+    if "pricing" in route and any(getattr(provider.spec, field) != route["pricing"][field] for field in PRICE_LIMITS):
+        fail("controls_pricing", "The actual route caps or prices differ from the displayed projection.")
 
 
 def bind_scale(selection, *, product_id, persona_ids, assignments, providers, limits, library):
@@ -216,12 +342,8 @@ def bind_scale(selection, *, product_id, persona_ids, assignments, providers, li
         if (profile["context"]["prd_sha256"] != spec["context"]["prd_sha256"]
                 or profile["context"]["prd_path"] != spec["context"]["prd_path"]):
             fail("controls_prd", "Saved persona and selection cite different target PRDs.")
-        route = routes[assignments[pid]]
-        provider = providers[route["key"]]
-        if (provider.spec.model != route["model"]
-                or (route["reasoning_effort"] != "none"
-                    and getattr(provider, "reasoning_effort", None) != route["reasoning_effort"])):
-            fail("controls_models", "Host model identity/reasoning effort is unverified or changed.")
+    for key in set(assignments.values()):
+        _check_route(routes[key], providers.get(key))
     return selected
 
 
@@ -244,11 +366,7 @@ def validate_runtime_selection(selection, providers):
     _binding(spec["style"]["baseline"])
     routes = {row["key"]: row for row in spec["models"]}
     for key in set(choice["assignments"].values()):
-        route, provider = routes[key], providers.get(key)
-        if (provider is None or provider.spec.model != route["model"]
-                or (route["reasoning_effort"] != "none"
-                    and getattr(provider, "reasoning_effort", None) != route["reasoning_effort"])):
-            fail("controls_models", "The selected model/reasoning route changed before dispatch.")
+        _check_route(routes[key], providers.get(key))
 
 
 def validate_plan_selection(plan, providers):

@@ -113,6 +113,22 @@
           },
           "additionalProperties": false
         },
+        "react_ui_journeys": {
+          "type": "array",
+          "description": "Reviewed responsive React journeys with three measured viewport variants and a Storybook story.",
+          "items": {"$ref": "#/$defs/react_ui_journey"},
+          "minItems": 1,
+          "maxItems": 166,
+          "uniqueItems": true
+        },
+        "react_audit_read_paths": {
+          "type": "array",
+          "description": "Additional approved read-only files for the React source audit. The patcher cannot write them.",
+          "items": {"type": "string", "minLength": 1, "maxLength": 2048},
+          "minItems": 1,
+          "maxItems": 4096,
+          "uniqueItems": true
+        },
         "product_context_artifact_id": {
           "type": [
             "string",
@@ -221,6 +237,25 @@
   "$id": "urn:ux-loop:v1",
   "title": "Bounded UX improvement loop v1",
   "$defs": {
+    "journey_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+    },
+    "react_ui_journey": {
+      "type": "object",
+      "required": ["mobile", "tablet", "desktop", "story_id"],
+      "properties": {
+        "mobile": {"$ref": "#/$defs/journey_id"},
+        "tablet": {"$ref": "#/$defs/journey_id"},
+        "desktop": {"$ref": "#/$defs/journey_id"},
+        "story_id": {"$ref": "#/$defs/journey_id"},
+        "head": {"enum": ["landing", "intro"]},
+        "head_file": {"type": "string", "minLength": 1, "maxLength": 2048},
+        "public_origin": {"type": "string", "minLength": 1, "maxLength": 2048},
+        "require_safe_area": {"type": "boolean"}
+      },
+      "additionalProperties": false
+    },
     "viewport": {
       "type": "object",
       "required": [
@@ -423,6 +458,7 @@
             "product_context",
             "intent_review",
             "ux_redefinition",
+            "storybook_report",
             "persona_comparison"
           ]
         },

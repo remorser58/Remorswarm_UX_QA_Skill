@@ -2,14 +2,13 @@
 from __future__ import annotations
 
 import re
-from pathlib import Path
 
 from .contracts import index
+from .design_checks import DesignChecks
 from .evidence import Evidence
-from .io import GateStop, load_json, timestamp
+from .io import ContractError, GateStop, timestamp
 from .product_context import _overlapping, load_context
-
-CATALOG = Path(__file__).resolve().parents[1] / "references/loop/design-principles.json"
+from .responsive import variants
 
 
 def _need(condition, reason):
@@ -132,8 +131,7 @@ def _acceptance(evidence, item, baseline, anchored_steps, criteria):
     return checks
 
 
-def _visual(evidence, item, baseline, fix, visuals, checked_runs):
-    choice = item.get("visual_baseline")
+def _visual(evidence, choice, baseline, fix, visuals, checked_runs):
     _need(isinstance(choice, dict), "missing visual_baseline")
     check = visuals.get(_text(choice.get("check_id"), "visual_baseline.check_id"))
     _need(check and check["run_id"] == baseline["id"] and check["figma_id"] == fix["figma_id"],
@@ -200,7 +198,7 @@ def check_round(evidence: Evidence, round_: dict, *, required=False) -> list[dic
           "redefinition predates its context or baseline runs")
     fixes = index(evidence.packet["fixes"])
     remaining = {(fid, finding) for fid in round_["fix_ids"] for finding in fixes[fid]["finding_ids"]}
-    catalog = load_json(CATALOG)["principles"]
+    catalog = DesignChecks()
     visuals = index(evidence.packet["visual_checks"])
     checked_runs = set()
     results = []
@@ -217,19 +215,43 @@ def check_round(evidence: Evidence, round_: dict, *, required=False) -> list[dic
         reqs = _strings(item.get("requirement_ids"), "requirement_ids")
         _need(set(reqs) <= requirements.keys(), f"{key} cites an unknown PRD requirement")
         observations, steps, criteria = _observations(evidence, round_, finding, baseline, prd, reqs)
-        aspects = _visual(evidence, item, baseline, fix, visuals, checked_runs)
-        visual = visuals[aspects["check_id"]]
-        _need(authored_at >= timestamp(evidence.artifacts[visual["comparison_artifact_id"]]["created_at"]),
-              "redefinition predates its baseline visual inspection")
+        group = variants(goal, finding["scenario_id"])
+        siblings = set(group) - {finding["scenario_id"]}
+        choices = item.get("responsive_visual_baselines", {})
+        _need(isinstance(choices, dict) and set(choices) == siblings,
+              "pin the approved visual baseline for each sibling viewport")
+        choices = {**choices, finding["scenario_id"]: item.get("visual_baseline")}
+        by_scenario = {evidence.runs[r]["scenario_id"]: evidence.runs[r] for r in round_["baseline_run_ids"]}
+        visual_targets = {}
+        for sid in group:
+            _need(sid in by_scenario, f"missing baseline run for {sid}")
+            target = _visual(evidence, choices[sid], by_scenario[sid], fix, visuals, checked_runs)
+            check = visuals[target["check_id"]]
+            _need(authored_at >= timestamp(evidence.artifacts[check["comparison_artifact_id"]]["created_at"]),
+                  "redefinition predates its baseline visual inspection")
+            if siblings:
+                _need(check["actual_artifact_id"] != check["reference_artifact_id"],
+                      "responsive baseline capture must have a separately approved reference")
+            visual_targets[sid] = target
         paths = _strings(item.get("allowed_code_paths"), "allowed_code_paths")
         _need(set(paths) == set(fix["changed_paths"]) and set(paths) <= set(goal["code_paths"]),
               f"{key} code paths must match the scoped fix")
+        acceptance = _acceptance(evidence, item, baseline, steps, criteria)
         principles = []
         for entry in _rows(item.get("principles"), "applied design principles"):
             pid = _text(entry.get("id"), "principle ID")
-            _need(pid in catalog, f"unknown design principle {pid}")
-            principles.append({"id": pid, "title": catalog[pid]["title"],
-                               "application": _text(entry.get("application"), f"application of {pid}")})
+            try:
+                card = catalog.get(pid)
+            except ContractError as exc:
+                raise GateStop("blocked", f"UX redefinition: unknown design principle {pid}") from exc
+            applied = {"id": pid, "title": card["title"],
+                       "application": _text(entry.get("application"), f"application of {pid}")}
+            if "sha256" in card:
+                _need(entry.get("check_sha256") == card["sha256"], f"{pid} must pin the inspected design check")
+                _need(isinstance(entry.get("step_id"), str) and entry["step_id"] in {check["step_id"] for check in acceptance},
+                      f"{pid} must identify an acceptance step in this finding")
+                applied.update(check_sha256=card["sha256"], step_id=entry["step_id"], sources=card["sources"])
+            principles.append(applied)
         behavior = {k: _text(item.get(k), k) for k in ("current_behavior", "target_behavior", "flow", "layer", "research_basis")}
         _need(behavior["current_behavior"].strip() != behavior["target_behavior"].strip(), "task behavior must change")
         constraints = _overlapping(evidence.records, context, "constraints", fix, goal)
@@ -239,7 +261,9 @@ def check_round(evidence: Evidence, round_: dict, *, required=False) -> list[dic
                         "prd": prd, "requirements": [{"id": rid, "text": requirements[rid]} for rid in reqs],
                         "research_claims": _claims(evidence, finding, item), "principles": principles, "allowed_code_paths": paths,
                         "product_constraints": [{k: c[k] for k in ("id", "reason", "source_id")} for c in constraints],
-                        "visual_baseline": aspects, "acceptance": _acceptance(evidence, item, baseline, steps, criteria)})
+                        "visual_baseline": visual_targets[finding["scenario_id"]], "acceptance": acceptance})
+        if siblings:
+            results[-1]["responsive_visual_baselines"] = visual_targets
     _need(not remaining, f"missing redefinition for {sorted(remaining)}")
     return results
 
@@ -251,7 +275,8 @@ def _confirm_failed_target(state, evidence, previous, old_check, replacement, fa
     number = rounds[replay["round_id"]]["number"]
     _need(rounds[previous["round_id"]]["number"] <= number < rounds[replacement["round_id"]]["number"],
           "supersedes must cite a replay after the predecessor was proposed and before its replacement")
-    runs = [evidence.runs[rid] for rid in replay["run_ids"] if evidence.runs[rid]["scenario_id"] == previous["scenario_id"]]
+    # Use the viewport whose new baseline reproduced the shared target's mismatch.
+    runs = [evidence.runs[rid] for rid in replay["run_ids"] if evidence.runs[rid]["scenario_id"] == replacement["scenario_id"]]
     _need(len(runs) == 1 and runs[0]["phase"] == "replay", "failed replay must exercise the same saved scenario")
     run = runs[0]
     _need(timestamp(evidence.artifacts[previous["artifact_id"]]["created_at"]) <= timestamp(run["started_at"])
@@ -266,6 +291,11 @@ def _confirm_failed_target(state, evidence, previous, old_check, replacement, fa
     actual = _step(evidence, run, old_check["step_id"])
     _need(actual["outcome"] in {"passed", "failed"} and actual["actual"] != old_check["expected_actual"],
           "the earlier replay must have observed the predecessor target's mismatch on this step")
+    baseline = evidence.runs[replacement["baseline_run_id"]]
+    current = _step(evidence, baseline, old_check["step_id"])
+    _need(baseline["phase"] == "baseline" and baseline["scenario_id"] == replacement["scenario_id"]
+          and current["outcome"] in {"passed", "failed"} and current["actual"] != old_check["expected_actual"],
+          "the new corrective baseline must reproduce the predecessor target's mismatch on this step")
 
 
 def resolve_targets(state: dict, evidence: Evidence, round_: dict, *, prewrite=False) -> dict[str, list[dict]]:
@@ -274,9 +304,10 @@ def resolve_targets(state: dict, evidence: Evidence, round_: dict, *, prewrite=F
     return _resolve_targets(state, evidence, number, number if prewrite else number + 1)
 
 
-def _preflight_replay(state: dict, evidence: Evidence, replay: dict) -> None:
+def _preflight_replay(state: dict, evidence: Evidence, replay: dict, designs: dict) -> None:
     """Validate a cited pending replay once, using the write history available at intake."""
     from .rounds import current_round, replay_gate, require_matrix
+    from .responsive import verify_replay as verify_responsive_replay
 
     ready = state["phase"] == "replay" and current_round(state)["id"] == replay["round_id"]
     try:
@@ -291,6 +322,12 @@ def _preflight_replay(state: dict, evidence: Evidence, replay: dict) -> None:
                 for rid in replay["run_ids"]:
                     evidence.browser_receipts(rid, revision, True)
                 evidence.regression(replay, revision)
+                plan = next(row for row in evidence.packet["rounds"] if row["id"] == replay["round_id"])
+                end = max(timestamp(evidence.runs[r]["ended_at"]) for r in plan["baseline_run_ids"])
+                verify_responsive_replay(evidence, replay, end, None)
+                if evidence.packet["goal"].get("react_ui_journeys"):
+                    for prior in evidence.packet["rounds"][:plan["number"]]:
+                        check_replay(evidence, prior, replay, designs.get(prior["id"], []))
     except GateStop as stop:
         if stop.status != "failed":
             raise
@@ -337,9 +374,9 @@ def preflight_rounds(state: dict, evidence: Evidence, previous_round_count: int)
         pending[replay["id"]] = replay
         return True
 
-    _resolve_targets(state, evidence, plans[-1]["number"], proposed_from, defer_replay)
+    designs_by_round = _resolve_targets(state, evidence, plans[-1]["number"], proposed_from, defer_replay)
     for replay in pending.values():
-        _preflight_replay(state, evidence, replay)
+        _preflight_replay(state, evidence, replay, designs_by_round)
 
 
 def _resolve_targets(state, evidence, last_round, proposed_from, defer_replay=None):
@@ -355,7 +392,7 @@ def _resolve_targets(state, evidence, last_round, proposed_from, defer_replay=No
         additions = {}
         for row in result[plan["id"]]:
             for check in row["acceptance"]:
-                slot = (row["scenario_id"], check["step_id"])
+                slot = (variants(evidence.packet["goal"], row["scenario_id"])[0], check["step_id"])
                 identity = (plan["id"], row["fix_id"], row["finding_id"])
                 for ref in check.get("supersedes", []):
                     key = (ref["round_id"], ref["fix_id"], ref["finding_id"], *slot)
@@ -373,47 +410,58 @@ def _resolve_targets(state, evidence, last_round, proposed_from, defer_replay=No
         active.update(additions)
         values = {}
         for row, check in active.values():
-            slot = (row["scenario_id"], check["step_id"])
+            slot = (variants(evidence.packet["goal"], row["scenario_id"])[0], check["step_id"])
             target = check["expected_actual"]
             _need(values.setdefault(slot, target) == target,
                   f"conflicting targets on {slot[0]}/{slot[1]} need explicit scoped supersession")
     return result
 
 
+def _preserved_visual(evidence, run, baseline, *, pinned_reference):
+    for check in evidence.packet["visual_checks"]:
+        if (check["run_id"] != run["id"] or check["status"] not in {"passed", "failed"}
+                or check["figma_id"] != baseline["figma_id"] or set(check["node_ids"]) != set(baseline["node_ids"])
+                or evidence.artifacts[check["reference_artifact_id"]]["sha256"] != baseline["reference_sha256"]):
+            continue
+        if pinned_reference and (check["reference_artifact_id"] != baseline["reference_artifact_id"]
+                                 or check["reference_artifact_id"] == check["actual_artifact_id"]):
+            continue
+        report = evidence.payload(check["comparison_artifact_id"])
+        evidence.identity(report, run, "visual_report")
+        _need(report.get("comparison") == check, "replay comparison report disagrees")
+        evidence.inspection(report, check)
+        observed = report["inspection"]["observations"]
+        matched = [[r for r in observed if all(r[k] == v for k, v in constraint.items())]
+                   for constraint in baseline["constraints"]]
+        if not all(matched):
+            continue
+        for observations in matched:
+            for constraint in observations:
+                if constraint["status"] != "passed":
+                    evidence.outcome(constraint["status"], f"UI constraint {constraint['region']}/{constraint['aspect']} on {run['id']}")
+        return
+    raise GateStop("unknown", f"{run['id']} lacks the approved reference and matching regional UI constraints")
+
+
 def check_replay(evidence: Evidence, round_: dict, replay: dict, rows: list[dict]) -> None:
     """Apply the pinned behavior and preservation checks on the current candidate replay."""
     for row in rows:
         _need(row["round_id"] == round_["id"], "acceptance belongs to another round")
-        runs = [evidence.runs[rid] for rid in replay["run_ids"] if evidence.runs[rid]["scenario_id"] == row["scenario_id"]]
-        _need(len(runs) == 1 and runs[0]["phase"] == "replay", "need the matching current scenario replay")
-        run = runs[0]
-        _need(timestamp(run["started_at"]) >= timestamp(evidence.artifacts[row["artifact_id"]]["created_at"]),
-              "replay predates the redefinition")
-        for expected in row["acceptance"]:
-            result = _step(evidence, run, expected["step_id"])
-            if result["outcome"] in {"unknown", "blocked"}:
-                raise GateStop(result["outcome"], f"Redesigned task lacks an observation at {run['id']}/{expected['step_id']}")
-            if result["outcome"] != "passed" or ("superseded_by" not in expected and result["actual"] != expected["expected_actual"]):
-                evidence.outcome("failed", f"Redesigned task outcome not observed at {run['id']}/{expected['step_id']}")
-        baseline = row["visual_baseline"]
-        for check in evidence.packet["visual_checks"]:
-            if (check["run_id"] != run["id"] or check["status"] not in {"passed", "failed"} or check["figma_id"] != baseline["figma_id"]
-                    or set(check["node_ids"]) != set(baseline["node_ids"])
-                    or evidence.artifacts[check["reference_artifact_id"]]["sha256"] != baseline["reference_sha256"]):
-                continue
-            report = evidence.payload(check["comparison_artifact_id"])
-            evidence.identity(report, run, "visual_report")
-            _need(report.get("comparison") == check, "replay comparison report disagrees")
-            evidence.inspection(report, check)
-            observed = report["inspection"]["observations"]
-            matched = [[r for r in observed if all(r[k] == v for k, v in constraint.items())]
-                       for constraint in baseline["constraints"]]
-            if not all(matched):
-                continue
-            for observations in matched:
-                for observed_constraint in observations:
-                    if observed_constraint["status"] != "passed":
-                        evidence.outcome(observed_constraint["status"], f"UI constraint {observed_constraint['region']}/{observed_constraint['aspect']} on {run['id']}")
-            break
-        else:
-            raise GateStop("unknown", f"{run['id']} lacks the approved reference and matching regional UI constraints")
+        scenario_ids = variants(evidence.packet["goal"], row["scenario_id"])
+        candidates = [evidence.runs[rid] for rid in replay["run_ids"] if evidence.runs[rid]["scenario_id"] in scenario_ids]
+        by_scenario = {candidate["scenario_id"]: candidate for candidate in candidates}
+        _need(len(candidates) == len(scenario_ids) and set(by_scenario) == set(scenario_ids),
+              "need the matching current scenario replay at each declared size")
+        for candidate in candidates:
+            _need(candidate["phase"] == "replay" and timestamp(candidate["started_at"]) >= timestamp(evidence.artifacts[row["artifact_id"]]["created_at"]),
+                  "replay predates the redefinition or uses the wrong phase")
+            for expected in row["acceptance"]:
+                result = _step(evidence, candidate, expected["step_id"])
+                location = f"{candidate['id']}/{expected['step_id']}"
+                if result["outcome"] in {"unknown", "blocked"}:
+                    raise GateStop(result["outcome"], f"Redesigned task lacks an observation at {location}")
+                if result["outcome"] != "passed" or ("superseded_by" not in expected and result["actual"] != expected["expected_actual"]):
+                    evidence.outcome("failed", f"Redesigned task outcome not observed at {location}")
+            visuals = row.get("responsive_visual_baselines", {})
+            baseline = visuals[candidate["scenario_id"]] if visuals else row["visual_baseline"]
+            _preserved_visual(evidence, candidate, baseline, pinned_reference=bool(visuals))

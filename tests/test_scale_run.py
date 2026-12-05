@@ -11,7 +11,7 @@ from unittest.mock import patch
 import _paths
 from uxpersonas import scale_run, swarm
 from uxpersonas.library import Library
-from uxpersonas.scale_entry import engine_manifest
+from uxpersonas.scale_entry import ScaleLimits, engine_manifest, prepare_scale_goal, render_status
 from uxpersonas.swarm_providers import CallbackProvider, ProviderSpec
 from uxpersonas.swarm_queue import Queue, SCHEMA
 from uxresearch.canonical import EngineError, byte_digest
@@ -79,6 +79,7 @@ class ScaleRunTests(unittest.IsolatedAsyncioTestCase):
         for payload in self.host.model_inputs:
             peer = "PER-RETURN" if payload["task"]["persona_id"] == "PER-CAUTIOUS" else "PER-CAUTIOUS"
             self.assertNotIn(peer, str(payload))
+            self.assertNotIn("observation_brief", payload)  # Existing queued contract.
         calls = len(self.host.calls)
         self.assertEqual(report, await self.run_scale())
         self.assertEqual(calls, len(self.host.calls))
@@ -181,6 +182,247 @@ class ScaleRunTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(report["counts"]["complete"], 2, report)
         operations = [call[1] for call in self.host.calls]
         self.assertEqual(len(operations), len(set(operations)))
+
+    async def test_selected_recovery_disagreement_reaches_current_handoff(self):
+        from types import SimpleNamespace
+        from uxpersonas import product_controls, scale_handoff
+
+        with Library(self.root / "library") as library:
+            context = library.get("agent-fixture", "PER-RETURN")["context"]
+            personas = [{k: r[k] for k in ("persona_id", "revision")} for r in library.list("agent-fixture")["personas"]]
+            spec = dict(schema_version=product_controls.SCHEMA, product_id="agent-fixture", context=context,
+                personas=personas, models=[dict(key="fixture", label="Fixture", model="authored", reasoning_effort="none")],
+                tasks=[dict(id="T-NOTE", requirement_ids=["R-STATE"], goal="Recover the draft", actions=["Save correction"],
+                            success=["Rejection retains input"], recovery=["Save the corrected draft"])],
+                style=dict(platform="web", baseline=dict(path=str(self.root / "build.txt"), sha256=self.queue.plan["build"]["sha256"]),
+                    preserve=["Keep draft controls"], components=[dict(id="draft", path="Draft.module.css",
+                        properties=["padding"], requirement_ids=["R-STATE"]) ]),
+                limits=dict(max_personas=2, max_parallel=2, max_turns=10, max_model_calls=22,
+                            max_iterations=1, budget_microusd=0, allowed_models=["fixture"]))
+            ids = [r["persona_id"] for r in personas]
+            choice = dict(proposal_sha256=product_controls.propose(spec)["proposal_sha256"], confirmed=True,
+                persona_ids=ids, assignments=dict.fromkeys(ids, "fixture"), parallel=2, turns=10,
+                max_model_calls=22, max_iterations=1, budget_microusd=0)
+            self.queue = prepare_scale_goal(library, self.root / "selected-recovery", {"fixture": self.provider},
+                self.host, fixture.TOOLS, reviewed=True, product_id="agent-fixture", target="owned-fixture",
+                build=self.queue.plan["build"], goal="Inspect draft recovery", persona_ids=ids,
+                selection=product_controls.select(spec, choice), limits=ScaleLimits(parallel=2, turns=10, max_model_calls=22))
+        original_host, original_model = self.host.call, self.provider.call
+        surface = "http://localhost/draft"
+
+        async def tool(kind, request):
+            reply = await original_host(kind, request)
+            if kind == "tool":
+                observation = reply["result"]
+                observation["facts"]["url"] = surface
+                if request["payload"]["task"]["persona_id"] == "PER-RETURN" and observation["facts"]["stage"] == "saved":
+                    observation["facts"]["saved"] = ""
+                    observation["text"] = "Save left an empty value."
+                    observation["checks"][0]["status"] = "failed"
+            return reply
+
+        async def model(request):
+            reply = await original_model(request)
+            if reply["result"]["kind"] == "final":
+                criteria = reply["result"]["judgment"]["criteria"]
+                criteria.append(dict(criteria[0], index=1))
+                if request["payload"]["task"]["persona_id"] == "PER-RETURN":
+                    criteria[1].update(status="failed", observation="Save left an empty value.")
+            return reply
+
+        self.host.call, self.provider.call = tool, model
+        report = await self.run_scale()
+        group, = [g for g in report["requirement_observation_review"]["disagreements"] if g["criterion"] == "Save the corrected draft"]
+        self.assertEqual([r["persona_id"] for r in group["passed"]], ["PER-CAUTIOUS"])
+        failed, = group["failed"]
+        self.assertEqual((failed["persona_id"], failed["kind"], failed["index"]), ("PER-RETURN", "recovery", 0))
+        handoff = scale_handoff.prepare(self.queue, SimpleNamespace(product="agent-fixture", library=self.root / "library",
+            prd=self.root / "PRD.md", build_artifact=self.root / "build.txt", reviewed_research_run=None,
+            scenario="scenario-1", job=failed["job_id"], surface=surface, criterion="recovery.0",
+            baseline_out=self.root.parent / "reviewed-reproduction"))
+        self.assertEqual(handoff["status"], "pending_independent_baseline")
+        self.assertEqual(handoff["source"]["requirement_ids"], ["R-STATE"])
+        self.assertEqual(handoff["source"]["criterion"], "recovery.0")
+
+    async def test_close_timeout_keeps_first_and_new_reviewed_failures_in_partial_receipt(self):
+        with Library(self.root / "library") as library:
+            self.queue = prepare_scale_goal(library, self.root / "review-timeout", {"fixture": self.provider},
+                self.host, fixture.TOOLS, reviewed=True, product_id="agent-fixture", target="owned-fixture",
+                build=self.queue.plan["build"], goal="Inspect draft and recovery", persona_ids=["PER-RETURN"],
+                limits=ScaleLimits(parallel=1, turns=10))
+        original_host, original_model = self.host.call, self.provider.call
+
+        async def tool(kind, request):
+            if kind == "close":
+                raise TimeoutError("Owned close acknowledgement timed out")
+            reply = await original_host(kind, request)
+            reply["result"]["checks"] = []
+            if reply["result"]["facts"]["stage"] == "saved":
+                reply["result"]["facts"]["saved"] = ""
+                reply["result"]["text"] = "Corrected input was empty after save."
+            return reply
+
+        async def model(request):
+            reply = await original_model(request)
+            if request["payload"]["phase"] == "review":
+                success, recovery = reply["result"]["judgment"]["criteria"]
+                success.update(status="passed", observation="Reviewer overlooked the earlier lost draft.")
+                recovery.update(status="failed", observation="The saved value was empty.")
+            return reply
+
+        self.host.call, self.provider.call = tool, model
+        report = await self.run_scale()
+        row, = report["tasks"]
+        self.assertEqual(row["status"], "uncertain")
+        self.assertIsNone(row["result"])
+        self.assertTrue(row["current_valid"])
+        self.assertEqual(row["current_ux_outcome"], "failed")
+        criteria = row["receipt_preview"]["criteria"]
+        self.assertEqual([(c["status"], c["evidence_ids"]) for c in criteria],
+            [("failed", ["log-3", "png-3-0"]), ("failed", ["log-5", "png-5-0"])])
+        self.assertEqual(report, await self.run_scale())
+
+    async def test_brief_uses_current_complete_groups_and_screenshot_backed_native_progress(self):
+        import sys
+        from uxpersonas.scale_browser_host import ScaleBrowserHost
+
+        # Construct the real host to bind the manifest bytes; all dispatch here
+        # uses the authored fixture callback, with no browser process started.
+        manifest = self.root / "fixture-manifest.json"
+        manifest.write_text(json.dumps(dict(schema_version="ux-synthetic-fixtures.v1",
+            files=[dict(name="left.zip"), dict(name="right.zip")], groups={
+                "pair": ["left.zip", "right.zip"], "absent": ["left.zip", "missing.zip"],
+                "unselected": ["left.zip", "right.zip"]})))
+        browser = ScaleBrowserHost(target_url="http://localhost/", chrome=sys.executable, node=sys.executable,
+            driver_path=FIXTURE, adapter_path=FIXTURE, fixtures_path=self.root)
+        self.host.fixture_groups = browser.fixture_groups
+        manifest.write_text(json.dumps({"schema_version": "ux-synthetic-fixtures.v1", "files": [], "groups": {}}))
+        with Library(self.root / "library") as library:
+            self.queue = prepare_scale_goal(library, self.root / "guided-fixtures", {"fixture": self.provider},
+                self.host, fixture.TOOLS, reviewed=True, product_id="agent-fixture", target="owned-fixture",
+                build=self.queue.plan["build"], goal="Check current fixture availability", persona_ids=["PER-CAUTIOUS"],
+                limits=ScaleLimits(parallel=1, turns=10), fixture_requirements={"R-STATE": ["@group:pair", "@group:absent"]})
+        original_host = self.host.call
+
+        async def tool(kind, request):
+            reply = await original_host(kind, request)
+            if kind == "tool":
+                observation = reply["result"]
+                facts = observation["facts"]
+                facts["available_fixtures"] = ["left.zip", "right.zip"]
+                if facts["stage"] == "empty":
+                    observation["captures"] = []
+                    observation["checks"] = [dict(kind="success", index=0, status="passed")]
+                elif facts["stage"] == "entered":
+                    facts["available_fixtures"] = ["left.zip"]
+            return reply
+
+        self.host.call = tool
+        report = await self.run_scale()
+        self.assertEqual(report["counts"]["complete"], 1)
+        empty, partial, admitted = self.host.model_inputs[1:4]
+        self.assertEqual(empty["observation_brief"]["requirement_id"], "R-STATE")
+        self.assertEqual(empty["criterion_progress"][0]["observed_status"], "unobserved")
+        self.assertEqual(empty["criterion_progress"][0]["missing_fixture_keys"], ["@group:absent"])
+        self.assertEqual(empty["fixture_catalog"], ["@group:pair", "left.zip", "right.zip"])
+        self.assertEqual(partial["criterion_progress"][0]["missing_fixture_keys"], ["@group:absent", "@group:pair"])
+        self.assertEqual(partial["fixture_catalog"], ["left.zip"])
+        self.assertIsNone(admitted["observation_brief"]["requirement_id"])
+        self.assertEqual(admitted["criterion_progress"][0]["observation_ids"], ["obs-3"])
+
+    async def test_review_preserves_observed_input_loss_and_unobserved_recovery(self):
+        with Library(self.root / "library") as library:
+            self.queue = prepare_scale_goal(library, self.root / "guided", {"fixture": self.provider},
+                self.host, fixture.TOOLS, product_id="agent-fixture", target="owned-fixture",
+                goal="Inspect draft recovery", build=self.queue.plan["build"], reviewed=True,
+                limits=ScaleLimits(parallel=2, turns=10), criteria_catalog={"R-STATE": {
+                    "steps": ["Inspect draft retention after rejection"], "scope": "mobile"}})
+        original_host, original_model = self.host.call, self.provider.call
+
+        async def tool(kind, request):
+            reply = await original_host(kind, request)
+            if kind == "tool":
+                reply["result"]["checks"] = []  # The adapter captures the UI but supplies no verdict.
+            return reply
+
+        async def model(request):
+            reply = await original_model(request)
+            payload = request["payload"]
+            if payload["phase"] == "review" and payload["task"]["persona_id"] == "PER-RETURN":
+                success, recovery = reply["result"]["judgment"]["criteria"]
+                success.update(status="passed", observation="Reviewer interpreted the saved note as retention.")
+                recovery.update(status="not_run", observation="The saved value needs checking.", observation_ids=[])
+            return reply
+
+        self.host.call, self.provider.call = tool, model
+        report = await self.run_scale()
+        result = next(row["result"] for row in report["tasks"] if row["persona_id"] == "PER-RETURN")
+        self.assertEqual(result["ux_outcome"], "failed", result)
+        self.assertEqual([c["status"] for c in result["receipt"]["criteria"]], ["failed", "not_run"])
+        self.assertEqual(result["judgment"]["criteria"][0]["status"], "passed")
+        self.assertEqual(result["review"]["status_changes"][0],
+            dict(kind="success", index=0, first="failed", reviewed="passed", admitted="failed"))
+        for payload in self.host.model_inputs:
+            brief = payload["observation_brief"]
+            self.assertEqual(brief["behavior_excerpt"], payload["persona"]["behaviors"][0])
+            self.assertEqual(brief["research_claim_ids"], [])
+            self.assertEqual(brief["requirement_id"], "R-STATE")
+            self.assertEqual(payload["criterion_progress"][0]["scope"], "mobile")
+            self.assertEqual(payload["criterion_progress"][0]["steps"], ["Inspect draft retention after rejection"])
+            self.assertNotIn(str(self.root), json.dumps(brief))
+            peer = "PER-CAUTIOUS" if payload["task"]["persona_id"] == "PER-RETURN" else "PER-RETURN"
+            self.assertNotIn(peer, json.dumps(payload))
+        comparison = report["requirement_observation_review"]
+        group, = comparison["disagreements"]
+        self.assertEqual(group["requirement_ids"], ["R-STATE"])
+        self.assertEqual([r["persona_id"] for r in group["passed"]], ["PER-CAUTIOUS"])
+        self.assertEqual([r["persona_id"] for r in group["failed"]], ["PER-RETURN"])
+        gap, = comparison["unobserved"]
+        self.assertEqual((gap["persona_id"], gap["kind"], gap["index"]), ("PER-RETURN", "recovery", 0))
+        self.assertIn(gap["reason"], render_status(report))
+        calls = len(self.host.calls)
+        self.assertEqual(report, await self.run_scale())
+        self.assertEqual(len(self.host.calls), calls)
+        # Damage one owned fixture screenshot. The history remains readable,
+        # but its failed slot and gap can no longer enter the current comparison.
+        screenshot = next(a for a in result["receipt"]["artifacts"] if a["kind"] == "screenshot")
+        (Path(result["evidence_root"]) / screenshot["path"]).write_bytes(b"damaged fixture")
+        after = (await self.run_scale())["requirement_observation_review"]
+        self.assertEqual(after, dict(disagreements=[], unobserved=[], unavailable=[
+            dict(job_id=gap["job_id"], reason="current_validation_blocked")]))
+        self.assertEqual(len(self.host.calls), calls)
+
+    async def test_gated_brief_uses_current_persona_claims_without_source_paths(self):
+        from test_persona_evidence_admission import research_fixture
+        from uxresearch.storage import Store
+
+        owned = self.root / "invented-research"
+        owned.mkdir()
+        run, bundle, _, doc = research_fixture(owned)
+        with Library(self.root / "library") as library:
+            library.import_profiles(doc)
+            queue = prepare_scale_goal(library, self.root / "research-worker", {"fixture": self.provider},
+                self.host, fixture.TOOLS, product_id=doc["product_id"], target="owned-fixture",
+                goal="Inspect local results", build=self.queue.plan["build"], reviewed=True,
+                limits=ScaleLimits(parallel=1, turns=4))
+        execution = scale_run.ScaleExecution(queue, {"fixture": self.provider}, self.host)
+        claim = queue.claim("research-worker")
+        record = execution.validate(claim)
+        payload = execution.payload(claim, {"observations": [], "turn": 0}, record, "model")
+        brief = payload["observation_brief"]
+        self.assertEqual(brief["basis"], "gated_research")
+        self.assertEqual(brief["research_claim_ids"], doc["personas"][0]["claim_ids"])
+        self.assertEqual(brief["context_excerpt"], doc["personas"][0]["contexts"][0])
+        self.assertEqual(brief["success_excerpt"], doc["context"]["requirements"][0]["excerpt"])
+        self.assertEqual(brief["requirement_id"], doc["context"]["requirements"][0]["id"])
+        self.assertNotIn(str(run), json.dumps(payload))
+        bundle["records"]["sources"][0]["captures"][0]["metadata"]["retention_status"] = "withdrawn"
+        with Store(run) as store:
+            store.publish("owned-withdrawal", {"bundle.json": bundle})
+        with self.assertRaises(EngineError):
+            await execution.dispatch(claim, "model", 0, payload)
+        self.assertEqual(queue.report()["model_dispatch_intents"], 0)
+        self.assertEqual(self.host.calls, [])
 
     async def test_native_failure_survives_reviewer_trying_to_erase_it(self):
         original = self.provider.call

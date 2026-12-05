@@ -5,6 +5,43 @@ weak. Raw results: `docs/validation/`. Benchmark format: `docs/ergonomic-swarm-s
 section 12.
 These are repository documents, not installed with the skill.
 
+## Same-condition replay
+
+Keep the baseline analysis alongside the new build's analysis. Match the
+scenario and task step, selector, starting data, input method and scroll position.
+Match `evaluated_profile_sha256[profile_id]` and `analysis_model_revision_sha256`
+in the two analyses. In each observation compare `capture_condition`
+(device, orientation, viewport, DPR and any recorded input/probe) and the
+reach alignment or CVD severity used. Link each build's `run_id`,
+`snapshot_id`, `capture_sha256` and observation ID to the new input and its
+observed result. The two fresh captures may have different pixels. An absent
+finding needs evidence that the same target remained visible and evaluable.
+For PT-07, tap the expanded region and then its nearest independent control.
+For reach, preserve handedness, grip, thumb input and viewport origin. Record
+the measured activation and the model result separately.
+
+A matched profile binding identifies the recorded operator condition. A live
+capture that contradicts the pinned viewport, DPR or other recorded device
+fields requires explicit analytical re-scoring. Keep the old binding and
+capture bytes. Auxiliary probes retain their own capture conditions. Older
+reports without a condition hash need their original profile and capture for
+comparison.
+
+An intermediate focus walk also binds the child capture referenced by its SM-05
+or SM-06 observation to the parent condition. Check the child run ID as well as
+the snapshot ID when locating evidence. If a verified read of a legacy PNG
+has no declared digest, the analysis records the SHA-256 computed from the
+file. Its historical metadata and profile binding retain their original scope.
+PT-07 retains separate node measurements when the same control identifier and
+name recur on distinguishable screens.
+
+In a swarm bundle, pair each run's scalar `evaluated_profile_sha256` and
+`analysis_model_revision_sha256` with the observation's `capture_condition` and
+`capture_sha256`. The QA attachment carries the same per-run fingerprints and
+uses `snapshot_device` and `receipt.sha256` for its verified artifact path.
+Retain `analysis_kind`, `basis` and the finding's verification status when
+linking it to a proposed patch.
+
 ## Method
 
 1. **Blind seeded-defect suites.** A separate agent writes fixture pages with
