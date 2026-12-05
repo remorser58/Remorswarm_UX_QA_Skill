@@ -1505,6 +1505,7 @@
   "reviewed": [
     {
       "id": "pukIRVwHU-k",
+      "catalog_locators_s": {"VID-11": [1280], "VID-12": [1780]},
       "kind": "video",
       "feed_index": 1,
       "content_status": "all_available_caption_cues_read_and_frames_sampled",
@@ -1554,6 +1555,7 @@
     },
     {
       "id": "4ogWnuFGJjE",
+      "catalog_locators_s": {"VID-13": [1928]},
       "kind": "video",
       "feed_index": 2,
       "content_status": "all_available_caption_cues_read_and_frames_sampled",
@@ -1586,6 +1588,7 @@
     },
     {
       "id": "fYxcuj8V-DI",
+      "catalog_locators_s": {"VID-14": [2407], "VID-21": [1849]},
       "kind": "video",
       "feed_index": 3,
       "content_status": "all_available_caption_cues_read_and_frames_sampled",
@@ -1631,6 +1634,7 @@
     },
     {
       "id": "z6s53t3i-Ao",
+      "catalog_locators_s": {"VID-15": [2697]},
       "kind": "video",
       "feed_index": 4,
       "content_status": "all_available_caption_cues_read_and_frames_sampled",
@@ -1667,6 +1671,7 @@
     },
     {
       "id": "WA3SbPqZxyU",
+      "catalog_locators_s": {"VID-16": [431]},
       "kind": "video",
       "feed_index": 5,
       "content_status": "all_available_caption_cues_read_and_frames_sampled",
@@ -1767,6 +1772,7 @@
     },
     {
       "id": "q9U2z0HmpbY",
+      "catalog_locators_s": {"VID-17": [134]},
       "kind": "video",
       "feed_index": 6,
       "content_status": "all_available_caption_cues_read_and_frames_sampled",
@@ -1839,6 +1845,7 @@
     },
     {
       "id": "GQw_j7X3RSA",
+      "catalog_locators_s": {"VID-18": [614]},
       "kind": "video",
       "feed_index": 7,
       "content_status": "all_available_caption_cues_read_and_frames_sampled",
@@ -1895,6 +1902,7 @@
     },
     {
       "id": "RFqGJ2SKXfM",
+      "catalog_locators_s": {"VID-19": [286]},
       "kind": "video",
       "feed_index": 8,
       "content_status": "all_available_caption_cues_read_and_frames_sampled",
@@ -1935,6 +1943,7 @@
     },
     {
       "id": "Pu1rwDF-NiI",
+      "catalog_locators_s": {"VID-20": [319]},
       "kind": "video",
       "feed_index": 9,
       "content_status": "all_available_caption_cues_read_and_frames_sampled",
@@ -1967,6 +1976,7 @@
     },
     {
       "id": "4hH1iWgi44w",
+      "catalog_locators_s": {"VID-02": [7]},
       "kind": "short",
       "feed_index": 1,
       "content_status": "all_available_caption_cues_read_and_frames_sampled",
@@ -1991,6 +2001,7 @@
     },
     {
       "id": "a6OSd35DhfY",
+      "catalog_locators_s": {"VID-01": [27]},
       "kind": "short",
       "feed_index": 2,
       "content_status": "all_available_caption_cues_read_and_frames_sampled",
@@ -2019,6 +2030,7 @@
     },
     {
       "id": "2Nb3nO9D-ps",
+      "catalog_locators_s": {"VID-03": [48]},
       "kind": "short",
       "feed_index": 3,
       "content_status": "all_available_caption_cues_read_and_frames_sampled",
@@ -2047,6 +2059,7 @@
     },
     {
       "id": "-yoivJCpYQo",
+      "catalog_locators_s": {"VID-04": [12], "VID-05": [116]},
       "kind": "short",
       "feed_index": 4,
       "content_status": "all_available_caption_cues_read_and_frames_sampled",
@@ -2076,6 +2089,7 @@
     },
     {
       "id": "dB_HaCUNAtM",
+      "catalog_locators_s": {"VID-06": [59]},
       "kind": "short",
       "feed_index": 5,
       "content_status": "all_available_caption_cues_read_and_frames_sampled",
@@ -2108,6 +2122,7 @@
     },
     {
       "id": "V_Z6oXj-VQM",
+      "catalog_locators_s": {"VID-07": [19]},
       "kind": "short",
       "feed_index": 6,
       "content_status": "all_available_caption_cues_read_and_frames_sampled",
@@ -2132,6 +2147,7 @@
     },
     {
       "id": "NRmF65nRwzY",
+      "catalog_locators_s": {"VID-08": [0]},
       "kind": "short",
       "feed_index": 7,
       "content_status": "all_available_caption_cues_read_and_frames_sampled",
@@ -2156,6 +2172,7 @@
     },
     {
       "id": "fS9ogZYJzQ8",
+      "catalog_locators_s": {"VID-09": [31]},
       "kind": "short",
       "feed_index": 8,
       "content_status": "all_available_caption_cues_read_and_frames_sampled",
@@ -2180,6 +2197,7 @@
     },
     {
       "id": "--g_thAVw7g",
+      "catalog_locators_s": {"VID-10": [98]},
       "kind": "short",
       "feed_index": 9,
       "content_status": "all_available_caption_cues_read_and_frames_sampled",

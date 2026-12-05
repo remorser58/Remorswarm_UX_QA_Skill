@@ -17,8 +17,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 INDEX = ROOT / 'docs/validation/uxuidesign-coverage.json'
 CATALOG = ROOT / 'skills/remorswarm/references/loop/video-design-evidence.json'
-# Media clocks are serialized to microseconds; the presentation clock is frame-based.
-CLOCK_EPSILON = 0.001
+# The player serializes media ranges in microseconds. Frame presentation uses a separate clock.
+MICROSECONDS = 1_000_000
 FRAME_EPSILON = 0.05
 
 
@@ -33,13 +33,39 @@ def merged_ranges(row: dict) -> list[tuple[float, float]]:
         raise VideoStudyError(f"{row['id']}: invalid duration")
     merged: list[tuple[float, float]] = []
     for start, end in sorted(row['played_ranges_s']):
-        if not 0 <= start < end <= duration + CLOCK_EPSILON:
+        if not 0 <= start < end <= duration + 1 / MICROSECONDS:
             raise VideoStudyError(f"{row['id']}: invalid playback range {start}, {end}")
-        if merged and start <= merged[-1][1] + CLOCK_EPSILON:
+        if merged and round(start * MICROSECONDS) <= round(merged[-1][1] * MICROSECONDS):
             merged[-1] = (merged[-1][0], max(end, merged[-1][1]))
         else:
             merged.append((start, end))
     return merged
+
+
+def frame_url(vid: str, seconds: float) -> str:
+    """YouTube's share links identify the whole second containing the frame."""
+    return f'https://www.youtube.com/watch?v={vid}&t={int(seconds)}s'
+
+
+def caption_citations(row: dict, urls: dict[str, set[str]]) -> set[tuple[str, str]]:
+    """The original sample linked caption passages independently of its still frames."""
+    vid = row['id']
+    times = row.get('catalog_locators_s')
+    if times is None:
+        # Older study files identified a single original source per check and video.
+        prefix = f'https://www.youtube.com/watch?v={vid}&t='
+        links = set()
+        for check in row['checks']:
+            matches = {url for url in urls.get(check, set()) if url.startswith(prefix)}
+            if len(matches) != 1:
+                raise VideoStudyError(f'{vid}: ambiguous or missing historical locator for {check}')
+            links.add((check, matches.pop()))
+        return links
+    if set(times) != set(row['checks']) or any(not anchors for anchors in times.values()):
+        raise VideoStudyError(f'{vid}: historical checks disagree with their recorded locators')
+    if any(type(t) is not int or t < 0 for anchors in times.values() for t in anchors):
+        raise VideoStudyError(f'{vid}: historical locators must be whole nonnegative seconds')
+    return {(check, frame_url(vid, t)) for check, anchors in times.items() for t in anchors}
 
 
 def report(index_path: Path = INDEX, catalog_path: Path = CATALOG) -> dict[str, int]:
@@ -55,13 +81,30 @@ def report(index_path: Path = INDEX, catalog_path: Path = CATALOG) -> dict[str, 
     catalog = json.loads(catalog_path.read_bytes())
     urls = {key: {catalog['sources'][source]['url'] for source in check['sources']}
             for key, check in catalog['checks'].items()}
+    if any(not links for links in urls.values()):
+        raise VideoStudyError('A video catalog check has no source URL')
+    expected = {(check, url) for check, links in urls.items() for url in links}
+    recorded = set()
     confirmed: set[str] = set()
-    legacy = index['reviewed'] + [index['frame_review_followup']]
-    for row in legacy:
+    followup = index['frame_review_followup']
+    for row in [*index['reviewed'], followup]:
         if positions.get((row['kind'], row['feed_index'])) != row['id']:
             raise VideoStudyError(f"{row['id']}: historical feed position disagrees")
         if row['attended_frames']:
             confirmed.add(row['id'])
+    for row in index['reviewed']:
+        recorded.update(caption_citations(row, urls))
+    followup_urls = set()
+    for frame in followup['attended_frames']:
+        url = frame_url(followup['id'], frame['time_s'])
+        if frame['url'] != url or not frame['observation'].strip():
+            raise VideoStudyError(f"{followup['id']}: recorded URL or observation disagrees with the paused frame")
+        followup_urls.add(url)
+    for check in followup['checks']:
+        matches = followup_urls & urls.get(check, set())
+        if not matches:
+            raise VideoStudyError(f'{check}: no catalog source matches its recorded paused frame')
+        recorded.update((check, url) for url in matches)
     ledger = index_path.with_name(index['native_player_reviews']['records'])
     seen: set[str] = set()
     continuous = 0
@@ -72,8 +115,9 @@ def report(index_path: Path = INDEX, catalog_path: Path = CATALOG) -> dict[str, 
             raise VideoStudyError(f'{vid}: duplicate review or incorrect feed position')
         seen.add(vid)
         spans = merged_ranges(row)
-        full = (len(spans) == 1 and spans[0][0] <= CLOCK_EPSILON
-                and spans[0][1] >= row['duration_s'] - CLOCK_EPSILON)
+        # The container duration can carry a fraction of a microsecond beyond the final player tick.
+        full = (len(spans) == 1 and round(spans[0][0] * MICROSECONDS) == 0
+                and round(spans[0][1] * MICROSECONDS) >= math.floor(row['duration_s'] * MICROSECONDS))
         if row['review_type'] == 'continuous_native_playback_sampled_frames' and not full:
             raise VideoStudyError(f'{vid}: continuous playback has an unplayed interval')
         continuous += full
@@ -84,9 +128,17 @@ def report(index_path: Path = INDEX, catalog_path: Path = CATALOG) -> dict[str, 
             if not re.fullmatch('[0-9a-f]{64}', frame['sha256']) or not frame['observation'].strip():
                 raise VideoStudyError(f'{vid}: incomplete frame record at {t}')
             for check in frame['checks']:
-                if f'https://www.youtube.com/watch?v={vid}&t={int(t)}s' not in urls.get(check, set()):
+                url = frame_url(vid, t)
+                if url not in urls.get(check, set()):
                     raise VideoStudyError(f'{vid}: {check} does not cite the frame at {t}')
+                recorded.add((check, url))
             confirmed.add(vid)
+    if recorded - expected:
+        check, url = min(recorded - expected)
+        raise VideoStudyError(f'{check}: recorded locator is absent from the catalog: {url}')
+    if expected - recorded:
+        check, url = min(expected - recorded)
+        raise VideoStudyError(f'{check}: catalog citation lacks a recorded observation: {url}')
     return {
         'indexed_videos_and_shorts': len(ids),
         'videos_with_recorded_visual_observations': len(confirmed),
