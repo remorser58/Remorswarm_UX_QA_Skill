@@ -1460,7 +1460,7 @@
     ]
   },
   "playback_probes": {
-    "scope": "The native player reported these media-time ranges during two muted 16× playback tests. Both videos await visual review.",
+    "scope": "These two early muted 16× tests measured player time only. Later visual observations for both videos are in the native-player review ledger under the same IDs.",
     "records": [
       {"id": "2JB_WYGs1vg", "played_ranges_s": [[0, 159.9]]},
       {"id": "4oHocvHY-B4", "played_ranges_s": [[0, 153.6]]}
@@ -1468,7 +1468,7 @@
   },
   "native_player_reviews": {
     "records": "uxuidesign-player-reviews.jsonl",
-    "method": "Each line identifies a video by feed and one-based inventory index. The player reports the time ranges during playback. Each attended frame has a decoded presentation timestamp, a JPEG SHA-256 and a visual observation. The player clock and frame timestamp can differ by a fraction of a frame at pause.",
+    "method": "Each line identifies a video by feed and one-based inventory index. The player supplies measured ranges in media seconds. A decoded frame carries its own presentation timestamp and JPEG SHA-256. The ledger records what the reviewer could see at the cited times. The capture interval, playback speed and any gaps limit which visual details can be observed.",
     "scope": "Gaps between the recorded ranges are unreviewed. Caption analysis and player timing tests alone do not establish visual coverage. A complete audiovisual review requires evidence of both the picture and the audio across the video."
   },
   "access_review": "The 18-item development sample used yt-dlp captions and native-player frames. Those routes fall outside the shipped research policy in references/research/public-page-access.md, which permits the official Data API for video metadata and comments. Caption and visual files supplied for offline analysis could support further review.",
@@ -1487,7 +1487,7 @@
       {"id": "KQMKvsV-9Ys", "page": "/product/uiux_Styleguide_2", "feed": null, "feed_index": null}
     ],
     "pages": "All 15 blog posts are titled as a web-design benchmarking gallery marked not for sale; every post read, except untitled-6, says the design is in preparation. The Figma style guide (450,000 KRW) and the 2026 online class (280,000 KRW) are paid products, so only their public descriptions were read.",
-    "content_review": "None. The site adds three video IDs and no captions, transcripts or video files, so the 1,380 unreviewed videos remain unreviewed."
+    "content_review": "The December 4 site inspection supplied three video links. That inspection added no playable footage and left 1,380 inventory items without reviewed content at the time."
   },
   "external_stop": {
     "id": "rw--h1T6GYI",

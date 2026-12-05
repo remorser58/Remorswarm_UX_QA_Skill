@@ -24,8 +24,7 @@ class VideoStudyTests(unittest.TestCase):
     def test_unplayed_middle_cannot_be_promoted_to_continuous_coverage(self):
         index = json.loads(INDEX.read_bytes())
         filename = index['native_player_reviews']['records']
-        rows = [json.loads(line) for line in INDEX.with_name(filename).read_text().splitlines()]
-        row = next(r for r in rows if r['review_type'] == 'sampled_native_playback')
+        row = json.loads(INDEX.with_name(filename).read_text().splitlines()[0])
         row['review_type'] = 'continuous_native_playback_sampled_frames'
         duration = row['duration_s']
         row['played_ranges_s'] = [[0, duration / 3], [duration / 2, duration]]

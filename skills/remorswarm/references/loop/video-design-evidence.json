@@ -139,6 +139,31 @@
       "url": "https://www.youtube.com/watch?v=msDI-hM-iME&t=450s",
       "locator": "07:30.63 decoded frame. A chevron sits beside the booking total. Earlier frames show individual selection checks next to reservation dates and a separate select-all control.",
       "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-GmTzqiQkFCQ-912": {
+      "url": "https://www.youtube.com/watch?v=GmTzqiQkFCQ&t=912s",
+      "locator": "15:12.5 decoded frame. Five code cells sit beneath a phone delivery description and above a resend countdown. The preceding recovery view offers phone and email as separate choices.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-DcvrnIbw_FY-301": {
+      "url": "https://www.youtube.com/watch?v=DcvrnIbw_FY&t=301s",
+      "locator": "05:01.03 decoded frame. Country and region are labeled above two side-by-side selectors, with helper text directly below both.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-XBC0vat4JIo-330": {
+      "url": "https://www.youtube.com/watch?v=XBC0vat4JIo&t=330s",
+      "locator": "05:30.97 decoded frame. Chevrons flank the week heading and month label above seven weekday/date pairs. One day is visibly highlighted.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-4oHocvHY-B4-821": {
+      "url": "https://www.youtube.com/watch?v=4oHocvHY-B4&t=821s",
+      "locator": "13:41.9 decoded frame. The daily dashboard combines four completed entries out of eight, a 50% label with a horizontal bar, and separate counters and bars for individual categories.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-iHqhtvWn_0s-421": {
+      "url": "https://www.youtube.com/watch?v=iHqhtvWn_0s&t=421s",
+      "locator": "07:01.2 decoded frame. Adjacent flower subscription cards repeat a plan name, a price, a selection action and a benefit list. The 05:00.97 frame places the delivery frequency alongside one plan’s price.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
     }
   },
   "checks": {
@@ -496,6 +521,46 @@
       "acceptable": "Both views identify the same selected reservations. The displayed total reconciles with their amounts and any separately labeled fees or discounts.",
       "counterexample": "The total updates after a reservation is deselected, but the expanded list still includes its price.",
       "sources": ["yt-msDI-hM-iME-450"]
+    },
+    "VID-29": {
+      "title": "Keep recovery codes tied to the delivery method the user selected",
+      "surfaces": ["recovery", "verification", "form"],
+      "inspect": "On a test account with two recovery methods, request a code through the first method, go back and choose the second. Read the destination on the verification screen and use the test delivery receipt to check where the new code went.",
+      "acceptable": "The verification screen identifies the newly selected method and destination using the intended masking. The new code is delivered through that method.",
+      "counterexample": "After switching from phone to email, the code goes to the email inbox but the entry screen still tells the user to check their phone.",
+      "sources": ["yt-GmTzqiQkFCQ-912"]
+    },
+    "VID-30": {
+      "title": "Revalidate the region when a user changes country",
+      "surfaces": ["form", "address", "select"],
+      "inspect": "In a form that limits regions by country, choose a country and region, then switch to a country where that region is invalid. Inspect the displayed choices and the value retained after a valid submission.",
+      "acceptable": "The region choices belong to the new country. An incompatible previous region cannot silently persist in the submitted address.",
+      "counterexample": "The field shows the new country but submits the previously selected state, which is absent from its current region list.",
+      "sources": ["yt-DcvrnIbw_FY-301"]
+    },
+    "VID-31": {
+      "title": "Keep the selected calendar date and agenda aligned across weeks",
+      "surfaces": ["calendar", "booking", "navigation"],
+      "inspect": "Use two consecutive weeks with different known appointments and step across a month boundary. Read the date highlighted in the weekday strip and compare its agenda with the appointment records. Return to the first week.",
+      "acceptable": "The heading, highlighted date and visible appointments agree after each move, including when the month changes.",
+      "counterexample": "The month heading and day strip advance, but the agenda still shows appointments from last week.",
+      "sources": ["yt-XBC0vat4JIo-330"]
+    },
+    "VID-32": {
+      "title": "Reconcile the daily completion total with the category counters",
+      "surfaces": ["dashboard", "progress", "summary"],
+      "inspect": "In a daily tracker, choose test data with unequal numbers of tasks in two categories. Complete one task and compare the category counter, the overall completed count and the percentage against the underlying tasks.",
+      "acceptable": "The edited category and the daily total each advance by one completed task. The daily percentage represents its stated denominator even when the categories contain different numbers of tasks.",
+      "counterexample": "Two of two tasks in one category and one of four in another are reported as 62.5% overall because the dashboard averages category percentages. The total for these six tasks is 50%.",
+      "sources": ["yt-4oHocvHY-B4-821"]
+    },
+    "VID-33": {
+      "title": "Keep a subscription plan’s price and delivery frequency together",
+      "surfaces": ["pricing", "subscription", "checkout"],
+      "inspect": "Compare two plans with different delivery frequencies. Select each plan from its card and read the next step, stopping before payment. Match the displayed plan name, billing period, price and delivery frequency to the card.",
+      "acceptable": "The selection summary preserves the plan and distinguishes the recurring charge from the number of deliveries it buys.",
+      "counterexample": "A card offers three deliveries per month for one monthly charge, but the selection summary presents the monthly amount as the cost of each delivery.",
+      "sources": ["yt-iHqhtvWn_0s-421"]
     }
   }
 }
