@@ -164,6 +164,31 @@
       "url": "https://www.youtube.com/watch?v=iHqhtvWn_0s&t=421s",
       "locator": "07:01.2 decoded frame. Adjacent flower subscription cards repeat a plan name, a price, a selection action and a benefit list. The 05:00.97 frame places the delivery frequency alongside one plan’s price.",
       "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-CYhJxtcL5B0-822": {
+      "url": "https://www.youtube.com/watch?v=CYhJxtcL5B0&t=822s",
+      "locator": "13:42.37 decoded frame. Collection options have individual selection marks and right-aligned item counts. Two different options are visibly selected.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-MJKb-4dqjVg-912": {
+      "url": "https://www.youtube.com/watch?v=MJKb-4dqjVg&t=912s",
+      "locator": "15:12.9 decoded frame. A reservation card puts Details and Enter side by side beneath one meeting title and time range. A second meeting card is partly visible beside it.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-9D4P9_Tr4rA-822": {
+      "url": "https://www.youtube.com/watch?v=9D4P9_Tr4rA&t=822s",
+      "locator": "13:42.53 decoded frame. The dashboard tile prints 18:38 Am under the date 10/30. The hour and the meridiem label use incompatible formats.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-y4dzWrby5cI-1063": {
+      "url": "https://www.youtube.com/watch?v=y4dzWrby5cI&t=1063s",
+      "locator": "17:43.17 decoded frame. In the serum specification list, Volume is paired with 50ml and Size is paired with Made in Korea.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-ng_XUF1UaDE-1554": {
+      "url": "https://www.youtube.com/watch?v=ng_XUF1UaDE&t=1554s",
+      "locator": "25:54.8 decoded frame. A compact editorial archive panel places two pill-shaped actions beneath its image and copy. One is for subscribing and the other for reading an article.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
     }
   },
   "checks": {
@@ -561,6 +586,46 @@
       "acceptable": "The selection summary preserves the plan and distinguishes the recurring charge from the number of deliveries it buys.",
       "counterexample": "A card offers three deliveries per month for one monthly charge, but the selection summary presents the monthly amount as the cost of each delivery.",
       "sources": ["yt-iHqhtvWn_0s-421"]
+    },
+    "VID-34": {
+      "title": "Keep filter counts attached to their options after filtering",
+      "surfaces": ["filter", "catalog", "results"],
+      "inspect": "Use a catalog whose items have known collection memberships. Select two collection options, record the count beside each and then change another filter. Compare the refreshed option counts and matching results with the product’s stated counting rules.",
+      "acceptable": "Each displayed count belongs to the option on the same row and uses the stated scope. A selection stays attached to its collection when rows or counts change.",
+      "counterexample": "A filter refresh reorders the options, but the checkmark and count for the first selected collection stay at their former row positions.",
+      "sources": ["yt-CYhJxtcL5B0-822"]
+    },
+    "VID-35": {
+      "title": "Bind both actions on a meeting card to that reservation",
+      "surfaces": ["booking", "calendar", "card"],
+      "inspect": "Use two distinct test reservations. Open the first card’s details, return and choose Enter on the second card. Compare the reservation title and time at each destination with the card that launched it. Use a test room for entry.",
+      "acceptable": "Details and Enter lead to their respective views for the chosen reservation. Switching between adjacent cards does not reuse the previously opened reservation.",
+      "counterexample": "The second card has the correct title but Enter opens the test room belonging to the first meeting.",
+      "sources": ["yt-MJKb-4dqjVg-912"]
+    },
+    "VID-36": {
+      "title": "Use one time convention per clock value",
+      "surfaces": ["dashboard", "time", "localization"],
+      "inspect": "Set a test clock to midnight, noon and an evening hour. Open the dashboard in every supported 12-hour and 24-hour display mode. Compare the hour and any AM or PM marker with the known instant and chosen time zone.",
+      "acceptable": "Evening in 12-hour mode has a 1–12 hour value and the appropriate marker. A 24-hour clock shows the 0–23 hour value without that marker. Noon and midnight identify the correct half of the day.",
+      "counterexample": "An evening slot shows 18:38 AM. Reading the hour and reading the marker suggest different parts of the day.",
+      "sources": ["yt-9D4P9_Tr4rA-822"]
+    },
+    "VID-37": {
+      "title": "Keep each specification value under the attribute it describes",
+      "surfaces": ["product-detail", "specification", "catalog"],
+      "inspect": "Choose two products whose detail records omit different optional attributes. Match each rendered label and value to the known product record, including dimensions, volume and country of manufacture.",
+      "acceptable": "Every visible value retains its own label, units and product identity. Omitting one attribute leaves later values paired with the correct labels.",
+      "counterexample": "The Size row displays a country of manufacture, even though the volume directly above is paired with its correct unit.",
+      "sources": ["yt-y4dzWrby5cI-1063"]
+    },
+    "VID-38": {
+      "title": "Keep reading an editorial separate from subscribing to its archive",
+      "surfaces": ["editorial", "subscription", "floating action"],
+      "inspect": "From the archive panel, open an article and return. Check the destination and subscription state. With a test account, open the subscription action and verify its stated terms and confirmation step.",
+      "acceptable": "Reading opens the chosen article and preserves the user’s subscription choice. Starting a subscription takes the user through the labeled subscription flow.",
+      "counterexample": "The two adjacent buttons share a handler, so choosing Read starts a subscription instead of opening the article.",
+      "sources": ["yt-ng_XUF1UaDE-1554"]
     }
   }
 }
