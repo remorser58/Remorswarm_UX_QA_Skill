@@ -11,8 +11,8 @@ from concurrent.futures import ThreadPoolExecutor
 from unittest.mock import patch
 
 SKILL_ROOT = Path(os.environ.get(
-    "REMORSEARCH_TEST_SKILL_ROOT",
-    Path(__file__).resolve().parents[1] / "skills/remorsearch-ux-qa")).resolve()
+    "REMORSWARM_TEST_SKILL_ROOT",
+    Path(__file__).resolve().parents[1] / "skills/remorswarm")).resolve()
 sys.path.insert(0, str(SKILL_ROOT))
 from uxpersonas import swarm
 from uxresearch.canonical import EngineError, byte_digest, digest

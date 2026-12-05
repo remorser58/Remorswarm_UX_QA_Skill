@@ -1,4 +1,4 @@
-"""Offline acceptance tests for the self-contained Remorsearch distribution."""
+"""Offline acceptance tests for the self-contained Remorswarm distribution."""
 from __future__ import annotations
 
 import importlib.util
@@ -76,9 +76,9 @@ class BundleTests(unittest.TestCase):
         return self.builder.build(self.base, self.output)
 
     def launcher(self, *args, root=None, cwd=None):
-        skill = root or self.output / "remorsearch-ux-qa"
+        skill = root or self.output / "remorswarm"
         environment = {**os.environ, "PYTHONDONTWRITEBYTECODE": "1"}
-        return subprocess.run([sys.executable, str(skill / "scripts/remorsearch.py"), *args],
+        return subprocess.run([sys.executable, str(skill / "scripts/remorswarm.py"), *args],
                               cwd=cwd or self.root, env=environment, text=True,
                               capture_output=True, timeout=60)
 
@@ -86,7 +86,7 @@ class BundleTests(unittest.TestCase):
         before = source_snapshot(self.base)
         self.build()
         self.assertEqual(source_snapshot(self.base), before)
-        skill = self.output / "remorsearch-ux-qa"
+        skill = self.output / "remorswarm"
         self.assertEqual((skill / "references/insane-search/SOURCE.md").read_bytes(),
                          (self.base / "SKILL.md").read_bytes())
         self.assertEqual((skill / "references/insane-search/references/fallback.md").read_bytes(),
@@ -99,7 +99,7 @@ class BundleTests(unittest.TestCase):
     def test_checked_in_toolkit_builds_without_an_installed_skill(self):
         before = source_snapshot(self.builder.SEARCH_SOURCE)
         self.builder.build(None, self.output)
-        skill = self.output / "remorsearch-ux-qa"
+        skill = self.output / "remorswarm"
         manifest = json.loads((skill / self.builder.MANIFEST).read_text())
         self.assertTrue(manifest["toolkit"]["matches_recorded_snapshot"])
         recorded = json.loads((self.builder.SEARCH_SOURCE / "PROVENANCE.json").read_text())
@@ -135,7 +135,7 @@ class BundleTests(unittest.TestCase):
 
     def test_bundle_has_one_skill_and_resolvable_engine_reading_manifest(self):
         self.build()
-        skill = self.output / "remorsearch-ux-qa"
+        skill = self.output / "remorswarm"
         self.assertEqual([path.relative_to(skill).as_posix() for path in skill.rglob("SKILL.md")], ["SKILL.md"])
         engine = skill
         self.assertTrue((engine / "agents/openai.yaml").is_file())
@@ -175,7 +175,7 @@ class BundleTests(unittest.TestCase):
             names = zipped.namelist()
             self.assertEqual(names, sorted(set(names)))
             self.assertTrue(all(info.date_time == (1980, 1, 1, 0, 0, 0) for info in zipped.infolist()))
-        raw_manifest = (self.output / "remorsearch-ux-qa/manifest.remorsearch.json").read_text()
+        raw_manifest = (self.output / "remorswarm/manifest.remorswarm.json").read_text()
         self.assertNotIn(str(self.base), raw_manifest)
         self.assertNotIn(str(REPO), raw_manifest)
 
@@ -183,7 +183,7 @@ class BundleTests(unittest.TestCase):
         supplied_license = b"A supplied publisher license retained without substitution.\n"
         (self.base / "LICENSE").write_bytes(supplied_license)
         self.build()
-        skill = self.output / "remorsearch-ux-qa"
+        skill = self.output / "remorswarm"
         self.assertEqual((skill / "references/insane-search/LICENSE").read_bytes(), supplied_license)
         self.assertEqual((skill / "LICENSE").read_bytes(),
                          (REPO / "LICENSE").read_bytes())
@@ -192,7 +192,7 @@ class BundleTests(unittest.TestCase):
 
     def test_unlicensed_input_is_identified_without_assigning_engine_license(self):
         self.build()
-        skill = self.output / "remorsearch-ux-qa"
+        skill = self.output / "remorswarm"
         manifest = json.loads((skill / self.builder.MANIFEST).read_text())
         self.assertEqual(manifest["toolkit"]["license_files"], [])
         self.assertNotIn("license", manifest["toolkit"])
@@ -204,7 +204,7 @@ class BundleTests(unittest.TestCase):
 
     def test_changed_missing_and_unexpected_files_are_rejected(self):
         self.build()
-        skill = self.output / "remorsearch-ux-qa"
+        skill = self.output / "remorswarm"
         path = skill / "uxresearch/data/routes.json"
         original = path.read_bytes()
         path.write_bytes(b"{}")
@@ -219,7 +219,7 @@ class BundleTests(unittest.TestCase):
 
     def test_documented_runtime_state_does_not_mask_packaged_source_changes(self):
         self.build()
-        skill = self.output / "remorsearch-ux-qa"
+        skill = self.output / "remorswarm"
         for relative in ("drivers/web/node_modules/playwright/index.js",
                          "uxresearch/__pycache__/cli.cpython.pyc",
                          ".ux-loop/demo/checkpoint.json",
@@ -243,14 +243,14 @@ class BundleTests(unittest.TestCase):
         self.build()
         archive = self.output / self.builder.ARCHIVE_NAME
         with zipfile.ZipFile(archive, "a") as zipped:
-            zipped.writestr("remorsearch-ux-qa/unregistered.txt", "unexpected")
+            zipped.writestr("remorswarm/unregistered.txt", "unexpected")
         result = self.builder.verify_output(self.output)
         self.assertFalse(result["valid"])
         self.assertTrue(any("Unexpected archive member" in problem for problem in result["problems"]))
 
     def test_duplicate_and_unsafe_manifest_fields_are_rejected(self):
         self.build()
-        skill = self.output / "remorsearch-ux-qa"
+        skill = self.output / "remorswarm"
         path = skill / self.builder.MANIFEST
         raw = path.read_text()
         path.write_text('{"schema_version":"duplicate",' + raw.lstrip()[1:])
@@ -290,7 +290,7 @@ class BundleTests(unittest.TestCase):
         extracted = self.root / "empty folder"
         with zipfile.ZipFile(self.output / self.builder.ARCHIVE_NAME) as archive:
             archive.extractall(extracted)
-        skill = extracted / "remorsearch-ux-qa"
+        skill = extracted / "remorswarm"
         sample = Path("examples/ergonomics")
         result = Path("../ergonomics-result")
         for arguments in [
@@ -315,7 +315,7 @@ class BundleTests(unittest.TestCase):
         extracted = self.root / "view-installation"
         with zipfile.ZipFile(self.output / self.builder.ARCHIVE_NAME) as archive:
             archive.extractall(extracted)
-        skill = extracted / "remorsearch-ux-qa"
+        skill = extracted / "remorswarm"
         cases = (
             ("galaxy-s24-ultra", (384, 824), 3.75, (1440, 3090), (360, 773)),
             ("galaxy-s24", (360, 780), 3, (1080, 2340), (360, 780)),
@@ -371,7 +371,7 @@ class BundleTests(unittest.TestCase):
         relocated = self.root / "relocated installation"
         with zipfile.ZipFile(self.output / self.builder.ARCHIVE_NAME) as zipped:
             zipped.extractall(relocated)
-        skill = relocated / "remorsearch-ux-qa"
+        skill = relocated / "remorswarm"
         shutil.rmtree(self.output)
         shutil.rmtree(self.base)
         caller = self.root / "another-project"

@@ -156,7 +156,7 @@ def build_release(
         bundle_dir = temporary / "bundle"
         bundle_summary = bundle_builder.build(None, bundle_dir)
 
-        primary_zip = temporary / "remorsearch-ux-qa.zip"
+        primary_zip = temporary / "remorswarm.zip"
         shutil.copyfile(bundle_dir / bundle_builder.ARCHIVE_NAME, primary_zip)
         primary_sha, primary_bytes = sha256_file(primary_zip)
 
@@ -179,13 +179,13 @@ def build_release(
             "published_at": resolved_time,
             "min_python": "3.10",
             "assets": {
-                "remorsearch-ux-qa": {
+                "remorswarm": {
                     "filename": primary_zip.name,
                     "sha256": primary_sha,
                     "bytes": primary_bytes,
                     "file_count": bundle_summary["file_count"],
                     "payload_sha256": bundle_summary["payload_sha256"],
-                    "top_directory": "remorsearch-ux-qa",
+                    "top_directory": "remorswarm",
                 },
                 "react-design-system": {
                     "filename": design_zip.name,

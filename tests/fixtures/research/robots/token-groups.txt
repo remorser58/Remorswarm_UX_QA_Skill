@@ -3,11 +3,11 @@
 User-agent: *
 Disallow: /
 
-User-agent: remorsearchuxqa
+User-agent: remorswarmuxqa
 Disallow: /private/
 
 User-agent: OtherBot
 Disallow: /
 
-User-agent: RemorsearchUXQA
+User-agent: RemorswarmUXQA
 Allow: /private/open-notes

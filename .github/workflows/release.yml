@@ -89,11 +89,11 @@ jobs:
       - name: Run full Python test suite
         run: PYTHONDONTWRITEBYTECODE=1 python -m unittest discover -s tests -p 'test_*.py'
       - name: Run Node tests
-        run: node --test skills/remorsearch-ux-qa/drivers/web/journey_bridge.test.mjs tests/scale_browser_guardrails.test.mjs tests/scale_browser_legacy_seed.test.mjs tests/scale_browser_lifecycle.test.mjs tests/scale_browser_action_deadline.test.mjs tests/scale_browser_scroll.test.mjs benchmarks/persona-effectiveness/tests/runner.test.cjs benchmarks/persona-effectiveness-pe2/tests/runner.test.cjs
+        run: node --test skills/remorswarm/drivers/web/journey_bridge.test.mjs tests/scale_browser_guardrails.test.mjs tests/scale_browser_legacy_seed.test.mjs tests/scale_browser_lifecycle.test.mjs tests/scale_browser_action_deadline.test.mjs tests/scale_browser_scroll.test.mjs benchmarks/persona-effectiveness/tests/runner.test.cjs benchmarks/persona-effectiveness-pe2/tests/runner.test.cjs
       - name: Run smoke diagnostics and release asset dry-run
         run: |
-          python skills/remorsearch-ux-qa/scripts/smoke_loop.py
-          python skills/remorsearch-ux-qa/examples/research/run_fixture.py
+          python skills/remorswarm/scripts/smoke_loop.py
+          python skills/remorswarm/examples/research/run_fixture.py
           python scripts/release_files.py >/dev/null
           python scripts/build_release_assets.py --output /tmp/verify-release --repository "${GITHUB_REPOSITORY}" --commit "${GITHUB_SHA}" >/dev/null
           (cd /tmp/verify-release && sha256sum -c SHA256SUMS.txt)
@@ -146,7 +146,7 @@ jobs:
               next_ver = f"{major}.{minor + 1}.0"
           else:
               next_ver = f"{major}.{minor}.{patch + 1}"
-          for target in ("VERSION", "skills/remorsearch-ux-qa/VERSION", "skills/react-design-system/VERSION"):
+          for target in ("VERSION", "skills/remorswarm/VERSION", "skills/react-design-system/VERSION"):
               pathlib.Path(target).write_text(next_ver + "\n", encoding="utf-8")
           for manifest in (".claude-plugin/plugin.json", ".claude-plugin/marketplace.json"):
               p = pathlib.Path(manifest)
@@ -163,7 +163,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           NEXT_VER="$(tr -d '[:space:]' < VERSION)"
-          git add VERSION skills/remorsearch-ux-qa/VERSION skills/react-design-system/VERSION .claude-plugin/plugin.json .claude-plugin/marketplace.json
+          git add VERSION skills/remorswarm/VERSION skills/react-design-system/VERSION .claude-plugin/plugin.json .claude-plugin/marketplace.json
           git commit -m "chore(release): bump version to v${NEXT_VER}"
           git push origin HEAD:main
 
@@ -203,7 +203,7 @@ jobs:
             LATEST_FLAG="--latest"
           fi
           gh release create "$RELEASE_TAG" \
-            dist/release/remorsearch-ux-qa.zip \
+            dist/release/remorswarm.zip \
             dist/release/react-design-system.zip \
             dist/release/release-manifest.json \
             dist/release/SHA256SUMS.txt \

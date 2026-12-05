@@ -1,5 +1,5 @@
 {
-  "name": "remorsearch",
+  "name": "remorswarm",
   "description": "Evidence-first UX research and UX QA for coding agents.",
   "owner": {
     "name": "SeongJu Kim (remorser58)",
@@ -7,7 +7,7 @@
   },
   "plugins": [
     {
-      "name": "remorsearch-ux-qa",
+      "name": "remorswarm",
       "source": "./",
       "description": "Evidence-first UX research and UX QA: audience research from real communities, persona-driven usability testing on live web pages, ergonomics and accessibility checks (KWCAG/WCAG), and fix-and-replay loops.",
       "version": "1.2.0",

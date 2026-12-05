@@ -8,7 +8,7 @@ import {getEventListeners} from 'node:events';
 import {
   ActionBudget, DRIVER_DEADLINES_MS, CDP_DEADLINES_MS, sendCdpRequest,
   validateFixtureFiles, writeCaptureBytes, writeReplyOnce,
-} from '../skills/remorsearch-ux-qa/drivers/web/scale_browser_cdp.mjs';
+} from '../skills/remorswarm/drivers/web/scale_browser_cdp.mjs';
 
 const pause=ms=>new Promise(resolve=>setTimeout(resolve,ms));
 const sha=bytes=>crypto.createHash('sha256').update(bytes).digest('hex');

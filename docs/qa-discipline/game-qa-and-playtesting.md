@@ -69,7 +69,7 @@
 
 ### 1.5 읽은 저장소 맥락 (수정하지 않음)
 
-`skills/remorsearch-ux-qa/references/ergonomics/`의 `workflow.md`, `human-factors-checks.md`, `persona-agent-protocol.md`, `validation-and-limits.md`; `docs/ergonomic-swarm-spec.md` §0–§7; `docs/validation/experiments/decisions.md`; `docs/human-factors/game-ux-ergonomics.md`; `docs/qa-discipline/`의 기존 브리프 6편(목차와 게임 관련 부분); 코드 `ergoqa/checks.py`(GM-02, GM-03, GM-04, GM-05, GM-06, `_mash_bursts`, `_frame_flash`), `ergoqa/params.py`(게임 상수), `ergoqa/hf/game.py`(반응 시간 분위수, 연장 섬광), `drivers/web/session.mjs`와 `page_scripts.mjs`(타이밍 창 폴링, 섬광 표본). `benchmarks/`, `.ergo-bench/`, `.claude/`는 열지 않았습니다.
+`skills/remorswarm/references/ergonomics/`의 `workflow.md`, `human-factors-checks.md`, `persona-agent-protocol.md`, `validation-and-limits.md`; `docs/ergonomic-swarm-spec.md` §0–§7; `docs/validation/experiments/decisions.md`; `docs/human-factors/game-ux-ergonomics.md`; `docs/qa-discipline/`의 기존 브리프 6편(목차와 게임 관련 부분); 코드 `ergoqa/checks.py`(GM-02, GM-03, GM-04, GM-05, GM-06, `_mash_bursts`, `_frame_flash`), `ergoqa/params.py`(게임 상수), `ergoqa/hf/game.py`(반응 시간 분위수, 연장 섬광), `drivers/web/session.mjs`와 `page_scripts.mjs`(타이밍 창 폴링, 섬광 표본). `benchmarks/`, `.ergo-bench/`, `.claude/`는 열지 않았습니다.
 
 ---
 

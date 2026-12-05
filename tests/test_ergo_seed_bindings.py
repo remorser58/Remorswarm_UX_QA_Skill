@@ -15,7 +15,7 @@ from uxpersonas.product_controls import seed_catalog
 from uxresearch.canonical import byte_digest, digest
 
 
-SKILL = Path(__file__).resolve().parents[1] / "skills/remorsearch-ux-qa"
+SKILL = Path(__file__).resolve().parents[1] / "skills/remorswarm"
 PACK = SKILL / "uxpersonas/data/korea-seeds.v1.json"
 PACK_SHA = "677aba0ac8324b2006aad33a079b37c054a1fbabe905b83305917e6d00df31c1"
 REVISION = "ada0f5b53a38bb5a30cce09358adde883c1ab63a"

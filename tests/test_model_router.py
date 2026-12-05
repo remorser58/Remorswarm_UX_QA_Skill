@@ -5,7 +5,7 @@ import sys
 import unittest
 from unittest.mock import patch
 from urllib.error import HTTPError
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "skills/remorsearch-ux-qa"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "skills/remorswarm"))
 from uxpersonas.model_router import ModelRoute, ModelRouter, RoutedScaleProvider
 from uxpersonas.swarm_providers import ProviderSpec, ProviderUncertain
 

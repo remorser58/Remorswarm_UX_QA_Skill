@@ -4,7 +4,7 @@
 
 ## Requirements and launch
 
-Use Node.js 22 and an already prepared Playwright dependency/browser. No installation occurs. By default the launcher resolves `skills/remorsearch-ux-qa/drivers/web/node_modules/playwright` relative to this repository, independent of the caller's current directory. Alternatively set `PLAYWRIGHT_MODULE` to an existing absolute Playwright module directory or entry file. Relative overrides are resolved against the caller's current directory.
+Use Node.js 22 and an already prepared Playwright dependency/browser. No installation occurs. By default the launcher resolves `skills/remorswarm/drivers/web/node_modules/playwright` relative to this repository, independent of the caller's current directory. Alternatively set `PLAYWRIGHT_MODULE` to an existing absolute Playwright module directory or entry file. Relative overrides are resolved against the caller's current directory.
 
 ```sh
 EVIDENCE_DIR=/absolute/path/to/new-run node benchmarks/persona-effectiveness/run.cjs

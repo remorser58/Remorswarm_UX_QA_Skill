@@ -8,7 +8,7 @@ import time
 import unittest
 from unittest.mock import Mock, patch
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "skills/remorsearch-ux-qa"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "skills/remorswarm"))
 from uxpersonas import swarm_providers as p
 from uxresearch.canonical import canonical, digest
 

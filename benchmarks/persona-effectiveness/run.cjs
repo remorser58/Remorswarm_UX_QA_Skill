@@ -59,7 +59,7 @@ async function main() {
     process.on(signal, handlers[signal]);
   }
   try {
-    const moduleInput = process.env.PLAYWRIGHT_MODULE || path.join(ROOT, 'skills/remorsearch-ux-qa/drivers/web/node_modules/playwright');
+    const moduleInput = process.env.PLAYWRIGHT_MODULE || path.join(ROOT, 'skills/remorswarm/drivers/web/node_modules/playwright');
     const modulePath = require.resolve(path.resolve(moduleInput));
     server = await startServer(); const port = server.address().port;
     log('server_listening', { host: '127.0.0.1', port });

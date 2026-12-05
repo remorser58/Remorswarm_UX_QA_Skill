@@ -5,7 +5,7 @@
   "created_at": "2026-09-30T20:26:17.182622+00:00",
   "input_artifact": "research-fixture.json",
   "input_sha256": "80406f84dc83a1d1f80072851e8217a99e6cbd18cc051e70cb950fdf97ea98ec",
-  "rules_reference": "skills/remorsearch-ux-qa/references/research/source-grading.md sections 5–8",
+  "rules_reference": "skills/remorswarm/references/research/source-grading.md sections 5–8",
   "rules_version": null,
   "execution_blocker": "This checkout has no gate CLI command. These are invented example outcomes, not engine output.",
   "claims": [

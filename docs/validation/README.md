@@ -1,12 +1,12 @@
 # Validation records
 
-Each record names the suite, the detector or skill version it measured, and the command that produces it. Prepare the browser driver once before any benchmark command: `(cd skills/remorsearch-ux-qa/drivers/web && npm ci && npx playwright install chromium)`, plus `npx playwright install-deps chromium` on Linux. A benchmark whose recordings fail exits with an error instead of reporting a score. Benchmark answer keys live in `benchmarks/`; they are read only by the scorer.
+Each record names the suite, the detector or skill version it measured, and the command that produces it. Prepare the browser driver once before any benchmark command: `(cd skills/remorswarm/drivers/web && npm ci && npx playwright install chromium)`, plus `npx playwright install-deps chromium` on Linux. A benchmark whose recordings fail exits with an error instead of reporting a score. Benchmark answer keys live in `benchmarks/`; they are read only by the scorer.
 
 ## Rendered-layout detector
 
 | Record | What it measures | Reproduce |
 | --- | --- | --- |
-| [`visual-layout-20261018.md`](visual-layout-20261018.md) | Measured scan checks (LY-01 to LY-05 with contrast, target size and reflow) on 28 seeded rendered defects, 11 decoys and four clean twins written blind to the detector, and the earlier suites before and after | `python3 skills/remorsearch-ux-qa/scripts/ergo_bench.py --suite benchmarks/visual-layout --out .ergo-bench/visual-layout` |
+| [`visual-layout-20261018.md`](visual-layout-20261018.md) | Measured scan checks (LY-01 to LY-05 with contrast, target size and reflow) on 28 seeded rendered defects, 11 decoys and four clean twins written blind to the detector, and the earlier suites before and after | `python3 skills/remorswarm/scripts/ergo_bench.py --suite benchmarks/visual-layout --out .ergo-bench/visual-layout` |
 | [`agent-comparison-20261018/`](agent-comparison-20261018/README.md) | The same agent with and without the skill on the same pages, tools and budget: defects found, false alarms and time | Prompts, raw findings and the scoring rule are in the folder |
 
 ## Ergonomics engine

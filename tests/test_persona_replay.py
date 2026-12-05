@@ -164,7 +164,7 @@ class PersonaReplayTests(unittest.TestCase):
 
     def run_cli(self, command, *args, library=None):
         return subprocess.run(
-            [sys.executable, str(ENTRYPOINT), *(["personas"] if ENTRYPOINT.name == "remorsearch.py" else []),
+            [sys.executable, str(ENTRYPOINT), *(["personas"] if ENTRYPOINT.name == "remorswarm.py" else []),
              command, "--library", str(library or self.library_path), *map(str, args)],
             capture_output=True, text=True, timeout=20, cwd=self.root,
             env=dict(os.environ, PYTHONDONTWRITEBYTECODE="1"),
@@ -517,7 +517,7 @@ class PersonaReplayTests(unittest.TestCase):
                 commands.append(args)
         self.assertEqual(len(commands), 1, result.stdout)
         args = commands[0]
-        self.assertIn(Path(args[1]).name, {"ux_personas.py", "remorsearch.py"})
+        self.assertIn(Path(args[1]).name, {"ux_personas.py", "remorswarm.py"})
         self.assertEqual(args[args.index("--library") + 1], str(self.library_path))
         self.assertEqual(args[args.index("--run") + 1], str(self.candidate))
         claimed = subprocess.run(args, capture_output=True, text=True, timeout=20, cwd=self.root,

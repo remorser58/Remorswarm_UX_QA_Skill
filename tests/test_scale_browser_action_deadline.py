@@ -192,13 +192,13 @@ class PhaseBudgetContractTests(unittest.TestCase):
         node = shutil.which("node")
         if not node:
             self.skipTest("Node unavailable: driver deadline contract not executed")
-        driver = ROOT / "skills/remorsearch-ux-qa/drivers/web/scale_browser_cdp.mjs"
+        driver = ROOT / "skills/remorswarm/drivers/web/scale_browser_cdp.mjs"
         code = "import {DRIVER_DEADLINES_MS as d} from " + json.dumps(driver.as_uri()) + ";console.log(JSON.stringify(d));"
         result = subprocess.run([node, "--input-type=module", "-e", code],
             capture_output=True, text=True, check=True, timeout=10)
         deadlines = json.loads(result.stdout)
         spec = importlib.util.spec_from_file_location("live_deadline_contract",
-            ROOT / "skills/remorsearch-ux-qa/scripts/live_scale_browser.py")
+            ROOT / "skills/remorswarm/scripts/live_scale_browser.py")
         live = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(live)
         limits = live.live_limits(32, 80)

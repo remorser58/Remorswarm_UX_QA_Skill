@@ -78,7 +78,7 @@
 
 ### 1.5 읽은 저장소 맥락 (수정하지 않음)
 
-`skills/remorsearch-ux-qa/references/ergonomics/`의 `workflow.md`, `human-factors-checks.md`, `persona-agent-protocol.md`, `validation-and-limits.md`; `docs/ergonomic-swarm-spec.md` §0–2, §6–7, §12–12.1; `docs/validation/experiments/decisions.md`, `heldout-2-preregistration.md`(수정 1 포함), `ablation-dev-5b6e8fb.json`; `docs/validation/{heldout-mixed-frozen-8c1de02, mobile-commerce-v2, game-desktop-v3}.json`의 실행 목록과 요약; `ergoqa/bench.py`(전체), `ergoqa/swarm.py`(`units`, 교차 확인 부분), `ergoqa/checks.py`(PJ-01 고정 부분), `scripts/ergo_eval.py`(구성, 점수, 가설 판정 부분).
+`skills/remorswarm/references/ergonomics/`의 `workflow.md`, `human-factors-checks.md`, `persona-agent-protocol.md`, `validation-and-limits.md`; `docs/ergonomic-swarm-spec.md` §0–2, §6–7, §12–12.1; `docs/validation/experiments/decisions.md`, `heldout-2-preregistration.md`(수정 1 포함), `ablation-dev-5b6e8fb.json`; `docs/validation/{heldout-mixed-frozen-8c1de02, mobile-commerce-v2, game-desktop-v3}.json`의 실행 목록과 요약; `ergoqa/bench.py`(전체), `ergoqa/swarm.py`(`units`, 교차 확인 부분), `ergoqa/checks.py`(PJ-01 고정 부분), `scripts/ergo_eval.py`(구성, 점수, 가설 판정 부분).
 
 ### 1.6 기존 브리프와 겹치는 부분 (반복하지 않음)
 

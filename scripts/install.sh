@@ -4,7 +4,7 @@ set -euo pipefail
 # Hardened one-command release installer and upgrader for existing and new Remorswarm UX QA users.
 # Downloads the verified GitHub Release manifest + ZIPs once, checks SHA-256, and preserves node_modules / .ux-* state.
 
-REPO="${REMORSEARCH_REPO:-remorser58/Remorswarm_UX_QA_Skill}"
+REPO="${REMORSWARM_REPO:-remorser58/Remorswarm_UX_QA_Skill}"
 TARGET_MODE="auto"
 VERSION_TAG="latest"
 WITH_DESIGN_SYSTEM=0
@@ -43,7 +43,7 @@ while [[ $# -gt 0 ]]; do
     -h|--help)
       cat <<'EOF'
 Usage: install.sh [OPTIONS]
-  --target claude|codex|gemini|PATH   Skills parent or remorsearch-ux-qa folder (default: auto-detect)
+  --target claude|codex|gemini|PATH   Skills parent or remorswarm folder (default: auto-detect)
   --version latest|vX.Y.Z             Release tag to install/update to (default: latest)
   --with-design-system                Also install/update sibling react-design-system skill
   --force                             Overwrite local edits or reinstall same version
@@ -58,7 +58,7 @@ EOF
 done
 
 if ! [[ "$REPO" =~ ^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$ ]]; then
-  echo "Error: Invalid REMORSEARCH_REPO value: $REPO" >&2
+  echo "Error: Invalid REMORSWARM_REPO value: $REPO" >&2
   exit 2
 fi
 
@@ -105,26 +105,26 @@ fi
 
 resolve_skill_dir() {
   case "$TARGET_MODE" in
-    claude) echo "$HOME/.claude/skills/remorsearch-ux-qa" ;;
-    codex) echo "$HOME/.codex/skills/remorsearch-ux-qa" ;;
-    gemini) echo "$HOME/.gemini/config/skills/remorsearch-ux-qa" ;;
+    claude) echo "$HOME/.claude/skills/remorswarm" ;;
+    codex) echo "$HOME/.codex/skills/remorswarm" ;;
+    gemini) echo "$HOME/.gemini/config/skills/remorswarm" ;;
     auto)
       for dir in \
-        "$HOME/.claude/skills/remorsearch-ux-qa" \
-        "$HOME/.codex/skills/remorsearch-ux-qa" \
-        "$HOME/.gemini/config/skills/remorsearch-ux-qa"; do
+        "$HOME/.claude/skills/remorswarm" \
+        "$HOME/.codex/skills/remorswarm" \
+        "$HOME/.gemini/config/skills/remorswarm"; do
         if [[ -d "$dir" ]]; then
           echo "$dir"
           return 0
         fi
       done
-      echo "$HOME/.claude/skills/remorsearch-ux-qa"
+      echo "$HOME/.claude/skills/remorswarm"
       ;;
     *)
-      if [[ "$(basename "$TARGET_MODE")" == "remorsearch-ux-qa" ]]; then
+      if [[ "$(basename "$TARGET_MODE")" == "remorswarm" ]]; then
         echo "$TARGET_MODE"
       else
-        echo "${TARGET_MODE%/}/remorsearch-ux-qa"
+        echo "${TARGET_MODE%/}/remorswarm"
       fi
       ;;
   esac
@@ -157,9 +157,9 @@ if not isinstance(m, dict) or m.get("schema_version") != "remorswarm-release-man
 tag = m.get("tag") or f"v{m.get('version', '')}"
 if not re.fullmatch(r"v\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?", str(tag)):
     raise SystemExit(f"Invalid release tag in manifest: {tag!r}")
-asset = (m.get("assets") or {}).get("remorsearch-ux-qa")
+asset = (m.get("assets") or {}).get("remorswarm")
 if not isinstance(asset, dict):
-    raise SystemExit("Manifest missing remorsearch-ux-qa asset")
+    raise SystemExit("Manifest missing remorswarm asset")
 fname = asset.get("filename")
 sha = asset.get("sha256")
 size = asset.get("bytes")
@@ -194,7 +194,7 @@ raw = zip_path.read_bytes()
 if len(raw) != expected_bytes or hashlib.sha256(raw).hexdigest() != expected_sha:
     raise SystemExit("SHA-256 verification failed for downloaded release archive")
 
-member = "remorsearch-ux-qa/scripts/update_skill.py"
+member = "remorswarm/scripts/update_skill.py"
 with zipfile.ZipFile(zip_path) as zf:
     names = zf.namelist()
     if names.count(member) != 1:

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the self-contained Remorsearch UX QA skill with its search toolkit.
+"""Build the self-contained Remorswarm UX QA skill with its search toolkit.
 
 The checked-in toolkit is the default input; maintainers may supply an explicit
 local skill instead. Builds use only the standard library, perform no network calls,
@@ -27,15 +27,15 @@ import release_files
 REPO = Path(__file__).resolve().parents[1]
 ENGINE_SOURCE = REPO / release_files.SKILL
 OVERLAY = REPO / "integrations" / "insane-search"
-SKILL_NAME = "remorsearch-ux-qa"
+SKILL_NAME = "remorswarm"
 SEARCH_TARGET = PurePosixPath("references/insane-search")
 SEARCH_SOURCE = ENGINE_SOURCE / SEARCH_TARGET
-ARCHIVE_NAME = "remorsearch-ux-qa.zip"
-MANIFEST = "manifest.remorsearch.json"
+ARCHIVE_NAME = "remorswarm.zip"
+MANIFEST = "manifest.remorswarm.json"
 SOURCE_COPY = (SEARCH_TARGET / "SOURCE.md").as_posix()
 INTEGRATION_VERSION = 2
 BASE_PRUNED = release_files.PRUNED_DIR_NAMES | {".git", ".hg", ".svn"}
-OVERLAY_FILES = ("scripts/remorsearch.py",)
+OVERLAY_FILES = ("scripts/remorswarm.py",)
 RESERVED = {MANIFEST, "SOURCE.md", "PROVENANCE.json", "upstream-LICENSE"}
 LICENSE_NAME = re.compile(r"^(?:license|licence|copying)(?:[._-].*)?$", re.IGNORECASE)
 
@@ -55,7 +55,7 @@ def canonical(value: object) -> bytes:
 
 def helper() -> dict:
     # run_path executes a file without installing or importing a sibling package.
-    return runpy.run_path(str(OVERLAY / "scripts" / "remorsearch.py"))
+    return runpy.run_path(str(OVERLAY / "scripts" / "remorswarm.py"))
 
 
 def within(path: Path, parent: Path) -> bool:
@@ -123,7 +123,7 @@ def build_payload(base: Path | None = None) -> tuple[dict[str, bytes], dict]:
         raise BuildError("Search input must contain " + entrypoint)
     engine_list = release_files.release_files(ENGINE_SOURCE)
     if not engine_list:
-        raise BuildError("The Remorsearch release list is empty")
+        raise BuildError("The Remorswarm release list is empty")
     payload, origins, base_receipts, engine_receipts = {}, {}, {}, {}
 
     def add(relative: str, raw: bytes, origin: str) -> None:
@@ -157,19 +157,19 @@ def build_payload(base: Path | None = None) -> tuple[dict[str, bytes], dict]:
         source = REPO / shipped_path
         relative = source.relative_to(ENGINE_SOURCE).as_posix()
         if source.is_symlink() or not source.is_file():
-            raise BuildError("Remorsearch contains a non-regular file: " + relative)
+            raise BuildError("Remorswarm contains a non-regular file: " + relative)
         if relative.startswith(str(SEARCH_TARGET) + "/"):
             continue  # Explicit inputs replace the toolkit, never the primary skill.
         if source.name == "SKILL.md" and relative != "SKILL.md":
-            raise BuildError("Remorsearch contains a nested discoverable SKILL.md: " + relative)
+            raise BuildError("Remorswarm contains a nested discoverable SKILL.md: " + relative)
         raw = source.read_bytes()
         engine_receipts[relative] = {"sha256": digest(raw), "bytes": len(raw)}
-        add(relative, raw, "remorsearch")
+        add(relative, raw, "remorswarm")
 
     for relative in OVERLAY_FILES:
         add(relative, (OVERLAY / relative).read_bytes(), "integration")
     if "LICENSE" not in payload:
-        add("LICENSE", (REPO / "LICENSE").read_bytes(), "remorsearch-license")
+        add("LICENSE", (REPO / "LICENSE").read_bytes(), "remorswarm-license")
     upstream_license = (OVERLAY / "upstream-LICENSE").read_bytes()
     add((SEARCH_TARGET / "upstream-LICENSE").as_posix(), upstream_license, "upstream-license-reference")
     recorded = json.loads((SEARCH_SOURCE / "PROVENANCE.json").read_text(encoding="utf-8"))
@@ -200,7 +200,7 @@ def build_payload(base: Path | None = None) -> tuple[dict[str, bytes], dict]:
     add((SEARCH_TARGET / "PROVENANCE.json").as_posix(), canonical(provenance), "toolkit-provenance")
     notice = (
         "# Bundle provenance and rights\n\n"
-        "Remorsearch UX QA is the only installed skill. Its engine, workflows and discovery "
+        "Remorswarm UX QA is the only installed skill. Its engine, workflows and discovery "
         "metadata retain their normal paths. The original search toolkit is bundled under "
         "references/insane-search/, with its SKILL.md retained unchanged as SOURCE.md.\n\n"
         + license_note + "\n\n"
@@ -208,16 +208,16 @@ def build_payload(base: Path | None = None) -> tuple[dict[str, bytes], dict]:
         "references/insane-search/upstream-LICENSE. PROVENANCE.json records original hashes "
         "and whether the input matches the checked-in attributed snapshot. A match proves "
         "local byte identity, not current upstream authenticity. Review source provenance "
-        "before redistribution. Remorsearch code is MIT licensed; see LICENSE and "
+        "before redistribution. Remorswarm code is MIT licensed; see LICENSE and "
         "THIRD_PARTY_NOTICES.md. Its license does not replace the toolkit's terms.\n\n"
         "The search toolkit is reference material invoked during research, after URL discovery "
-        "and before capture. Remorsearch access, provenance and privacy controls apply to "
+        "and before capture. Remorswarm access, provenance and privacy controls apply to "
         "every selected method and output. Unsupported outputs remain leads.\n\n"
-        "Dependencies, caches and run state are excluded. manifest.remorsearch.json detects "
+        "Dependencies, caches and run state are excluded. manifest.remorswarm.json detects "
         "accidental changes; it is not a publisher signature. The offline builder neither "
         "installs nor publishes the skill.\n"
     )
-    add("NOTICE.remorsearch.md", notice.encode("utf-8"), "integration-notice")
+    add("NOTICE.remorswarm.md", notice.encode("utf-8"), "integration-notice")
     # Renaming the entrypoint must keep every original local method link usable.
     for relative, raw in payload.items():
         if not relative.startswith(str(SEARCH_TARGET) + "/") or not relative.endswith(".md"):
@@ -285,7 +285,7 @@ def build(base: Path | None, output: Path) -> dict:
         raise BuildError("--output must be outside the base skill, engine and integration source trees")
     payload, manifest = build_payload(base)
     output.parent.mkdir(parents=True, exist_ok=True)
-    temporary = Path(tempfile.mkdtemp(prefix=".remorsearch-build-", dir=output.parent))
+    temporary = Path(tempfile.mkdtemp(prefix=".remorswarm-build-", dir=output.parent))
     try:
         skill = temporary / SKILL_NAME
         for relative, raw in payload.items():

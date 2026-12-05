@@ -6,7 +6,7 @@ import os from 'node:os';
 import {createHash,webcrypto} from 'node:crypto';
 import {validateLegacySeedFixture,requireFreshOwnedProfile,requireLegacySeedReady,
   pageFreshStorage,pageStorageSnapshot,pageApplyLegacySeed,pageReadLegacyState,isValidatedLegacyMigration,observationResult,
-} from '../skills/remorsearch-ux-qa/drivers/web/scale_browser_cdp.mjs';
+} from '../skills/remorswarm/drivers/web/scale_browser_cdp.mjs';
 
 const FILE='owned-legacy-unknown-state.json',ID='owned_legacy_unknown_v6';
 const PIN='a'.repeat(40);

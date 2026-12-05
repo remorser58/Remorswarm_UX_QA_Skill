@@ -208,7 +208,7 @@ class HostLifecycleTests(unittest.IsolatedAsyncioTestCase):
 
 class FailurePreservationTests(unittest.IsolatedAsyncioTestCase):
     def setUp(self):
-        path = ROOT / "skills/remorsearch-ux-qa/scripts/live_scale_browser.py"
+        path = ROOT / "skills/remorswarm/scripts/live_scale_browser.py"
         spec = importlib.util.spec_from_file_location("live_lifecycle_test", path)
         self.live = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(self.live)

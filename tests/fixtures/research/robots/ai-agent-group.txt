@@ -1,5 +1,5 @@
 # Fixture: groups naming other AI agents. Fixture tokens only (tests/fixtures/research/agent-tokens.test.json).
-# FixtureFetcher-User fetches for a user: its disallows are honoured as if they named RemorsearchUXQA, but its
+# FixtureFetcher-User fetches for a user: its disallows are honoured as if they named RemorswarmUXQA, but its
 # Allow lines never lift a '*' disallow. FixtureTrainBot collects training data: a recorded signal only.
 User-agent: *
 Disallow: /private/

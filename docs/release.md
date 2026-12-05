@@ -1,6 +1,6 @@
 # Local release candidate
 
-The distribution installs one `remorsearch-ux-qa/` folder with exactly one
+The distribution installs one `remorswarm/` folder with exactly one
 discoverable `SKILL.md`. The engine, workflows, discovery metadata and scripts
 keep their normal paths. The original insane-search toolkit is included under
 `references/insane-search/`; its SKILL.md is retained unchanged as `SOURCE.md`.
@@ -9,18 +9,18 @@ Users need no separate search-skill installation.
 
 ## Install
 
-Users install the whole skill with one command. The builder and checker below
-remain maintainer tools for producing and validating the distribution.
+From the root of this checkout, install the locally built skill and its web driver
+with the command below. It works before a renamed GitHub release is available.
 
 ```sh
 python3 scripts/install.py --target codex
 ```
 
-Use `--target claude` for `~/.claude/skills/remorsearch-ux-qa`, or
+Use `--target claude` for `~/.claude/skills/remorswarm`, or
 `--destination /path/to/folder` for an explicit path. The installer requires
 Python 3.10+, Node.js 22 (>=22 <23) and npm up front, and checks them before
 writing anything. It stages the deterministic payload from this builder,
-verifies it against `manifest.remorsearch.json`, runs `npm ci` and the
+verifies it against `manifest.remorswarm.json`, runs `npm ci` and the
 Chromium install inside the staged copy's `drivers/web`, confirms an actual
 Chromium launch, verifies the staged payload again after the dependencies land,
 and only then activates the destination. A failure at any point before
@@ -31,11 +31,16 @@ The installer refuses symlinked destination paths, destinations overlapping
 this repository, the filesystem root, the home directory and unrelated existing
 folders. Updating an owned installation first archives the complete previous
 folder, including run records and symlinks, as
-`remorsearch-ux-qa.backup-<timestamp>.tar.gz` beside the skill folder; hosts
+`remorswarm.backup-<timestamp>.tar.gz` beside the skill folder; hosts
 discover folders, not archive files. npm dependencies live inside the
 destination's `drivers/web/node_modules`; Chromium downloads into Playwright's
 browser cache (`~/Library/Caches/ms-playwright` by default on macOS, overridable
 with `PLAYWRIGHT_BROWSERS_PATH`). External accounts stay user prerequisites.
+
+The release installer (`scripts/install.sh`) and updater require a GitHub release whose
+`release-manifest.json` lists the `remorswarm` asset and whose downloads include `remorswarm.zip`.
+The pre-rename updater expects `remorsearch-ux-qa.zip`. Existing users can reinstall from
+the checkout and update their environment and state paths as described in [Install](../README.md#install).
 
 ## Build and verify
 
@@ -43,29 +48,29 @@ Use Python 3.10+ on macOS, Linux or WSL. Run from this repository. The default
 input is the checked-in toolkit; no network or installed-skill lookup is needed.
 
 ```sh
-python3 scripts/build_insane_search_bundle.py --output dist/remorsearch-rc
-python3 scripts/build_insane_search_bundle.py --verify dist/remorsearch-rc
-python3 dist/remorsearch-rc/remorsearch-ux-qa/scripts/remorsearch.py smoke
+python3 scripts/build_insane_search_bundle.py --output dist/remorswarm-rc
+python3 scripts/build_insane_search_bundle.py --verify dist/remorswarm-rc
+python3 dist/remorswarm-rc/remorswarm/scripts/remorswarm.py smoke
 python3 scripts/build_release_assets.py --output dist/release --commit "$(git rev-parse HEAD)"
 (cd dist/release && shasum -a 256 -c SHA256SUMS.txt)
 ```
 
-`scripts/build_release_assets.py` builds deterministic release ZIPs for both `remorsearch-ux-qa.zip` and `react-design-system.zip`, plus `release-manifest.json` (`remorswarm-release-manifest.v1`) and `SHA256SUMS.txt` used by `.github/workflows/release.yml` and `scripts/install.sh`. Both ZIPs include integrity manifests (`manifest.remorsearch.json` and `manifest.react-design-system.json`) and executable `0o755` permissions on bundled CLI scripts.
+`scripts/build_release_assets.py` builds deterministic release ZIPs for both `remorswarm.zip` and `react-design-system.zip`, plus `release-manifest.json` (`remorswarm-release-manifest.v1`) and `SHA256SUMS.txt` used by `.github/workflows/release.yml` and `scripts/install.sh`. Both ZIPs include integrity manifests (`manifest.remorswarm.json` and `manifest.react-design-system.json`) and executable `0o755` permissions on bundled CLI scripts.
 
-Note: `scripts/remorsearch.py` (including `remorsearch.py update`) exists inside generated release ZIPs (`remorsearch-ux-qa.zip`), whereas source/git-copied checkouts invoke `scripts/update_skill.py` directly.
+Note: `scripts/remorswarm.py` (including `remorswarm.py update`) exists inside generated release ZIPs (`remorswarm.zip`), whereas source/git-copied checkouts invoke `scripts/update_skill.py` directly.
 
-The output contains the installable `remorsearch-ux-qa/` tree and
-`remorsearch-ux-qa.zip`. SHA-256 receipts record the original inputs and shipped
+The output contains the installable `remorswarm/` tree and
+`remorswarm.zip`. SHA-256 receipts record the original inputs and shipped
 content. Identical inputs produce identical ZIP bytes. Verification detects
 missing, changed and extra files; it is an integrity check, not a publisher signature.
 
 Maintainers may explicitly replace the toolkit with an existing local input:
 
 ```sh
-python3 scripts/build_insane_search_bundle.py --base-skill /path/to/insane-search --output dist/remorsearch-custom
+python3 scripts/build_insane_search_bundle.py --base-skill /path/to/insane-search --output dist/remorswarm-custom
 ```
 
-This option reads the input without changing it. The output keeps Remorsearch as
+This option reads the input without changing it. The output keeps Remorswarm as
 the installed skill and records whether the input matches the checked-in snapshot.
 It retains supplied licenses and does not assign the upstream license to
 unrelated or independently modified input.
@@ -74,12 +79,12 @@ After extracting the ZIP elsewhere, use the launcher's absolute path from any
 working directory:
 
 ```sh
-python3 /path/to/remorsearch-ux-qa/scripts/remorsearch.py paths
-python3 /path/to/remorsearch-ux-qa/scripts/remorsearch.py verify
-python3 /path/to/remorsearch-ux-qa/scripts/remorsearch.py research --help
-python3 /path/to/remorsearch-ux-qa/scripts/remorsearch.py ref references/insane-search/SOURCE.md phase-0-특수-엔드포인트-인덱스
-python3 /path/to/remorsearch-ux-qa/scripts/remorsearch.py ref references/insane-search/references/public-api.md stack-exchange-v23
-python3 /path/to/remorsearch-ux-qa/scripts/remorsearch.py smoke
+python3 /path/to/remorswarm/scripts/remorswarm.py paths
+python3 /path/to/remorswarm/scripts/remorswarm.py verify
+python3 /path/to/remorswarm/scripts/remorswarm.py research --help
+python3 /path/to/remorswarm/scripts/remorswarm.py ref references/insane-search/SOURCE.md phase-0-특수-엔드포인트-인덱스
+python3 /path/to/remorswarm/scripts/remorswarm.py ref references/insane-search/references/public-api.md stack-exchange-v23
+python3 /path/to/remorswarm/scripts/remorswarm.py smoke
 ```
 
 An omitted section ID lists headings only. The two reference commands above
@@ -97,7 +102,7 @@ On Ubuntu 26.04 x64 with Playwright 1.56.1, first export
 The override does not fix the Node.js 24.16+/26 install hang; keep Node.js 22.
 
 ```sh
-(cd skills/remorsearch-ux-qa/drivers/web && npm ci && npx playwright install chromium)
+(cd skills/remorswarm/drivers/web && npm ci && npx playwright install chromium)
 python3 scripts/check_release.py --output dist/release-check
 ```
 
@@ -140,13 +145,28 @@ produces a partial report with `ready: false`. Synthetic tests establish local
 behavior and packaging; live community access, real-user preferences, Figma access
 and accessibility certification remain outside this check.
 
-The extracted package also checks `remorsearch.py swarm --help`, runs an eight-session
+The extracted package also checks `remorswarm.py swarm --help`, runs an eight-session
 `examples/agents/scale_fixture.py` diagnostic at concurrency four, and reads it back
-through `remorsearch.py swarm status`. These checks use the durable queue and existing
+through `remorswarm.py swarm status`. These checks use the durable queue and existing
 persona/evidence gates with authored model callbacks and generated PNGs. They make
 zero model or browser calls. Larger 8/32/100/300 stages and their measured coordinator
 cost are recorded separately in `docs/validation/scalable-swarm-results-20261113.md`.
 The standard-library queue does not require the optional agent runtime below.
+
+## Running the frozen PE-2 benchmark
+
+The PE-2 SHA-256 checks pin the runner and its original default skill path. From the
+repository root, use Node.js 22 and pass the prepared Playwright module explicitly.
+The runner creates its evidence directory under a fresh temporary parent.
+
+```sh
+PLAYWRIGHT_MODULE="$PWD/skills/remorswarm/drivers/web/node_modules/playwright" \
+  EVIDENCE_DIR="$(mktemp -d)/evidence" \
+  node benchmarks/persona-effectiveness-pe2/run.cjs
+```
+
+Follow the [PE-2 evaluator protocol](../benchmarks/persona-effectiveness-pe2/EVALUATOR.md) for the interactive session.
+Checksum-backed historical records retain the paths used when the evidence was collected.
 
 ## Optional agent runtime checks
 
@@ -157,7 +177,7 @@ Python or configure paid APIs/telemetry. The package actually compiles/invokes
 StateGraph and AsyncSqliteSaver; a missing runtime is an explicit diagnosis.
 
 Run the full check above with that interpreter and
-`REMORSEARCH_REQUIRE_AGENT_RUNTIME=1`, then run the extracted installation's
+`REMORSWARM_REQUIRE_AGENT_RUNTIME=1`, then run the extracted installation's
 `examples/agents/fixture.py --out NEW` and `scripts/ux_agents.py report`.
 The optional gate must not silently skip when the dependency is required.
 The owned browser variant accepts already-prepared Node 22, Playwright 1.56.1
@@ -188,12 +208,12 @@ existing browser-run/driver/release-checker sources unchanged.
 
 Research plans its questions and discovers candidate URLs, then loads the bundled
 search source and appropriate linked method for acquisition. Every selected method
-follows Remorsearch's access, provenance and privacy controls. Supported captures
+follows Remorswarm's access, provenance and privacy controls. Supported captures
 enter the existing reader/ingest checks; unsupported output remains a lead.
 A site/run stop stays final across every toolkit method.
 
 The build excludes dependencies, caches, local run state and internal handoff
-records. It preserves Remorsearch's MIT license and third-party notices.
+records. It preserves Remorswarm's MIT license and third-party notices.
 `references/insane-search/PROVENANCE.json` records the attributed original snapshot.
 The installed original contained no license. The separately retrieved
 [upstream MIT license](https://github.com/fivetaku/insane-search/blob/main/LICENSE)

@@ -16,7 +16,7 @@ from uxpersonas.library import Library
 from uxresearch.canonical import EngineError
 from uxresearch.storage import read_json
 
-FIXTURE = Path(__file__).resolve().parents[1] / "skills/remorsearch-ux-qa/examples/agents/fixture.py"
+FIXTURE = Path(__file__).resolve().parents[1] / "skills/remorswarm/examples/agents/fixture.py"
 spec = importlib.util.spec_from_file_location("agent_fixture", FIXTURE)
 fixture = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(fixture)
@@ -34,7 +34,7 @@ class OptionalAgentTests(unittest.TestCase):
             self.assertEqual(error.exception.issue["code"], "optional_runtime_unavailable")
 
     def test_required_optional_gate_cannot_silently_skip(self):
-        if os.environ.get("REMORSEARCH_REQUIRE_AGENT_RUNTIME") == "1":
+        if os.environ.get("REMORSWARM_REQUIRE_AGENT_RUNTIME") == "1":
             self.assertTrue(READY, agent_run.doctor())
 
     def test_no_implicit_model_provider(self):

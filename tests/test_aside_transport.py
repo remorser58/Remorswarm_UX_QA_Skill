@@ -12,7 +12,7 @@ import time
 import unittest
 from unittest.mock import AsyncMock
 
-SKILL = Path(__file__).resolve().parents[1] / "skills/remorsearch-ux-qa"
+SKILL = Path(__file__).resolve().parents[1] / "skills/remorswarm"
 sys.path.insert(0, str(SKILL))
 from uxpersonas.aside_cli import AsideCli, AsideError, response_from_output, ssh_argv
 from uxpersonas.aside_chatgpt import (AsideChatHost, OwnedProChat, decode_assistant,
@@ -50,7 +50,7 @@ class ProtocolTests(unittest.TestCase):
             ssh_argv("approved-alias", "u0:$(secret)")
 
     def test_pty_echo_is_not_a_response(self):
-        marker = "REMORSEARCH_ASIDE_test:"
+        marker = "REMORSWARM_ASIDE_test:"
         echo = ('repl > console.log("' + marker + '"+...)').encode()
         with self.assertRaises(AsideError):
             response_from_output(echo, marker)
@@ -131,7 +131,7 @@ class CliTests(unittest.IsolatedAsyncioTestCase):
     async def test_durable_intent_and_correlated_completion(self):
         async def reply(timeout):
             script = self.input.writes[-1]
-            marker = re.search(rb"REMORSEARCH_ASIDE_[a-f0-9]+:", script)[0]
+            marker = re.search(rb"REMORSWARM_ASIDE_[a-f0-9]+:", script)[0]
             return script + marker + b'{"ok":true,"value":{"ready":true}}\nrepl > '
         self.cli._until_prompt = reply
         self.assertEqual(await self.cli.rpc("return {ready:true};", label="sample"), {"ready": True})

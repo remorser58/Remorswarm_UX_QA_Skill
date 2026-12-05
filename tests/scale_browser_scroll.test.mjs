@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { pageScrollTarget, runScrollAttempt } from '../skills/remorsearch-ux-qa/drivers/web/scale_browser_cdp.mjs';
+import { pageScrollTarget, runScrollAttempt } from '../skills/remorswarm/drivers/web/scale_browser_cdp.mjs';
 
 function fakePage({modal=true,covered=false,bodyHeight=84,bodyScrollHeight=1000}={}) {
   const rect=(left,top,right,bottom)=>({left,top,right,bottom,width:right-left,height:bottom-top});

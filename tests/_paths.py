@@ -10,7 +10,7 @@ import sys
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
-SKILL = REPO / "skills" / "remorsearch-ux-qa"
+SKILL = REPO / "skills" / "remorswarm"
 
 for entry in (SKILL / "scripts", SKILL):
     if str(entry) not in sys.path:

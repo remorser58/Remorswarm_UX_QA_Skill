@@ -9,7 +9,7 @@ import tempfile
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "skills/remorsearch-ux-qa"))
+sys.path.insert(0, str(ROOT / "skills/remorswarm"))
 from uxpersonas import workspace, swarm
 from uxpersonas.library import Library
 from uxresearch.canonical import EngineError, byte_digest, canonical, digest
@@ -98,7 +98,7 @@ class JourneyEntryTests(unittest.TestCase):
 
     def test_generic_cli_prepares_reviewed_files_without_manifest_or_metadata_reads(self):
         (self.product / "product-binding.json").symlink_to(self.root / "unapproved.json")
-        command = [sys.executable, str(ROOT / "skills/remorsearch-ux-qa/scripts/ux_personas.py"),
+        command = [sys.executable, str(ROOT / "skills/remorswarm/scripts/ux_personas.py"),
                    "start", "--source", str(self.product), "--work", str(self.work),
                    "--include", "README.md", "--include", "docs/PRD.md", "--format", "json"]
         result = subprocess.run(command, capture_output=True, text=True, timeout=15)
@@ -109,7 +109,7 @@ class JourneyEntryTests(unittest.TestCase):
         self.assertFalse(report["execution_performed"])
         self.assertFalse((self.work / "product/product-binding.json").exists())
         self.assertFalse((self.work / "product/src/core.ts").exists())
-        status = subprocess.run([sys.executable, str(ROOT / "skills/remorsearch-ux-qa/scripts/ux_personas.py"),
+        status = subprocess.run([sys.executable, str(ROOT / "skills/remorswarm/scripts/ux_personas.py"),
                                  "status", "--work", str(self.work), "--format", "json"],
                                 capture_output=True, text=True, timeout=15)
         self.assertEqual(status.returncode, 0, status.stderr)
@@ -192,7 +192,7 @@ class JourneyEntryTests(unittest.TestCase):
         self.assertFalse((self.source / "review").exists())
 
     def test_missing_source_has_actionable_cli_error_not_traceback(self):
-        result = subprocess.run([sys.executable, str(ROOT / "skills/remorsearch-ux-qa/scripts/ux_personas.py"),
+        result = subprocess.run([sys.executable, str(ROOT / "skills/remorswarm/scripts/ux_personas.py"),
                                  "start", "--source", str(self.root / "missing"), "--work", str(self.work)],
                                 capture_output=True, text=True, timeout=15)
         self.assertEqual(result.returncode, 2)

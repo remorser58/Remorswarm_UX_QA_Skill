@@ -6,7 +6,7 @@ Three groups, all offline file checks:
     a valid name, Korean trigger words, and no byte-order marks in the files a host parses.
   * README.md and README.ko.md must say the same things under the same headings. Headings are read outside
     fenced code blocks, because a shell comment such as "# Codex" inside a fence is not a heading.
-  * The original search toolkit ships inside the one Remorsearch skill, its source
+  * The original search toolkit ships inside the one Remorswarm skill, its source
     and methods retain their hashes, and relocated source installations can read it.
 """
 from __future__ import annotations
@@ -269,7 +269,7 @@ class ReadmeParityTests(unittest.TestCase):
 
     def test_both_readmes_have_the_same_title(self):
         titles = [[t for level, t in headings(text) if level == 1] for text in (self.en, self.ko)]
-        self.assertEqual(titles, [["Remorsearch UX QA"], ["Remorsearch UX QA"]])
+        self.assertEqual(titles, [["Remorswarm UX QA"], ["Remorswarm UX QA"]])
 
     def test_the_second_level_headings_follow_the_map(self):
         for text, column in ((self.en, 0), (self.ko, 1)):
@@ -399,7 +399,7 @@ class BundledToolkitTests(unittest.TestCase):
 
     def test_relocated_source_folder_loads_a_linked_platform_method_body(self):
         with tempfile.TemporaryDirectory() as folder:
-            installed = Path(folder) / "installed" / "remorsearch-ux-qa"
+            installed = Path(folder) / "installed" / "remorswarm"
             shutil.copytree(SKILL, installed, ignore=shutil.ignore_patterns(*SKIPPED_DIRS))
             caller = Path(folder) / "another-project"
             caller.mkdir()

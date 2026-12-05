@@ -16,14 +16,14 @@ import unittest
 from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "skills/remorsearch-ux-qa"))
+sys.path.insert(0, str(ROOT / "skills/remorswarm"))
 from ergoqa.png import encode, new_image
 from uxpersonas import browser_run, cli, local_run, workspace
 from uxresearch.canonical import EngineError, byte_digest, canonical
 from uxresearch.storage import atomic
 
 _spec = importlib.util.spec_from_file_location(
-    "browser_admission_fixture", ROOT / "skills/remorsearch-ux-qa/examples/journey/browser_fixture.py")
+    "browser_admission_fixture", ROOT / "skills/remorswarm/examples/journey/browser_fixture.py")
 fixture = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(fixture)
 

@@ -7,7 +7,7 @@
 실제로 읽은 원문 절과 접근하지 못한 자료를 구분했습니다.
 저작권이 있는 논문 원문, 참가자 로그, 데이터셋은 배포물에 포함하지 않습니다.
 
-설치된 스킬은 짧게 정리한 [시각 과학 참고 문서](../../skills/remorsearch-ux-qa/references/ergonomics/visual-science.md)를 사용합니다.
+설치된 스킬은 짧게 정리한 [시각 과학 참고 문서](../../skills/remorswarm/references/ergonomics/visual-science.md)를 사용합니다.
 기존 조사 문서는 과거 기록으로 보존합니다. 당시의 snippet/recalled 표시는 이번 갱신으로
 검증된 근거로 승격하지 않습니다.
 

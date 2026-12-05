@@ -92,7 +92,7 @@ class RepoHygieneTests(unittest.TestCase):
     def test_version_files_and_plugin_manifests_are_synchronized(self):
         root_ver = (REPO / "VERSION").read_text(encoding="utf-8").strip()
         self.assertRegex(root_ver, SEMVER_RE)
-        self.assertEqual((REPO / "skills/remorsearch-ux-qa/VERSION").read_text(encoding="utf-8").strip(), root_ver)
+        self.assertEqual((REPO / "skills/remorswarm/VERSION").read_text(encoding="utf-8").strip(), root_ver)
         self.assertEqual((REPO / "skills/react-design-system/VERSION").read_text(encoding="utf-8").strip(), root_ver)
         plugin = json.loads((REPO / ".claude-plugin/plugin.json").read_text(encoding="utf-8"))
         marketplace = json.loads((REPO / ".claude-plugin/marketplace.json").read_text(encoding="utf-8"))

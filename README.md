@@ -1,8 +1,8 @@
-# Remorsearch UX QA
+# Remorswarm UX QA
 
 English | [한국어](README.ko.md) | [PRD · 제품 요구사항](PRD.md)
 
-Remorsearch (*ree-mor-search*, 리모서치) UX QA helps developers improve the UX of
+Remorswarm (*ree-mor-swarm*, 리모스웜) UX QA helps developers improve the UX of
 an existing product in Claude Code or Codex. Provide a URL or repository and ask
 for improvement. The host agent inspects the product and relevant developer
 decisions, discovers questions through baseline QA, researches related user
@@ -16,7 +16,7 @@ artifacts between them. A research-only or review-only request keeps its scope.
 
 | Component | What it does | Needs |
 | --- | --- | --- |
-| **research** | Finds task-specific experiences, workarounds and counterexamples in communities, comments, reviews and official sources; preserves source context and gaps. | A permitted source route. YouTube comments use your own YouTube Data API key (`REMORSEARCH_YOUTUBE_API_KEY`). |
+| **research** | Finds task-specific experiences, workarounds and counterexamples in communities, comments, reviews and official sources; preserves source context and gaps. | A permitted source route. YouTube comments use your own YouTube Data API key (`REMORSWARM_YOUTUBE_API_KEY`). |
 | **persona-qa** | Exercises rendered UI layout scans, completion, state recovery probes, input preservation, errors/recovery, keyboard and accessibility (KWCAG/WCAG) on the real product or iOS XCTest captures. | An accessible product and safe fixtures; the bundled web driver needs Node.js 22 and Playwright. |
 | **ergonomics** *(experimental)* | Screens reach, touch, perception, timing and layout with simulated profiles and route-level warning grouping (`--list-threshold`). | Relevant scenarios; model results remain separate from real-device and human evidence. |
 | **loop** | Uses research and reproduced persona failures to redefine task behavior, patch the UI and replay the same journeys on the new build. A confirmed replay failure starts the next bounded round. | Current browser/design evidence and scoped local patch authority. Checks include PNG comparisons, accessibility, regressions and preserved intent. |
@@ -30,57 +30,65 @@ and component tests do not establish that result.
 
 ## Install
 
-Releases are published on `main` and versioned [GitHub Releases](https://github.com/remorser58/Remorswarm_UX_QA_Skill/releases)
-(formerly `github.com/remorser58/Remorsearch_UX_QA_Skill`; GitHub redirects old remotes automatically).
+GitHub redirects the former repository at `github.com/remorser58/Remorsearch_UX_QA_Skill` to [Remorswarm UX QA](https://github.com/remorser58/Remorswarm_UX_QA_Skill).
 See [replay validation and remaining limits](docs/validation/persona-journey-replay-20261111.md)
-and the [persona library/task contract](skills/remorsearch-ux-qa/references/persona-qa/persona-library-swarm.md).
+and the [persona library/task contract](skills/remorswarm/references/persona-qa/persona-library-swarm.md).
 Do not overwrite a locally edited installation without preserving it first.
 
 Install one folder into your skills directory. It includes the original
-insane-search toolkit as reference material for Remorsearch's research stage;
+insane-search toolkit as reference material for Remorswarm's research stage;
 users do not install a separate search skill. The Python tools need Python 3.10+
 on macOS, Linux or WSL and use the standard library and POSIX file locks. If the
 default `python3` is older (the macOS system Python is 3.9), the host runs
 `python3 scripts/find_runtime.py` from the skill folder. It prints JSON with the
 highest supported Python, a Node.js 22 path and any gaps; it installs nothing.
 
+From the root of this checkout, choose the commands for your host. For an installation
+that includes the generated CLI and prepared web driver, use `python3 scripts/install.py --target claude`
+or `--target codex` with Python 3.10+, Node.js 22 and npm.
+
 ```sh
-git clone https://github.com/remorser58/Remorswarm_UX_QA_Skill.git
 # Claude Code (personal); use .claude/skills/ inside a project to share it with a team
 mkdir -p ~/.claude/skills
-cp -R Remorswarm_UX_QA_Skill/skills/remorsearch-ux-qa ~/.claude/skills/
+cp -R skills/remorswarm ~/.claude/skills/
 # Codex
 mkdir -p ~/.codex/skills
-cp -R Remorswarm_UX_QA_Skill/skills/remorsearch-ux-qa ~/.codex/skills/
+cp -R skills/remorswarm ~/.codex/skills/
 ```
+
+If you have `remorsearch-ux-qa` installed, reinstall from this checkout to use `/remorswarm`.
+Once you have verified that `/remorswarm` works, move the old `remorsearch-ux-qa` folder outside your host’s skills directory so the host discovers only the new installation.
+The old updater expects `remorsearch-ux-qa.zip`. Rename your `REMORSEARCH_*` settings to
+`REMORSWARM_*`. Under `$XDG_STATE_HOME` (default `~/.local/state`), new runs and personas use
+`remorswarm/` instead of `remorsearch-ux-qa/`. Keep old paths in checksum-backed historical records.
 
 ### Auto-update
 
-Existing installations (including copies cloned before `v1.1.0`) can install or upgrade
-from verified [GitHub Releases](https://github.com/remorser58/Remorswarm_UX_QA_Skill/releases) with SHA-256 verification, timestamped backups,
-local-edit protection, and preserved `drivers/web/node_modules` and `.ux-*` state. On macOS where system `python3` is 3.9, replace `python3` below with the Python 3.10+ binary printed by `scripts/find_runtime.py`. Set `REMORSEARCH_NO_UPDATE_CHECK=1` to opt out of cached background checks.
+Use the one-line installer below once `main` carries the renamed installer and the latest [GitHub Release](https://github.com/remorser58/Remorswarm_UX_QA_Skill/releases) includes `remorswarm.zip` and its release manifest.
+The updater verifies SHA-256, backs up the previous installation, protects local edits and preserves `drivers/web/node_modules` and `.ux-*` state.
+On macOS where system `python3` is 3.9, use the Python 3.10+ binary printed by `scripts/find_runtime.py`. Set `REMORSWARM_NO_UPDATE_CHECK=1` to opt out of cached background checks.
 
 ```sh
 curl -fsSL https://raw.githubusercontent.com/remorser58/Remorswarm_UX_QA_Skill/main/scripts/install.sh | bash -s -- --target claude --with-design-system
-python3 "$HOME/.claude/skills/remorsearch-ux-qa/scripts/update_skill.py" check
-python3 "$HOME/.claude/skills/remorsearch-ux-qa/scripts/update_skill.py" apply --with-design-system
+python3 "$HOME/.claude/skills/remorswarm/scripts/update_skill.py" check
+python3 "$HOME/.claude/skills/remorswarm/scripts/update_skill.py" apply --with-design-system
 ```
 
 Copying the folder completes the skill installation. Maintainer-only packaging
 and integrity checks are documented in [build and release checks](docs/release.md).
 To also install the optional companion React design-system skill, copy `skills/react-design-system/`
-alongside `skills/remorsearch-ux-qa/` (or install from `https://github.com/remorser58/react-design-system-skill`).
+alongside `skills/remorswarm/` (or install from `https://github.com/remorser58/react-design-system-skill`).
 
 The folder contains the Python tools, JSON schemas, demo fixtures, live web
 driver, and original search instructions with their references and provenance.
 
 The live web driver (persona-qa and ergonomics on real web pages) also needs Node.js
 22 and Playwright. The commands below select the Codex installation. For Claude
-Code, set `REMORSEARCH_SKILL_DIR` to `~/.claude/skills/remorsearch-ux-qa`.
+Code, set `REMORSWARM_SKILL_DIR` to `~/.claude/skills/remorswarm`.
 
 ```sh
-REMORSEARCH_SKILL_DIR="$HOME/.codex/skills/remorsearch-ux-qa"
-cd "$REMORSEARCH_SKILL_DIR/drivers/web"
+REMORSWARM_SKILL_DIR="$HOME/.codex/skills/remorswarm"
+cd "$REMORSWARM_SKILL_DIR/drivers/web"
 npm ci && npx playwright install chromium
 ```
 
@@ -107,12 +115,12 @@ This is a compatibility workaround, not native Ubuntu 26.04 support. Keep Node.j
 Ask in plain words, or call it by name:
 
 ```text
-/remorsearch-ux-qa Improve our app UX. URL: https://app.example.test or repository: /path/to/product
-/remorsearch-ux-qa 우리 앱 UX 개선해줘. URL 또는 저장소는 여기야.
-/remorsearch-ux-qa Find out why people abandon our checkout, from reviews and community posts.
-/remorsearch-ux-qa 결제 화면을 처음 쓰는 사용자 페르소나로 QA해 줘. Figma 파일은 이거야.
-/remorsearch-ux-qa Check one-handed and colour-blind usability of the signup flow on a Galaxy S24.
-/remorsearch-ux-qa 간편결제 실패 경험을 한국어 커뮤니티와 앱 리뷰에서 근거 붙여서 정리해 줘.
+/remorswarm Improve our app UX. URL: https://app.example.test or repository: /path/to/product
+/remorswarm 우리 앱 UX 개선해줘. URL 또는 저장소는 여기야.
+/remorswarm Find out why people abandon our checkout, from reviews and community posts.
+/remorswarm 결제 화면을 처음 쓰는 사용자 페르소나로 QA해 줘. Figma 파일은 이거야.
+/remorswarm Check one-handed and colour-blind usability of the signup flow on a Galaxy S24.
+/remorswarm 간편결제 실패 경험을 한국어 커뮤니티와 앱 리뷰에서 근거 붙여서 정리해 줘.
 ```
 
 The agent derives tasks, questions and scenarios from the product, inspects
@@ -137,12 +145,12 @@ Default research candidates are 당근 (Karrot), 디시인사이드 (DC Inside),
 (YouTube comments), X, 인스타그램 (Instagram) and Threads(쓰레드). The agent selects
 those relevant to observed tasks; availability and collection are not guaranteed.
 After URL discovery, the bundled insane-search methods remain subject to the
-existing access/evidence rules. See the [operational checklist](skills/remorsearch-ux-qa/references/loop/product-improvement.md)
+existing access/evidence rules. See the [operational checklist](skills/remorswarm/references/loop/product-improvement.md)
 for the product-to-replay workflow and existing plan/bundle/loop commands.
 
 ### From an ordinary request to a current local QA report
 
-For larger independent persona runs, the [queued swarm workflow](skills/remorsearch-ux-qa/references/persona-qa/scale-run.md)
+For larger independent persona runs, the [queued swarm workflow](skills/remorswarm/references/persona-qa/scale-run.md)
 connects current saved profiles to a durable provider-neutral model/tool loop.
 The host previews session count, destinations, concurrent calls and budget before
 recording explicit approval for paid calls. Pause/resume retains checkpoints and
@@ -175,8 +183,8 @@ dispatch is not replayed; recorded results are recovered without new attempts.
 Core observations alone remain inconclusive, and no UI or real-user benefit is
 claimed. Saved experiment baselines cannot be reset through this entry.
 
-Host details: [start](skills/remorsearch-ux-qa/references/persona-qa/start.md),
-[local execution contract](skills/remorsearch-ux-qa/references/persona-qa/local-run.md),
+Host details: [start](skills/remorswarm/references/persona-qa/start.md),
+[local execution contract](skills/remorswarm/references/persona-qa/local-run.md),
 [fixed criteria](docs/validation/journey-run-protocol-20261112.md) and
 [validation results](docs/validation/journey-run-results-20261112.md).
 The additional [swarm evidence audit protocol](docs/validation/swarm-evidence-audit-protocol-20261112.md)
@@ -210,7 +218,7 @@ run an arbitrary product URL, backend, account or the user's browser. One task
 scope may pass while real_user_evidence and product_ready remain false.
 The installed browser diagnostic has a known input-loss path and normal control:
 expected task outcomes are one failure and one pass, not a product-readiness claim.
-See the [browser execution contract](skills/remorsearch-ux-qa/references/persona-qa/browser-run.md),
+See the [browser execution contract](skills/remorswarm/references/persona-qa/browser-run.md),
 [fixed browser criteria](docs/validation/browser-journey-protocol-20261112.md)
 and [browser verification record](docs/validation/browser-journey-results-20261112.md).
 
@@ -221,7 +229,7 @@ versioned Library with `ux_personas.py import-research`. It prepares the exact P
 mapping and explicit persona IDs, preserving authored scenarios, decisions,
 falsifying tests and unknowns. Identical retries keep the revision; changed
 existing profiles require the reviewed current revision. The command creates no
-task or execution result. See the [research intake contract](skills/remorsearch-ux-qa/references/persona-qa/persona-library-swarm.md#13-import-a-current-research-export-into-the-library)
+task or execution result. See the [research intake contract](skills/remorswarm/references/persona-qa/persona-library-swarm.md#13-import-a-current-research-export-into-the-library)
 and [public evidence pilot](docs/validation/public-evidence-pilot-20261111.md).
 Public-source capture, synthetic hypotheses, CLI verification and actual-user UX
 evidence remain separate.
@@ -242,7 +250,7 @@ bytes. It copies no results or execution permissions and does not run workers.
 The host still performs the journeys and records new observations. Same-pair
 retries reuse the reserved destination; active or uncertain baseline work must
 remain in its original execution/inspection flow. See the
-[replay contract](skills/remorsearch-ux-qa/references/persona-qa/persona-library-swarm.md#12-prepare-the-next-build-without-rewriting-the-journey-plan)
+[replay contract](skills/remorswarm/references/persona-qa/persona-library-swarm.md#12-prepare-the-next-build-without-rewriting-the-journey-plan)
 for privacy, isolation, restart and evidence limits.
 
 Journey receipts now validate and save one detached input snapshot and recheck
@@ -276,8 +284,8 @@ verified findings and retention dates that have passed. The skill ships a small
 valid bundle to try it on:
 
 ```sh
-python3 ~/.claude/skills/remorsearch-ux-qa/scripts/validate_bundle.py bundle.json
-python3 ~/.claude/skills/remorsearch-ux-qa/scripts/validate_bundle.py ~/.claude/skills/remorsearch-ux-qa/examples/bundle/minimal.json
+python3 ~/.claude/skills/remorswarm/scripts/validate_bundle.py bundle.json
+python3 ~/.claude/skills/remorswarm/scripts/validate_bundle.py ~/.claude/skills/remorswarm/examples/bundle/minimal.json
 ```
 
 ## Reading public pages
@@ -311,15 +319,15 @@ Research and persona-qa read what anyone can read without an account.
   are removed before the agent sees the text. Signed-in reading happens only in
   communities you authorise for the run, and keeps summaries only.
 
-Details: [`public-page-access.md`](skills/remorsearch-ux-qa/references/research/public-page-access.md).
+Details: [`public-page-access.md`](skills/remorswarm/references/research/public-page-access.md).
 
 ## Korean research
 
 For a Korean product, Korean-speaking users or a report in Korean, research mode
 also follows the Korean pack, which starts at
-[`overview.md`](skills/remorsearch-ux-qa/references/research/korea/overview.md).
+[`overview.md`](skills/remorswarm/references/research/korea/overview.md).
 persona-qa adds the accessibility notes in
-[`kwcag-2.2.md`](skills/remorsearch-ux-qa/references/persona-qa/kwcag-2.2.md). The
+[`kwcag-2.2.md`](skills/remorswarm/references/persona-qa/kwcag-2.2.md). The
 pack is written in Korean and adds:
 
 - a map of 27 Korean channels: how public each is, the legitimate way to read it,
@@ -346,10 +354,10 @@ official-only Data API route. HN pages use `never`, and its official-only API
 reports `official_route_unavailable` until an adapter exists. X oEmbed is removed
 after an unauthenticated HTML response on 2026-09-30; no retirement notice was
 found. Own-app App Store Connect exports remain `team_provided`.
-See [the entries and checks](skills/remorsearch-ux-qa/references/research/public-page-access.md#171-entries).
+See [the entries and checks](skills/remorswarm/references/research/public-page-access.md#171-entries).
 
 **YouTube comments** come only through the YouTube Data API, with your own key in
-the environment variable `REMORSEARCH_YOUTUBE_API_KEY` (`YOUTUBE_API_KEY` is
+the environment variable `REMORSWARM_YOUTUBE_API_KEY` (`YOUTUBE_API_KEY` is
 accepted as an alias). Keys are read from environment variables only, never from a
 file. A missing key is a coverage gap and a question to you, never a reason to read
 the page another way. As the key holder you follow YouTube's API terms and
@@ -377,7 +385,7 @@ facts are marked 관찰됨; facts not reached in the primary source remain 미�
 VERSION                      release version source
 scripts/install.sh           one-command release installer/upgrader
 scripts/build_release_assets.py release ZIP & manifest builder
-skills/remorsearch-ux-qa/    the installable skill (copy this folder)
+skills/remorswarm/           the installable skill (copy this folder)
   VERSION                    installed skill version
   SKILL.md                   entry point: modes, shared rules, tools
   references/                mode workflows and reference material
@@ -403,13 +411,13 @@ From a repository checkout:
 
 ```sh
 python3 -m unittest discover -s tests -p 'test_*.py'
-python3 skills/remorsearch-ux-qa/scripts/smoke_loop.py
-(cd skills/remorsearch-ux-qa/drivers/web && npm ci && node selftest.mjs)
-python3 skills/remorsearch-ux-qa/scripts/ergo_bench.py --suite benchmarks/heldout-mixed --out .ergo-bench/heldout
+python3 skills/remorswarm/scripts/smoke_loop.py
+(cd skills/remorswarm/drivers/web && npm ci && node selftest.mjs)
+python3 skills/remorswarm/scripts/ergo_bench.py --suite benchmarks/heldout-mixed --out .ergo-bench/heldout
 ```
 
 The loop CLI's full reference, including resume, exit codes and trust limits, is
-in [`references/loop/cli.md`](skills/remorsearch-ux-qa/references/loop/cli.md).
+in [`references/loop/cli.md`](skills/remorswarm/references/loop/cli.md).
 
 The tests never reach the network. The reader tests serve their pages from a local
 server on 127.0.0.1.
@@ -462,7 +470,7 @@ real-user benefit or equal coverage.
 ## License
 
 MIT, see [`LICENSE`](LICENSE). Third-party material and references are listed in
-[`THIRD_PARTY_NOTICES.md`](skills/remorsearch-ux-qa/THIRD_PARTY_NOTICES.md).
+[`THIRD_PARTY_NOTICES.md`](skills/remorswarm/THIRD_PARTY_NOTICES.md).
 
 Credits: the public-page reader and the research gate were designed after studying
 fivetaku's [insane-search](https://github.com/fivetaku/insane-search) and

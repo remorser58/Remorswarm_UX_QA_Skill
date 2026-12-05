@@ -16,7 +16,7 @@ from uxpersonas.model_router import _clean_decision
 
 class VerdictQualityTests(unittest.TestCase):
     def test_browser_observation_tolerates_storage_access_denial(self):
-        driver = Path(__file__).resolve().parents[1] / "skills/remorsearch-ux-qa/drivers/web/scale_browser_cdp.mjs"
+        driver = Path(__file__).resolve().parents[1] / "skills/remorswarm/drivers/web/scale_browser_cdp.mjs"
         source = driver.read_text(encoding="utf-8")
         self.assertIn("let storageKeys=[],storageAccess='denied';try{storageKeys=Object.keys(localStorage);storageAccess='available';}catch{}", source)
         self.assertIn("storage_access:storageAccess", source)

@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Install the complete Remorsearch UX QA skill with one command.
+"""Install the complete Remorswarm UX QA skill with one command.
 
 The installer reuses the deterministic bundle builder, so the tree it lands is
-byte-identical to the release payload, carries manifest.remorsearch.json, and is
+byte-identical to the release payload, carries manifest.remorswarm.json, and is
 verified with the same bundled verifier before activation. The pinned Node.js 22
 driver dependencies and Chromium are prepared on the staged copy first, so a
 failed download leaves any working installation untouched. Updates archive the
@@ -34,7 +34,7 @@ import build_insane_search_bundle as builder
 
 SKILL_NAME = builder.SKILL_NAME
 MANIFEST = builder.MANIFEST
-LAUNCHER = Path("scripts") / "remorsearch.py"
+LAUNCHER = Path("scripts") / "remorswarm.py"
 DRIVER = Path("drivers") / "web"
 PLAYWRIGHT_CLI = Path("node_modules") / "playwright" / "cli.js"
 NODE_MAJOR = 22
@@ -43,7 +43,7 @@ TARGETS = ("codex", "claude")
 LAUNCH_CHECK = (
     "(async()=>{const pw=require('playwright');"
     "console.log(pw.chromium.executablePath());"
-    "const args=(process.env.REMORSEARCH_CHROMIUM_ARGS||'').split(/\\s+/).filter(Boolean);"
+    "const args=(process.env.REMORSWARM_CHROMIUM_ARGS||'').split(/\\s+/).filter(Boolean);"
     "const b=await pw.chromium.launch({headless:true,args});"
     "const p=await b.newPage();await p.goto('about:blank');await b.close();})()"
     ".catch(e=>{console.error(String(e&&e.message||e));process.exit(2);})"
@@ -75,7 +75,7 @@ def find_node() -> tuple[str | None, str | None, str | None]:
             "Node.js 22 (>=22 <23) is required for the pinned Playwright web driver; "
             "no node executable was found in PATH. Put Node.js 22 first in PATH. "
             "The skill's runtime probe lists installed candidates without installing "
-            "anything: python3 skills/remorsearch-ux-qa/scripts/find_runtime.py")
+            "anything: python3 skills/remorswarm/scripts/find_runtime.py")
     try:
         result = subprocess.run([node, "--version"], text=True,
                                 capture_output=True, timeout=30)
@@ -88,7 +88,7 @@ def find_node() -> tuple[str | None, str | None, str | None]:
             f"found {version or 'an unreadable version'} at {node}. Put Node.js 22 "
             "first in PATH. The skill's runtime probe lists installed candidates "
             "without installing anything: "
-            "python3 skills/remorsearch-ux-qa/scripts/find_runtime.py")
+            "python3 skills/remorswarm/scripts/find_runtime.py")
     return node, version, None
 
 
@@ -168,7 +168,7 @@ def destination_problems(destination: Path, *, home: Path, repo: Path) -> list[s
             if not is_owned_installation(destination):
                 problems.append(
                     "the destination already holds an unrelated folder; "
-                    "only an empty folder or an existing Remorsearch installation "
+                    "only an empty folder or an existing Remorswarm installation "
                     "can be used")
     return problems
 
@@ -191,7 +191,7 @@ def stage_payload(destination: Path, *, home: Path | None = None,
         destination.parent.mkdir(parents=True, exist_ok=True)
     except OSError as error:
         raise InstallError("Cannot create the destination parent: " + str(error)) from error
-    staging = Path(tempfile.mkdtemp(prefix=".remorsearch-install-",
+    staging = Path(tempfile.mkdtemp(prefix=".remorswarm-install-",
                                     dir=destination.parent))
     try:
         for relative in sorted(payload):
@@ -227,7 +227,7 @@ def backup_archive(destination: Path) -> Path:
 def write_backup(destination: Path) -> Path:
     """Archive the entire installation: files, run records and symlinks."""
     archive = backup_archive(destination)
-    handle, name = tempfile.mkstemp(prefix=".remorsearch-backup-",
+    handle, name = tempfile.mkstemp(prefix=".remorswarm-backup-",
                                     suffix=".tar.gz.partial", dir=destination.parent)
     temporary = Path(name)
     try:
@@ -261,7 +261,7 @@ def activate(staging: Path, destination: Path, *, progress=emit) -> dict:
                 raise InstallError("The destination now holds an unrelated folder: "
                                    + str(destination))
             backup = write_backup(destination)
-            previous = destination.with_name(".remorsearch-previous-"
+            previous = destination.with_name(".remorswarm-previous-"
                                              + time.strftime("%Y%m%dT%H%M%S"))
             destination.rename(previous)
         else:
@@ -385,7 +385,7 @@ def verify_staged(staging: Path, *, progress=emit) -> dict:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
-        description="Install the complete Remorsearch UX QA skill, including the "
+        description="Install the complete Remorswarm UX QA skill, including the "
                     "pinned Node.js 22 web driver and Chromium, into one folder.")
     parser.add_argument("--target", choices=TARGETS,
                         help="skills directory of the host agent (default: codex)")

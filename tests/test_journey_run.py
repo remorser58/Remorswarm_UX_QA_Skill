@@ -13,13 +13,13 @@ import unittest
 from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "skills/remorsearch-ux-qa"))
+sys.path.insert(0, str(ROOT / "skills/remorswarm"))
 from uxpersonas import workspace, local_run, swarm
 from uxpersonas.library import Library
 from uxresearch.canonical import EngineError, byte_digest, canonical, digest
 from uxresearch.storage import atomic
 
-_spec = importlib.util.spec_from_file_location("journey_fixture", ROOT / "skills/remorsearch-ux-qa/examples/journey/fixture.py")
+_spec = importlib.util.spec_from_file_location("journey_fixture", ROOT / "skills/remorswarm/examples/journey/fixture.py")
 fixture = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(fixture)
 RUNNER = fixture.RUNNER
@@ -34,7 +34,7 @@ class JourneyRunTests(unittest.TestCase):
         workspace.prepare(self.source, self.work, reviewed_files=["PRD.md", "product.py", "adapter.py"])
 
     def command(self, *extra):
-        return [sys.executable, str(ROOT / "skills/remorsearch-ux-qa/scripts/ux_personas.py"),
+        return [sys.executable, str(ROOT / "skills/remorswarm/scripts/ux_personas.py"),
                 "run", "--work", str(self.work), "--format", "json", *extra]
 
     def test_installed_entry_executes_goals_and_reports_observed_failure(self):

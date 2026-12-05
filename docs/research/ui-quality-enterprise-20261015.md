@@ -4,7 +4,7 @@ Date: 2026-10-15
 
 ## Decision
 
-Add UI quality as a first-class part of persona QA. Keep the existing browser driver, screenshot receipts, Figma checks and semantic analysis. Use REA as an optional reverse-engineering provider: recover a reference feature's mechanism and design rationale, map it to the user's component and screen, then apply and replay the local implementation. Do not vendor REA, install Hopper/Ghidra as part of Remorsearch, or create a second execution harness.
+Add UI quality as a first-class part of persona QA. Keep the existing browser driver, screenshot receipts, Figma checks and semantic analysis. Use REA as an optional reverse-engineering provider: recover a reference feature's mechanism and design rationale, map it to the user's component and screen, then apply and replay the local implementation. Do not vendor REA, install Hopper/Ghidra as part of Remorswarm, or create a second execution harness.
 
 ## What enterprise design systems repeatedly operationalize
 
@@ -15,7 +15,7 @@ The public guidance from Salesforce Lightning, IBM Carbon, GitHub Primer and Atl
 3. **Hierarchy is intentional.** Carbon recommends one high-emphasis action per layout, lower emphasis for related alternatives, clear action labels and no truncated button labels. This gives UI QA concrete questions about competing primary actions, label expansion and visual priority.
 4. **The visual and semantic affordance agree.** Primer and Atlassian distinguish links from actions and require names for icon-only controls. The local runtime now reports UI-01 when an icon-only action has an accessible name but no captured tooltip or equivalent explanation. It is a P2/P3 candidate, because a product-specific hover or focus explanation may be outside the captured state.
 5. **Responsive behavior is designed, not shrunk.** Primer treats responsive behavior as part of accessibility; Salesforce distinguishes adaptive components from components that merely scale. UI QA therefore records whether a component stays the same, reflows, stacks, changes interaction, or is unsupported at each viewport.
-6. **Evidence is tied to the actual state.** These systems document components, variants, content and usage guidance. Remorsearch adds the missing QA link: each component-state row points to the rendered capture, viewport, input, build and Figma/source reference.
+6. **Evidence is tied to the actual state.** These systems document components, variants, content and usage guidance. Remorswarm adds the missing QA link: each component-state row points to the rendered capture, viewport, input, build and Figma/source reference.
 
 The result is a component matrix and a screen matrix. The first answers whether the building block is coherent across states. The second answers whether the page's hierarchy, alignment, spacing, fixed layers and responsive composition let the user make the intended decision.
 

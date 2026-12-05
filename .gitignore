@@ -6,7 +6,7 @@ __pycache__/
 .ux-loop-*.txt
 
 # Public-page reader run folders used in development and tests. The default run
-# folder is outside the project (${XDG_STATE_HOME:-~/.local/state}/remorsearch-ux-qa).
+# folder is outside the project (${XDG_STATE_HOME:-~/.local/state}/remorswarm).
 .ux-research/
 
 # Ergonomic swarm benchmark outputs and scratch runs
@@ -15,8 +15,8 @@ __pycache__/
 .ergo-bench-*.log
 node_modules/
 # A host may link the owned runtime instead of duplicating its dependencies.
-/skills/remorsearch-ux-qa/drivers/web/node_modules
+/skills/remorswarm/drivers/web/node_modules
 dist/
 
 # Keep the pinned web driver install reproducible, including with local excludes.
-!skills/remorsearch-ux-qa/drivers/web/package-lock.json
+!skills/remorswarm/drivers/web/package-lock.json
