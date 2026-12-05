@@ -1489,7 +1489,7 @@
       {"id": "2GdjtbPSQTs", "feed": "videos", "feed_index": 46},
       {"id": "rw--h1T6GYI", "feed": "shorts", "feed_index": 10}
     ],
-    "remaining_source_material": "In the study caches, every inventory ID with identifiable local visual media has a recorded observation. Further visual review needs original footage or timestamped screen recordings supplied for offline review."
+    "remaining_source_material": "The study caches retain decoded frames for 39 of the 57 videos with visual observations. They cover 1,460 distinct frame times, and observations are recorded for 107 of them. The other 1,353 frames are available for offline review. The caches contain no frames or footage for the 1,341 videos without visual observations. Reviewing those videos needs original footage or timestamped screen recordings supplied for offline review."
   },
   "access_review": "The initial 18-video development sample used downloaded captions and native-player frames. Later development sessions also captured frames from YouTube watch pages and embedded players. These acquisition methods fall outside the shipped research policy in references/research/public-page-access.md. The research component uses the official Data API for video metadata and public comments. The offline ledger attributes each retained visual observation to its recorded time and source.",
   "publisher_site": {
