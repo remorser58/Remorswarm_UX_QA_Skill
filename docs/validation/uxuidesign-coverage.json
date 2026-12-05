@@ -1440,7 +1440,7 @@
   ],
   "frame_review_followup": {
     "observed_date": "2026-12-05",
-    "scope": "One additional paused frame after the December 4 coverage snapshot. Continuous viewing time for this observation is unknown.",
+    "scope": "The original follow-up inspected a paused frame at 866 seconds. The v2.0.3 offline review also inspected the retained JPEG at 899 seconds. The source provides no measured continuous playback interval for these stills.",
     "id": "cOXiN80n9hM",
     "kind": "video",
     "feed_index": 69,
@@ -1450,12 +1450,20 @@
       "application": "Measure the Back control's active hit bounds in the rendered product and tap near the edge facing the map.",
       "product_replay": "unverified"
     },
-    "checks": ["VID-22"],
+    "checks": ["VID-22", "VID-82"],
     "attended_frames": [
       {
         "time_s": 866,
         "url": "https://www.youtube.com/watch?v=cOXiN80n9hM&t=866s",
         "observation": "Figma shows a 36 × 36 selection around the circular back button at the upper left of the map."
+      },
+      {
+        "time_s": 899,
+        "url": "https://www.youtube.com/watch?v=cOXiN80n9hM&t=899s",
+        "observation": "A centered handle sits at the boundary between the map and the location search area. A location result with a distance appears below it.",
+        "sha256": "45d627a8950b81666fb16ef4eb45a239205c8c8cbef8d3ec9188ed93cb93e9a9",
+        "checks": ["VID-82"],
+        "review_method": "offline_original_frame"
       }
     ]
   },
@@ -1490,6 +1498,11 @@
       {"id": "rw--h1T6GYI", "feed": "shorts", "feed_index": 10}
     ],
     "remaining_source_material": "The study caches retain decoded frames for 39 of the 57 videos with visual observations. They cover 1,460 distinct frame times, and observations are recorded for 107 of them. The other 1,353 frames are available for offline review. The caches contain no frames or footage for the 1,341 videos without visual observations. Reviewing those videos needs original footage or timestamped screen recordings supplied for offline review."
+  },
+  "retained_frame_review": {
+    "as_of_release": "v2.0.3",
+    "record": "uxuidesign-retained-frame-review.json",
+    "scope": "Offline screening of the 1,353 retained frame times identified at v2.0.2. New catalog citations link to individually checked original JPEGs. The 57 videos with visual observations and the 35 complete player timelines are unchanged. The 1,341 other inventory items still have no visual evidence."
   },
   "access_review": "The initial 18-video development sample used downloaded captions and native-player frames. Later development sessions also captured frames from YouTube watch pages and embedded players. These acquisition methods fall outside the shipped research policy in references/research/public-page-access.md. The research component uses the official Data API for video metadata and public comments. The offline ledger attributes each retained visual observation to its recorded time and source.",
   "publisher_site": {

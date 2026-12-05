@@ -69,3 +69,41 @@ class VideoStudyTests(unittest.TestCase):
         for reviewed in index['reviewed']:
             reviewed.pop('catalog_locators_s')
         self.assertEqual(self.report_for(index, rows), report())
+
+    def test_retained_candidate_citations_resolve_to_the_same_frame_and_check(self) -> None:
+        index, rows = self.read_study()
+        review = json.loads(INDEX.with_name(index['retained_frame_review']['record']).read_bytes())
+        catalog = json.loads(CATALOG.read_bytes())
+        observations = {(r['id'], f['time_s']): f for r in [*rows, index['frame_review_followup']]
+                        for f in r['attended_frames']}
+        accepted = {check for candidate in review['candidates'] if candidate['outcome'] == 'incorporated'
+                    for check in candidate['checks']}
+        expected = {(check, catalog['sources'][source]['url']) for check in accepted
+                    for source in catalog['checks'][check]['sources']}
+        cited = set()
+        for candidate in review['candidates']:
+            for frame in candidate['frames']:
+                for check in frame.get('cited_by', []):
+                    self.assertIn(check, candidate['checks'])
+                    observed = observations[frame['video'], frame['time_s']]
+                    self.assertEqual(observed['sha256'], frame['sha256'])
+                    self.assertIn(check, observed['checks'])
+                    url = f"https://www.youtube.com/watch?v={frame['video']}&t={int(frame['time_s'])}s"
+                    cited.add((check, url))
+        self.assertEqual(cited, expected)
+
+    def test_retained_screening_totals_keep_unreadable_frames_separate(self) -> None:
+        index, _ = self.read_study()
+        review = json.loads(INDEX.with_name(index['retained_frame_review']['record']).read_bytes())
+        totals = review['screening']
+        rows = review['screening_by_video']
+        self.assertEqual(len({row['video'] for row in rows}), len(rows))
+        for row in rows:
+            with self.subTest(video=row['video']):
+                self.assertEqual(index['inventory']['feed_ids']['videos'][row['feed_index'] - 1], row['video'])
+                self.assertEqual(row['frames'], row['saved_reply_matches'] + row['runtime_only_matches'] + row['unreadable'])
+        for key in ('saved_reply_matches', 'runtime_only_matches'):
+            self.assertEqual(sum(row[key] for row in rows), totals[key])
+        self.assertEqual(totals['matched_quadrants'], totals['saved_reply_matches'] + totals['runtime_only_matches'])
+        self.assertEqual(sum(row['unreadable'] for row in rows), totals['unreadable_product_frames'])
+        self.assertEqual(totals['eligible_frame_times'], totals['matched_quadrants'] + totals['unreadable_product_frames'])

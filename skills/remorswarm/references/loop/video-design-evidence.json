@@ -209,6 +209,266 @@
       "url": "https://www.youtube.com/watch?v=_7wO8CZEwBw&t=3540s",
       "locator": "59:00.88 decoded frame of a mobile style-guide example. A phone photo appears above a wallet description. The adjacent 40% claim, 365,000 won price and crossed-out 400,000 won price appear together.",
       "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-msDI-hM-iME-60": {
+      "url": "https://www.youtube.com/watch?v=msDI-hM-iME&t=60s",
+      "locator": "01:00.17 retained frame. Two lodging cards show different dates and property photographs while repeating the same reservation reference.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-DcvrnIbw_FY-331": {
+      "url": "https://www.youtube.com/watch?v=DcvrnIbw_FY&t=331s",
+      "locator": "05:31.07 retained frame. The care-recipient form places country and region selectors above guidance about the local time used for schedules and notifications.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-DcvrnIbw_FY-632": {
+      "url": "https://www.youtube.com/watch?v=DcvrnIbw_FY&t=632s",
+      "locator": "10:32.10 retained frame. Two rows in the care-recipient list have the same displayed name and each has an edit control.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-RpK39Ps8n3E-1033": {
+      "url": "https://www.youtube.com/watch?v=RpK39Ps8n3E&t=1033s",
+      "locator": "17:13.27 retained frame. The employee list contains two rows with matching name and department text, different portraits and separate gift buttons.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-RGFAGMRHzFU-672": {
+      "url": "https://www.youtube.com/watch?v=RGFAGMRHzFU&t=672s",
+      "locator": "11:12.15 retained frame. A translucent selector overlays the camera image. PHOTO is highlighted between VIDEO and PORTRAIT.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-MJKb-4dqjVg-1434": {
+      "url": "https://www.youtube.com/watch?v=MJKb-4dqjVg&t=1434s",
+      "locator": "23:54.30 retained frame. Blurred light and dark areas of a room photograph show through a five-icon bottom navigation bar.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-_7wO8CZEwBw-300": {
+      "url": "https://www.youtube.com/watch?v=_7wO8CZEwBw&t=300s",
+      "locator": "05:00.53 retained frame. Two resolution examples show colored content regions of different widths next to a column grid.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-_7wO8CZEwBw-630": {
+      "url": "https://www.youtube.com/watch?v=_7wO8CZEwBw&t=630s",
+      "locator": "10:30.97 retained frame. Three examples of a new-window link use highlighted text. The first is underlined, the second has a trailing chevron and the third a circled exclamation mark.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-_7wO8CZEwBw-912": {
+      "url": "https://www.youtube.com/watch?v=_7wO8CZEwBw&t=912s",
+      "locator": "15:12.57 retained frame. An expanded menu sits below a trigger with an upward chevron. Several option labels end in an ellipsis.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-_7wO8CZEwBw-972": {
+      "url": "https://www.youtube.com/watch?v=_7wO8CZEwBw&t=972s",
+      "locator": "16:12.75 retained frame. The example phone number is split across a prefix selector and two adjacent digit fields.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-_7wO8CZEwBw-1273": {
+      "url": "https://www.youtube.com/watch?v=_7wO8CZEwBw&t=1273s",
+      "locator": "21:13.58 retained frame. A compact pagination row shows 1, a gap, 11 through 15, another gap and 30. Page 11 has the current-page treatment.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-_7wO8CZEwBw-1494": {
+      "url": "https://www.youtube.com/watch?v=_7wO8CZEwBw&t=1494s",
+      "locator": "24:54.83 retained frame. Four filled stars and a faint fifth star appear beside 4.0 in the rating-tag examples.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-_7wO8CZEwBw-1855": {
+      "url": "https://www.youtube.com/watch?v=_7wO8CZEwBw&t=1855s",
+      "locator": "30:55.63 retained frame. The event table aligns the event name, period, entry date, announcement date and status in columns.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-XBC0vat4JIo-571": {
+      "url": "https://www.youtube.com/watch?v=XBC0vat4JIo&t=571s",
+      "locator": "09:31.27 retained frame. A vertical care schedule places time markers beside entries, including a wrapped entry below the highlighted 08:30 row.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-_7wO8CZEwBw-2868": {
+      "url": "https://www.youtube.com/watch?v=_7wO8CZEwBw&t=2868s",
+      "locator": "47:48.95 retained frame. Tag and profile outlines are shown on separate alignment grids.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-_7wO8CZEwBw-2929": {
+      "url": "https://www.youtube.com/watch?v=_7wO8CZEwBw&t=2929s",
+      "locator": "48:49.93 retained frame. Home, profile, bag and search icons repeat across size examples with different outline treatments.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-AMiDLHM5Ge8-320": {
+      "url": "https://www.youtube.com/watch?v=AMiDLHM5Ge8&t=320s",
+      "locator": "05:20.17 retained frame. A mountain and forest fill the front photograph. Smaller exposed portions of the other landscape photographs are visible behind it.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-R1aRTjTx1cY-210": {
+      "url": "https://www.youtube.com/watch?v=R1aRTjTx1cY&t=210s",
+      "locator": "03:30.53 retained frame. Travel cards in the middle show their images and labels. At the left and right edges, neighboring cards are clipped through their label area.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-6RLf5iKBtUU-210": {
+      "url": "https://www.youtube.com/watch?v=6RLf5iKBtUU&t=210s",
+      "locator": "03:30.67 retained frame. A red 99+ badge is placed over the right tab while the left tab has the selected background.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-RpK39Ps8n3E-150": {
+      "url": "https://www.youtube.com/watch?v=RpK39Ps8n3E&t=150s",
+      "locator": "02:30.63 retained frame. The short and long meeting-description examples allocate different amounts of space to the text above the following section.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-RpK39Ps8n3E-90": {
+      "url": "https://www.youtube.com/watch?v=RpK39Ps8n3E&t=90s",
+      "locator": "01:30.47 retained frame. A rounded description box beneath the meeting title has its own vertical scroll indicator.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-RpK39Ps8n3E-421": {
+      "url": "https://www.youtube.com/watch?v=RpK39Ps8n3E&t=421s",
+      "locator": "07:01.43 retained frame. The expanded meeting header and its compact counterpart both display the item title, with the image and portrait taking different amounts of space.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-RpK39Ps8n3E-661": {
+      "url": "https://www.youtube.com/watch?v=RpK39Ps8n3E&t=661s",
+      "locator": "11:01.60 retained frame. The room-usage count reads 12 / 16. The colored portion spans about 68% of the straight track in this still.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-IFVKj-gBoFM-1122": {
+      "url": "https://www.youtube.com/watch?v=IFVKj-gBoFM&t=1122s",
+      "locator": "18:42.97 retained frame. A CPU gauge reads 32%. Its bright cyan-blue arc runs clockwise from roughly twelve to three on a full circle.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-y4dzWrby5cI-882": {
+      "url": "https://www.youtube.com/watch?v=y4dzWrby5cI&t=882s",
+      "locator": "14:42.50 retained frame. The percentage 73% appears above three rows containing highlighted and neutral dots.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-9GJbVpEIIZg-450": {
+      "url": "https://www.youtube.com/watch?v=9GJbVpEIIZg&t=450s",
+      "locator": "07:30.93 retained frame. The editor shows a toggle thumb and state label at an intermediate position on its animation timeline.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-9GJbVpEIIZg-1213": {
+      "url": "https://www.youtube.com/watch?v=9GJbVpEIIZg&t=1213s",
+      "locator": "20:13.07 retained frame. A motion table shows Duration and Easing rows under Typical and Expressive mode columns.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-9GJbVpEIIZg-1303": {
+      "url": "https://www.youtube.com/watch?v=9GJbVpEIIZg&t=1303s",
+      "locator": "21:43.18 retained frame. The easing editor shows a plotted curve and a numeric parameter field beside the motion-mode table.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-XBC0vat4JIo-60": {
+      "url": "https://www.youtube.com/watch?v=XBC0vat4JIo&t=60s",
+      "locator": "01:00.30 retained frame. The date strip shows days 20 through 26, with day 23 selected. Both ends of the week heading read July 20.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-XBC0vat4JIo-702": {
+      "url": "https://www.youtube.com/watch?v=XBC0vat4JIo&t=702s",
+      "locator": "11:42.10 retained frame. In one visible schedule column, an 08:30 row sits above rows labeled 07:00.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-XBC0vat4JIo-762": {
+      "url": "https://www.youtube.com/watch?v=XBC0vat4JIo&t=762s",
+      "locator": "12:42.17 retained frame. The floating plus control occupies the lower-right area beside the last visible schedule entry and bottom navigation.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-Ycyt997c6ow-240": {
+      "url": "https://www.youtube.com/watch?v=Ycyt997c6ow&t=240s",
+      "locator": "04:00.80 retained frame. Leader lines join text labels to marked points on a sneaker. One feature description is expanded.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-Ycyt997c6ow-913": {
+      "url": "https://www.youtube.com/watch?v=Ycyt997c6ow&t=913s",
+      "locator": "15:13.13 retained frame. Five swatches sit near a sneaker preview and a 360° symbol. An outer ring marks the olive swatch.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-y4dzWrby5cI-672": {
+      "url": "https://www.youtube.com/watch?v=y4dzWrby5cI&t=672s",
+      "locator": "11:12.20 retained frame. The offer card places a scan prompt, a linear barcode and a product image together.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-IFVKj-gBoFM-150": {
+      "url": "https://www.youtube.com/watch?v=IFVKj-gBoFM&t=150s",
+      "locator": "02:30.40 retained frame. One tooltip contains two color-coded values, and the two line series each have a marked point at the same horizontal position.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-IFVKj-gBoFM-882": {
+      "url": "https://www.youtube.com/watch?v=IFVKj-gBoFM&t=882s",
+      "locator": "14:42.67 retained frame. The chart legend uses purple and teal markers. Dotted guides connect marked points to a two-row value callout.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-IFVKj-gBoFM-601": {
+      "url": "https://www.youtube.com/watch?v=IFVKj-gBoFM&t=601s",
+      "locator": "10:01.03 retained frame. The card groups a +3.5% badge with a previous-month comparison label above a divider. Below it, a daily-average label sits beside 1,082,000 won.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-tml7NkiT5S4-60": {
+      "url": "https://www.youtube.com/watch?v=tml7NkiT5S4&t=60s",
+      "locator": "01:00.35 retained frame. The poll labels include 13–14 px, 14–15 px and 15–16 px. Consecutive options print the same number at their shared boundary.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-iHqhtvWn_0s-150": {
+      "url": "https://www.youtube.com/watch?v=iHqhtvWn_0s&t=150s",
+      "locator": "02:30.47 retained frame. The comparison rows place plan names and prices at the left, feature chips in the middle and actions at the right.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-UhL8mZdExHU-217": {
+      "url": "https://www.youtube.com/watch?v=UhL8mZdExHU&t=217s",
+      "locator": "03:37.15 retained frame. The listing gives Saturday 2–5 p.m. and a duration of three to four hours. A separate note describes three official hours and a possible overrun.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-UhL8mZdExHU-385": {
+      "url": "https://www.youtube.com/watch?v=UhL8mZdExHU&t=385s",
+      "locator": "06:25.82 retained frame. The gradient examples label endpoints with hex colors. The second pair includes a teal stop and an orange stop.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-2JB_WYGs1vg-240": {
+      "url": "https://www.youtube.com/watch?v=2JB_WYGs1vg&t=240s",
+      "locator": "04:00.63 retained frame. A darkened photo tile displays 99+ beside a second photograph. The still leaves the total-versus-additional meaning unspecified.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-2JB_WYGs1vg-390": {
+      "url": "https://www.youtube.com/watch?v=2JB_WYGs1vg&t=390s",
+      "locator": "06:30.80 retained frame. The location section shows the named property above a map containing nearby place pins.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-2JB_WYGs1vg-571": {
+      "url": "https://www.youtube.com/watch?v=2JB_WYGs1vg&t=571s",
+      "locator": "09:31.17 retained frame. The property detail includes a map with a location marker and a bottom action row.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-4oHocvHY-B4-210": {
+      "url": "https://www.youtube.com/watch?v=4oHocvHY-B4&t=210s",
+      "locator": "03:30.47 retained frame. The dashboard reports that today has no records. Earlier days have chart bars while the slot for today has none.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-9D4P9_Tr4rA-732": {
+      "url": "https://www.youtube.com/watch?v=9D4P9_Tr4rA&t=732s",
+      "locator": "12:12.47 retained frame. The square clock face prints 01 at the top, 03 at the right, 06 at the bottom and 09 at the left.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-hWifyiYjXwc-330": {
+      "url": "https://www.youtube.com/watch?v=hWifyiYjXwc&t=330s",
+      "locator": "05:30.77 retained frame. A notification about a new customer group includes an order-amount field and an action for the group.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-CYhJxtcL5B0-672": {
+      "url": "https://www.youtube.com/watch?v=CYhJxtcL5B0&t=672s",
+      "locator": "11:12.07 retained frame. An open filter drawer shows a result count on its apply action with the product grid visible behind it.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-CYhJxtcL5B0-852": {
+      "url": "https://www.youtube.com/watch?v=CYhJxtcL5B0&t=852s",
+      "locator": "14:12.43 retained frame. The white swatch is outlined against a pale canvas, alongside differently colored circles with text labels.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-ng_XUF1UaDE-732": {
+      "url": "https://www.youtube.com/watch?v=ng_XUF1UaDE&t=732s",
+      "locator": "12:12.23 retained frame. Adjacent white logo tiles sit on a white surface. Faint shadows outline their edges.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-cOXiN80n9hM-899": {
+      "url": "https://www.youtube.com/watch?v=cOXiN80n9hM&t=899s",
+      "locator": "14:59.00 retained frame. A centered handle sits at the boundary between the map and the location search area. A location result with a distance appears below it.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-tml7NkiT5S4-480": {
+      "url": "https://www.youtube.com/watch?v=tml7NkiT5S4&t=480s",
+      "locator": "08:00.97 retained frame. The tutorial places a zoomed-in editing view beside a phone-sized presentation of the same section. The text and image cards appear at different on-screen sizes.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
     }
   },
   "checks": {
@@ -686,6 +946,326 @@
       "acceptable": "Each supported input can reach the actions. The overlay stays open long enough to move into and operate a control, and the favorite action affects only the intended item.",
       "counterexample": "Tab reveals the overlay, but moving focus onto its heart hides the overlay and activates the parent card instead.",
       "sources": ["yt-_7wO8CZEwBw-2016"]
+    },
+    "VID-44": {
+      "title": "Identify the booking represented by each reservation reference",
+      "surfaces": ["booking", "reservation list", "confirmation"],
+      "inspect": "Open two test stays with different dates. Compare the reference in each list row, detail view and confirmation with the booking records. If one itinerary contains both stays, check how the traveler can distinguish the individual stays.",
+      "acceptable": "A traveler can use the displayed reference and stay details to identify the booking in question. Shared itinerary references are recognizable as shared.",
+      "counterexample": "Two independently created reservations have different details but both cards reuse the first reservation’s reference.",
+      "sources": ["yt-msDI-hM-iME-60"]
+    },
+    "VID-45": {
+      "title": "Schedule a reminder in the time zone shown for its recipient",
+      "surfaces": ["schedule", "notifications", "time zone"],
+      "inspect": "Use a test recipient in a different time zone from the person scheduling the reminder. Pick a local time near midnight and compare the date and time in the editor, the saved schedule and the test notification.",
+      "acceptable": "The saved time and test notification denote the same instant under the stated time-zone rule, including when the two people see different calendar dates.",
+      "counterexample": "A reminder labeled 09:00 in the recipient’s time zone fires at 09:00 in the scheduler’s device time zone.",
+      "sources": ["yt-DcvrnIbw_FY-331"]
+    },
+    "VID-46": {
+      "title": "Distinguish two people with the same name before acting",
+      "surfaces": ["people directory", "recipient picker", "confirmation"],
+      "inspect": "Create two test recipients with the same display name. Choose the second person, check which details distinguish them before confirmation, and verify the selected record after the list is filtered or reordered.",
+      "acceptable": "A person can identify the intended recipient from suitable distinguishing information in the row and at the confirmation step. The action remains bound to that record.",
+      "counterexample": "Two employee rows share a name and department. Choosing the second opens a gift confirmation that identifies the recipient only by that shared name.",
+      "sources": ["yt-DcvrnIbw_FY-632", "yt-RpK39Ps8n3E-1033"]
+    },
+    "VID-47": {
+      "title": "Keep persistent controls legible as their background changes",
+      "surfaces": ["camera", "navigation", "image overlay"],
+      "inspect": "Keep the controls visible and move the preview or scroll the page beneath them through a light, dark and detailed area. Locate the same control and its selected state at each position, then activate it.",
+      "acceptable": "The label, boundary or icon needed to operate each control and its selected state remain distinguishable throughout the supported backgrounds.",
+      "counterexample": "A camera mode remains selected, but its label and selection cue disappear over a bright part of the live preview.",
+      "sources": ["yt-RGFAGMRHzFU-672", "yt-MJKb-4dqjVg-1434"]
+    },
+    "VID-48": {
+      "title": "Preserve shared column edges between reference layouts",
+      "surfaces": ["responsive", "layout grid", "content section"],
+      "inspect": "Choose two adjacent sections that share a grid edge in the design. Resize between the reference widths with real content and inspect the edge and gutter at the layout transition.",
+      "acceptable": "Sections follow the intended columns and gutters until the defined reflow. Required content and controls remain inside the available width.",
+      "counterexample": "The header still fits at an intermediate width, but a content block overlaps the next column because only one section changed grids.",
+      "sources": ["yt-_7wO8CZEwBw-300"]
+    },
+    "VID-49": {
+      "title": "Signal a link’s change of browsing context",
+      "surfaces": ["link", "navigation", "external destination"],
+      "inspect": "Compare links that open in place with links designed to open a new tab or window. Read their labels and cues, then activate representative links with the keyboard and compare the actual destinations and contexts.",
+      "acceptable": "The cue available before activation agrees with the context opened. Users of supported inputs can identify the destination and return to the original task.",
+      "counterexample": "Two links use the same next-step label and chevron, but one silently opens a second window.",
+      "sources": ["yt-_7wO8CZEwBw-630"]
+    },
+    "VID-50": {
+      "title": "Distinguish menu choices that share a truncated prefix",
+      "surfaces": ["select", "dropdown", "responsive"],
+      "inspect": "Use two valid options whose names start with the same words and differ near the end. Open the narrowest supported menu, identify the second option and select it. Reopen it and compare the stored choice.",
+      "acceptable": "The distinguishing part of each name can be discovered before selection using the supported input. The summary and stored value identify the chosen option.",
+      "counterexample": "Two entries truncate to the same visible prefix and offer no way to tell which will be selected.",
+      "sources": ["yt-_7wO8CZEwBw-912"]
+    },
+    "VID-51": {
+      "title": "Preserve a pasted phone number across split inputs",
+      "surfaces": ["phone number", "form", "paste"],
+      "inspect": "In a form with a phone prefix and separate number fields, paste a valid test number in a supported local format. Check all segments and the saved value. Repeat with formatting separators and correct the last segment.",
+      "acceptable": "Supported input formats retain the correct digits in order, including a significant leading zero. If a format cannot be accepted, the form indicates how to correct it before submission.",
+      "counterexample": "Pasting a full local number fills only the first four-digit field, leaves the last field blank and allows the shortened number to be submitted.",
+      "sources": ["yt-_7wO8CZEwBw-972"]
+    },
+    "VID-52": {
+      "title": "Expose the current page when a pagination range collapses",
+      "surfaces": ["pagination", "results", "navigation"],
+      "inspect": "Open a middle page in a result set large enough to show an ellipsis. Step across the gap with Next and return with Previous. Compare the current-page cue with the distinct items shown on each page.",
+      "acceptable": "Each reachable page has an identifiable current position and the correct items. The cue follows keyboard navigation across a collapsed range.",
+      "counterexample": "The results advance to page 11 while the compact control still marks page 10 and hides page 11 behind an ellipsis.",
+      "sources": ["yt-_7wO8CZEwBw-1273"]
+    },
+    "VID-53": {
+      "title": "Reconcile a star rating with its numeric score",
+      "surfaces": ["rating", "review summary", "product card"],
+      "inspect": "Render known scores at zero, an intermediate value and the maximum on the supported scale. Read the numeric rating and compare it with the filled, partial and empty icons and any accessible rating text.",
+      "acceptable": "Every representation agrees on the score and scale to the stated rounding precision. Decorative stars cannot be mistaken for an additional score.",
+      "counterexample": "A rating of 4.0 out of five is shown with five fully filled stars and an accessible label of five out of five.",
+      "sources": ["yt-_7wO8CZEwBw-1494"]
+    },
+    "VID-54": {
+      "title": "Keep dates and markers attached to the row that wraps",
+      "surfaces": ["table", "timeline", "schedule"],
+      "inspect": "Put a long name or description between two short entries with different known dates or times. Narrow the view or enlarge the text until the middle entry wraps, then match each marker, label and value to its source row.",
+      "acceptable": "The next entry starts below the complete preceding entry. Dates, status values and timeline markers still identify the correct records in reading order.",
+      "counterexample": "A wrapped event name occupies two lines while the date column retains fixed row heights, placing the next event’s date alongside it.",
+      "sources": ["yt-_7wO8CZEwBw-1855", "yt-XBC0vat4JIo-571"]
+    },
+    "VID-55": {
+      "title": "Check recognizable icon artwork at each shipped size",
+      "surfaces": ["icon", "design system", "toolbar"],
+      "inspect": "Render the actual small and large variants of two similar icons at their shipped pixel sizes. Inspect distinctive strokes, internal gaps and the edge of each artwork slot in the supported themes.",
+      "acceptable": "The details distinguishing the icons survive at their display sizes and stay within the intended artwork bounds. Their functional labels still identify the same actions.",
+      "counterexample": "The small bag icon loses its handle where strokes merge and becomes indistinguishable from the neighboring square icon.",
+      "sources": ["yt-_7wO8CZEwBw-2868", "yt-_7wO8CZEwBw-2929"]
+    },
+    "VID-56": {
+      "title": "Reveal the whole item at the edge of a gallery",
+      "surfaces": ["gallery", "carousel", "image stack"],
+      "inspect": "Use a collection with recognizably different first, middle and last items. Move each edge item into view with the supported inputs. Read its full title or identifying detail and open it.",
+      "acceptable": "A partial preview can signal more items. Each selectable item has a reachable state that shows enough information to choose and opens the intended item.",
+      "counterexample": "The last card stays clipped through its destination name when the carousel reaches its scroll limit.",
+      "sources": ["yt-AMiDLHM5Ge8-320", "yt-R1aRTjTx1cY-210"]
+    },
+    "VID-57": {
+      "title": "Keep an overflow badge attached to the tab it counts",
+      "surfaces": ["tabs", "badge", "responsive"],
+      "inspect": "Give one tab a count high enough to use its overflow form. Switch to the neighboring tab and back at the narrowest supported width. Read which tab owns the count in both states.",
+      "acceptable": "The badge remains visibly and semantically associated with its tab whether selected or inactive. It preserves enough room for both tab labels.",
+      "counterexample": "Selecting the left tab makes the right tab’s 99+ badge appear over the left label.",
+      "sources": ["yt-6RLf5iKBtUU-210"]
+    },
+    "VID-58": {
+      "title": "Reach the last line and actions in a scrollable detail panel",
+      "surfaces": ["meeting details", "scroll container", "mobile"],
+      "inspect": "Open a detail with a long description ending in a recognizable line. On a short viewport, reach that line with touch and keyboard, then move to the panel’s next action and return to the list.",
+      "acceptable": "The entire description and adjacent actions are reachable, and input moves the intended scroll area. Returning preserves the relevant list item.",
+      "counterexample": "Scrolling inside the description moves the page while the last line remains clipped inside its own box.",
+      "sources": ["yt-RpK39Ps8n3E-150", "yt-RpK39Ps8n3E-90"]
+    },
+    "VID-59": {
+      "title": "Identify the open item when its header collapses",
+      "surfaces": ["article", "detail header", "scroll"],
+      "inspect": "Open two items with similar artwork and different titles. Scroll each past the point where its header contracts, read the item identity and return to the expanded state.",
+      "acceptable": "The compact state still identifies the open item using its title or an equivalent distinguishing cue. Re-expanding retains the same item.",
+      "counterexample": "The compact header keeps a shared organizer avatar and drops the only text distinguishing the two meetings.",
+      "sources": ["yt-RpK39Ps8n3E-421"]
+    },
+    "VID-60": {
+      "title": "Map numeric values to the usable range of a meter",
+      "surfaces": ["dashboard", "gauge", "segmented meter", "data visualization"],
+      "inspect": "Set a known intermediate value on a meter with a known minimum and maximum. For a ring, measure the filled angle against its complete usable sweep. For discrete marks, count filled marks against available marks using the documented rounding rule. Check both endpoints as controls.",
+      "acceptable": "The text and geometry encode the same proportion. A semicircle uses its own sweep and a segmented display is accurate within its stated resolution.",
+      "counterexample": "A full-circle CPU dial reads 32% while its colored arc occupies one quarter of the circle at the settled reading.",
+      "sources": ["yt-RpK39Ps8n3E-661", "yt-IFVKj-gBoFM-1122", "yt-y4dzWrby5cI-882"]
+    },
+    "VID-61": {
+      "title": "Preserve a toggle’s state cue during its animation",
+      "surfaces": ["toggle", "motion", "settings"],
+      "inspect": "Activate a labeled toggle in each direction. Inspect a frame where the thumb crosses the label, then the settled state. Repeat with the supported reduced-motion setting and compare the control’s accessible state.",
+      "acceptable": "The user can follow the state change through the transition. The settled label, thumb and accessible state agree, including when motion is reduced.",
+      "counterexample": "The moving thumb masks the remaining state label and the settled visual state disagrees with the announced value.",
+      "sources": ["yt-9GJbVpEIIZg-450"]
+    },
+    "VID-62": {
+      "title": "Apply the duration and easing specified for the selected motion mode",
+      "surfaces": ["motion", "design system", "component preview"],
+      "inspect": "Use two motion modes with deliberately different duration and easing values. Run the same component transition under each and compare its observed timing and easing with the values resolved for that mode. Check the reduced-motion variant where defined.",
+      "acceptable": "The component uses the duration and easing belonging to the same selected mode. Changing a token in one mode affects only the intended preview or component instances.",
+      "counterexample": "The component picks up the expressive duration but retains the default mode’s easing.",
+      "sources": ["yt-9GJbVpEIIZg-1213", "yt-9GJbVpEIIZg-1303"]
+    },
+    "VID-63": {
+      "title": "Match a week-range heading to both ends of its date strip",
+      "surfaces": ["calendar", "week navigation", "schedule"],
+      "inspect": "Open a known seven-day period, including one that crosses into another month or year. Compare both dates in the heading with the first and last dates in the strip. Navigate one week and back.",
+      "acceptable": "The range follows both endpoints of the displayed week in the product’s locale, independently of which day is selected.",
+      "counterexample": "A strip shows the 20th through the 26th while the heading repeats the 20th at both ends.",
+      "sources": ["yt-XBC0vat4JIo-60"]
+    },
+    "VID-64": {
+      "title": "Reposition a schedule entry after its time changes",
+      "surfaces": ["timeline", "schedule", "editing"],
+      "inspect": "In a day view ordered by time, move a middle test entry to a time earlier than the first entry. Save, reopen the day and compare the row order and labels with the saved times.",
+      "acceptable": "Entries within the same chronological group follow the declared order after editing and reopening. The moved entry keeps its own notes and actions.",
+      "counterexample": "An entry edited to 07:00 stays below the 08:30 entry in an ascending daily schedule.",
+      "sources": ["yt-XBC0vat4JIo-702"]
+    },
+    "VID-65": {
+      "title": "Keep the last row operable beside a floating action button",
+      "surfaces": ["mobile", "timeline", "floating action button"],
+      "inspect": "Fill the list beyond the viewport and scroll to its end with the floating action visible. Reach the final row’s label and target using touch and keyboard on the shortest supported layout.",
+      "acceptable": "The final row can be brought clear of the floating button or reached by an equivalent control. Acting on the row selects the intended item.",
+      "counterexample": "At the scroll limit, a floating plus button covers the last entry’s only action and receives the tap meant for that entry.",
+      "sources": ["yt-XBC0vat4JIo-762"]
+    },
+    "VID-66": {
+      "title": "Keep each feature callout anchored to the part it describes",
+      "surfaces": ["product detail", "annotated image", "responsive"],
+      "inspect": "Choose a labeled feature near an image edge and identify the part its leader line points to. Change viewport width or the supported image crop. Inspect the endpoint again and open the corresponding detail.",
+      "acceptable": "The endpoint and associated label continue to identify the same part. A layout that replaces the annotated image preserves that association.",
+      "counterexample": "After a shoe image changes crop, the label for the upper still appears, but its line ends on the sole.",
+      "sources": ["yt-Ycyt997c6ow-240"]
+    },
+    "VID-67": {
+      "title": "Keep a product variant selected through a rotation view",
+      "surfaces": ["product detail", "color swatch", "360-degree view"],
+      "inspect": "Choose a test product with two visibly different variants. Select the second swatch and move through several angles of the rotation view, including the wrap back to the first angle. Compare the swatch, image set and product detail.",
+      "acceptable": "Every available angle belongs to the selected variant. If a variant lacks rotation images, the view identifies the available alternative.",
+      "counterexample": "The swatch stays on the blue shoe while later angles show the olive shoe from the previous selection.",
+      "sources": ["yt-Ycyt997c6ow-913"]
+    },
+    "VID-68": {
+      "title": "Open a scannable offer on the device displaying it",
+      "surfaces": ["promotion", "product detail", "mobile"],
+      "inspect": "Open a scan-to-redeem promotion on a phone. Use the on-screen route to reach the offer, then compare it with the destination obtained by scanning the code from another device. Stop before redeeming a real offer.",
+      "acceptable": "A shopper using one device can reach the same offer with its applicable terms. The status and destination match the scannable version.",
+      "counterexample": "The mobile page tells the shopper to scan a code on that same screen and provides no usable way to open or copy the offer.",
+      "sources": ["yt-y4dzWrby5cI-672"]
+    },
+    "VID-69": {
+      "title": "Identify the series and time behind each chart tooltip value",
+      "surfaces": ["dashboard", "time series", "chart tooltip"],
+      "inspect": "Use two known series whose order reverses between two periods. Inspect both positions with the supported inputs. Read the interval, series name and value for each point, including with colors unavailable.",
+      "acceptable": "Each value belongs to its labeled series at the selected interval. Markers, guides and the accessible reading identify the same observations even when line order changes.",
+      "counterexample": "The upper line changes between months but the tooltip keeps the old row order and only uses color to identify the values.",
+      "sources": ["yt-IFVKj-gBoFM-150", "yt-IFVKj-gBoFM-882"]
+    },
+    "VID-70": {
+      "title": "Identify the metric and baseline of a change percentage",
+      "surfaces": ["dashboard", "metric card", "reporting period"],
+      "inspect": "Use two metrics and two comparison periods with different known changes. Locate a percentage badge, identify the metric and baseline it compares, then change the reporting period and check the recalculated change.",
+      "acceptable": "The reader can tell what changed, which period it is compared with and which value the badge belongs to. The reported change follows the documented calculation.",
+      "counterexample": "A percentage sits between revenue and daily average while the card gives no indication of which measure or prior period produced it.",
+      "sources": ["yt-IFVKj-gBoFM-601"]
+    },
+    "VID-71": {
+      "title": "Assign each shared boundary to one numeric response option",
+      "surfaces": ["survey", "filter", "numeric range"],
+      "inspect": "Compare adjacent numeric options and try values at each shared boundary. Read the labels before selecting and check which interval the saved response or result count uses.",
+      "acceptable": "The units and endpoint conventions make each valid boundary value assignable exactly once. The stored interpretation matches the labels.",
+      "counterexample": "Both 13–14 px and 14–15 px appear to include 14 px, so someone using 14 px has two equally plausible answers.",
+      "sources": ["yt-tml7NkiT5S4-60"]
+    },
+    "VID-72": {
+      "title": "Compare the same attribute across plans when one value is missing",
+      "surfaces": ["plan comparison", "pricing", "responsive"],
+      "inspect": "Choose two plans with different values for the same feature and one feature absent on one plan. Compare them on wide and narrow layouts, then follow a plan action and verify the selected offer.",
+      "acceptable": "A reader can identify the same attribute across both plans, distinguish an omitted feature from an included one, and associate the choice with the correct plan.",
+      "counterexample": "Removing a feature chip shifts an unrelated attribute into its place and the two rows look like they are comparing equal benefits.",
+      "sources": ["yt-iHqhtvWn_0s-150"]
+    },
+    "VID-73": {
+      "title": "Distinguish a scheduled end time from a possible overrun",
+      "surfaces": ["schedule", "course", "booking"],
+      "inspect": "Read a session whose listing gives a start time, end time and duration. Compare the scheduled interval with any stated extension and, where supported, with the time reserved in the booking or calendar.",
+      "acceptable": "The scheduled interval can be calculated from the times. Any optional or estimated overrun is distinguishable at the point where the attendee plans their time.",
+      "counterexample": "A three-hour calendar slot is advertised as three to four hours without indicating which end time is reserved.",
+      "sources": ["yt-UhL8mZdExHU-217"]
+    },
+    "VID-74": {
+      "title": "Match gradient-stop labels to the ends of the component preview",
+      "surfaces": ["design system", "color token", "gradient"],
+      "inspect": "Open a documented gradient with visually different endpoints. Match the color and opacity of each stop to its annotation and to the rendered component at its specified direction. Repeat for a variant that changes just one stop.",
+      "acceptable": "Each annotation identifies the correct stop, order and opacity. The component resolves to the documented colors in the documented direction.",
+      "counterexample": "Updating the start color changes the component’s end color while the preview still labels that color as the start.",
+      "sources": ["yt-UhL8mZdExHU-385"]
+    },
+    "VID-75": {
+      "title": "Explain what an overflow count in a photo gallery counts",
+      "surfaces": ["gallery", "media preview", "count badge"],
+      "inspect": "Use a gallery with a known number of photos and a preview that shows only some of them. Read what the badge promises, open the gallery and compare the number of total or additional items. Repeat at the display cap if one exists.",
+      "acceptable": "The badge’s meaning and cap agree with the collection. A count advertised as additional photos excludes the items already shown.",
+      "counterexample": "A preview shows two of five photos and promises five more, but opening it reveals only the three remaining photos.",
+      "sources": ["yt-2JB_WYGs1vg-240"]
+    },
+    "VID-76": {
+      "title": "Identify the featured property among nearby map pins",
+      "surfaces": ["property detail", "map", "location"],
+      "inspect": "Open two test properties near each other. For each, identify the featured property on its map and compare the pin or other location cue with its known address. Move between detail pages without reloading the app.",
+      "acceptable": "The map identifies the property being viewed, even among nearby points of interest, and updates to the next property when the detail changes.",
+      "counterexample": "The detail heading switches to the second resort but the map keeps marking the first resort.",
+      "sources": ["yt-2JB_WYGs1vg-390", "yt-2JB_WYGs1vg-571"]
+    },
+    "VID-77": {
+      "title": "Distinguish a missing day from a measured zero in a chart",
+      "surfaces": ["dashboard", "time series", "empty state"],
+      "inspect": "Use a series with one day containing a verified zero, another day with no record, and a neighboring nonzero value. Inspect each date in the chart and its textual or accessible detail.",
+      "acceptable": "A reader can distinguish zero from unavailable or unrecorded data for a particular day. Both the chart and detail use the same interpretation.",
+      "counterexample": "An unreported day receives a tooltip of zero and looks identical to a completed measurement of zero.",
+      "sources": ["yt-4oHocvHY-B4-210"]
+    },
+    "VID-78": {
+      "title": "Place analog clock numerals at the hours they represent",
+      "surfaces": ["clock", "dashboard", "localization"],
+      "inspect": "Set a test clock to noon, three, six and nine in the supported time zone. Compare the hand positions and dial markings with the known times, including after the widget is resized.",
+      "acceptable": "For the chosen clock convention, the numerals and hand positions identify the same time. A conventional 12-hour dial places twelve at the top.",
+      "counterexample": "A conventional dial puts 01 at the top while 03, 06 and 09 stay at the right, bottom and left.",
+      "sources": ["yt-9D4P9_Tr4rA-732"]
+    },
+    "VID-79": {
+      "title": "Render notification fields for the event that owns them",
+      "surfaces": ["notification", "activity feed", "list reuse"],
+      "inspect": "Use an order event and an unrelated customer-group event with distinct test records. Alternate their list positions, open each and compare its summary, metadata and action with the event detail.",
+      "acceptable": "Each notification shows fields appropriate to that event type. Reusing or reordering a row clears values belonging to the preceding event.",
+      "counterexample": "An order notification scrolls out of view and its amount reappears beneath an unrelated group-created message.",
+      "sources": ["yt-hWifyiYjXwc-330"]
+    },
+    "VID-80": {
+      "title": "Match a filter’s preview total to its applied results",
+      "surfaces": ["filter", "catalog", "result count"],
+      "inspect": "Use a stable test catalog with known matches. Change a filter, read the preview total, apply it and compare the complete results for the same query. Repeat after clearing one option.",
+      "acceptable": "Once both queries settle, the preview and applied list count the same entities using the same rules, including across pages. Any estimate is labeled as such.",
+      "counterexample": "The filter button promises eight matching products but the applied query reports three because the preview still counts the old selection.",
+      "sources": ["yt-CYhJxtcL5B0-672"]
+    },
+    "VID-81": {
+      "title": "Recognize selectable items when their fill matches the surface",
+      "surfaces": ["color swatch", "logo picker", "design system"],
+      "inspect": "Render a pale swatch or tile on a matching surface. Locate its bounds and selected state in the supported themes and in the design’s flat variant, then distinguish it from its neighbor with keyboard and pointer.",
+      "acceptable": "The user can identify each available choice and its selected state. An outline, spacing, label or another visible cue preserves the distinction where fill and background coincide.",
+      "counterexample": "A white swatch disappears on the white surface, leaving an apparent gap where a selectable color belongs.",
+      "sources": ["yt-CYhJxtcL5B0-852", "yt-ng_XUF1UaDE-732"]
+    },
+    "VID-82": {
+      "title": "Separate dragging a result sheet from panning its map",
+      "surfaces": ["map", "bottom sheet", "touch gesture"],
+      "inspect": "On a map with an overlaid results sheet, start a short drag on its handle, then start the same drag just outside the sheet on the map. Repeat after changing the sheet height and verify the selected result.",
+      "acceptable": "The handle changes the sheet as intended and a drag on the map pans the map. Each gesture preserves the intended item and leaves the other surface in its expected state.",
+      "counterexample": "Dragging the results handle pans the map underneath while the results sheet stays in place.",
+      "sources": ["yt-cOXiN80n9hM-899"]
+    },
+    "VID-83": {
+      "title": "Read task-critical copy at its actual phone display size",
+      "surfaces": ["mobile", "typography", "device preview"],
+      "inspect": "Find a short instruction that a person must read to complete a task. Open it on the target phone or a correctly scaled device preview at default text size and normal zoom. Repeat at a supported larger text setting and follow the instruction.",
+      "acceptable": "The critical copy can be found and read at normal display scale, and enlarged text preserves its connection with the action it explains. Record the display scale and text settings with the observation.",
+      "counterexample": "The instruction reads clearly on a zoomed design canvas, but at the intended display size the reviewer has to magnify the page to read the condition for continuing.",
+      "sources": ["yt-tml7NkiT5S4-480"]
     }
   }
 }
