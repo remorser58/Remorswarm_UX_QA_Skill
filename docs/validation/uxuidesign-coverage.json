@@ -1437,6 +1437,34 @@
     "The retained visual observations came from pausing the native YouTube player in Aside and reading the frame with the matching player time. Frames are point observations of demonstrated designs. Controls, scrolling and recovery described in checks require replay on the product under review.",
     "The sample follows acquisition order and is not designed to estimate how often these issues occur. Every check is an original test hypothesis with a source locator. Findings do not measure user preference or a redesign outcome."
   ],
+  "frame_review_followup": {
+    "observed_date": "2026-12-05",
+    "scope": "One additional paused frame after the December 4 coverage snapshot. Continuous viewing time for this observation is unknown.",
+    "id": "cOXiN80n9hM",
+    "kind": "video",
+    "feed_index": 69,
+    "played_ranges_s": null,
+    "applicable_check": {
+      "id": "PAT-03",
+      "application": "Measure the Back control's active hit bounds in the rendered product and tap near the edge facing the map.",
+      "product_replay": "unverified"
+    },
+    "checks": ["VID-22"],
+    "attended_frames": [
+      {
+        "time_s": 866,
+        "url": "https://www.youtube.com/watch?v=cOXiN80n9hM&t=866s",
+        "observation": "Figma shows a 36 × 36 selection around the circular back button at the upper left of the map."
+      }
+    ]
+  },
+  "playback_probes": {
+    "scope": "The native player reported these media-time ranges during two muted 16× playback tests. Both videos await visual review.",
+    "records": [
+      {"id": "2JB_WYGs1vg", "played_ranges_s": [[0, 159.9]]},
+      {"id": "4oHocvHY-B4", "played_ranges_s": [[0, 153.6]]}
+    ]
+  },
   "access_review": "The 18-item development sample used yt-dlp captions and native-player frames. Those routes fall outside the shipped research policy in references/research/public-page-access.md, which permits the official Data API for video metadata and comments. Caption and visual files supplied for offline analysis could support further review.",
   "publisher_site": {
     "url": "https://madia.co.kr/",

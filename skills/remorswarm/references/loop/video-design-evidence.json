@@ -104,6 +104,11 @@
       "url": "https://www.youtube.com/watch?v=fYxcuj8V-DI&t=1849s",
       "locator": "30:49–31:23 Korean timed captions, track origin unconfirmed. When a search finds no matching addresses, the design shows a centered message explaining the outcome and suggests trying another area or search term.",
       "terms": "Public YouTube video by Madia Designer (@UXUIDesign). YouTube Terms of Service: https://www.youtube.com/static?template=terms. Original QA wording; reference link only."
+    },
+    "yt-cOXiN80n9hM-866": {
+      "url": "https://www.youtube.com/watch?v=cOXiN80n9hM&t=866s",
+      "locator": "14:26 paused frame. Figma shows a 36 × 36 selection around the circular Back button over the map. The live hit bounds and gesture responses require testing on the product.",
+      "terms": "Public YouTube video by Madia Designer (@UXUIDesign). YouTube Terms of Service: https://www.youtube.com/static?template=terms. Original QA wording; reference link only."
     }
   },
   "checks": {
@@ -397,6 +402,21 @@
       "counterexample": "A blank list looks identical to a still-loading search, and the user has to leave the screen to try another area.",
       "sources": [
         "yt-fYxcuj8V-DI-1849"
+      ]
+    },
+    "VID-22": {
+      "title": "Test the boundary between map panning and the Back button",
+      "surfaces": [
+        "map",
+        "location picker",
+        "navigation",
+        "icon button"
+      ],
+      "inspect": "On a pannable map with an overlaid Back button, record the button's active hit bounds. Tap just inside the edge facing the middle of the map. Reopen the same location and start a drag just outside that edge, moving toward the middle of the map.",
+      "acceptable": "The tap returns to the previous screen once. The drag moves the map and keeps the location picker open.",
+      "counterexample": "A drag that starts on the map beside Back closes the location picker before the user can pan.",
+      "sources": [
+        "yt-cOXiN80n9hM-866"
       ]
     }
   }
