@@ -119,6 +119,16 @@
       "url": "https://www.youtube.com/watch?v=1ZMQ89sgQeU&t=3850s",
       "locator": "1:04:10 decoded frame. The same listing appears on light and dark screens. A light panel under each image groups the discount, bold current price and struck-through former price.",
       "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-AMiDLHM5Ge8-416": {
+      "url": "https://www.youtube.com/watch?v=AMiDLHM5Ge8&t=416s",
+      "locator": "06:56.2 decoded frame. A white MADIA wordmark sits in the lower-left corner beneath overlapping landscape images. The opening frame also shows this arrangement.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-L3baZYCzjWE-361": {
+      "url": "https://www.youtube.com/watch?v=L3baZYCzjWE&t=361s",
+      "locator": "06:01.27 decoded frame. The work card displays 6% directly above a long dark track with a small green fill at its start.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
     }
   },
   "checks": {
@@ -444,6 +454,22 @@
       "acceptable": "Each theme exposes the same payable amount. The former price remains distinguishable and the discount still refers to this listing.",
       "counterexample": "In the dark theme the strike through the former price disappears on the card, leaving two amounts that both look payable.",
       "sources": ["yt-1ZMQ89sgQeU-3850"]
+    },
+    "VID-25": {
+      "title": "Keep an intro wordmark readable while image layers move",
+      "surfaces": ["hero", "motion", "branding"],
+      "inspect": "For an intro designed to keep a wordmark on screen, watch one full animation at the narrowest and widest supported sizes. Pause where an image edge passes nearest the wordmark and check the first frame after a loop restart.",
+      "acceptable": "The whole wordmark stays visible and legible at the image crossing and the restart in each viewport.",
+      "counterexample": "The first still has a clear wordmark, but a light photo crosses behind the white letters midway through the narrow layout and they disappear.",
+      "sources": ["yt-AMiDLHM5Ge8-416"]
+    },
+    "VID-26": {
+      "title": "Keep a task card’s progress label and fill tied to the same task",
+      "surfaces": ["dashboard", "progress", "card"],
+      "inspect": "Compare two tasks with known, different completion values. Read each card’s percentage and compare its fill with the length of its own track. Update one task through a supported action and revisit the cards after sorting them.",
+      "acceptable": "The percentage and fill move together for the changed task. Sorting keeps both values on the card for that task.",
+      "counterexample": "After sorting, a card reads 6% but keeps the half-filled bar from the task that previously occupied that position.",
+      "sources": ["yt-L3baZYCzjWE-361"]
     }
   }
 }
