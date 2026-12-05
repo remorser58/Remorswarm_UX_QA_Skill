@@ -129,6 +129,16 @@
       "url": "https://www.youtube.com/watch?v=L3baZYCzjWE&t=361s",
       "locator": "06:01.27 decoded frame. The work card displays 6% directly above a long dark track with a small green fill at its start.",
       "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-IFVKj-gBoFM-702": {
+      "url": "https://www.youtube.com/watch?v=IFVKj-gBoFM&t=702s",
+      "locator": "11:42.33 decoded frame. A light Export action with a download icon is next to the displayed reporting period on the dashboard.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-msDI-hM-iME-450": {
+      "url": "https://www.youtube.com/watch?v=msDI-hM-iME&t=450s",
+      "locator": "07:30.63 decoded frame. A chevron sits beside the booking total. Earlier frames show individual selection checks next to reservation dates and a separate select-all control.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
     }
   },
   "checks": {
@@ -470,6 +480,22 @@
       "acceptable": "The percentage and fill move together for the changed task. Sorting keeps both values on the card for that task.",
       "counterexample": "After sorting, a card reads 6% but keeps the half-filled bar from the task that previously occupied that position.",
       "sources": ["yt-L3baZYCzjWE-361"]
+    },
+    "VID-27": {
+      "title": "Check that a dashboard export uses the displayed reporting period",
+      "surfaces": ["dashboard", "export", "date range"],
+      "inspect": "Use test data with different records in two date ranges. Select the first range, export it, switch to the second range and export again. Compare the file contents with the displayed period and records in each case.",
+      "acceptable": "Each export contains the records for the period shown when the user selected Export, including the correct boundary dates.",
+      "counterexample": "The dashboard has switched to June, but the download still contains the May records from the previous selection.",
+      "sources": ["yt-IFVKj-gBoFM-702"]
+    },
+    "VID-28": {
+      "title": "Keep a booking total and its breakdown in sync with selection",
+      "surfaces": ["booking", "pricing", "disclosure"],
+      "inspect": "In a booking list with a selected-items total, choose two test reservations with different amounts, open the total and compare the line items. Deselect one reservation and check the total and its breakdown again.",
+      "acceptable": "Both views identify the same selected reservations. The displayed total reconciles with their amounts and any separately labeled fees or discounts.",
+      "counterexample": "The total updates after a reservation is deselected, but the expanded list still includes its price.",
+      "sources": ["yt-msDI-hM-iME-450"]
     }
   }
 }
