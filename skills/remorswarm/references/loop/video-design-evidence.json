@@ -467,7 +467,7 @@
     },
     "yt-tml7NkiT5S4-480": {
       "url": "https://www.youtube.com/watch?v=tml7NkiT5S4&t=480s",
-      "locator": "08:00.97 retained frame. The tutorial places a zoomed-in editing view beside a phone-sized presentation of the same section. The text and image cards appear at different on-screen sizes.",
+      "locator": "08:00.97 retained frame. The slide shows the same text larger in the editing view on the left and smaller in the phone preview on the right.",
       "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
     }
   },
@@ -1094,7 +1094,7 @@
     "VID-62": {
       "title": "Apply the duration and easing specified for the selected motion mode",
       "surfaces": ["motion", "design system", "component preview"],
-      "inspect": "Use two motion modes with deliberately different duration and easing values. Run the same component transition under each and compare its observed timing and easing with the values resolved for that mode. Check the reduced-motion variant where defined.",
+      "inspect": "In a test copy, use two motion modes with distinct duration and easing values. Run the same transition in each and compare it with the values specified for that mode. Change only one mode’s duration token, rerun both previews and check the reduced-motion variant where defined.",
       "acceptable": "The component uses the duration and easing belonging to the same selected mode. Changing a token in one mode affects only the intended preview or component instances.",
       "counterexample": "The component picks up the expressive duration but retains the default mode’s easing.",
       "sources": ["yt-9GJbVpEIIZg-1213", "yt-9GJbVpEIIZg-1303"]
@@ -1110,7 +1110,7 @@
     "VID-64": {
       "title": "Reposition a schedule entry after its time changes",
       "surfaces": ["timeline", "schedule", "editing"],
-      "inspect": "In a day view ordered by time, move a middle test entry to a time earlier than the first entry. Save, reopen the day and compare the row order and labels with the saved times.",
+      "inspect": "In one group of a time-ordered day view, note a middle test entry and a named neighbor. Change the middle entry’s time so it must cross that neighbor under the displayed sort order. Save and reopen the day. Compare their new positions, times and attached notes.",
       "acceptable": "Entries within the same chronological group follow the declared order after editing and reopening. The moved entry keeps its own notes and actions.",
       "counterexample": "An entry edited to 07:00 stays below the 08:30 entry in an ascending daily schedule.",
       "sources": ["yt-XBC0vat4JIo-702"]
@@ -1142,8 +1142,8 @@
     "VID-68": {
       "title": "Open a scannable offer on the device displaying it",
       "surfaces": ["promotion", "product detail", "mobile"],
-      "inspect": "Open a scan-to-redeem promotion on a phone. Use the on-screen route to reach the offer, then compare it with the destination obtained by scanning the code from another device. Stop before redeeming a real offer.",
-      "acceptable": "A shopper using one device can reach the same offer with its applicable terms. The status and destination match the scannable version.",
+      "inspect": "Use two equivalent disposable offers in a test environment with known scan behavior. Open the first offer on the phone displaying its code. Scan the second test code from another device. For codes that open a preview, compare the destinations and terms. For codes that redeem immediately, compare the receipts in the test account.",
+      "acceptable": "Both routes provide the promised offer on the stated terms. A preview opens the intended destination. For immediate redemption, each disposable code produces exactly one matching test receipt.",
       "counterexample": "The mobile page tells the shopper to scan a code on that same screen and provides no usable way to open or copy the offer.",
       "sources": ["yt-y4dzWrby5cI-672"]
     },

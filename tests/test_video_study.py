@@ -7,7 +7,7 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
-from check_video_study import CATALOG, INDEX, VideoStudyError, report
+from check_video_study import CATALOG, INDEX, VideoStudyError, frame_url, report
 
 
 class VideoStudyTests(unittest.TestCase):
@@ -74,22 +74,19 @@ class VideoStudyTests(unittest.TestCase):
         index, rows = self.read_study()
         review = json.loads(INDEX.with_name(index['retained_frame_review']['record']).read_bytes())
         catalog = json.loads(CATALOG.read_bytes())
-        observations = {(r['id'], f['time_s']): f for r in [*rows, index['frame_review_followup']]
-                        for f in r['attended_frames']}
-        accepted = {check for candidate in review['candidates'] if candidate['outcome'] == 'incorporated'
-                    for check in candidate['checks']}
-        expected = {(check, catalog['sources'][source]['url']) for check in accepted
-                    for source in catalog['checks'][check]['sources']}
+        expected = {(check, row['id'], frame['time_s'], frame['sha256'])
+                    for row in [*rows, index['frame_review_followup']] for frame in row['attended_frames']
+                    if frame.get('review_method') == 'offline_original_frame' for check in frame['checks']}
         cited = set()
         for candidate in review['candidates']:
             for frame in candidate['frames']:
                 for check in frame.get('cited_by', []):
                     self.assertIn(check, candidate['checks'])
-                    observed = observations[frame['video'], frame['time_s']]
-                    self.assertEqual(observed['sha256'], frame['sha256'])
-                    self.assertIn(check, observed['checks'])
-                    url = f"https://www.youtube.com/watch?v={frame['video']}&t={int(frame['time_s'])}s"
-                    cited.add((check, url))
+                    self.assertEqual(candidate['outcome'], 'incorporated')
+                    url = frame_url(frame['video'], frame['time_s'])
+                    sources = catalog['checks'][check]['sources']
+                    self.assertIn(url, {catalog['sources'][source]['url'] for source in sources})
+                    cited.add((check, frame['video'], frame['time_s'], frame['sha256']))
         self.assertEqual(cited, expected)
 
     def test_retained_screening_totals_keep_unreadable_frames_separate(self) -> None:
