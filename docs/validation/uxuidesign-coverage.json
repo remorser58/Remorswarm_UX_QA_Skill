@@ -1420,6 +1420,7 @@
     }
   },
   "coverage": {
+    "as_of": "2026-12-04",
     "with_content_review": 18,
     "with_all_available_caption_cues_read": 18,
     "with_attended_frames": 18,
@@ -1464,6 +1465,11 @@
       {"id": "2JB_WYGs1vg", "played_ranges_s": [[0, 159.9]]},
       {"id": "4oHocvHY-B4", "played_ranges_s": [[0, 153.6]]}
     ]
+  },
+  "native_player_reviews": {
+    "records": "uxuidesign-player-reviews.jsonl",
+    "method": "Each line identifies a video by feed and one-based inventory index. The player reports the time ranges during playback. Each attended frame has a decoded presentation timestamp, a JPEG SHA-256 and a visual observation. The player clock and frame timestamp can differ by a fraction of a frame at pause.",
+    "scope": "Gaps between the recorded ranges are unreviewed. Caption analysis and player timing tests alone do not establish visual coverage. A complete audiovisual review requires evidence of both the picture and the audio across the video."
   },
   "access_review": "The 18-item development sample used yt-dlp captions and native-player frames. Those routes fall outside the shipped research policy in references/research/public-page-access.md, which permits the official Data API for video metadata and comments. Caption and visual files supplied for offline analysis could support further review.",
   "publisher_site": {

@@ -109,6 +109,16 @@
       "url": "https://www.youtube.com/watch?v=cOXiN80n9hM&t=866s",
       "locator": "14:26 paused frame. Figma shows a 36 × 36 selection around the circular Back button over the map. The live hit bounds and gesture responses require testing on the product.",
       "terms": "Public YouTube video by Madia Designer (@UXUIDesign). YouTube Terms of Service: https://www.youtube.com/static?template=terms. Original QA wording; reference link only."
+    },
+    "yt-1ZMQ89sgQeU-430": {
+      "url": "https://www.youtube.com/watch?v=1ZMQ89sgQeU&t=430s",
+      "locator": "07:10 decoded frame. The onboarding mockup shows three short progress marks above the blue Next button. The first mark is dark and the other two are light.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-1ZMQ89sgQeU-3850": {
+      "url": "https://www.youtube.com/watch?v=1ZMQ89sgQeU&t=3850s",
+      "locator": "1:04:10 decoded frame. The same listing appears on light and dark screens. A light panel under each image groups the discount, bold current price and struck-through former price.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
     }
   },
   "checks": {
@@ -418,6 +428,22 @@
       "sources": [
         "yt-cOXiN80n9hM-866"
       ]
+    },
+    "VID-23": {
+      "title": "Keep the onboarding progress mark in sync with the page",
+      "surfaces": ["onboarding", "progress", "navigation"],
+      "inspect": "Start a multi-page introduction. Locate the current page in the progress marks, choose Next and compare the new mark with the new heading. Use the supported backward action if the flow provides one.",
+      "acceptable": "Exactly one mark identifies the displayed page after each move. Its position agrees with the sequence of headings in both directions the flow supports.",
+      "counterexample": "Next displays the second heading but leaves the first of three marks highlighted.",
+      "sources": ["yt-1ZMQ89sgQeU-430"]
+    },
+    "VID-24": {
+      "title": "Keep current and former listing prices identifiable across themes",
+      "surfaces": ["product-card", "pricing", "dark mode", "catalog"],
+      "inspect": "Open the same discounted listing in each supported theme. Read the amount payable, the former price and the discount from the card, then open the listing and compare the amounts.",
+      "acceptable": "Each theme exposes the same payable amount. The former price remains distinguishable and the discount still refers to this listing.",
+      "counterexample": "In the dark theme the strike through the former price disappears on the card, leaving two amounts that both look payable.",
+      "sources": ["yt-1ZMQ89sgQeU-3850"]
     }
   }
 }
