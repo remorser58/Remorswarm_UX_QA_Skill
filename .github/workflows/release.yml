@@ -191,6 +191,7 @@ jobs:
           (cd dist/release && sha256sum -c SHA256SUMS.txt)
 
       - name: Publish GitHub Release if tag not already released
+        shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -198,8 +199,9 @@ jobs:
             echo "Release $RELEASE_TAG already exists; skipping publish." >> "$GITHUB_STEP_SUMMARY"
             exit 0
           fi
+          RELEASE_COMMIT="$(git rev-parse HEAD)"
           TAG_SHA="$(git ls-remote --tags origin "refs/tags/$RELEASE_TAG" "refs/tags/$RELEASE_TAG^{}" | awk 'NR == 1 { sha = $1 } /\^\{\}$/ { sha = $1 } END { print sha }')"
-          if [ -n "$TAG_SHA" ] && [ "$TAG_SHA" != "$(git rev-parse HEAD)" ]; then
+          if [ -n "$TAG_SHA" ] && [ "$TAG_SHA" != "$RELEASE_COMMIT" ]; then
             echo "Refusing to release a tag that points outside the verified commit." >&2
             exit 1
           fi
@@ -225,14 +227,14 @@ jobs:
           NOTES_ARGS=()
           NOTES_PATH="docs/release-notes-${RELEASE_TAG}.md"
           if [ -f "$NOTES_PATH" ]; then
-            NOTES_ARGS=(--notes "Release details and upgrade guidance: https://github.com/${GITHUB_REPOSITORY}/blob/${RELEASE_TAG}/${NOTES_PATH}")
+            NOTES_ARGS=(--notes "Release details and upgrade guidance: https://github.com/${GITHUB_REPOSITORY}/blob/${RELEASE_COMMIT}/${NOTES_PATH}")
           fi
           gh release create "$RELEASE_TAG" \
             dist/release/remorswarm.zip \
             dist/release/react-design-system.zip \
             dist/release/release-manifest.json \
             dist/release/SHA256SUMS.txt \
-            --target "$(git rev-parse HEAD)" \
+            --target "$RELEASE_COMMIT" \
             --title "Remorswarm UX QA $RELEASE_TAG" \
             --generate-notes \
             "${NOTES_ARGS[@]}" \
