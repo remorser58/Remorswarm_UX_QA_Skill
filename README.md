@@ -34,7 +34,7 @@ and component tests do not establish that result.
 
 For a responsive React task, the swarm can select a sourced check with `python3 skills/remorswarm/scripts/ux_loop.py design-checks --surface form`. A host can bind the same task to mobile, tablet and desktop, test its Storybook interaction and accessibility, and verify the affected public page's sharing metadata. [React UI replay contract](skills/remorswarm/references/loop/provider-contract.md#8-react-ui-replay-across-responsive-layouts) · [Rendered fixture results](docs/validation/react-ui-replay-20261204.md) · [Video study coverage](docs/validation/uxuidesign-coverage.json)
 
-OpenGestalt-informed design review adds three context profiles and eight sourced checks for hierarchy, consistency and scoped refinement. The host can read existing OpenGestalt reports with `design-review`, then bind useful OG checks to the normal fix and replay flow. Imported scores remain advisory. [Contextual design review](skills/remorswarm/references/loop/opengestalt.md)
+Design review connects the improvement packet's tasks, recorded UI evidence and preserved product decisions with the existing design questions. The host uses `design-review` to inspect a selected journey before the normal fix and replay flow. Reported failures and missing evidence remain visible; the review does not declare product acceptance. [Design review](skills/remorswarm/references/loop/design-review.md)
 
 ## Install
 
