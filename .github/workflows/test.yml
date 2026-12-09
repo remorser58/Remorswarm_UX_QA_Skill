@@ -82,14 +82,14 @@ jobs:
           const playwright = path.resolve('skills/remorswarm/drivers/web/node_modules/playwright');
           const executable = require(playwright).chromium.executablePath();
           const launch = `
-            const [playwright, executablePath, cwd] = process.argv.slice(1);
+            const [playwright, executablePath, cwd, chromiumTmpdir] = process.argv.slice(1);
             (async () => {
               let browser;
               try {
                 browser = await require(playwright).chromium.launch({
                   headless: true, executablePath, timeout: Math.min(10000, 30 * 1000),
                   handleSIGINT: false, handleSIGTERM: false, handleSIGHUP: false,
-                  env: { PATH: '/usr/bin:/bin', HOME: cwd, TMPDIR: cwd, LANG: 'C', LC_ALL: 'C' },
+                  env: { PATH: '/usr/bin:/bin', HOME: cwd, TMPDIR: chromiumTmpdir, LANG: 'C', LC_ALL: 'C' },
                   args: ['--disable-background-networking', '--disable-component-update', '--disable-quic',
                     '--host-resolver-rules=MAP * ~NOTFOUND', '--force-webrtc-ip-handling-policy=disable_non_proxied_udp'],
                 });
@@ -98,18 +98,35 @@ jobs:
               }
             })().catch(error => { console.error(error.message); process.exitCode = 1; });
           `;
-          const deep = path.join(root, 'work', 'local-execution', 'run', 'evidence',
-            'fixture-owned-attempt-' + '0'.repeat(64), 'scratch');
-          fs.mkdirSync(deep, {recursive: true, mode: 0o700});
-          const short = fs.mkdtempSync(path.join(path.dirname(root), 'j.'));
-          for (const [probe, cwd] of [['deep', deep], ['short', short]]) {
-            console.log(JSON.stringify({probe, tmpdirBytes: Buffer.byteLength(cwd)}));
-            const child = spawnSync(process.execPath, ['-e', launch, playwright, executable, cwd], {
+          const deepPath = digit => {
+            const cwd = path.join(root, 'work', 'local-execution', 'run', 'evidence',
+              'fixture-owned-attempt-' + digit.repeat(64), 'scratch');
+            fs.mkdirSync(cwd, {recursive: true, mode: 0o700});
+            return cwd;
+          };
+          const shortPath = () => fs.mkdtempSync(path.join(path.dirname(root), 'j.'));
+          const deep = deepPath('0');
+          const short = shortPath();
+          const probes = [
+            ['deep', deep, deep],
+            ['short', short, short],
+            ['deep-chromium-short-tmpdir', deepPath('1'), shortPath()],
+          ];
+          for (const [probe, cwd, chromiumTmpdir] of probes) {
+            console.log(JSON.stringify({probe, nodeTmpdirBytes: Buffer.byteLength(cwd),
+              chromiumTmpdirBytes: Buffer.byteLength(chromiumTmpdir)}));
+            const child = spawnSync(process.execPath, ['-e', launch, playwright, executable, cwd, chromiumTmpdir], {
               cwd, env: { PATH: '/usr/bin:/bin', HOME: cwd, TMPDIR: cwd, LANG: 'C', LC_ALL: 'C', DEBUG: 'pw:browser' },
               stdio: 'inherit',
             });
             if (child.error) throw child.error;
             console.log(JSON.stringify({probe, launchExitCode: child.status, signal: child.signal}));
+            if (probe === 'deep-chromium-short-tmpdir' && child.status === 0) {
+              const mode = entry => (fs.lstatSync(entry).mode & 0o777).toString(8);
+              const entries = fs.readdirSync(chromiumTmpdir).sort().map(name =>
+                ({name, mode: mode(path.join(chromiumTmpdir, name))}));
+              console.log(JSON.stringify({probe, afterClose: {mode: mode(chromiumTmpdir), entries}}));
+            }
           }
           JS
           fixture="$probe_root/browser-journey-result"
