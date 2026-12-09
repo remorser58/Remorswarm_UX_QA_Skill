@@ -114,6 +114,20 @@ installation and performs no downloads or install hooks. It verifies package
 integrity again after the browser test and compares the candidate with current
 inputs. `validation.json` records each check and its log.
 
+The complete Python suite has a bounded 1,800-second step budget; timeouts still
+fail the candidate. The Node 22 job in the Test workflow and the Release workflow's
+verify job prepare the pinned browser dependencies and run this same checker on
+the extracted package. Both preserve `validation.json` and its logs as Actions
+artifacts. A failed or skipped browser check keeps `ready: false` and prevents
+the release verify job from admitting publication.
+
+The extracted ergonomics example runs its documented swarm and bench commands
+and must retain its two seeded findings and expected synthetic score. The shipped
+storyboard is opened directly in the same prepared Chromium at 320 and 390 CSS
+pixels; the check records its file hash and measured panel/text bounds and fails
+on clipping. These are fixture and layout regressions, not screen-reader or
+real-user validation.
+
 The extracted installation also runs `examples/journey/run_fixture.py`. This
 starts from an empty directory, prepares three reviewed sample files, reuses two
 pre-authored PRD hypotheses, invokes actual local Python adapters and verifies
