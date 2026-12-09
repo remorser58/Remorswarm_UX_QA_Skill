@@ -53,9 +53,15 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
     design = commands.add_parser("design-checks", help="Look up a design check or browse checks for a surface")
-    design.add_argument("id", nargs="?", help="One UXD, PAT or VID check ID")
+    design.add_argument("id", nargs="?", help="One UXD, PAT, VID or OG check ID")
     design.add_argument("--surface", help="Filter the index by a surface tag, such as form or navigation")
     design.add_argument("--offset", type=int, default=0, help="Continue an index page at its next_offset")
+    design.add_argument("--profile", help="OpenGestalt context: product-ui, system-polish or editorial-showcase")
+    review = commands.add_parser("design-review", help="Read OpenGestalt JSON as design leads without granting a UX verdict")
+    review.add_argument("--profile", required=True, help="Product-bound OpenGestalt context profile")
+    review.add_argument("--candidate", required=True, help="Exact candidate id shared by the supplied reports")
+    for kind in ("dom", "score", "epoch", "taste"):
+        review.add_argument("--" + kind, type=Path, help="Explicit local OpenGestalt " + kind + " JSON export")
     validator = commands.add_parser("validate", help="Validate packet graph; optional local artifact hash checks")
     validator.add_argument("packet", type=Path)
     validator.add_argument("--evidence-root", type=Path)
@@ -95,9 +101,14 @@ def main(argv: list[str] | None = None) -> int:
     try:
         if args.command == "design-checks":
             catalog = DesignChecks()
-            if args.id and (args.surface is not None or args.offset):
+            if args.id and (args.surface is not None or args.offset or args.profile is not None):
                 raise ContractError("Choose one check ID or use index filters")
-            emit(catalog.get(args.id) if args.id else catalog.page(args.surface, args.offset))
+            emit(catalog.get(args.id) if args.id else catalog.page(args.surface, args.offset, profile=args.profile))
+            return 0
+        if args.command == "design-review":
+            from .opengestalt import design_review
+            emit(design_review(profile=args.profile, candidate=args.candidate,
+                               dom=args.dom, score=args.score, epoch=args.epoch, taste=args.taste))
             return 0
         if args.command == "next":
             from .iteration import next_action

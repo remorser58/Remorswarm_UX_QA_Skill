@@ -6,7 +6,7 @@ import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
 import vm from 'node:vm';
-import { validateRequest, routeReply, disableUnroutedTransports } from './journey_bridge.mjs';
+import { validateRequest, routeReply, disableUnroutedTransports, createOwnedChromiumTemp } from './journey_bridge.mjs';
 
 function request() {
   return {
@@ -118,3 +118,104 @@ test('unrouted transport guard removes constructors and prevents restoration bef
   assert.equal(vm.runInContext('Object.isFrozen(__remorswarmOwnedNetworkGuard.disabled)', context), true);
   assert.deepEqual(calls, [], 'the guard must never call the original transport');
 });
+
+function tempForTest(t) {
+  const owned = createOwnedChromiumTemp();
+  // These paths and any replacements below belong only to this test.
+  t.after(() => fs.rmSync(owned.path, { recursive: true, force: true }));
+  return owned;
+}
+
+test('Linux Chromium temp allocation stays short and private under a deep inherited TMPDIR',
+  { skip: process.platform !== 'linux' }, t => {
+    const previous = process.env.TMPDIR;
+    process.env.TMPDIR = path.join('/tmp', ...Array(20).fill('deep-owned-journey'));
+    try {
+      const first = tempForTest(t), second = tempForTest(t);
+      assert.notEqual(first.path, second.path);
+      for (const owned of [first, second]) {
+        const entry = fs.lstatSync(owned.path, { bigint: true });
+        assert.equal(path.dirname(owned.path), fs.realpathSync('/tmp'));
+        assert.ok(Buffer.byteLength(owned.path) <= 48);
+        assert.equal(entry.isDirectory(), true);
+        assert.equal(entry.isSymbolicLink(), false);
+        assert.equal(entry.uid, BigInt(process.getuid()));
+        assert.equal(entry.mode & 0o7777n, 0o700n);
+        assert.equal(fs.realpathSync(owned.path), owned.path);
+        assert.equal(Object.isFrozen(owned), true);
+        assert.throws(() => { owned.path = '/unowned'; }, TypeError);
+        assert.equal(owned.cleanup(true), true);
+      }
+    } finally {
+      if (previous === undefined) delete process.env.TMPDIR;
+      else process.env.TMPDIR = previous;
+    }
+  });
+
+test('Linux Chromium temp cleanup preserves an empty directory without exact confirmation',
+  { skip: process.platform !== 'linux' }, t => {
+    const owned = tempForTest(t);
+    for (const confirmation of [false, undefined, null, 0, 1, 'true']) {
+      assert.equal(owned.cleanup(confirmation), false);
+      assert.equal(fs.lstatSync(owned.path).isDirectory(), true);
+    }
+    assert.equal(owned.cleanup(true), true);
+  });
+
+test('Linux Chromium temp cleanup preserves neighbors and later occupants of its old path',
+  { skip: process.platform !== 'linux' }, t => {
+    const owned = tempForTest(t), neighbor = tempForTest(t);
+    const sentinel = path.join(neighbor.path, 'sentinel');
+    fs.writeFileSync(sentinel, 'another owned test directory');
+    assert.equal(owned.cleanup.call({ path: neighbor.path }, true), true);
+    assert.equal(fs.existsSync(owned.path), false);
+    assert.equal(fs.readFileSync(sentinel, 'utf8'), 'another owned test directory');
+    fs.mkdirSync(owned.path, { mode: 0o700 });
+    const replacement = path.join(owned.path, 'replacement');
+    fs.writeFileSync(replacement, 'later occupant');
+    assert.equal(owned.cleanup(true), true);
+    assert.equal(fs.readFileSync(replacement, 'utf8'), 'later occupant');
+    assert.equal(fs.readFileSync(sentinel, 'utf8'), 'another owned test directory');
+  });
+
+test('Linux Chromium temp cleanup refuses changed permissions, directory identity and symlinks',
+  { skip: process.platform !== 'linux' }, t => {
+    const exposed = tempForTest(t);
+    fs.chmodSync(exposed.path, 0o750);
+    assert.equal(exposed.cleanup(true), false);
+    assert.equal(fs.statSync(exposed.path).mode & 0o7777, 0o750);
+    fs.chmodSync(exposed.path, 0o700);
+    assert.equal(exposed.cleanup(true), true);
+
+    const replaced = tempForTest(t), holder = tempForTest(t);
+    const saved = path.join(holder.path, 'original');
+    fs.renameSync(replaced.path, saved);
+    fs.mkdirSync(replaced.path, { mode: 0o700 });
+    assert.equal(replaced.cleanup(true), false);
+    assert.equal(fs.lstatSync(replaced.path).isDirectory(), true);
+    assert.equal(fs.lstatSync(saved).isDirectory(), true);
+
+    const linked = tempForTest(t), linkHolder = tempForTest(t), foreign = tempForTest(t);
+    fs.renameSync(linked.path, path.join(linkHolder.path, 'original'));
+    const sentinel = path.join(foreign.path, 'sentinel');
+    fs.writeFileSync(sentinel, 'keep outside the linked resource');
+    fs.symlinkSync(foreign.path, linked.path);
+    assert.equal(linked.cleanup(true), false);
+    assert.equal(fs.lstatSync(linked.path).isSymbolicLink(), true);
+    assert.equal(fs.readFileSync(sentinel, 'utf8'), 'keep outside the linked resource');
+  });
+
+test('Linux Chromium temp cleanup fails closed on nonempty or unexpectedly missing directories',
+  { skip: process.platform !== 'linux' }, t => {
+    const occupied = tempForTest(t);
+    const sentinel = path.join(occupied.path, 'leftover');
+    fs.writeFileSync(sentinel, 'preserve an unexpected leftover');
+    assert.equal(occupied.cleanup(true), false);
+    assert.equal(fs.readFileSync(sentinel, 'utf8'), 'preserve an unexpected leftover');
+    fs.unlinkSync(sentinel);
+    assert.equal(occupied.cleanup(true), true);
+
+    const missing = tempForTest(t);
+    fs.rmdirSync(missing.path);
+    assert.equal(missing.cleanup(true), false);
+  });

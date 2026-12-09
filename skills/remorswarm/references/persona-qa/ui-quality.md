@@ -40,7 +40,7 @@ Treat a component as a small public system, not a screenshot. Inspect the compon
 | Layer geometry | a component, overlay, sticky/fixed layer or transparent hit target covers required text or a control | same-state painted screenshot, layer/stack evidence and task consequence; record `component_occlusion` separately |
 | Interaction | focus indicator, tooltip for icon-only controls, keyboard activation, loading feedback, error association, focus return | action trace, capture before/after, accessibility fields; screen-reader speech remains separate |
 
-Do not turn a design-system recommendation into a defect automatically. A finding needs a task consequence, a stated product intent, a Figma/spec conflict, or a directly verified component rule. Keep taste, brand preference and untested states in the annex.
+Findings need a task consequence, confirmed intent/spec conflict or verified component rule; keep taste and untested states in the annex. For OpenGestalt context/report review, read `references/loop/opengestalt.md` by section; verify critiques in current pixels.
 
 ## Component and screen matrix
 
@@ -90,4 +90,3 @@ Inspect only the feature slice needed to answer the question. Record the target 
 - [Atlassian link icon button guidance](https://atlassian.design/components/button/link-icon-button/usage): distinguish URL-changing links from on-page actions and give icon-only buttons a clear name.
 
 These references are comparison material, not a universal visual style. Record the local product's approved Figma and intent before applying any principle.
-

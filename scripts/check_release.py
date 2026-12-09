@@ -185,7 +185,10 @@ def main(argv=None):
 
     input_snapshot_before = snapshot_validation_inputs(ROOT, exclude_output=output)
     python = sys.executable
-    check("unit-tests", [python, "-m", "unittest", "discover", "-s", "tests", "-p", "test_*.py"])
+    # The complete suite exceeds ten minutes on supported runners. Keep a
+    # bounded budget without treating a timeout or skipped browser as a pass.
+    check("unit-tests", [python, "-m", "unittest", "discover", "-s", "tests", "-p", "test_*.py"],
+          timeout=1800)
     check("release-files", [python, ROOT / "scripts/release_files.py"])
     extracted_skill = None
     base_arguments = ["--base-skill", base] if base else []
@@ -220,6 +223,38 @@ def main(argv=None):
                                "reason": "A linked platform method body, including its command, is readable"})
                 check("extracted-smoke", [python, extracted_skill / "scripts/remorswarm.py",
                                           "smoke"], cwd=output)
+                sample = extracted_skill / "examples/ergonomics"
+                ergonomics_result = output / "ergonomics-example-result"
+                example_ok = check("extracted-ergonomics-example",
+                    [python, launcher, "ergonomics", "swarm", "--runs", sample / "run",
+                     "--profiles", sample / "profiles.json", "--out", ergonomics_result,
+                     "--title", "Synthetic icon toggle"], cwd=extracted_skill)
+                score_ok = example_ok and check("extracted-ergonomics-score",
+                    [python, launcher, "ergonomics", "bench", "--key", sample / "answer-key.json",
+                     "--findings", ergonomics_result / "findings.json",
+                     "--profiles", sample / "profiles.json",
+                     "--out", ergonomics_result / "score.json"], cwd=extracted_skill)
+                try:
+                    score = json.loads((ergonomics_result / "score.json").read_text()) if score_ok else {}
+                    finding_data = json.loads((ergonomics_result / "findings.json").read_text()) if score_ok else {}
+                    findings = finding_data.get("findings") if isinstance(finding_data, dict) else None
+                    finding_checks = sorted(row["check_id"] for row in findings
+                        if isinstance(row, dict) and isinstance(row.get("check_id"), str)) if isinstance(findings, list) else []
+                    report_text = (ergonomics_result / "report.md").read_text() if score_ok else ""
+                    expected = (isinstance(score, dict) and score.get("suite") == "synthetic-icon-toggle"
+                                and score.get("defects") == 2 and score.get("recall_strict") == 1.0
+                                and score.get("severity_agreement") == 1.0
+                                and isinstance(findings, list) and len(findings) == 2
+                                and finding_checks == ["SM-01", "UI-01"]
+                                and all(token in report_text for token in ("#toggle", "SM-01", "UI-01")))
+                    example_record = {"name": "extracted-ergonomics-expected-findings",
+                                      "passed": bool(score_ok and expected),
+                                      "reason": "Two authored fixture defects remain reported; not live UX evidence"}
+                except (OSError, ValueError) as error:
+                    example_record = {"name": "extracted-ergonomics-expected-findings",
+                                      "passed": False, "error": str(error)}
+                checks.append(example_record)
+                print(json.dumps(example_record), flush=True)
                 check("extracted-local-journey", [python, extracted_skill / "examples/journey/run_fixture.py",
                       "--out", output / "local-journey-result"], cwd=output)
                 check("extracted-research-journey", [python, extracted_skill / "examples/journey/run_fixture.py",
@@ -253,6 +288,59 @@ def main(argv=None):
                 check("browser-bridge-contract", [node, "--test", "journey_bridge.test.mjs"], cwd=driver)
                 check("extracted-browser-journey", [python, extracted_skill / "examples/journey/run_browser_fixture.py",
                       "--research", "--out", output / "browser-journey-result"], cwd=output, timeout=180)
+                # Open the shipped SVG itself: a responsive wrapper could conceal
+                # intrinsic overflow. Reuse only the prepared extracted runtime.
+                check("extracted-storyboard-layout", [node, "-e", r"""
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const {pathToFileURL} = require('node:url');
+const {createHash} = require('node:crypto');
+const skill = path.resolve(process.argv[1]);
+const {chromium} = require(path.join(skill, 'drivers/web/node_modules/playwright'));
+const svg = path.join(skill, 'examples/ergonomics/toggle-storyboard.svg');
+const sha256 = createHash('sha256').update(fs.readFileSync(svg)).digest('hex');
+(async () => {
+  const browser = await chromium.launch({headless: true});
+  try {
+    for (const width of [320, 390]) {
+      const page = await browser.newPage({viewport: {width, height: 850}});
+      await page.goto(pathToFileURL(svg).href);
+      await page.evaluate(() => document.fonts.ready);
+      const measured = await page.evaluate(() => {
+        const box = element => {
+          if (!element) return null;
+          const r = element.getBoundingClientRect();
+          return {x: r.x, y: r.y, right: r.right, bottom: r.bottom,
+                  width: r.width, height: r.height};
+        };
+        const root = document.documentElement;
+        return {tag: root.localName, viewport: innerWidth, root: box(root),
+                panels: ['before', 'after', 'report'].map(id => box(document.getElementById(id))),
+                texts: [...document.querySelectorAll('text')].map(element =>
+                  ({text: element.textContent.trim(), ...box(element)}))};
+      });
+      assert.equal(measured.tag, 'svg');
+      assert.equal(measured.viewport, width);
+      assert.ok(measured.root.width > 0 && measured.root.x >= -1 && measured.root.right <= width + 1);
+      assert.ok(measured.panels.every(r => r && r.width > 0 && r.height > 0 &&
+        r.x >= -1 && r.right <= width + 1 && r.y >= measured.root.y - 1 &&
+        r.bottom <= measured.root.bottom + 1));
+      assert.ok(measured.texts.length >= 10);
+      assert.equal(measured.texts.filter(r => r.text === 'ILLUSTRATION ONLY').length, 3);
+      for (const r of measured.texts) {
+        assert.ok(r.width > 0 && r.height > 0 && r.x >= -1 && r.right <= width + 1 &&
+                  r.y >= measured.root.y - 1 && r.bottom <= measured.root.bottom + 1,
+                  JSON.stringify({width, text: r.text, bounds: r}));
+      }
+      console.log(JSON.stringify({sha256, width, passed: true, measured}));
+      await page.close();
+    }
+  } finally {
+    await browser.close();
+  }
+})().catch(error => { console.error(error); process.exitCode = 1; });
+""", extracted_skill], cwd=output, timeout=60)
                 check("post-browser-integrity", [python, extracted_skill / "scripts/remorswarm.py", "verify"])
             except OSError as error:
                 checks.append({"name": "web-driver", "passed": False,

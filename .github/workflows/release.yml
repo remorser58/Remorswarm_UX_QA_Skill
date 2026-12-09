@@ -70,7 +70,7 @@ jobs:
     name: Verify release payload
     needs: gate
     if: needs.gate.outputs.should_release == 'true'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
         with:
@@ -86,8 +86,15 @@ jobs:
           bash -n scripts/install.sh
           bash -n skills/react-design-system/scripts/audit-react-ds.sh
           node --check skills/react-design-system/assets/templates/visual-qa-probe.js
-      - name: Run full Python test suite
-        run: PYTHONDONTWRITEBYTECODE=1 python -m unittest discover -s tests -p 'test_*.py'
+      - name: Prepare pinned browser runtime
+        working-directory: skills/remorswarm/drivers/web
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium
+      - name: Complete extracted release check
+        env:
+          REMORSWARM_NO_UPDATE_CHECK: "1"
+        run: python scripts/check_release.py --output "$RUNNER_TEMP/remorswarm-release-check"
       - name: Run Node tests
         run: node --test skills/remorswarm/drivers/web/journey_bridge.test.mjs tests/scale_browser_guardrails.test.mjs tests/scale_browser_legacy_seed.test.mjs tests/scale_browser_lifecycle.test.mjs tests/scale_browser_action_deadline.test.mjs tests/scale_browser_scroll.test.mjs benchmarks/persona-effectiveness/tests/runner.test.cjs benchmarks/persona-effectiveness-pe2/tests/runner.test.cjs
       - name: Run smoke diagnostics and release asset dry-run
@@ -106,6 +113,15 @@ jobs:
             echo "Tag ${GITHUB_REF_NAME} does not match VERSION ($EXPECTED)" >&2
             exit 1
           fi
+      - name: Preserve complete release check evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-check-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/remorswarm-release-check/validation.json
+            ${{ runner.temp }}/remorswarm-release-check/logs/
+            ${{ runner.temp }}/remorswarm-release-check/browser-journey-result/work/local-execution.json
 
   publish:
     name: Build and publish GitHub Release
@@ -176,12 +192,19 @@ jobs:
           (cd dist/release && sha256sum -c SHA256SUMS.txt)
 
       - name: Publish GitHub Release if tag not already released
+        shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           if gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
             echo "Release $RELEASE_TAG already exists; skipping publish." >> "$GITHUB_STEP_SUMMARY"
             exit 0
+          fi
+          RELEASE_COMMIT="$(git rev-parse HEAD)"
+          TAG_SHA="$(git ls-remote --tags origin "refs/tags/$RELEASE_TAG" "refs/tags/$RELEASE_TAG^{}" | awk 'NR == 1 { sha = $1 } /\^\{\}$/ { sha = $1 } END { print sha }')"
+          if [ -n "$TAG_SHA" ] && [ "$TAG_SHA" != "$RELEASE_COMMIT" ]; then
+            echo "Refusing to release a tag that points outside the verified commit." >&2
+            exit 1
           fi
           IS_LATEST="$(python - <<'PY'
           import json, os, re, subprocess
@@ -202,13 +225,19 @@ jobs:
           if [ "$IS_LATEST" = "true" ]; then
             LATEST_FLAG="--latest"
           fi
+          NOTES_ARGS=()
+          NOTES_PATH="docs/release-notes-${RELEASE_TAG}.md"
+          if [ -f "$NOTES_PATH" ]; then
+            NOTES_ARGS=(--notes "Release details and upgrade guidance: https://github.com/${GITHUB_REPOSITORY}/blob/${RELEASE_COMMIT}/${NOTES_PATH}")
+          fi
           gh release create "$RELEASE_TAG" \
             dist/release/remorswarm.zip \
             dist/release/react-design-system.zip \
             dist/release/release-manifest.json \
             dist/release/SHA256SUMS.txt \
-            --target "$(git rev-parse HEAD)" \
+            --target "$RELEASE_COMMIT" \
             --title "Remorswarm UX QA $RELEASE_TAG" \
             --generate-notes \
+            "${NOTES_ARGS[@]}" \
             $LATEST_FLAG
           echo "Published $RELEASE_TAG (latest=$IS_LATEST) with verified assets." >> "$GITHUB_STEP_SUMMARY"
