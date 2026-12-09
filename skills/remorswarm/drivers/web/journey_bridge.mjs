@@ -253,12 +253,46 @@ function runtime({ discovery = false } = {}) {
   return { ...loaded, executable, playwrightPath, corePath };
 }
 
+/** Short private Linux Chromium temp space; no caller path or inherited TMPDIR. */
+export function createOwnedChromiumTemp() {
+  if (process.platform !== 'linux') reject('runtime_unavailable');
+  const root = fs.realpathSync('/tmp');
+  const prefix = path.join(root, 'rsw-');
+  if (Buffer.byteLength(prefix) + 6 > 48) reject('runtime_unavailable');
+  const uid = BigInt(process.getuid());
+  const directory = fs.mkdtempSync(prefix);
+  const original = fs.lstatSync(directory, { bigint: true });
+  const privateDirectory = entry => entry.isDirectory() && !entry.isSymbolicLink() &&
+    entry.uid === uid && (entry.mode & 0o7777n) === 0o700n;
+  if (!privateDirectory(original) || fs.realpathSync(directory) !== directory) reject('runtime_unavailable');
+  const { dev, ino } = original;
+  let removed = false;
+  return Object.freeze({
+    path: directory,
+    cleanup(confirmed) {
+      if (confirmed !== true) return false;
+      // Never inspect or remove a later occupant of an already cleaned path.
+      if (removed) return true;
+      try {
+        const current = fs.lstatSync(directory, { bigint: true });
+        if (!privateDirectory(current) || current.dev !== dev || current.ino !== ino ||
+            fs.realpathSync(directory) !== directory) return false;
+        // Chromium normally removes its children after close. Preserve leftovers.
+        fs.rmdirSync(directory);
+        removed = true;
+        return true;
+      } catch { return false; }
+    },
+  });
+}
+
 /** Actual execution. No browser is started until every input and runtime is checked. */
 export async function executeRequest(request) {
   const result = { schema_version: 'ux-journey-browser-result.v1', binding: null, problem: null, cleanup_confirmed: true, run: null };
   let ownedBrowser = null, launched = false, launchSettled = true, launchPromise = null, closePromise = null;
   let session = null, timer = null, aborted = null, interrupt = null, flow = null;
   let browserCloseAcknowledged = false;
+  let ownedTemp = null, tempAllocationAttempted = false;
   const onStop = code => { if (!aborted) { aborted = code; interrupt?.(); } };
   const onTerm = () => onStop('cancelled');
   const closeOwned = async () => {
@@ -284,10 +318,14 @@ export async function executeRequest(request) {
     process.once('SIGTERM', onTerm); process.once('SIGINT', onTerm);
     timer = setTimeout(() => onStop('timeout'), request.timeout_seconds * 1000);
     const wrappedPw = { devices: pw.devices, chromium: { launch: async () => {
+      if (process.platform === 'linux') {
+        tempAllocationAttempted = true;
+        ownedTemp = createOwnedChromiumTemp();
+      }
       launched = true; launchSettled = false;
       launchPromise = pw.chromium.launch({ headless: true, executablePath: executable, timeout: Math.min(10000, request.timeout_seconds * 1000),
         handleSIGINT: false, handleSIGTERM: false, handleSIGHUP: false,
-        env: { PATH: '/usr/bin:/bin', HOME: cwd, TMPDIR: cwd, LANG: 'C', LC_ALL: 'C' },
+        env: { PATH: '/usr/bin:/bin', HOME: cwd, TMPDIR: ownedTemp ? ownedTemp.path : cwd, LANG: 'C', LC_ALL: 'C' },
         args: ['--disable-background-networking', '--disable-component-update', '--disable-quic',
           '--host-resolver-rules=MAP * ~NOTFOUND', '--force-webrtc-ip-handling-policy=disable_non_proxied_udp'] });
       try { ownedBrowser = await launchPromise; } finally { launchSettled = true; }
@@ -368,7 +406,10 @@ export async function executeRequest(request) {
     clearTimeout(timer); process.removeListener('SIGTERM', onTerm); process.removeListener('SIGINT', onTerm);
     if (!launchSettled && launchPromise) await within(launchPromise.catch(() => {}), 3000).catch(() => {});
     if (ownedBrowser) await within(closeOwned(), 3000).catch(() => {});
-    result.cleanup_confirmed = launched ? !!ownedBrowser && browserCloseAcknowledged : launchSettled;
+    const browserCleanupConfirmed = launched ? !!ownedBrowser && browserCloseAcknowledged : launchSettled;
+    const tempCleanupConfirmed = !tempAllocationAttempted ||
+      Boolean(ownedTemp && ownedTemp.cleanup(browserCleanupConfirmed));
+    result.cleanup_confirmed = browserCleanupConfirmed && tempCleanupConfirmed;
     if (!result.cleanup_confirmed) result.problem = 'cleanup_uncertain';
   }
   return result;

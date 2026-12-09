@@ -1,6 +1,6 @@
 # v2.1.0 release notes
 
-**Status: prepared for v2.1.0, after v2.0.3.** The [GitHub release listing](https://github.com/remorser58/Remorswarm_UX_QA_Skill/releases) records published versions and their downloadable assets. These notes describe the combined release candidate; the final candidate's checks and publication remain separate steps.
+**Scope: v2.1.0 changes after v2.0.3.** The [GitHub release listing](https://github.com/remorser58/Remorswarm_UX_QA_Skill/releases) records published versions and downloadable assets. Exact tested commits and publication outcomes are recorded on the [integration PR](https://github.com/remorser58/Remorswarm_UX_QA_Skill/pull/85) and its Actions runs.
 
 ## Changes since v2.0.3
 
@@ -31,6 +31,16 @@ Each panel says **Illustration only**. The plus-to-minus change is separate from
 The existing Node.js 22 PR job and the release verification job run the complete `scripts/check_release.py` gate with prepared Playwright and Chromium. That gate checks the Python suite, packaging and extraction, relocated commands, synthetic workflows and browser diagnostics from the extracted installation. Its unit-test timeout is raised from 600 to 1,800 seconds.
 
 The longer timeout does not relax acceptance: failures and timeouts still fail, unavailable browser prerequisites remain incomplete, and `--skip-web` leaves `ready: false`. This describes the candidate's gate; it does not declare that the final combined revision has passed. See the [release procedure](release.md) and [combined integration record](validation/remorswarm-v2.1.0-integration-20261209.md) for commands, exact revisions and verification gates. Synthetic regression results do not establish live product UX or user benefit.
+
+### Run browser journeys from deep Linux workspaces
+
+The owned browser bridge gives Linux Chromium a fresh, short, private temporary directory. This fixes the launch failure reproduced when Chromium inherited the deeply nested evidence directory as `TMPDIR`. The working directory, profile location and evidence paths retain their existing scope.
+
+Browser-close acknowledgement remains required. The bridge removes only its own empty temporary directory after checking identity, ownership and permissions; uncertain cleanup still blocks later dispatch. The existing Node 22 job now runs the real browser-journey fixture before the longer complete check. CI retains the synthetic dispatch state alongside failure logs.
+
+### Find the project overview in Japanese and Chinese
+
+The [Japanese](i18n/README.ja.md) and [Simplified Chinese](i18n/README.zh-CN.md) overviews and language links from current main are preserved. These are project summaries, with links to the detailed installation and behavior documentation.
 
 ## Upgrade guidance
 

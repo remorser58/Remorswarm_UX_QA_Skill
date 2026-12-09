@@ -121,6 +121,7 @@ jobs:
           path: |
             ${{ runner.temp }}/remorswarm-release-check/validation.json
             ${{ runner.temp }}/remorswarm-release-check/logs/
+            ${{ runner.temp }}/remorswarm-release-check/browser-journey-result/work/local-execution.json
 
   publish:
     name: Build and publish GitHub Release

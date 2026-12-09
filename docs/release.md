@@ -118,7 +118,10 @@ The complete Python suite has a bounded 1,800-second step budget; timeouts still
 fail the candidate. The Node 22 job in the Test workflow and the Release workflow's
 verify job prepare the pinned browser dependencies and run this same checker on
 the extracted package. Both preserve `validation.json` and its logs as Actions
-artifacts. A failed or skipped browser check keeps `ready: false` and prevents
+artifacts, together with the generated synthetic browser dispatch state when available.
+The Test job first runs the existing browser-journey diagnostic from a deep work
+directory so launch failures surface before the longer complete checker.
+A failed or skipped browser check keeps `ready: false` and prevents
 the release verify job from admitting publication.
 
 The extracted ergonomics example runs its documented swarm and bench commands
@@ -153,6 +156,12 @@ input-loss task must fail while the normal control passes. Earlier failure
 survives final recovery, and repeated readback preserves the report and originals
 without another dispatch. This is actual browser execution of an authored
 diagnostic, not actual-user evidence, live-product QA or measured UX improvement.
+
+On Linux the owned bridge uses a fresh short 0700 directory for Chromium's
+temporary files. The evidence workspace and HOME retain their existing paths.
+The bridge requires browser-close acknowledgement before removing its own empty
+temporary directory, and checks its identity, owner and permissions first.
+Uncertain browser or temporary-directory cleanup keeps later dispatch blocked.
 
 The output must be a new directory. Failed checks return nonzero. `--skip-web`
 produces a partial report with `ready: false`. Synthetic tests establish local
