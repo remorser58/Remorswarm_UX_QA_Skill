@@ -1,6 +1,6 @@
 # Remorswarm UX QA
 
-[English](README.md) | 한국어 | [PRD · 제품 요구사항](PRD.md)
+[English](README.md) | [日本語](docs/i18n/README.ja.md) | **한국어** | [简体中文](docs/i18n/README.zh-CN.md) | [PRD · 제품 요구사항](PRD.md)
 
 Remorswarm(리모스웜, *ree-mor-swarm*) UX QA는 어느 정도 완성된 제품의 UX를 개선하는 Claude Code·Codex 스킬입니다. 제품 URL이나 저장소와 함께 개선을 요청하면, 에이전트가 제품과 개발자의 결정을 확인하고 초기 QA에서 조사 질문을 찾습니다. 관련 사용자 경험을 조사해 필요한 부분을 수정한 뒤 같은 과업을 다시 실행합니다. 문제 목록, 페르소나, 조사 질문은 미리 준비하지 않아도 됩니다.
 
