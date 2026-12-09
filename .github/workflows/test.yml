@@ -65,6 +65,74 @@ jobs:
           PYTHONPATH=tests PYTHONDONTWRITEBYTECODE=1 python3 -B -m unittest -v test_ergo_seed_bindings test_ergo_profile_binding
       - name: Install Chromium for Playwright
         run: npx playwright install --with-deps chromium
+      - name: Diagnose owned Chromium launch and browser journey
+        working-directory: .
+        shell: bash
+        timeout-minutes: 5
+        env:
+          PYTHONDONTWRITEBYTECODE: "1"
+          REMORSWARM_NO_UPDATE_CHECK: "1"
+        run: |
+          probe_root="$(mktemp -d "$RUNNER_TEMP/journey-launch.XXXXXX")"
+          node - "$probe_root" <<'JS'
+          const fs = require('node:fs');
+          const path = require('node:path');
+          const {spawnSync} = require('node:child_process');
+          const root = fs.realpathSync(process.argv[2]);
+          const playwright = path.resolve('skills/remorswarm/drivers/web/node_modules/playwright');
+          const executable = require(playwright).chromium.executablePath();
+          const launch = `
+            const [playwright, executablePath, cwd] = process.argv.slice(1);
+            (async () => {
+              let browser;
+              try {
+                browser = await require(playwright).chromium.launch({
+                  headless: true, executablePath, timeout: Math.min(10000, 30 * 1000),
+                  handleSIGINT: false, handleSIGTERM: false, handleSIGHUP: false,
+                  env: { PATH: '/usr/bin:/bin', HOME: cwd, TMPDIR: cwd, LANG: 'C', LC_ALL: 'C' },
+                  args: ['--disable-background-networking', '--disable-component-update', '--disable-quic',
+                    '--host-resolver-rules=MAP * ~NOTFOUND', '--force-webrtc-ip-handling-policy=disable_non_proxied_udp'],
+                });
+              } finally {
+                if (browser) await browser.close({ reason: 'Owned reviewed journey finished' });
+              }
+            })().catch(error => { console.error(error.message); process.exitCode = 1; });
+          `;
+          const deep = path.join(root, 'work', 'local-execution', 'run', 'evidence',
+            'fixture-owned-attempt-' + '0'.repeat(64), 'scratch');
+          fs.mkdirSync(deep, {recursive: true, mode: 0o700});
+          const short = fs.mkdtempSync(path.join(path.dirname(root), 'j.'));
+          for (const [probe, cwd] of [['deep', deep], ['short', short]]) {
+            console.log(JSON.stringify({probe, tmpdirBytes: Buffer.byteLength(cwd)}));
+            const child = spawnSync(process.execPath, ['-e', launch, playwright, executable, cwd], {
+              cwd, env: { PATH: '/usr/bin:/bin', HOME: cwd, TMPDIR: cwd, LANG: 'C', LC_ALL: 'C', DEBUG: 'pw:browser' },
+              stdio: 'inherit',
+            });
+            if (child.error) throw child.error;
+            console.log(JSON.stringify({probe, launchExitCode: child.status, signal: child.signal}));
+          }
+          JS
+          fixture="$probe_root/browser-journey-result"
+          if python skills/remorswarm/examples/journey/run_browser_fixture.py --research --out "$fixture" \
+            >"$probe_root/fixture.stdout" 2>"$probe_root/fixture.stderr"; then
+            cat "$probe_root/fixture.stdout"
+          else
+            status=$?
+            python - "$fixture/work/local-execution.json" <<'PY'
+          import json
+          from pathlib import Path
+          import sys
+
+          marker = Path(sys.argv[1])
+          keys = ('problem', 'returncode', 'stdout_bytes', 'stderr_bytes', 'elapsed_seconds')
+          saved = json.loads(marker.read_bytes())['payload']['dispatches'] if marker.is_file() else {}
+          for dispatch in saved.values():
+              diagnostic = dispatch.get('diagnostic')
+              if diagnostic:
+                  print(json.dumps({key: diagnostic.get(key) for key in keys}, sort_keys=True))
+          PY
+            exit "$status"
+          fi
       - name: Complete extracted release check
         working-directory: .
         env:
