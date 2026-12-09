@@ -1,6 +1,8 @@
 # Remorswarm UX QA
 
-**English** | [日本語](docs/i18n/README.ja.md) | [한국어](README.ko.md) | [简体中文](docs/i18n/README.zh-CN.md) | [PRD · 제품 요구사항](PRD.md)
+English | [한국어](README.ko.md) | [PRD · 제품 요구사항](PRD.md)
+
+[日本語](docs/i18n/README.ja.md) | [简体中文](docs/i18n/README.zh-CN.md)
 
 Remorswarm (*ree-mor-swarm*, 리모스웜) UX QA helps developers improve the UX of
 an existing product in Claude Code or Codex. Provide a URL or repository and ask
