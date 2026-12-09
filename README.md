@@ -11,6 +11,8 @@ decisions, discovers questions through baseline QA, researches related user
 experiences, applies scoped reversible fixes and replays the affected tasks.
 A prepared problem list, persona set or research brief is optional.
 
+Remorswarm is the current, standalone product. Its research, persona QA, ergonomics and improvement loop ship together; a separate Remorsearch installation or repository access is not required. Historical Remorsearch research is retained in a private archive. See [migration and archive scope](docs/migration/remorsearch-archive.md).
+
 ## What it does
 
 Four components support that workflow; you do not need to select modes or pass
