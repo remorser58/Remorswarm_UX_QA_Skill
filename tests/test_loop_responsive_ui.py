@@ -157,6 +157,20 @@ class ResponsiveLoopTests(unittest.TestCase):
         self.assertEqual((checked['check_sha256'], checked['sources']), (card['sha256'], card['sources']))
         self.assertEqual(report['next_action']['react_ui_journeys'], self.packet['goal']['react_ui_journeys'])
 
+    def test_opengestalt_card_reaches_existing_improve_and_replay(self):
+        code, card = self.cli('design-checks', 'OG-05')
+        self.assertEqual(code, 0)
+        applied = dict(id=card['id'], application='Name the destination before the user commits.',
+                       check_sha256=card['sha256'], step_id='step-keyboard')
+        replace_artifact(self.packet, self.root, 'artifact-redefinition',
+                         lambda v: v['items'][0]['principles'].append(applied))
+        report = self.improve(0)
+        self.assertEqual(report['accepted_fix_ids'], ['fix-1'])
+        self.assertFalse(report['product_complete'])
+        checked = report['redefinitions'][0]['items'][0]['principles'][-1]
+        self.assertEqual((checked['check_sha256'], checked['sources']), (card['sha256'], card['sources']))
+        self.assertEqual(report['next_action']['react_ui_journeys'], self.packet['goal']['react_ui_journeys'])
+
     def test_tablet_regression_blocks_acceptance_and_grounds_its_correction(self):
         run = next(r for r in self.packet['browser_runs'] if r['id'] == 'replay-tablet')
         run['steps'][1]['actual'] = BEFORE
