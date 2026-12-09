@@ -59,7 +59,7 @@ the single supported research and UX QA product; no separate research package
 is needed. The current multilingual overview, synthetic storyboard and Linux
 browser cleanup behavior are retained.
 
-The [frozen plan](validation/native-design-review-plan-20261210.json) defines
+The [frozen plan](validation/native-design-review-plan-20261210-r7.json) defines
 this change's boundaries. Final publication requires the full Python suite,
 smoke diagnostics and the complete extracted release checker with prepared
 Node.js 22 and Chromium. Published results are attached to this version's PR
