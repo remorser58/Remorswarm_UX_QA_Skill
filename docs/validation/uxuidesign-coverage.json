@@ -1505,8 +1505,8 @@
     "scope": "Offline screening of the 1,353 retained frame times identified at v2.0.2. New catalog citations link to individually checked original JPEGs. The 57 videos with visual observations and the 35 complete player timelines are unchanged. The 1,341 other inventory items still have no visual evidence."
   },
   "retained_check_followup": {
-    "as_of_release": "v3.0.2",
-    "scope": "Fifteen checks cite seventeen original JPEGs from eleven previously observed videos. v3.0.1 added VID-84 to VID-87 from four frames, and v3.0.2 adds VID-88 to VID-98 from thirteen frames. Their file hashes and presentation times match the recorded player captures. The test steps describe behavior to replay on the target product. The stills establish only the visible examples.",
+    "as_of_release": "v3.0.3",
+    "scope": "Sixteen checks cite eighteen original JPEGs from twelve previously observed videos. v3.0.1 added VID-84 to VID-87 from four frames, v3.0.2 added VID-88 to VID-98 from thirteen frames, and v3.0.3 adds VID-99 from one frame. Their file hashes and presentation times match the recorded player captures. The test steps describe behavior to replay on the target product. The stills establish only the visible examples.",
     "citations": [
       {"check": "VID-84", "video": "Ycyt997c6ow", "time_s": 330.9, "sha256": "83d4fbc330ca836a2c6356900eb4332701836be7b964f39b3b611a30c1a3bc40"},
       {"check": "VID-85", "video": "y4dzWrby5cI", "time_s": 150.433333, "sha256": "e2627fc1a57ad4a9c32f7f6269817066246f797064cab41368c19e4a58fee989"},
@@ -1524,8 +1524,17 @@
       {"check": "VID-96", "video": "GmTzqiQkFCQ", "time_s": 1092.8, "sha256": "9b8eb5f10a3ad2465bdc6be622f24a51345356c0b919c2ef148205c01e140419"},
       {"check": "VID-96", "video": "GmTzqiQkFCQ", "time_s": 1122.866666, "sha256": "4edae36bc0244f3b4895e3520a56a6a690c3fa74df0fe8ed1f765619e5c33529"},
       {"check": "VID-97", "video": "RpK39Ps8n3E", "time_s": 973.2, "sha256": "8e333d5c7cdbad88bd5b81e97d68ce6313690e74808ee8494a73c2ae662e33ea"},
-      {"check": "VID-98", "video": "4oHocvHY-B4", "time_s": 1465.266666, "sha256": "0b72ec40871cbba0e8d95f9178b6547bbc104d610ba0705814fd66b6b6b6431e"}
+      {"check": "VID-98", "video": "4oHocvHY-B4", "time_s": 1465.266666, "sha256": "0b72ec40871cbba0e8d95f9178b6547bbc104d610ba0705814fd66b6b6b6431e"},
+      {"check": "VID-99", "video": "DcvrnIbw_FY", "time_s": 732.3, "sha256": "27e846a1138b6beaec4c2aaf2b42dbc40bcf690248edebc7ef3fbd64158c045c"}
     ],
+    "v3_0_3_selection": {
+      "remaining_product_details": 354,
+      "themes_proposed": 9,
+      "original_frames_viewed": 7,
+      "checks_added": 1,
+      "themes_rejected": {"canvas_work_in_progress": 3, "covered_by_existing_check": 2, "deliberate_typographic_emphasis": 2, "ambiguous": 1},
+      "method": "A second grouping pass used the 354 flagged frame details that the v3.0.2 themes did not cite, compared with the 136 shipped checks. Only the toast frame showed a failure that no shipped check tests. The rejected themes showed both states of one accordion on the canvas, layouts mid-edit, a truncated placeholder in a style-guide sample, a QR destination already tested by VID-68, header actions already tested by VID-03, or intentional weight and size contrast in numbers. The two number themes were rejected from their recorded observations without viewing the frames. A product-details row labeled size but showing the origin was also seen; VID-37 already tests that failure."
+    },
     "v3_0_2_selection": {
       "notable_frames_without_candidate": 892,
       "text_screen": "A language model compared each saved v2.0.3 frame observation with the 125 shipped check titles and flagged 382 product details that no video or pattern check named. A second pass grouped them into 21 proposed themes.",
