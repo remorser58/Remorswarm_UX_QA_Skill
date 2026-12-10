@@ -542,7 +542,7 @@
     },
     "yt-4oHocvHY-B4-1062": {
       "url": "https://www.youtube.com/watch?v=4oHocvHY-B4&t=1062s",
-      "locator": "17:42.60 retained frame. An invitation card says tapping sends an invite link right away. It also shows a chevron at the top right and a plus control after overlapping avatars.",
+      "locator": "17:42.60 retained frame. An invitation card says a tap lets the user send an invite link right away. It also shows a chevron at the top right and a plus control after overlapping avatars.",
       "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
     },
     "yt-4oHocvHY-B4-1465": {
@@ -1396,14 +1396,14 @@
       "title": "Reconcile a bundle total with its stated unit rate",
       "surfaces": ["pricing", "course offer", "order summary"],
       "inspect": "Find an offer that states a total and the rate it is based on, such as a weekly or hourly price. Multiply the rate by the stated quantity and compare the result with the total. Continue to the order summary, stop before payment and compare the amount due.",
-      "acceptable": "The total equals the rate times the quantity, or the offer names the discount or rounding that explains the difference. The order summary charges the stated total.",
+      "acceptable": "The total equals the rate times the quantity, or the offer names the discount or rounding that explains the difference. Before payment, the order summary shows the stated total as the amount due.",
       "counterexample": "A 12-week course costs 280,000 won in total but cites 24,000 won per week as its basis, which implies 288,000 won, and nothing explains the gap.",
       "sources": ["yt-UhL8mZdExHU-972"]
     },
     "VID-90": {
       "title": "Title a completion dialog with the result it reports",
       "surfaces": ["dialog", "account settings", "password change"],
-      "inspect": "On a test account, complete a flow that ends in a confirmation dialog, such as a password change. Read the title, message and button together. Repeat with a rejected input and compare the failure dialog.",
+      "inspect": "On a test account, complete a flow that ends in a confirmation dialog, such as a password change. Read the title, message and button together. Repeat with a rejected input and read the failure feedback wherever it appears. If a dialog opens, compare its title with its message.",
       "acceptable": "The title names the outcome the message reports. A failure shows failure wording, not the success or input-step title.",
       "counterexample": "After a successful change, the dialog is still titled Enter new password above the message that the password was changed.",
       "sources": ["yt-GmTzqiQkFCQ-1062"]
@@ -1429,14 +1429,14 @@
       "surfaces": ["carousel", "slider", "hero"],
       "inspect": "Open a carousel with a position counter. At the first and last positions, compare each arrow's appearance and accessible state, then activate it by pointer and keyboard.",
       "acceptable": "An arrow that cannot move is visibly and programmatically disabled, or the carousel visibly wraps and the counter updates.",
-      "counterexample": "At 01 / 06 the previous and next arrows share the same fill, so nothing shows whether moving back is possible.",
+      "counterexample": "In a carousel that does not wrap, Previous looks as enabled as Next at 01 / 06, but activating it leaves the first slide in place.",
       "sources": ["yt-Ycyt997c6ow-541"]
     },
     "VID-94": {
       "title": "Name what each status color means",
       "surfaces": ["schedule", "list", "status indicator"],
       "inspect": "Find rows marked with colored status dots. From the visible screen alone, state what each color means. Repeat in grayscale and with a screen reader.",
-      "acceptable": "Each status has a text label, legend or distinct shape, and its accessible name states the status.",
+      "acceptable": "Each status can be named from the visible row or a legend, stays identifiable in grayscale, and a screen reader announces it with its row.",
       "counterexample": "A meeting list marks rows with green and red dots, and only an Urgent 2 count in the header hints at what red means.",
       "sources": ["yt-MJKb-4dqjVg-1183"]
     },
@@ -1445,13 +1445,13 @@
       "surfaces": ["card", "invitation", "sharing"],
       "inspect": "On a card that offers several actions, predict what tapping the body, the chevron and the add control will do. With a test account, activate each one and record the result, including whether anything is sent without confirmation.",
       "acceptable": "Each control has one outcome stated by its label or accessible name. An invitation shows the recipient or channel before it is sent.",
-      "counterexample": "An invitation card says tapping sends a link at once, yet it also shows a chevron and a plus beside the avatars, so it is unclear which tap sends, opens or adds.",
+      "counterexample": "An invitation card says a tap lets you send a link right away, but it shows a chevron and a plus beside the avatars without saying which control sends, opens or adds.",
       "sources": ["yt-4oHocvHY-B4-1062"]
     },
     "VID-96": {
       "title": "Distinguish a completion status from the dialog's action",
       "surfaces": ["dialog", "status icon", "button"],
-      "inspect": "Trigger a success and an error confirmation. Compare the status icon's color and symbol with the primary button, including in grayscale and any dark theme.",
+      "inspect": "Trigger a success dialog and compare its status icon's color and symbol with its primary button, including in grayscale and any dark theme. Repeat for an error dialog if the flow provides one.",
       "acceptable": "The status uses a color and symbol distinct from the action, and the button still reads as the next step.",
       "counterexample": "A password-change dialog paints its success check in the same yellow as the Confirm button. The revised design moves the check to green.",
       "sources": ["yt-GmTzqiQkFCQ-1092", "yt-GmTzqiQkFCQ-1122"]
@@ -1461,7 +1461,7 @@
       "surfaces": ["payment method", "wallet", "checkout"],
       "inspect": "Save two test cards from the same issuer. Compare how each one is displayed and announced in the wallet and at checkout.",
       "acceptable": "Each card shows its issuer and last four digits, masks the rest consistently and can be told apart from the other card.",
-      "counterexample": "A saved card reads 4000 1234 followed by two masked groups, hiding its last digits, so two cards from one issuer look the same.",
+      "counterexample": "A card displays 4000 1234 and masks its last eight digits, so two saved cards that share that prefix cannot be told apart.",
       "sources": ["yt-RpK39Ps8n3E-973"]
     },
     "VID-98": {
