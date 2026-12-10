@@ -1505,14 +1505,37 @@
     "scope": "Offline screening of the 1,353 retained frame times identified at v2.0.2. New catalog citations link to individually checked original JPEGs. The 57 videos with visual observations and the 35 complete player timelines are unchanged. The 1,341 other inventory items still have no visual evidence."
   },
   "retained_check_followup": {
-    "as_of_release": "v3.0.1",
-    "scope": "Four checks cite four original JPEGs from three previously observed videos. Their file hashes and presentation times match the recorded player captures. The test steps describe behavior to replay on the target product. The stills establish only the visible examples.",
+    "as_of_release": "v3.0.2",
+    "scope": "Fifteen checks cite seventeen original JPEGs from eleven previously observed videos. v3.0.1 added VID-84 to VID-87 from four frames, and v3.0.2 adds VID-88 to VID-98 from thirteen frames. Their file hashes and presentation times match the recorded player captures. The test steps describe behavior to replay on the target product. The stills establish only the visible examples.",
     "citations": [
       {"check": "VID-84", "video": "Ycyt997c6ow", "time_s": 330.9, "sha256": "83d4fbc330ca836a2c6356900eb4332701836be7b964f39b3b611a30c1a3bc40"},
       {"check": "VID-85", "video": "y4dzWrby5cI", "time_s": 150.433333, "sha256": "e2627fc1a57ad4a9c32f7f6269817066246f797064cab41368c19e4a58fee989"},
       {"check": "VID-86", "video": "msDI-hM-iME", "time_s": 390.5, "sha256": "a90d8452f6737b104d9ed96122400bd5f0f3201ba11a23f09973e638e7531b30"},
-      {"check": "VID-87", "video": "Ycyt997c6ow", "time_s": 391, "sha256": "85d2e3f7706d8b46af38f25bd75ec31d8ec2a61e44925ebd41dd2bfe5e1b8ae0"}
+      {"check": "VID-87", "video": "Ycyt997c6ow", "time_s": 391, "sha256": "85d2e3f7706d8b46af38f25bd75ec31d8ec2a61e44925ebd41dd2bfe5e1b8ae0"},
+      {"check": "VID-88", "video": "IFVKj-gBoFM", "time_s": 1032.866666, "sha256": "21812d4c7823c4be68cb4e5237fb092853f1a403dea305999924d67a14a67314"},
+      {"check": "VID-88", "video": "IFVKj-gBoFM", "time_s": 1614.6, "sha256": "7301ea028e0f00fa17b9a9810e2432303e259b8c6a772d4c57fa37ede6a870de"},
+      {"check": "VID-89", "video": "UhL8mZdExHU", "time_s": 972.85, "sha256": "89c05ea5f6a6ecbb2f15e6d9e26d038731c6e5e5e842cf47409fdb57305e9486"},
+      {"check": "VID-90", "video": "GmTzqiQkFCQ", "time_s": 1062.8, "sha256": "142523823618eb21d7d01919804baec44419787778b99088be0e3435b28cee29"},
+      {"check": "VID-91", "video": "MFsxaPDbHtA", "time_s": 390.666666, "sha256": "1d75f677ab0379f7fd5e23e812c3b83c8fe1b206f1044dea6c88ba4ee79dcb25"},
+      {"check": "VID-92", "video": "iHqhtvWn_0s", "time_s": 360.966666, "sha256": "ac7e6a7ed665742f578a49b45990fd0f32ce5bcf580e4b3506d2fdf7ea0a0e1b"},
+      {"check": "VID-93", "video": "Ycyt997c6ow", "time_s": 541.133333, "sha256": "7f1f8591e319e31ee2ecf7e6dc548ff687b14c915ea2e78b398e3108e48290f0"},
+      {"check": "VID-94", "video": "MJKb-4dqjVg", "time_s": 1183.933333, "sha256": "c253d249b8557fbbb51cd3a223161f964998f649596da8c0e44e790f70f15556"},
+      {"check": "VID-95", "video": "4oHocvHY-B4", "time_s": 1062.6, "sha256": "3056c87439e5242aa61988aa2cfb8b9598b3956b41ce6cd49ca30f062cc6c3ee"},
+      {"check": "VID-96", "video": "GmTzqiQkFCQ", "time_s": 1092.8, "sha256": "9b8eb5f10a3ad2465bdc6be622f24a51345356c0b919c2ef148205c01e140419"},
+      {"check": "VID-96", "video": "GmTzqiQkFCQ", "time_s": 1122.866666, "sha256": "4edae36bc0244f3b4895e3520a56a6a690c3fa74df0fe8ed1f765619e5c33529"},
+      {"check": "VID-97", "video": "RpK39Ps8n3E", "time_s": 973.2, "sha256": "8e333d5c7cdbad88bd5b81e97d68ce6313690e74808ee8494a73c2ae662e33ea"},
+      {"check": "VID-98", "video": "4oHocvHY-B4", "time_s": 1465.266666, "sha256": "0b72ec40871cbba0e8d95f9178b6547bbc104d610ba0705814fd66b6b6b6431e"}
     ],
+    "v3_0_2_selection": {
+      "notable_frames_without_candidate": 892,
+      "text_screen": "A language model compared each saved v2.0.3 frame observation with the 125 shipped check titles and flagged 382 product details that no video or pattern check named. A second pass grouped them into 21 proposed themes.",
+      "original_frames_viewed": 22,
+      "themes_incorporated": 11,
+      "checks_from_incorporated_themes": 10,
+      "checks_found_while_viewing": 1,
+      "themes_rejected": {"canvas_work_in_progress": 3, "covered_by_existing_check": 4, "ambiguous_or_not_visible": 3},
+      "method": "Each cited JPEG was viewed at full size before its check was written, and its SHA-256 and recorded player time were checked against the native-player ledger. One proposed theme was revised after viewing: the frame showed no second masking symbol, but it did show a card number whose last eight digits were masked. Rejected themes were partly built components on the design canvas, failures already tested by VID-09, VID-40, VID-60 or VID-70, or details the viewed frame did not establish."
+    },
     "model_report_review": {
       "complete_replies": 18,
       "pending_records": 3,
@@ -1520,7 +1543,15 @@
       "reported_spot_times_matching_request": 54,
       "new_citations_from_these_replies": 0,
       "scope": "These 18 other videos have model reports and lack matching retained frames. Screen observations and playback coverage require independent source material.",
-      "control_recheck": "Across five saved controls, whole-reply fuzzy matching counted 11 of 15 requested times. Matching complete visible lines only inside the corresponding time row, preserving numeric separators and case-sensitive units, counted eight. One control returned no viewing response. These results describe the controls only."
+      "control_recheck": "Across five saved controls, whole-reply fuzzy matching counted 11 of 15 requested times. Matching complete visible lines only inside the corresponding time row, preserving numeric separators and case-sensitive units, counted eight. One control returned no viewing response. These results describe the controls only.",
+      "windowed_run": {
+        "window_s": 600,
+        "answered_windows": 4,
+        "videos": 2,
+        "candidate_details": 91,
+        "new_citations": 0,
+        "stop": "On 2026-12-11 Google showed its unusual-traffic check when the runner reopened a saved conversation. The runner stopped at that check and records the stop. It does not resume until the account holder clears the check."
+      }
     }
   },
   "access_review": "The initial 18-video development sample used downloaded captions and native-player frames. Later development sessions also captured frames from YouTube watch pages and embedded players. These acquisition methods fall outside the shipped research policy in references/research/public-page-access.md. The research component uses the official Data API for video metadata and public comments. The offline ledger attributes each retained visual observation to its recorded time and source.",

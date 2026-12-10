@@ -489,6 +489,71 @@
       "url": "https://www.youtube.com/watch?v=Ycyt997c6ow&t=391s",
       "locator": "06:31.00 retained frame. A running-shoe hero shows 4.9 with a star and a customer-satisfaction ranking beneath the copy to the left of a shoe photograph.",
       "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-IFVKj-gBoFM-1032": {
+      "url": "https://www.youtube.com/watch?v=IFVKj-gBoFM&t=1032s",
+      "locator": "17:12.87 retained frame. A chart tooltip lists two amounts in units of ten thousand won. The purple value joins the number and unit, while the green value separates them with a space.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-IFVKj-gBoFM-1614": {
+      "url": "https://www.youtube.com/watch?v=IFVKj-gBoFM&t=1614s",
+      "locator": "26:54.60 retained frame. A table's conversion-rate cell reads 23,42% above a change of +0.2%, beside a 608,800 won price.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-UhL8mZdExHU-972": {
+      "url": "https://www.youtube.com/watch?v=UhL8mZdExHU&t=972s",
+      "locator": "16:12.85 retained frame. A course offer states a 12-week total of 280,000 won and gives 24,000 won per week and 6,000 won per lecture hour as its price basis.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-GmTzqiQkFCQ-1062": {
+      "url": "https://www.youtube.com/watch?v=GmTzqiQkFCQ&t=1062s",
+      "locator": "17:42.80 retained frame. A dialog under a yellow check badge is titled Enter new password, and its message says the password was changed successfully.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-GmTzqiQkFCQ-1092": {
+      "url": "https://www.youtube.com/watch?v=GmTzqiQkFCQ&t=1092s",
+      "locator": "18:12.80 retained frame. Red markup circles a yellow success check above the Password change complete title. The Confirm button below uses the same yellow.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-GmTzqiQkFCQ-1122": {
+      "url": "https://www.youtube.com/watch?v=GmTzqiQkFCQ&t=1122s",
+      "locator": "18:42.87 retained frame. The revised dialog shows a green success check above the Password change complete title, with the yellow Confirm button below.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-MFsxaPDbHtA-390": {
+      "url": "https://www.youtube.com/watch?v=MFsxaPDbHtA&t=390s",
+      "locator": "06:30.67 retained frame. Under a profile photo, the person's name is set smaller than the email address beneath it, which the inspector shows as 18 px semibold.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-iHqhtvWn_0s-360": {
+      "url": "https://www.youtube.com/watch?v=iHqhtvWn_0s&t=360s",
+      "locator": "06:00.97 retained frame. A plan's benefit list includes Flower care guide in its fourth row and a differently worded flower-care guide in its sixth row.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-Ycyt997c6ow-541": {
+      "url": "https://www.youtube.com/watch?v=Ycyt997c6ow&t=541s",
+      "locator": "09:01.13 retained frame. A slide counter reads 01 / 06 beside previous and next arrow buttons with the same gray fill.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-MJKb-4dqjVg-1183": {
+      "url": "https://www.youtube.com/watch?v=MJKb-4dqjVg&t=1183s",
+      "locator": "19:43.93 retained frame. Each meeting row starts with a green or red dot. The header shows an Urgent reservations 2 control and a Filter button, and no legend names the colors.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-4oHocvHY-B4-1062": {
+      "url": "https://www.youtube.com/watch?v=4oHocvHY-B4&t=1062s",
+      "locator": "17:42.60 retained frame. An invitation card says a tap lets the user send an invite link right away. It also shows a chevron at the top right and a plus control after overlapping avatars.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-4oHocvHY-B4-1465": {
+      "url": "https://www.youtube.com/watch?v=4oHocvHY-B4&t=1465s",
+      "locator": "24:25.27 retained frame. A care app section titled Must-read care by condition carries the line Improve your national insight and test-taking ability.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-RpK39Ps8n3E-973": {
+      "url": "https://www.youtube.com/watch?v=RpK39Ps8n3E&t=973s",
+      "locator": "16:13.20 retained frame. A WooriCard design shows the number 4000 1234 followed by two groups of masking dots.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
     }
   },
   "checks": {
@@ -1318,6 +1383,94 @@
       "acceptable": "A product-specific rating follows the displayed product, including its unrated state. A store-wide or collection-wide claim identifies that scope wherever it appears.",
       "counterexample": "The shoes and heading advance to an unrated product while a 4.9 customer rating from the previous product stays beside its photograph.",
       "sources": ["yt-Ycyt997c6ow-391"]
+    },
+    "VID-88": {
+      "title": "Format the numbers in one view with one set of conventions",
+      "surfaces": ["dashboard", "data table", "chart tooltip"],
+      "inspect": "Pick a view with several amounts and rates, such as a table row and a chart tooltip. For each value, read the decimal separator, digit grouping and the space between number and unit in the rendered and accessible text. Switch the locale where supported and compare again.",
+      "acceptable": "Values of the same kind use the active locale's decimal separator, grouping and unit spacing throughout the view. No value can be read as a different magnitude.",
+      "counterexample": "One tooltip joins the first amount to its won unit but separates the second from it, and a conversion rate reads 23,42% above a change of +0.2%.",
+      "sources": ["yt-IFVKj-gBoFM-1032", "yt-IFVKj-gBoFM-1614"]
+    },
+    "VID-89": {
+      "title": "Reconcile a bundle total with its stated unit rate",
+      "surfaces": ["pricing", "course offer", "order summary"],
+      "inspect": "Find an offer that states a total and the rate it is based on, such as a weekly or hourly price. Multiply the rate by the stated quantity and compare the result with the total. Continue to the order summary, stop before payment and compare the amount due.",
+      "acceptable": "The total equals the rate times the quantity, or the offer names the discount or rounding that explains the difference. Before payment, the order summary shows the stated total as the amount due.",
+      "counterexample": "A 12-week course costs 280,000 won in total but cites 24,000 won per week as its basis, which implies 288,000 won, and nothing explains the gap.",
+      "sources": ["yt-UhL8mZdExHU-972"]
+    },
+    "VID-90": {
+      "title": "Title a completion dialog with the result it reports",
+      "surfaces": ["dialog", "account settings", "password change"],
+      "inspect": "On a test account, complete a flow that ends in a confirmation dialog, such as a password change. Read the title, message and button together. Repeat with a rejected input and read the failure feedback wherever it appears. If a dialog opens, compare its title with its message.",
+      "acceptable": "The title names the outcome the message reports. A failure shows failure wording, not the success or input-step title.",
+      "counterexample": "After a successful change, the dialog is still titled Enter new password above the message that the password was changed.",
+      "sources": ["yt-GmTzqiQkFCQ-1062"]
+    },
+    "VID-91": {
+      "title": "Keep a person's name more prominent than their email",
+      "surfaces": ["profile", "account header", "contact card"],
+      "inspect": "Open a profile or account header for a test user with a long email address. Compare the name and email in size, weight and reading order at default and enlarged text sizes.",
+      "acceptable": "The name reads first and carries more emphasis. The email stays legible as secondary information and wraps or truncates without overtaking the name.",
+      "counterexample": "Under a profile photo, the email is set in larger semibold type than the name above it, so the address reads as the heading.",
+      "sources": ["yt-MFsxaPDbHtA-390"]
+    },
+    "VID-92": {
+      "title": "List each plan benefit once",
+      "surfaces": ["pricing plan", "subscription", "benefit list"],
+      "inspect": "Read every benefit row of a plan and note what each one provides. Compare rows that describe the same service in different words, then compare the list with the plan terms or order summary.",
+      "acceptable": "Each benefit appears once under one name. The number of rows matches the number of distinct benefits the plan provides.",
+      "counterexample": "A flower subscription lists Flower care guide and, two rows later, a differently worded flower-care guide as a separate benefit.",
+      "sources": ["yt-iHqhtvWn_0s-360"]
+    },
+    "VID-93": {
+      "title": "Show whether a carousel can move past its first or last slide",
+      "surfaces": ["carousel", "slider", "hero"],
+      "inspect": "Open a carousel with a position counter. At the first and last positions, compare each arrow's appearance and accessible state, then activate it by pointer and keyboard.",
+      "acceptable": "An arrow that cannot move is visibly and programmatically disabled, or the carousel visibly wraps and the counter updates.",
+      "counterexample": "In a carousel that does not wrap, Previous looks as enabled as Next at 01 / 06, but activating it leaves the first slide in place.",
+      "sources": ["yt-Ycyt997c6ow-541"]
+    },
+    "VID-94": {
+      "title": "Name what each status color means",
+      "surfaces": ["schedule", "list", "status indicator"],
+      "inspect": "Find rows marked with colored status dots. From the visible screen alone, state what each color means. Repeat in grayscale and with a screen reader.",
+      "acceptable": "Each status can be named from the visible row or a legend, stays identifiable in grayscale, and a screen reader announces it with its row.",
+      "counterexample": "A meeting list marks rows with green and red dots, and only an Urgent 2 count in the header hints at what red means.",
+      "sources": ["yt-MJKb-4dqjVg-1183"]
+    },
+    "VID-95": {
+      "title": "Give each control in a multi-action card one stated outcome",
+      "surfaces": ["card", "invitation", "sharing"],
+      "inspect": "On a card that offers several actions, predict what tapping the body, the chevron and the add control will do. With a test account, activate each one and record the result, including whether anything is sent without confirmation.",
+      "acceptable": "Each control has one outcome stated by its label or accessible name. An invitation shows the recipient or channel before it is sent.",
+      "counterexample": "An invitation card says a tap lets you send a link right away, but it shows a chevron and a plus beside the avatars without saying which control sends, opens or adds.",
+      "sources": ["yt-4oHocvHY-B4-1062"]
+    },
+    "VID-96": {
+      "title": "Distinguish a completion status from the dialog's action",
+      "surfaces": ["dialog", "status icon", "button"],
+      "inspect": "Trigger a success dialog and compare its status icon's color and symbol with its primary button, including in grayscale and any dark theme. Repeat for an error dialog if the flow provides one.",
+      "acceptable": "The status uses a color and symbol distinct from the action, and the button still reads as the next step.",
+      "counterexample": "A password-change dialog paints its success check in the same yellow as the Confirm button. The revised design moves the check to green.",
+      "sources": ["yt-GmTzqiQkFCQ-1092", "yt-GmTzqiQkFCQ-1122"]
+    },
+    "VID-97": {
+      "title": "Show the digits people use to recognize a saved card",
+      "surfaces": ["payment method", "wallet", "checkout"],
+      "inspect": "Save two test cards from the same issuer. Compare how each one is displayed and announced in the wallet and at checkout.",
+      "acceptable": "Each card shows its issuer and last four digits, masks the rest consistently and can be told apart from the other card.",
+      "counterexample": "A card displays 4000 1234 and masks its last eight digits, so two saved cards that share that prefix cannot be told apart.",
+      "sources": ["yt-RpK39Ps8n3E-973"]
+    },
+    "VID-98": {
+      "title": "Match a section's supporting line to its heading",
+      "surfaces": ["section heading", "content", "home screen"],
+      "inspect": "Read each section heading with the line beneath it and the items it introduces. Flag copy that describes a different service or audience, and check localized versions.",
+      "acceptable": "The supporting line describes what the section contains and whom it serves.",
+      "counterexample": "A care app's section titled Must-read care by condition carries the line Improve your national insight and test-taking ability.",
+      "sources": ["yt-4oHocvHY-B4-1465"]
     }
   }
 }

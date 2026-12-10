@@ -88,8 +88,9 @@ class VideoStudyTests(unittest.TestCase):
                     self.assertIn(url, {catalog['sources'][source]['url'] for source in sources})
                     cited.add((check, frame['video'], frame['time_s'], frame['sha256']))
         followup = index['retained_check_followup']['citations']
-        new_checks = {'VID-84', 'VID-85', 'VID-86', 'VID-87'}
-        self.assertCountEqual([ref['check'] for ref in followup], new_checks)
+        new_checks = {f'VID-{number}' for number in range(84, 99)}
+        # A check may cite several frames; the exact frame set is compared with the ledger below.
+        self.assertEqual({ref['check'] for ref in followup}, new_checks)
         # The follow-up also cites a previously observed native frame.
         expected.update((check, row['id'], frame['time_s'], frame['sha256'])
                         for row in rows for frame in row['attended_frames']
