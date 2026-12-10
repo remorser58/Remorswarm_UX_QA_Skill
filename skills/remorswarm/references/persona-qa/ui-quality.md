@@ -40,7 +40,7 @@ Treat a component as a small public system, not a screenshot. Inspect the compon
 | Layer geometry | a component, overlay, sticky/fixed layer or transparent hit target covers required text or a control | same-state painted screenshot, layer/stack evidence and task consequence; record `component_occlusion` separately |
 | Interaction | focus indicator, tooltip for icon-only controls, keyboard activation, loading feedback, error association, focus return | action trace, capture before/after, accessibility fields; screen-reader speech remains separate |
 
-Findings need a task consequence, confirmed intent/spec conflict or verified component rule; keep taste and untested states in the annex. For OpenGestalt context/report review, read `references/loop/opengestalt.md` by section; verify critiques in current pixels.
+Findings need a task consequence, confirmed intent/spec conflict or verified component rule; keep taste and untested states in the annex. Use `references/loop/design-review.md` by section to connect an existing task packet with its recorded evidence and selected design questions. Confirm each proposed finding in current pixels.
 
 ## Component and screen matrix
 

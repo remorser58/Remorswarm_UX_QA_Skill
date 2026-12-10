@@ -53,15 +53,14 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
     design = commands.add_parser("design-checks", help="Look up a design check or browse checks for a surface")
-    design.add_argument("id", nargs="?", help="One UXD, PAT, VID or OG check ID")
+    design.add_argument("id", nargs="?", help="One UXD, PAT or VID check ID")
     design.add_argument("--surface", help="Filter the index by a surface tag, such as form or navigation")
     design.add_argument("--offset", type=int, default=0, help="Continue an index page at its next_offset")
-    design.add_argument("--profile", help="OpenGestalt context: product-ui, system-polish or editorial-showcase")
-    review = commands.add_parser("design-review", help="Read OpenGestalt JSON as design leads without granting a UX verdict")
-    review.add_argument("--profile", required=True, help="Product-bound OpenGestalt context profile")
-    review.add_argument("--candidate", required=True, help="Exact candidate id shared by the supplied reports")
-    for kind in ("dom", "score", "epoch", "taste"):
-        review.add_argument("--" + kind, type=Path, help="Explicit local OpenGestalt " + kind + " JSON export")
+    review = commands.add_parser("design-review", help="Review native task evidence and product constraints without executing the product")
+    review.add_argument("packet", type=Path, help="Existing native loop packet prepared by the host")
+    review.add_argument("--evidence-root", type=Path, required=True, help="Explicit root of the packet's local artifacts")
+    review.add_argument("--scenario", help="Review every recorded run for this scenario; default: all goal scenarios")
+    review.add_argument("--check", action="append", default=[], help="Include a native UXD, PAT or VID question; repeat for more checks")
     validator = commands.add_parser("validate", help="Validate packet graph; optional local artifact hash checks")
     validator.add_argument("packet", type=Path)
     validator.add_argument("--evidence-root", type=Path)
@@ -101,14 +100,14 @@ def main(argv: list[str] | None = None) -> int:
     try:
         if args.command == "design-checks":
             catalog = DesignChecks()
-            if args.id and (args.surface is not None or args.offset or args.profile is not None):
+            if args.id and (args.surface is not None or args.offset):
                 raise ContractError("Choose one check ID or use index filters")
-            emit(catalog.get(args.id) if args.id else catalog.page(args.surface, args.offset, profile=args.profile))
+            emit(catalog.get(args.id) if args.id else catalog.page(args.surface, args.offset))
             return 0
         if args.command == "design-review":
-            from .opengestalt import design_review
-            emit(design_review(profile=args.profile, candidate=args.candidate,
-                               dom=args.dom, score=args.score, epoch=args.epoch, taste=args.taste))
+            from .design_review import design_review
+            emit(design_review(args.packet, evidence_root=args.evidence_root,
+                               scenario=args.scenario, checks=args.check))
             return 0
         if args.command == "next":
             from .iteration import next_action

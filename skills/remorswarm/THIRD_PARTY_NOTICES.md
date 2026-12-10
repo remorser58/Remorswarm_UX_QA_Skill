@@ -29,47 +29,6 @@ graded response verdicts, honest untried-route reporting, redirect SSRF checks
 and an untrusted-content envelope. Its runtime implementation is Remorswarm's
 own; bundled reference instructions do not change its supported capture formats.
 
-### OpenGestalt design contexts and report mapping
-
-`references/loop/opengestalt-design-evidence.json` adapts OpenGestalt's context
-profiles and scoped refinement ideas into original Remorswarm inspection
-questions. `references/loop/opengestalt.md` and the read-only report adapter use
-its report vocabulary. The OpenGestalt runtime and model/browser execution
-are not included.
-
-Attributed source: https://github.com/minpeter/opengestalt, npm
-`opengestalt@0.0.2`, gitHead
-`8f0e8586c012c53650de57a41b1bc1d02363532e`.
-The catalog names the inspected source files. The guide records the npm
-snapshot comparison and the unavailable upstream GitHub source URLs.
-Context profiles are adapted to preserve local product intent; numerical
-aesthetic targets, claimed human calibration and universal style bans
-are excluded. The original license is retained below.
-
-```text
-MIT License
-
-Copyright (c) 2026 minpeter
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
-```
-
 ### Colour vision deficiency matrices (colour-science)
 
 `ergoqa/hf/machado_data.py` contains the colour vision deficiency simulation

@@ -157,9 +157,16 @@ class ResponsiveLoopTests(unittest.TestCase):
         self.assertEqual((checked['check_sha256'], checked['sources']), (card['sha256'], card['sources']))
         self.assertEqual(report['next_action']['react_ui_journeys'], self.packet['goal']['react_ui_journeys'])
 
-    def test_opengestalt_card_reaches_existing_improve_and_replay(self):
-        code, card = self.cli('design-checks', 'OG-05')
+    def test_native_review_card_reaches_existing_improve_and_replay(self):
+        review_packet = self.root / 'review-input.json'
+        write_json(review_packet, self.packet)
+        code, review = self.cli('design-review', review_packet, '--evidence-root', self.root,
+                                '--scenario', 'scenario-1', '--check', 'PAT-02')
         self.assertEqual(code, 0)
+        self.assertEqual(review['remorswarm_verdict'], 'NOT_RUN')
+        self.assertEqual(review['scenario_ids'], ['scenario-1'])
+        self.assertEqual(review['unreviewed_scenario_ids'], ['scenario-tablet', 'scenario-desktop'])
+        card = review['checks'][0]
         applied = dict(id=card['id'], application='Name the destination before the user commits.',
                        check_sha256=card['sha256'], step_id='step-keyboard')
         replace_artifact(self.packet, self.root, 'artifact-redefinition',

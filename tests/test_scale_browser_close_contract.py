@@ -1,6 +1,7 @@
 """Real Queue/ScaleExecution close contract, with authored IO and no browser/model."""
+import asyncio
 import unittest
-from unittest.mock import AsyncMock
+from unittest.mock import AsyncMock, patch
 
 import test_scale_run as scale_fixture
 import test_scale_browser_lifecycle as lifecycle_fixture
@@ -14,15 +15,23 @@ class BrowserCloseContractTests(unittest.IsolatedAsyncioTestCase):
         self.fixture.setUp()
         self.addCleanup(self.fixture.doCleanups)
         self.closed = []
+        self.close_attempts = []
 
-    def route_real_browser_close(self, *, group_gone):
+    def route_real_browser_close(self, *, group_gone, reply_delay=0):
         original = self.fixture.host.call
 
         async def call(kind, request):
             if kind != "close":
                 return await original(kind, request)
-            host, process = lifecycle_fixture.fake_host(AsyncMock(
-                return_value=b'{"id":1,"result":{"stopped":true,"browser_stopped":true,"proxy_stopped":true}}\n'))
+            async def acknowledged():
+                if reply_delay:
+                    await asyncio.sleep(reply_delay)
+                return b'{"id":1,"result":{"stopped":true,"browser_stopped":true,"proxy_stopped":true}}\n'
+
+            host, process = lifecycle_fixture.fake_host(AsyncMock(side_effect=acknowledged))
+            # The shared helper's 20 ms budget deliberately exercises deadlines.
+            # This integration checks normal close admission with the real budget.
+            host.EXCHANGE_TIMEOUTS["close"] = type(host).EXCHANGE_TIMEOUTS["close"]
             context = request["context_id"]
             host.processes[context] = host.processes.pop("context")
             host.owned_groups[context] = host.owned_groups.pop("context")
@@ -37,16 +46,23 @@ class BrowserCloseContractTests(unittest.IsolatedAsyncioTestCase):
             process.wait = AsyncMock(side_effect=exited)
             if not group_gone:
                 host._terminate_owned = AsyncMock(return_value=False)
+            self.close_attempts.append((request, host, process))
             reply = await host.call("close", request)
             self.closed.append((request, reply, host, process))
             return reply
 
         self.fixture.host.call = call
 
-    async def test_confirmed_real_host_close_finalizes_two_current_valid_sessions(self):
-        self.route_real_browser_close(group_gone=True)
-        report = await self.fixture.run_scale()
-        self.assertEqual(report["counts"]["complete"], 2, report["counts"])
+    def close_diagnostics(self, report):
+        return {"report": report, "close_attempts": [
+            {"context_id": request["context_id"], "process_returncode": process.returncode,
+             "lifecycle": host.lifecycle.get(request["context_id"]),
+             "poisoned": request["context_id"] in host.poisoned}
+            for request, host, process in self.close_attempts
+        ]}
+
+    async def assert_confirmed_sessions(self, report):
+        self.assertEqual(report["counts"]["complete"], 2, self.close_diagnostics(report))
         self.assertEqual(report["counts"]["blocked"], 0)
         self.assertEqual(report["counts"]["uncertain"], 0)
         self.assertEqual(len(self.closed), 2)
@@ -77,10 +93,28 @@ class BrowserCloseContractTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(again, report)
         self.assertEqual(len(self.closed), 2, "Readback must not dispatch close again")
 
+    async def test_confirmed_real_host_close_finalizes_two_current_valid_sessions(self):
+        self.route_real_browser_close(group_gone=True)
+        await self.assert_confirmed_sessions(await self.fixture.run_scale())
+
+    @patch("uxpersonas.scale_browser_host.asyncio.timeout", None, create=True)
+    @patch("uxpersonas.scale_browser_host.os.killpg", side_effect=ProcessLookupError)
+    async def test_delayed_confirmed_close_uses_normal_budget_on_python310_path(self, killpg):
+        # A valid response later than the deadline fixture's 20 ms still fits
+        # normal close. Fake OS signalling also keeps a regressed timeout safe.
+        self.route_real_browser_close(group_gone=True, reply_delay=.05)
+        await self.assert_confirmed_sessions(await self.fixture.run_scale())
+        for request, reply, host, process in self.closed:
+            lifecycle = host.lifecycle[request["context_id"]]
+            self.assertEqual(lifecycle["command_timeout_seconds"], type(host).EXCHANGE_TIMEOUTS["close"])
+            self.assertGreater(lifecycle["command_elapsed_seconds"], .02)
+            self.assertNotIn(request["context_id"], host.poisoned)
+        killpg.assert_not_called()
+
     async def test_unconfirmed_group_stays_blocked_with_ownership_retained(self):
         self.route_real_browser_close(group_gone=False)
         report = await self.fixture.run_scale()
-        self.assertEqual(report["counts"]["complete"], 0)
+        self.assertEqual(report["counts"]["complete"], 0, self.close_diagnostics(report))
         self.assertEqual(report["counts"]["blocked"], 2)
         self.assertEqual(len(self.closed), 2)
         self.assertTrue(all(row["problem"] == "worker_stop_unconfirmed" for row in report["tasks"]))
@@ -95,4 +129,3 @@ class BrowserCloseContractTests(unittest.IsolatedAsyncioTestCase):
 
 if __name__ == "__main__":
     unittest.main()
-

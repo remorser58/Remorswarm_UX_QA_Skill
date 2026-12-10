@@ -23,7 +23,7 @@ Remorswarm(리모스웜, *ree-mor-swarm*) UX QA는 어느 정도 완성된 제�
 
 반응형 React 화면을 개선할 때는 `python3 skills/remorswarm/scripts/ux_loop.py design-checks --surface form`처럼 과업에 맞는 검사와 출처를 조회할 수 있습니다. 같은 페르소나가 모바일·태블릿·데스크톱에서 목표를 달성하는지, Storybook의 키보드 조작과 접근성 검사 및 공개 페이지의 공유 메타데이터가 해당 빌드에서 통과하는지 확인합니다. [React UI 재실행 계약](skills/remorswarm/references/loop/provider-contract.md#8-react-ui-replay-across-responsive-layouts) · [화면 검증 결과](docs/validation/react-ui-replay-20261204.md) · [영상 분석 범위](docs/validation/uxuidesign-coverage.json)
 
-OpenGestalt의 맥락별 디자인 검토를 제품 UI, 기존 제품 다듬기, 에디토리얼의 세 프로필과 여덟 가지 출처 기반 검사로 연결합니다. 호스트는 기존 OpenGestalt 보고서를 `design-review`로 읽고 필요한 OG 검사를 기존 수정·재검증 흐름에 붙입니다. 가져온 점수는 참고 판단으로 유지합니다. [맥락별 디자인 검토](skills/remorswarm/references/loop/opengestalt.md)
+디자인 검토는 기존 개선 패킷의 과업·화면 근거·보존할 제품 결정을 내장 검사 질문과 연결합니다. 호스트가 `design-review`로 선택한 여정의 기록을 확인한 뒤 기존 수정·재검증 흐름으로 이어 갑니다. 기록된 실패와 부족한 근거를 그대로 표시하며, 검토 결과만으로 제품 통과를 선언하지 않습니다. [디자인 검토](skills/remorswarm/references/loop/design-review.md)
 
 ## 설치
 

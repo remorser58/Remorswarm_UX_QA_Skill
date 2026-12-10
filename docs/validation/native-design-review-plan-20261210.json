@@ -1,0 +1,110 @@
+{
+  "schema": "remorswarm-execution-plan.v1",
+  "goal": "remorswarm-native-design-review",
+  "revision": 6,
+  "supersedes_revision": 5,
+  "date": "2026-12-10",
+  "baseline": {
+    "commit": "d799b7b0641d7b3f02523cb7c4b3af697b4d9c5c",
+    "tree": "dde161e09be3370bf9516a65d2a63118f321dee9",
+    "release": "v2.1.0",
+    "release_commit": "f77a3c87c090dca23c34ab362570f0a8b5d01c7a"
+  },
+  "authority": "User requested native integration, cleanup of the retired source-specific layer and its notice, resolving regressions, merge and release.",
+  "route": [
+    "SUPER",
+    "Superstack: plan and run",
+    "Moonshot: radical simplification with preserved behavior"
+  ],
+  "alternatives": [
+    {
+      "route": "Rename the profile/export adapter",
+      "rejected": "Keeps the redundant external model and requires a separate report workflow."
+    },
+    {
+      "route": "Remove the review command without a replacement",
+      "rejected": "Loses useful design review functionality."
+    },
+    {
+      "route": "Read the existing native packet and evidence with the existing design catalog",
+      "selected": true
+    }
+  ],
+  "contract": {
+    "cli": "design-review PACKET --evidence-root DIR [--scenario ID] [--check ID ...]",
+    "input": "Existing uxloop packet; host prepares it from the user's product and goal.",
+    "schema": "remorswarm-design-review.v2",
+    "output": "Read-only advisory view of product context, selected scenarios, native checks, input hashes, run receipt validation, reported concerns and missing evidence.",
+    "constants": {
+      "status": "advisory",
+      "remorswarm_verdict": "NOT_RUN",
+      "product_complete": false
+    },
+    "checks": "Keep all 121 native UXD/PAT/VID card bytes, CLI outputs, hashes and pagination behavior; remove the extra profile-specific catalog and adapter.",
+    "boundaries": "No implicit URLs, embedded paths, browser/model execution, grants, writes, automatic check-to-step mapping or promotion to product completion. Receipt validation verifies bytes and internal consistency only.",
+    "failures": "Preserve reported negatives from steps, accessibility and visual observations even when an aggregate says pass or a later run succeeds. Invalid packet/context fails closed; missing or invalid run receipts remain explicit gaps.",
+    "compatibility": "Released profile/export flags and extra card IDs are intentionally removed. v3.0.0 documents new native packet review. Historical records are never relabeled, rebound or rewritten."
+  },
+  "protected": [
+    "Current main's single-product and multilingual documentation",
+    "121 native catalog records and their existing public outputs",
+    "Existing improve, principles binding, Figma, explicit grants, intent and replay gates",
+    "Browser lifecycle and owned Linux Chromium temporary-directory fix",
+    "All unrelated included-material notices",
+    "Original evidence, immutable prior commits, tags and release assets"
+  ],
+  "owners": {
+    "native_design_architecture": [
+      "uxloop/design_checks.py",
+      "uxloop/cli.py",
+      "retired uxloop adapter removal",
+      "uxloop/design_review.py",
+      "focused design review tests",
+      "tests/test_loop_responsive_ui.py"
+    ],
+    "native_design_content": [
+      "six user-facing consumer documents",
+      "native design review guide",
+      "retired catalog and guide removal",
+      "corresponding notice removal",
+      "two superseded validation notes removed from current tree",
+      "v2.1.0 release notes archive pointer"
+    ],
+    "root": [
+      "five version fields",
+      "v3.0.0 release notes",
+      "this frozen plan",
+      "validation result record",
+      "static review",
+      "GitHub publication and merge"
+    ],
+    "native_design_verification": [
+      "read-only baseline receipts",
+      "independent non-Pro regression execution",
+      "all 121 native CLI comparisons",
+      "adverse input and native improve/replay coverage",
+      "actual extracted payload and CI evidence",
+      "published asset verification"
+    ]
+  },
+  "gates": [
+    "Capture exact baseline and all 121 native CLI stdout bytes before runtime source changes.",
+    "Review deletion of the retired catalog, guide and adapter before removing its notice; no cosmetic rename.",
+    "Focused native review and existing responsive/redefinition tests pass, including malformed input, stale/missing/tampered evidence and negative retention.",
+    "All 121 native cards remain byte-identical in output and hash, existing pagination retained.",
+    "Current tracked source and delivered skill contain no retired branding, source URL, schema or profile catalog; natural human-factors terminology remains.",
+    "Full Python suite and smoke/research diagnostics pass; conditional skips disclosed.",
+    "Existing Node22/Chromium CI completes the extracted checker with ready true and no skipped release gates on the exact merge candidate.",
+    "Review current main and open PR inventory again; merge expected head only after all required checks pass.",
+    "Exact merged tree Release verify/publish passes; tag and four downloaded assets match manifests and extracted contents."
+  ],
+  "execution_limits": [
+    "No Codex tools or quota",
+    "No model APIs or Pro experiments",
+    "No new installs, model runtime, background worker or harness",
+    "Use existing approved OCI terminal and prepared GitHub CI",
+    "No force-push, history rewriting or replacement of published assets"
+  ],
+  "rollback": "Before merge, leave main unchanged. After merge, revert the corrective merge if needed and issue a new release; do not replace old tags or assets.",
+  "stop": "Native cleanup merged and v3.0.0 published with independent final-tree regression and actual asset receipts; report PASS, FAIL and NOT_RUN separately."
+}
