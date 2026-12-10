@@ -469,6 +469,26 @@
       "url": "https://www.youtube.com/watch?v=tml7NkiT5S4&t=480s",
       "locator": "08:00.97 retained frame. The slide shows the same text larger in the editing view on the left and smaller in the phone preview on the right.",
       "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-Ycyt997c6ow-330": {
+      "url": "https://www.youtube.com/watch?v=Ycyt997c6ow&t=330s",
+      "locator": "05:30.90 retained frame. The same Korean label for new products appears twice in the header navigation row, with three other entries between the two labels.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-y4dzWrby5cI-150": {
+      "url": "https://www.youtube.com/watch?v=y4dzWrby5cI&t=150s",
+      "locator": "02:30.43 retained frame. A cycling design shows a Weight row with a small decimal point in 2.00kg above the Size row.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-msDI-hM-iME-390": {
+      "url": "https://www.youtube.com/watch?v=msDI-hM-iME&t=390s",
+      "locator": "06:30.50 decoded frame. The booking list has a checked Select all control and a Delete selected action above a booking with its own check mark.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-Ycyt997c6ow-391": {
+      "url": "https://www.youtube.com/watch?v=Ycyt997c6ow&t=391s",
+      "locator": "06:31.00 retained frame. A running-shoe hero shows 4.9 with a star and a customer-satisfaction ranking beneath the copy to the left of a shoe photograph.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
     }
   },
   "checks": {
@@ -1266,6 +1286,38 @@
       "acceptable": "The critical copy can be found and read at normal display scale, and enlarged text preserves its connection with the action it explains. Record the display scale and text settings with the observation.",
       "counterexample": "The instruction reads clearly on a zoomed design canvas, but at the intended display size the reviewer has to magnify the page to read the condition for continuing.",
       "sources": ["yt-tml7NkiT5S4-480"]
+    },
+    "VID-84": {
+      "title": "Distinguish destinations with the same navigation label",
+      "surfaces": ["navigation", "header", "mobile menu"],
+      "inspect": "Find repeated labels among sibling links. Before following either, use the visible labels, grouping and accessible names to identify where each should go. Follow both with the supported inputs and compare the actual destinations. Repeat in the collapsed menu if available.",
+      "acceptable": "Links with distinct destinations give the user enough context to choose the intended one. Intentional aliases for the same destination lead to the same place and use consistent wording.",
+      "counterexample": "Two sibling links both read New products. One opens the full catalog and the other opens new running shoes, but neither label nor group identifies the difference.",
+      "sources": ["yt-Ycyt997c6ow-330"]
+    },
+    "VID-85": {
+      "title": "Preserve the magnitude and unit of a product measurement",
+      "surfaces": ["product-detail", "specification", "localization"],
+      "inspect": "Use two product records with distinct known weights such as 2.00 kg and 200 kg. Compare the displayed amount and unit with each record at actual display scale. Change locale or unit where supported and repeat. Inspect the decimal separator and unit in the rendered and accessible text.",
+      "acceptable": "Each value expresses the recorded physical quantity within the specified rounding rule. Local decimal notation, unit conversions and insignificant trailing zeros can change how the value is written.",
+      "counterexample": "A formatter drops the decimal separator from 2.00 kg and the product reads 200 kg even though the Weight label is correct.",
+      "sources": ["yt-y4dzWrby5cI-150"]
+    },
+    "VID-86": {
+      "title": "Apply bulk deletion to the selected booking records",
+      "surfaces": ["booking", "list", "bulk selection"],
+      "inspect": "In a disposable test list with three identifiable bookings, select all and then clear the middle booking. Read the group selection state and the records targeted by Delete selected. Execute on those disposable records, reopen the list and compare the surviving booking IDs.",
+      "acceptable": "The group control communicates partial selection after one row is cleared. Deletion affects exactly the two selected records, and the unselected middle booking survives reopening.",
+      "counterexample": "The middle row is visibly unchecked, but Delete selected still submits the three IDs collected when Select all was pressed.",
+      "sources": ["yt-msDI-hM-iME-390"]
+    },
+    "VID-87": {
+      "title": "Keep the rating on a promotional slide tied to its subject",
+      "surfaces": ["hero", "carousel", "rating"],
+      "inspect": "Use two promotional slides for products with different known ratings, or one reviewed and one unrated product. Read the badge, identify what it rates and change slides forward and back. Compare the badge and its subject with the product detail at wide and narrow widths.",
+      "acceptable": "A product-specific rating follows the displayed product, including its unrated state. A store-wide or collection-wide claim identifies that scope wherever it appears.",
+      "counterexample": "The shoes and heading advance to an unrated product while a 4.9 customer rating from the previous product stays beside its photograph.",
+      "sources": ["yt-Ycyt997c6ow-391"]
     }
   }
 }
