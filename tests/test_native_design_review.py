@@ -44,10 +44,11 @@ class NativeDesignReviewTests(unittest.TestCase):
             page = catalog.page(None, offset)
             entries.extend(page["checks"])
             offset = page["next_offset"]
-        self.assertEqual(len(entries), 121)
-        self.assertEqual(len({row["id"] for row in entries}), 121)
-        result = self.review(checks=["UXD-17", "PAT-02", "VID-61"])
-        self.assertEqual(result["checks"], [catalog.get(name) for name in ("UXD-17", "PAT-02", "VID-61")])
+        self.assertEqual(len(entries), 125)
+        self.assertEqual(len({row["id"] for row in entries}), 125)
+        selected = ["UXD-17", "PAT-02", "VID-61", "VID-84", "VID-85", "VID-86", "VID-87"]
+        result = self.review(checks=selected)
+        self.assertEqual(result["checks"], [catalog.get(name) for name in selected])
         self.assertEqual(self.review()["checks"], [])
         with self.assertRaises(ContractError):
             self.review(checks=["PAT-02", "PAT-02"])

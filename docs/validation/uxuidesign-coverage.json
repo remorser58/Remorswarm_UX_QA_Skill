@@ -1504,6 +1504,25 @@
     "record": "uxuidesign-retained-frame-review.json",
     "scope": "Offline screening of the 1,353 retained frame times identified at v2.0.2. New catalog citations link to individually checked original JPEGs. The 57 videos with visual observations and the 35 complete player timelines are unchanged. The 1,341 other inventory items still have no visual evidence."
   },
+  "retained_check_followup": {
+    "as_of_release": "v3.0.1",
+    "scope": "Four checks cite four original JPEGs from three previously observed videos. Their file hashes and presentation times match the recorded player captures. The test steps describe behavior to replay on the target product. The stills establish only the visible examples.",
+    "citations": [
+      {"check": "VID-84", "video": "Ycyt997c6ow", "time_s": 330.9, "sha256": "83d4fbc330ca836a2c6356900eb4332701836be7b964f39b3b611a30c1a3bc40"},
+      {"check": "VID-85", "video": "y4dzWrby5cI", "time_s": 150.433333, "sha256": "e2627fc1a57ad4a9c32f7f6269817066246f797064cab41368c19e4a58fee989"},
+      {"check": "VID-86", "video": "msDI-hM-iME", "time_s": 390.5, "sha256": "a90d8452f6737b104d9ed96122400bd5f0f3201ba11a23f09973e638e7531b30"},
+      {"check": "VID-87", "video": "Ycyt997c6ow", "time_s": 391, "sha256": "85d2e3f7706d8b46af38f25bd75ec31d8ec2a61e44925ebd41dd2bfe5e1b8ae0"}
+    ],
+    "model_report_review": {
+      "complete_replies": 18,
+      "pending_records": 3,
+      "candidate_details": 251,
+      "reported_spot_times_matching_request": 54,
+      "new_citations_from_these_replies": 0,
+      "scope": "These 18 other videos have model reports and lack matching retained frames. Screen observations and playback coverage require independent source material.",
+      "control_recheck": "Across five saved controls, whole-reply fuzzy matching counted 11 of 15 requested times. Matching complete visible lines only inside the corresponding time row, preserving numeric separators and case-sensitive units, counted eight. One control returned no viewing response. These results describe the controls only."
+    }
+  },
   "access_review": "The initial 18-video development sample used downloaded captions and native-player frames. Later development sessions also captured frames from YouTube watch pages and embedded players. These acquisition methods fall outside the shipped research policy in references/research/public-page-access.md. The research component uses the official Data API for video metadata and public comments. The offline ledger attributes each retained visual observation to its recorded time and source.",
   "publisher_site": {
     "url": "https://madia.co.kr/",

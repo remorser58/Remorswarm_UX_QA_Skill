@@ -87,6 +87,18 @@ class VideoStudyTests(unittest.TestCase):
                     sources = catalog['checks'][check]['sources']
                     self.assertIn(url, {catalog['sources'][source]['url'] for source in sources})
                     cited.add((check, frame['video'], frame['time_s'], frame['sha256']))
+        followup = index['retained_check_followup']['citations']
+        new_checks = {'VID-84', 'VID-85', 'VID-86', 'VID-87'}
+        self.assertCountEqual([ref['check'] for ref in followup], new_checks)
+        # The follow-up also cites a previously observed native frame.
+        expected.update((check, row['id'], frame['time_s'], frame['sha256'])
+                        for row in rows for frame in row['attended_frames']
+                        for check in frame['checks'] if check in new_checks)
+        for ref in followup:
+            check = ref['check']
+            url = frame_url(ref['video'], ref['time_s'])
+            self.assertIn(url, {catalog['sources'][s]['url'] for s in catalog['checks'][check]['sources']})
+            cited.add((check, ref['video'], ref['time_s'], ref['sha256']))
         self.assertEqual(cited, expected)
 
     def test_retained_screening_totals_keep_unreadable_frames_separate(self) -> None:
