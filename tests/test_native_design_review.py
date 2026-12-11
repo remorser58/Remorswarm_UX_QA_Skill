@@ -44,9 +44,9 @@ class NativeDesignReviewTests(unittest.TestCase):
             page = catalog.page(None, offset)
             entries.extend(page["checks"])
             offset = page["next_offset"]
-        self.assertEqual(len(entries), 137)
-        self.assertEqual(len({row["id"] for row in entries}), 137)
-        selected = ["UXD-17", "PAT-02", "VID-61", "VID-84", "VID-87", "VID-88", "VID-96", "VID-99"]
+        self.assertEqual(len(entries), 143)
+        self.assertEqual(len({row["id"] for row in entries}), 143)
+        selected = ["UXD-17", "PAT-02", "VID-61", "VID-84", "VID-88", "VID-99", "VID-100", "VID-105"]
         result = self.review(checks=selected)
         self.assertEqual(result["checks"], [catalog.get(name) for name in selected])
         self.assertEqual(self.review()["checks"], [])

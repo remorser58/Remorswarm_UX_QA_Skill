@@ -10,7 +10,7 @@
       "name": "remorswarm",
       "source": "./",
       "description": "Evidence-first UX research and UX QA: audience research from real communities, persona-driven usability testing on live web pages, ergonomics and accessibility checks (KWCAG/WCAG), and fix-and-replay loops.",
-      "version": "3.0.3",
+      "version": "3.0.4",
       "author": {
         "name": "SeongJu Kim (remorser58)",
         "url": "https://github.com/remorser58"
