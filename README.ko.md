@@ -25,6 +25,8 @@ Remorswarm(리모스웜, *ree-mor-swarm*) UX QA는 어느 정도 완성된 제�
 
 디자인 검토는 기존 개선 패킷의 과업·화면 근거·보존할 제품 결정을 내장 검사 질문과 연결합니다. 호스트가 `design-review`로 선택한 여정의 기록을 확인한 뒤 기존 수정·재검증 흐름으로 이어 갑니다. 기록된 실패와 부족한 근거를 그대로 표시하며, 검토 결과만으로 제품 통과를 선언하지 않습니다. [디자인 검토](skills/remorswarm/references/loop/design-review.md)
 
+`visual-review`로 웹·iOS·Android의 점검 순서를 정하고 기준 화면과 실제 캡처, 키보드 포커스, 로딩 상태를 비교할 수 있습니다. 앱 아이콘을 작은 크기로 확인하거나 CSS·JSON 토큰을 SwiftUI 코드로 변환할 수도 있습니다. [입력 예시와 해석 방법](skills/remorswarm/references/loop/design-review.md#review-local-assets-alongside-a-task)
+
 ## 설치
 
 이전 저장소 주소 `github.com/remorser58/Remorsearch_UX_QA_Skill`로 접속하면 GitHub가 [Remorswarm UX QA](https://github.com/remorser58/Remorswarm_UX_QA_Skill)로 연결합니다.
