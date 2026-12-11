@@ -1,0 +1,25 @@
+{
+  "name": "remorswarm",
+  "version": "3.0.7",
+  "description": "Evidence-first UX research and UX QA: audience research from real communities, persona-driven usability testing on live web pages, ergonomics and accessibility checks (KWCAG/WCAG), and fix-and-replay loops.",
+  "author": {
+    "name": "SeongJu Kim (remorser58)",
+    "url": "https://github.com/remorser58"
+  },
+  "homepage": "https://github.com/remorser58/Remorswarm_UX_QA_Skill",
+  "repository": "https://github.com/remorser58/Remorswarm_UX_QA_Skill",
+  "license": "MIT",
+  "keywords": [
+    "ux-research",
+    "ux-qa",
+    "usability-testing",
+    "accessibility",
+    "wcag",
+    "kwcag",
+    "ergonomics",
+    "persona",
+    "korean",
+    "design-system",
+    "react"
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "schema": "remorswarm-execution-plan-amendment.v1",
+  "goal": "remorswarm-native-design-review",
+  "revision": 7,
+  "supersedes_revision": 6,
+  "date": "2026-12-10",
+  "parent_plan": {
+    "path": "docs/validation/native-design-review-plan-20261210.json",
+    "sha256": "0d05fd44b062dfe89b25b55b4086c738c1d3cc231b5a6cdf5196f7d37543a371"
+  },
+  "baseline": {
+    "commit": "f6b77d2b2643b843b59a8a02e732be29c7f5b5bc",
+    "tree": "75e272ed0e40c4b28de782b13947b64d94464555",
+    "main": "d799b7b0641d7b3f02523cb7c4b3af697b4d9c5c",
+    "pr": 86
+  },
+  "observed_failure": {
+    "run": 48429789229,
+    "job": 148752989105,
+    "checkout": "8689d5506e8f7b4ace9ea521ae3d03978a154e78",
+    "test": "test_confirmed_real_host_close_finalizes_two_current_valid_sessions",
+    "actual": {
+      "complete": 1,
+      "uncertain": 1
+    },
+    "expected": {
+      "complete": 2,
+      "uncertain": 0
+    },
+    "python": "3.10",
+    "platform": "macOS",
+    "failed_log_sha256": "3cc056e981bf80532e852bf30c205aa0c88dfe3d559ccf4f26f5d2a21519aea8"
+  },
+  "diagnosis": {
+    "mechanism": "The normal close-contract test reused a helper's 20 ms timeout intended for deadline tests. A delayed mock acknowledgement skips fake process completion, and real cleanup exceeds the queue call deadline.",
+    "counterfactual": "On existing OCI Python 3.12, force the existing Python 3.10 timeout path and delay one mocked acknowledgement 50 ms. Mock only OS signalling; preserve real cleanup waits. The 20 ms helper yields one complete and one uncertain/call_timeout. Copying the production class's 12 s close budget yields two complete, confirmed driver and group exits, and no forced cleanup.",
+    "receipt_sha256": "21bafb1f95c652ff006d06c507963ad98c8a0972b24a2bb433b9ad9421f7ef65",
+    "limit": "This reproduces the failure mechanism and count signature; the original macOS assertion did not retain its per-task problem, so its exact historical timing is not proven."
+  },
+  "change": "Correct only the close-contract test harness to use the normal class close timeout, add a delayed-acknowledgement case through the Python 3.10 compatibility path, and retain detailed report/lifecycle failure diagnostics.",
+  "owners": {
+    "close_contract_diagnosis": [
+      "tests/test_scale_browser_close_contract.py"
+    ],
+    "root": [
+      "this immutable amendment",
+      "release-notes-v3.0.0.md plan link",
+      "PR metadata and publication"
+    ],
+    "release_verification": [
+      "independent focused execution",
+      "exact final-tree CI and actual artifacts",
+      "published asset readback"
+    ]
+  },
+  "unchanged": [
+    "All production browser/queue/timeout/close acknowledgement/ownership code",
+    "Shared tiny-deadline helper and existing timeout/cancellation tests",
+    "Native review runtime, 121 native cards and their verified outputs",
+    "All revision-6 safety, migration, source-cleanup and release conditions"
+  ],
+  "gates": [
+    "Focused close-contract, lifecycle, action-deadline, timeout and queue regression tests pass without changing production sources.",
+    "Delayed valid close succeeds with exact shutdown acknowledgement; unknown group ownership and genuine timeout/cancellation remain blocked or uncertain.",
+    "Preserve the failed CI log and counterfactual receipts; do not reinterpret the failed attempt as a pass.",
+    "Recheck all jobs and complete extracted release validation on the new exact merge tree. Prior candidate CI does not certify the amended tree.",
+    "Merge only the expected verified head, then validate exact merged-tree release jobs and downloaded assets."
+  ],
+  "authority": "Existing user direction to resolve all problems and regressions before merge and release. No new production runtime behavior or external execution route is authorized by this amendment.",
+  "limits": [
+    "No Pro experiments, model APIs, Codex or new runtime installation",
+    "No production timeout increase or weakened close/evidence gates",
+    "No forced history change or replacement of published assets"
+  ],
+  "stop": "All inherited revision-6 gates plus this amendment pass; native cleanup is merged and v3.0.0 delivered."
+}

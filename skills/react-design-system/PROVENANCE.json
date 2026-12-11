@@ -1,0 +1,114 @@
+{
+  "files": {
+    "SKILL.ko.md": {
+      "bytes": 19142,
+      "sha256": "e6e838ef815373f5a5599dd6ffc7249489e09e6b03a8c27542b456f2a892a89e"
+    },
+    "SKILL.md": {
+      "bytes": 18143,
+      "sha256": "9039c4747417b80a9d238065986a2efb861f31c8dc170eb925f8874269e7ef26"
+    },
+    "assets/evals/react-design-system-cases.jsonl": {
+      "bytes": 15719,
+      "sha256": "b61f4ce1a5cbc73517bc591efe19c0f8a139e3e68c798086292e27ce5008ce5c"
+    },
+    "assets/templates/glass-and-motion.css": {
+      "bytes": 8444,
+      "sha256": "cc389f5449df800a9e6964b39579890a94f42281f509a837aac43a82bac28df8"
+    },
+    "assets/templates/index.html": {
+      "bytes": 2569,
+      "sha256": "58dbceb11a0b552fca4efd86d5bd2bb89f4e2103950f30a50ac94eede036e1f6"
+    },
+    "assets/templates/storybook-preview.tsx": {
+      "bytes": 2117,
+      "sha256": "aa0704d2a66c0a4922ff268e562169d2ebeb151bea7cf3503981bda78d5dc5a8"
+    },
+    "assets/templates/visual-qa-probe.js": {
+      "bytes": 6879,
+      "sha256": "0bcd0101cac3284c4e7e0315561222615b5a42d6e5eaad0001a381bff98234ad"
+    },
+    "references/horon-and-glass-patterns.ko.md": {
+      "bytes": 5443,
+      "sha256": "8f81f5a1774d30ea27c581d4c68628cdaac24229ff6a91681b9d6fbf891b3d9b"
+    },
+    "references/horon-and-glass-patterns.md": {
+      "bytes": 5236,
+      "sha256": "69d32c906e7923ac91ee11958d893037693eac228bd5be52fa99292f28f8ef33"
+    },
+    "references/landing-21st-dev-patterns.ko.md": {
+      "bytes": 9147,
+      "sha256": "8728ab9a5188e52bc2b3efe780e80434759478acdc4ce13fce847246c013dc86"
+    },
+    "references/landing-21st-dev-patterns.md": {
+      "bytes": 8655,
+      "sha256": "9756b42549dcb1b50be533371e4ecbb1aab806ac577375de35028449a73b1d69"
+    },
+    "references/react-vite-stack-blueprint.ko.md": {
+      "bytes": 8208,
+      "sha256": "5cb8bf4716f7312a25de2df160d8dfc747912e9deb302d3615c533ec6e112005"
+    },
+    "references/react-vite-stack-blueprint.md": {
+      "bytes": 7923,
+      "sha256": "91fd43a5f7ce1976b58035429d0b1299428b3f403aec0a96e433bc62de228a77"
+    },
+    "rules/base-ui-motion-and-storybook.ko.md": {
+      "bytes": 7779,
+      "sha256": "5b7d9bc1ae7763f4bee1ed96ba0d1008df2573ae17d624ad5d35bd76b73b7c53"
+    },
+    "rules/base-ui-motion-and-storybook.md": {
+      "bytes": 7190,
+      "sha256": "9d1e571cf40e86f0c4ee439f852a9b33005d27b803268cef482f2335d6101442"
+    },
+    "rules/react-vite-optimization.ko.md": {
+      "bytes": 6136,
+      "sha256": "6c27c4845bd946c78bf3adbdd91d7a7d51ed10c2f9a60a3c52da2739be175530"
+    },
+    "rules/react-vite-optimization.md": {
+      "bytes": 5634,
+      "sha256": "2fde160305c12d98e7ee1c1540fca1c89795d00a8e8a27a59d71ee68d5299792"
+    },
+    "rules/reference-mining-and-surface.ko.md": {
+      "bytes": 6136,
+      "sha256": "c0b892db9f5b53d9b1d1657d22afba276715a1a926aa992cc2d51f0eedb931f7"
+    },
+    "rules/reference-mining-and-surface.md": {
+      "bytes": 5643,
+      "sha256": "b7db628b70cb13654525a9add899d3d925d29cfec423a5b25c8c3bedcb040315"
+    },
+    "rules/responsive-safe-area-and-visual-qa.ko.md": {
+      "bytes": 10417,
+      "sha256": "2a29f8a44f2fd1f1aeca4ba09700842c54d5a30b8141e9af26c03dc9ea2a1d25"
+    },
+    "rules/responsive-safe-area-and-visual-qa.md": {
+      "bytes": 9629,
+      "sha256": "4a71487688db78567a5f65f56900eb55a89e2c2152e687ded80cf111f62bb471"
+    },
+    "assets/templates/route-disclosure.stories.tsx": {
+      "bytes": 1300,
+      "sha256": "99370028dd5e65764b588e9727bf034c1c026470ebe6e7540caddb912d476d6a"
+    },
+    "assets/templates/route-disclosure.tsx": {
+      "bytes": 709,
+      "sha256": "3c0d62ecd2c7bd57aefc179a994ae5df52411d9c029f05f1aeb5f6379e8f519f"
+    },
+    "scripts/audit_heads.py": {
+      "bytes": 6365,
+      "sha256": "d9d9e96a6a1e5ee55743f80162ad97ba0cd86dbc90986fb96838b5de382184a0"
+    },
+    "scripts/loop_binding.py": {
+      "bytes": 7466,
+      "sha256": "6fbcce522eae3c6613db2bd1be4af3c0343c5f7c932bbc35af35e2c2c6c106d7"
+    },
+    "scripts/audit-react-ds.sh": {
+      "bytes": 17150,
+      "sha256": "04efaf660ff80210d4ae482efe82130e0486e0bed3d994e65c34df6d0cb1c0ec"
+    }
+  },
+  "files_scope": "Installed companion files, including local adaptations. Source repository, commit, snapshot date and license identify the original companion snapshot.",
+  "original_provenance_sha256": "2adbdf7e550310c2d9e4a18675add6f48b936e866b26bbb504f968a44c8edd2c",
+  "license": "MIT",
+  "snapshot_date": "2026-11-26",
+  "source_commit": "8a4a27b99a66058fd22f44965f8bdd85bb011839",
+  "source_repository": "https://github.com/remorser58/react-design-system-skill"
+}

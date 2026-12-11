@@ -1,0 +1,13 @@
+# Fixture: the group naming our product token wins over the '*' group, the
+# token matches case-insensitively, and duplicate groups for one token merge.
+User-agent: *
+Disallow: /
+
+User-agent: remorswarmuxqa
+Disallow: /private/
+
+User-agent: OtherBot
+Disallow: /
+
+User-agent: RemorswarmUXQA
+Allow: /private/open-notes

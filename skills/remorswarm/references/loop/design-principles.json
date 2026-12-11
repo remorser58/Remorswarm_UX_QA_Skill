@@ -1,0 +1,105 @@
+{
+  "source": "UXD-01 through UXD-24 in the repository research brief docs/human-factors/ux-design-discipline.md, section 3. These are design questions for the author. Applicability and the outcome need product evidence.",
+  "guides": [
+    "references/persona-qa/information-architecture.md",
+    "references/persona-qa/ui-quality.md"
+  ],
+  "principles": {
+    "UXD-01": {
+      "title": "Feedback and status",
+      "question": "What state changes after the action, and how can the actor perceive that change?"
+    },
+    "UXD-02": {
+      "title": "Loading and waiting",
+      "question": "Which pending, cancel or retry state prevents a second submission?"
+    },
+    "UXD-03": {
+      "title": "Language and order",
+      "question": "Which task term or sequence matches the product’s users and conventions?"
+    },
+    "UXD-04": {
+      "title": "Affordances and signifiers",
+      "question": "How will a user discover the available action before activating it?"
+    },
+    "UXD-05": {
+      "title": "Control-to-effect mapping",
+      "question": "Which control affects which object, and where will the result appear?"
+    },
+    "UXD-06": {
+      "title": "Error prevention",
+      "question": "Which constraint prevents an invalid action while preserving valid choices?"
+    },
+    "UXD-07": {
+      "title": "User control",
+      "question": "How can the actor undo, cancel, return or leave without losing work?"
+    },
+    "UXD-08": {
+      "title": "Consistency",
+      "question": "Which established local component, term or interaction should carry over?"
+    },
+    "UXD-09": {
+      "title": "Recognition and memory",
+      "question": "Which prior value or choice should remain visible at this decision?"
+    },
+    "UXD-10": {
+      "title": "Efficiency and universal usability",
+      "question": "Can the actor complete the same task with the scoped alternate input?"
+    },
+    "UXD-11": {
+      "title": "Visual hierarchy",
+      "question": "Which primary decision should be visible first, and which detail can wait?"
+    },
+    "UXD-12": {
+      "title": "Error recovery",
+      "question": "What went wrong, what input survives, and how does the actor recover?"
+    },
+    "UXD-13": {
+      "title": "Contextual help",
+      "question": "Where does guidance answer the question at the moment it arises?"
+    },
+    "UXD-14": {
+      "title": "Closure",
+      "question": "What confirms the result and identifies the next available action?"
+    },
+    "UXD-15": {
+      "title": "Empty states",
+      "question": "What does an empty result mean here, and what can the actor do next?"
+    },
+    "UXD-16": {
+      "title": "Wayfinding",
+      "question": "How will the actor locate the right destination and return in context?"
+    },
+    "UXD-17": {
+      "title": "Information scent",
+      "question": "What destination does the label predict, and does the destination match?"
+    },
+    "UXD-18": {
+      "title": "Forms",
+      "question": "Which field, input convention or validation step impedes this task?"
+    },
+    "UXD-19": {
+      "title": "Price transparency",
+      "question": "Which known total or cost uncertainty must be visible before commitment?"
+    },
+    "UXD-20": {
+      "title": "Onboarding and permissions",
+      "question": "At what task step is this permission needed, and how does denial affect the flow?"
+    },
+    "UXD-21": {
+      "title": "Action labels",
+      "question": "Which words state the actual action or consequence before activation?"
+    },
+    "UXD-22": {
+      "title": "Interruptions",
+      "question": "When should the interruption occur, and where does focus return?"
+    },
+    "UXD-23": {
+      "title": "Time limits",
+      "question": "How is the limit signalled, and can the actor extend time or recover work?"
+    },
+    "UXD-24": {
+      "title": "Manipulative design",
+      "question": "Can the actor compare consequences and decline or cancel as readily as intended?"
+    }
+  }
+}

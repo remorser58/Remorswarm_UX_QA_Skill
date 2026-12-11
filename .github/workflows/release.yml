@@ -1,0 +1,243 @@
+name: Release
+
+on:
+  push:
+    branches: [main]
+    tags:
+      - "v*.*.*"
+  workflow_dispatch:
+    inputs:
+      bump:
+        description: Optional semver bump before releasing
+        required: false
+        default: none
+        type: choice
+        options:
+          - none
+          - patch
+          - minor
+          - major
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-main
+  cancel-in-progress: false
+
+jobs:
+  gate:
+    name: Check if release is needed
+    runs-on: ubuntu-latest
+    outputs:
+      should_release: ${{ steps.check.outputs.should_release }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Evaluate release trigger
+        id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT_NAME: ${{ github.event_name }}
+          REF_NAME: ${{ github.ref }}
+          BUMP_KIND: ${{ inputs.bump }}
+        run: |
+          if [ "$EVENT_NAME" = "workflow_dispatch" ] && [ "$REF_NAME" != "refs/heads/main" ]; then
+            echo "workflow_dispatch releases must run from refs/heads/main (got $REF_NAME)" >&2
+            exit 1
+          fi
+          if [ "$EVENT_NAME" = "workflow_dispatch" ] && [ "${BUMP_KIND:-none}" != "none" ]; then
+            echo "should_release=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          TAG="v$(tr -d '[:space:]' < VERSION)"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "Release $TAG already exists on $GITHUB_REPOSITORY; skipping." >> "$GITHUB_STEP_SUMMARY"
+            echo "should_release=false" >> "$GITHUB_OUTPUT"
+          else
+            # Verify gh API is healthy rather than masking transient auth/network errors as missing release.
+            HTTP_CODE="$(gh api "repos/${GITHUB_REPOSITORY}/releases/tags/${TAG}" --silent -i 2>&1 | head -n 1 || true)"
+            if gh release list --limit 1 >/dev/null 2>&1; then
+              echo "should_release=true" >> "$GITHUB_OUTPUT"
+            else
+              echo "Failed to query GitHub Releases API ($HTTP_CODE)" >&2
+              exit 1
+            fi
+          fi
+
+  verify:
+    name: Verify release payload
+    needs: gate
+    if: needs.gate.outputs.should_release == 'true'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Check shell scripts and JS syntax
+        run: |
+          bash -n scripts/install.sh
+          bash -n skills/react-design-system/scripts/audit-react-ds.sh
+          node --check skills/react-design-system/assets/templates/visual-qa-probe.js
+      - name: Prepare pinned browser runtime
+        working-directory: skills/remorswarm/drivers/web
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium
+      - name: Complete extracted release check
+        env:
+          REMORSWARM_NO_UPDATE_CHECK: "1"
+        run: python scripts/check_release.py --output "$RUNNER_TEMP/remorswarm-release-check"
+      - name: Run Node tests
+        run: node --test skills/remorswarm/drivers/web/journey_bridge.test.mjs tests/scale_browser_guardrails.test.mjs tests/scale_browser_legacy_seed.test.mjs tests/scale_browser_lifecycle.test.mjs tests/scale_browser_action_deadline.test.mjs tests/scale_browser_scroll.test.mjs benchmarks/persona-effectiveness/tests/runner.test.cjs benchmarks/persona-effectiveness-pe2/tests/runner.test.cjs
+      - name: Run smoke diagnostics and release asset dry-run
+        run: |
+          python skills/remorswarm/scripts/smoke_loop.py
+          python skills/remorswarm/examples/research/run_fixture.py
+          python scripts/release_files.py >/dev/null
+          python scripts/build_release_assets.py --output /tmp/verify-release --repository "${GITHUB_REPOSITORY}" --commit "${GITHUB_SHA}" >/dev/null
+          (cd /tmp/verify-release && sha256sum -c SHA256SUMS.txt)
+          rm -rf /tmp/verify-release
+      - name: Validate tag matches VERSION
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: |
+          EXPECTED="v$(tr -d '[:space:]' < VERSION)"
+          if [ "${GITHUB_REF_NAME}" != "$EXPECTED" ]; then
+            echo "Tag ${GITHUB_REF_NAME} does not match VERSION ($EXPECTED)" >&2
+            exit 1
+          fi
+      - name: Preserve complete release check evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-check-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/remorswarm-release-check/validation.json
+            ${{ runner.temp }}/remorswarm-release-check/logs/
+            ${{ runner.temp }}/remorswarm-release-check/browser-journey-result/work/local-execution.json
+
+  publish:
+    name: Build and publish GitHub Release
+    needs: [gate, verify]
+    runs-on: ubuntu-latest
+    if: github.event_name != 'pull_request' && needs.gate.outputs.should_release == 'true'
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Optional semver bump on manual dispatch (main only)
+        if: github.event_name == 'workflow_dispatch' && inputs.bump != 'none'
+        env:
+          BUMP_KIND: ${{ inputs.bump }}
+        run: |
+          if [ "${GITHUB_REF}" != "refs/heads/main" ]; then
+            echo "Refusing bump outside refs/heads/main" >&2
+            exit 1
+          fi
+          python - <<'PY'
+          import json, os, pathlib, re
+          bump = os.environ["BUMP_KIND"]
+          if bump not in {"major", "minor", "patch"}:
+              raise SystemExit(f"Unsupported bump kind: {bump!r}")
+          ver = pathlib.Path("VERSION").read_text(encoding="utf-8").strip()
+          m = re.fullmatch(r"(\d+)\.(\d+)\.(\d+)", ver)
+          if not m:
+              raise SystemExit(f"VERSION must be X.Y.Z for auto-bump, got {ver!r}")
+          major, minor, patch = (int(x) for x in m.groups())
+          if bump == "major":
+              next_ver = f"{major + 1}.0.0"
+          elif bump == "minor":
+              next_ver = f"{major}.{minor + 1}.0"
+          else:
+              next_ver = f"{major}.{minor}.{patch + 1}"
+          for target in ("VERSION", "skills/remorswarm/VERSION", "skills/react-design-system/VERSION"):
+              pathlib.Path(target).write_text(next_ver + "\n", encoding="utf-8")
+          for manifest in (".claude-plugin/plugin.json", ".claude-plugin/marketplace.json"):
+              p = pathlib.Path(manifest)
+              data = json.loads(p.read_text(encoding="utf-8"))
+              if "version" in data:
+                  data["version"] = next_ver
+              if "plugins" in data:
+                  for plugin in data["plugins"]:
+                      plugin["version"] = next_ver
+              p.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
+          print(f"Bumped {ver} -> {next_ver}")
+          PY
+          PYTHONDONTWRITEBYTECODE=1 python -m unittest tests/test_repo_hygiene.py tests/test_release_updater.py -v
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          NEXT_VER="$(tr -d '[:space:]' < VERSION)"
+          git add VERSION skills/remorswarm/VERSION skills/react-design-system/VERSION .claude-plugin/plugin.json .claude-plugin/marketplace.json
+          git commit -m "chore(release): bump version to v${NEXT_VER}"
+          git push origin HEAD:main
+
+      - name: Build and verify deterministic release assets
+        run: |
+          TAG="v$(tr -d '[:space:]' < VERSION)"
+          echo "RELEASE_TAG=$TAG" >> "$GITHUB_ENV"
+          python scripts/build_release_assets.py --output dist/release --tag "$TAG" --commit "$(git rev-parse HEAD)" --repository "${GITHUB_REPOSITORY}"
+          python scripts/build_insane_search_bundle.py --verify dist/release/bundle
+          (cd dist/release && sha256sum -c SHA256SUMS.txt)
+
+      - name: Publish GitHub Release if tag not already released
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
+            echo "Release $RELEASE_TAG already exists; skipping publish." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          RELEASE_COMMIT="$(git rev-parse HEAD)"
+          TAG_SHA="$(git ls-remote --tags origin "refs/tags/$RELEASE_TAG" "refs/tags/$RELEASE_TAG^{}" | awk 'NR == 1 { sha = $1 } /\^\{\}$/ { sha = $1 } END { print sha }')"
+          if [ -n "$TAG_SHA" ] && [ "$TAG_SHA" != "$RELEASE_COMMIT" ]; then
+            echo "Refusing to release a tag that points outside the verified commit." >&2
+            exit 1
+          fi
+          IS_LATEST="$(python - <<'PY'
+          import json, os, re, subprocess
+          target = os.environ["RELEASE_TAG"].lstrip("v")
+          t_tuple = tuple(int(x) for x in target.split(".")[:3])
+          raw = subprocess.check_output(["gh", "release", "list", "--limit", "50", "--json", "tagName"], text=True)
+          highest = t_tuple
+          for row in json.loads(raw):
+              m = re.fullmatch(r"v?(\d+)\.(\d+)\.(\d+)", row["tagName"])
+              if m:
+                  v = tuple(int(x) for x in m.groups())
+                  if v > highest:
+                      highest = v
+          print("true" if t_tuple >= highest else "false")
+          PY
+          )"
+          LATEST_FLAG=""
+          if [ "$IS_LATEST" = "true" ]; then
+            LATEST_FLAG="--latest"
+          fi
+          NOTES_ARGS=()
+          NOTES_PATH="docs/release-notes-${RELEASE_TAG}.md"
+          if [ -f "$NOTES_PATH" ]; then
+            NOTES_ARGS=(--notes "Release details and upgrade guidance: https://github.com/${GITHUB_REPOSITORY}/blob/${RELEASE_COMMIT}/${NOTES_PATH}")
+          fi
+          gh release create "$RELEASE_TAG" \
+            dist/release/remorswarm.zip \
+            dist/release/react-design-system.zip \
+            dist/release/release-manifest.json \
+            dist/release/SHA256SUMS.txt \
+            --target "$RELEASE_COMMIT" \
+            --title "Remorswarm UX QA $RELEASE_TAG" \
+            --generate-notes \
+            "${NOTES_ARGS[@]}" \
+            $LATEST_FLAG
+          echo "Published $RELEASE_TAG (latest=$IS_LATEST) with verified assets." >> "$GITHUB_STEP_SUMMARY"
