@@ -599,6 +599,31 @@
       "url": "https://www.youtube.com/watch?v=RpK39Ps8n3E&t=853s",
       "locator": "14:13.00 retained frame. Four fully visible transfer-history rows each show a person, team and amount: 10,000 M, 7,000 M, 2,000 M and 7,000 M. No row shows when it happened, and the on-screen caption says the sending time cannot be known.",
       "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-GmTzqiQkFCQ-792": {
+      "url": "https://www.youtube.com/watch?v=GmTzqiQkFCQ&t=792s",
+      "locator": "13:12.37 retained frame. A code entry screen says a verification code was sent. Below that, gray text reads Verification code and yellow text reads Resend 00:50, above five empty round input slots.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-GmTzqiQkFCQ-822": {
+      "url": "https://www.youtube.com/watch?v=GmTzqiQkFCQ&t=822s",
+      "locator": "13:42.40 retained frame. The Resend 00:50 text is selected, and the design tool's inspector lists it as a text layer. The on-screen caption asks whether the code will come again.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-hWifyiYjXwc-30": {
+      "url": "https://www.youtube.com/watch?v=hWifyiYjXwc&t=30s",
+      "locator": "00:30.20 retained frame. A notification panel shows four cards. The time or date sits at the top right of the first and fourth cards, at the bottom right of the second and at the bottom left of the third.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-MFsxaPDbHtA-792": {
+      "url": "https://www.youtube.com/watch?v=MFsxaPDbHtA&t=792s",
+      "locator": "13:12.13 retained frame. A profile menu with a close button is open at the upper right of a dashboard. The whole dashboard behind it is blurred and darkened, so its cards and chart cannot be read.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-MFsxaPDbHtA-882": {
+      "url": "https://www.youtube.com/watch?v=MFsxaPDbHtA&t=882s",
+      "locator": "14:42.30 retained frame. The revised profile menu lies over the dashboard without blur or dimming. The CPU gauge beside it reads 32%, the uncovered new-customer card reads 80, and a thin lighter outline marks the menu's edge.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
     }
   },
   "checks": {
@@ -1572,6 +1597,30 @@
       "acceptable": "Every row shows its date, and time where several entries share a day, so two otherwise identical entries can be told apart.",
       "counterexample": "A transfer history lists people and amounts such as 7,000 M on two rows, but no row shows when the transfer happened.",
       "sources": ["yt-RpK39Ps8n3E-853"]
+    },
+    "VID-106": {
+      "title": "Say what a resend countdown will do when it ends",
+      "surfaces": ["verification code", "one-time code", "sign-in"],
+      "inspect": "Request a code using a test delivery channel and read what the resend area says will happen. Let the countdown expire without input and check whether a second code arrives. If the screen offers a manual resend, activate it and check that the next code arrives.",
+      "acceptable": "Before the countdown ends, the screen makes clear whether Resend will become available or another code will arrive by itself. On the manual path, activating Resend delivers the next code. On the automatic path, the announced delivery happens without input.",
+      "counterexample": "Plain yellow text reads Resend 00:50 beside a Verification code label, so a reader cannot tell whether a new code arrives by itself at zero or the text becomes a control.",
+      "sources": ["yt-GmTzqiQkFCQ-792", "yt-GmTzqiQkFCQ-822"]
+    },
+    "VID-107": {
+      "title": "Keep a notification's time in the same place on every card",
+      "surfaces": ["notification list", "activity feed", "card list"],
+      "inspect": "Open a notification list that mixes several event types. Find the time or date on each card and note where it sits within the card.",
+      "acceptable": "Every card shows its time in the same position, so a reader can scan one edge of the list to see when each event happened.",
+      "counterexample": "In one notification panel the time sits at the top right of two cards, at the bottom right of a third and at the bottom left of a fourth.",
+      "sources": ["yt-hWifyiYjXwc-30"]
+    },
+    "VID-108": {
+      "title": "Open a small menu without blurring the page behind it",
+      "surfaces": ["account menu", "dropdown", "popover"],
+      "inspect": "Open a small menu such as the account menu. Read a value on the uncovered part of the page and find the menu's edge. Then try an outside click and Escape in separate trials, each starting with the menu open.",
+      "acceptable": "The page behind stays readable while the menu is open. The menu's own outline or shadow marks its edge, and an outside click or Escape closes it.",
+      "counterexample": "With the profile menu open, the dashboard around it is darkened and blurred enough to hide its card values and chart labels.",
+      "sources": ["yt-MFsxaPDbHtA-792", "yt-MFsxaPDbHtA-882"]
     }
   }
 }
