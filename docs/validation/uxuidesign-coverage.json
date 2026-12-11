@@ -1505,8 +1505,8 @@
     "scope": "Offline screening of the 1,353 retained frame times identified at v2.0.2. New catalog citations link to individually checked original JPEGs. The 57 videos with visual observations and the 35 complete player timelines are unchanged. The 1,341 other inventory items still have no visual evidence."
   },
   "retained_check_followup": {
-    "as_of_release": "v3.0.4",
-    "scope": "Twenty-two checks cite twenty-six frames from thirteen previously observed videos. v3.0.1 added VID-84 to VID-87 from four frames, v3.0.2 added VID-88 to VID-98 from thirteen frames, v3.0.3 added VID-99 from one frame, and v3.0.4 adds VID-100 to VID-105 from eight frames. Their file hashes and presentation times match the recorded player captures. The test steps describe behavior to replay on the target product. The stills establish only the visible examples.",
+    "as_of_release": "v3.0.5",
+    "scope": "Twenty-five checks cite thirty-one frames from fourteen previously observed videos. v3.0.1 added VID-84 to VID-87 from four frames, v3.0.2 added VID-88 to VID-98 from thirteen frames, v3.0.3 added VID-99 from one frame, v3.0.4 added VID-100 to VID-105 from eight frames, and v3.0.5 adds VID-106 to VID-108 from five frames. Their file hashes and presentation times match the recorded player captures. The test steps describe behavior to replay on the target product. The stills establish only the visible examples.",
     "citations": [
       {"check": "VID-84", "video": "Ycyt997c6ow", "time_s": 330.9, "sha256": "83d4fbc330ca836a2c6356900eb4332701836be7b964f39b3b611a30c1a3bc40"},
       {"check": "VID-85", "video": "y4dzWrby5cI", "time_s": 150.433333, "sha256": "e2627fc1a57ad4a9c32f7f6269817066246f797064cab41368c19e4a58fee989"},
@@ -1533,8 +1533,22 @@
       {"check": "VID-102", "video": "msDI-hM-iME", "time_s": 90.266666, "sha256": "507ea9e68f8be5cfb580d1c66ce3598fb60f99df294fcd52bbe69cb4c67e9522"},
       {"check": "VID-103", "video": "msDI-hM-iME", "time_s": 180.333333, "sha256": "1265b6bcaf011b3390b9bdfb4b92eddf0687763dbb132e362552e58f0cebe3fa"},
       {"check": "VID-104", "video": "L3baZYCzjWE", "time_s": 180.666666, "sha256": "17cd09951956c8f1f5d02581836e7fff38b099eccd3b284df981ec89cbd5a089"},
-      {"check": "VID-105", "video": "RpK39Ps8n3E", "time_s": 853.0, "sha256": "8e96fe3cb411af0365b870810144458e0223307e19af16bf81cfcd38741fc305"}
+      {"check": "VID-105", "video": "RpK39Ps8n3E", "time_s": 853.0, "sha256": "8e96fe3cb411af0365b870810144458e0223307e19af16bf81cfcd38741fc305"},
+      {"check": "VID-106", "video": "GmTzqiQkFCQ", "time_s": 792.366666, "sha256": "bbd8216f715780364bca998ea289a2412cf4a7a8c49ad08f786a3ef6b7198ab8"},
+      {"check": "VID-106", "video": "GmTzqiQkFCQ", "time_s": 822.4, "sha256": "44529fd8123b8c2161d6eae1b62417fe4639b92bdc4e48fdd04aa46d3dad9a9f"},
+      {"check": "VID-107", "video": "hWifyiYjXwc", "time_s": 30.2, "sha256": "2cf73d9c23502c97d56f096a6a03fcccda06e4069947ffb985aa17f10ff67ab9"},
+      {"check": "VID-108", "video": "MFsxaPDbHtA", "time_s": 792.133333, "sha256": "1b4876d3d43fed02b9c70330773434bcf13a2676ba220792a20ed35a6557e7da"},
+      {"check": "VID-108", "video": "MFsxaPDbHtA", "time_s": 882.3, "sha256": "902f2ae90cd9ac9d9f3d6e873a104a47162a480e56f8c503d053eeb1f0bec9db"}
     ],
+    "v3_0_5_selection": {
+      "candidates_left_after_v3_0_4": 97,
+      "candidates_examined": 34,
+      "frames_viewed": 47,
+      "checks_added": 3,
+      "not_added": {"covered_by_existing_check": 4, "style_guide_sample_or_only_the_corrected_state": 4, "frame_shows_a_different_scene": 3, "canvas_work_in_progress": 5, "frame_does_not_establish_a_failure": 15},
+      "candidates_not_examined": 63,
+      "method": "The 97 caption-located candidates left after v3.0.4 were handled the same way: spoken times chose the retained frames, and only frames are cited. Thirty-four candidates were examined by viewing 47 frames at full size, and three became checks. Thirty-one were not added. VID-58, VID-63, VID-70 and VID-101 already test four of them. Four frames showed a style-guide sample or only the corrected design, three showed a different scene, and five showed canvas work in progress. Fifteen did not establish a failure. In one of those, the on-screen caption says the floating bottom dock is not wrong. In another, a narrow-width wrap was simulated on the canvas. In a third, the only frame of a menu without an outline is a mid-edit state. Sixty-three candidates have not been examined."
+    },
     "v3_0_4_selection": {
       "caption_candidates": 1971,
       "with_retained_frame_near_spoken_time": 121,
