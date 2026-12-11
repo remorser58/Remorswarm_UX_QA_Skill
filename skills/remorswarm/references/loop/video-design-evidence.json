@@ -554,6 +554,11 @@
       "url": "https://www.youtube.com/watch?v=RpK39Ps8n3E&t=973s",
       "locator": "16:13.20 retained frame. A WooriCard design shows the number 4000 1234 followed by two groups of masking dots.",
       "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-DcvrnIbw_FY-732": {
+      "url": "https://www.youtube.com/watch?v=DcvrnIbw_FY&t=732s",
+      "locator": "12:12.30 retained frame. A translucent white toast saying a person was added lies across the boundary between two white list cards. The inspector shows a white fill at 75%, and the on-screen caption says the toast barely stands out.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
     }
   },
   "checks": {
@@ -1471,6 +1476,14 @@
       "acceptable": "The supporting line describes what the section contains and whom it serves.",
       "counterexample": "A care app's section titled Must-read care by condition carries the line Improve your national insight and test-taking ability.",
       "sources": ["yt-4oHocvHY-B4-1465"]
+    },
+    "VID-99": {
+      "title": "Make a confirmation toast stand apart from the content it covers",
+      "surfaces": ["toast", "list", "feedback"],
+      "inspect": "Trigger a confirmation toast, such as after adding an item, with a full list behind it. While it is shown, find its edges, icon and message against the content behind it. Repeat in each supported theme and with reduced transparency.",
+      "acceptable": "A fill, edge or shadow separates the toast from the content below, its text keeps sufficient contrast against its own background, and it does not cover a control the user needs while it is shown.",
+      "counterexample": "A 75% white toast announcing an added person lies across two white list cards, so the toast barely separates from the cards it covers.",
+      "sources": ["yt-DcvrnIbw_FY-732"]
     }
   }
 }
