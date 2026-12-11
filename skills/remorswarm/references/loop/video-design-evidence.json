@@ -624,6 +624,26 @@
       "url": "https://www.youtube.com/watch?v=MFsxaPDbHtA&t=882s",
       "locator": "14:42.30 retained frame. The revised profile menu lies over the dashboard without blur or dimming. The CPU gauge beside it reads 32%, the uncovered new-customer card reads 80, and a thin lighter outline marks the menu's edge.",
       "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-RpK39Ps8n3E-822": {
+      "url": "https://www.youtube.com/watch?v=RpK39Ps8n3E&t=822s",
+      "locator": "13:42.57 retained frame. A View all employees button, two employee cards and the Gift button inside each card all have the same translucent fill and light outline. Red check marks sit beside the top button, above the first card and on its Gift button.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-MJKb-4dqjVg-852": {
+      "url": "https://www.youtube.com/watch?v=MJKb-4dqjVg&t=852s",
+      "locator": "14:12.83 retained frame. A zoomed view shows three overlapping participant photos with a small red dot at the upper right of the third. Red markup circles the dot. No label is visible beside the dot in this crop, and the on-screen caption guesses that it is a new-item icon.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-iHqhtvWn_0s-90": {
+      "url": "https://www.youtube.com/watch?v=iHqhtvWn_0s&t=90s",
+      "locator": "01:30.40 retained frame. The right-hand parts of three plan rows are visible, each with a filled green button. The first reads Current plan, and the next two read Start Signature and Start Premium. Red markup circles the first two buttons.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-iHqhtvWn_0s-120": {
+      "url": "https://www.youtube.com/watch?v=iHqhtvWn_0s&t=120s",
+      "locator": "02:00.43 retained frame. A plan page from another service shows three plan columns. The current plan's button is pale and reads Current plan, another plan has an outlined button, and only the upgrade button has a solid fill.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
     }
   },
   "checks": {
@@ -1621,6 +1641,30 @@
       "acceptable": "The page behind stays readable while the menu is open. The menu's own outline or shadow marks its edge, and an outside click or Escape closes it.",
       "counterexample": "With the profile menu open, the dashboard around it is darkened and blurred enough to hide its card values and chart labels.",
       "sources": ["yt-MFsxaPDbHtA-792", "yt-MFsxaPDbHtA-882"]
+    },
+    "VID-109": {
+      "title": "Make tappable controls look different from the containers around them",
+      "surfaces": ["card list", "button", "glass surface"],
+      "inspect": "List every element on the screen that shares the button treatment, including cards and panels. Activate each one by pointer and by keyboard and note which respond.",
+      "acceptable": "An element presented as enabled responds to pointer and keyboard activation on its own target, and a card that only groups content looks distinct from the controls it contains.",
+      "counterexample": "An employee card has the same translucent fill and light outline as the Gift button inside it and the View all button above it, so the card looks as tappable as the buttons.",
+      "sources": ["yt-RpK39Ps8n3E-822"]
+    },
+    "VID-110": {
+      "title": "Say what a status dot means",
+      "surfaces": ["avatar stack", "notification dot", "tab"],
+      "inspect": "For each dot on an avatar or tab that flags a condition, find what it marks from nearby text, a tooltip or its accessible name. If the test account can clear that condition, clear it.",
+      "acceptable": "The dot's meaning is available while the dot is shown, and clearing the flagged condition removes it.",
+      "counterexample": "A red dot overlaps the last photo of a participant stack, and no text visible in the crop explains it.",
+      "sources": ["yt-MJKb-4dqjVg-852"]
+    },
+    "VID-111": {
+      "title": "Show the current plan differently from plans a person can choose",
+      "surfaces": ["pricing", "plan selection", "subscription"],
+      "inspect": "Sign in with a test account on a known plan and open the plan page. Compare the current plan's selection area with the other plans and note whether it has a control. Try to activate that control only if one is present.",
+      "acceptable": "The current plan is labeled, and its control is visibly unavailable or absent. If a control is present, activating it starts no purchase or plan change.",
+      "counterexample": "A plan list gives its Current plan label the same filled green button as the Start buttons on the other plans.",
+      "sources": ["yt-iHqhtvWn_0s-90", "yt-iHqhtvWn_0s-120"]
     }
   }
 }
