@@ -570,11 +570,6 @@
       "locator": "30:25.57 retained frame. The revised page shows the same promotional strip with an X at its right end, above a transparent header laid over the hero photograph.",
       "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
     },
-    "yt-Ycyt997c6ow-1855": {
-      "url": "https://www.youtube.com/watch?v=Ycyt997c6ow&t=1855s",
-      "locator": "30:55.63 retained frame. With the category menu open, the header and its panel have a white background with dark text, and the page behind them is dimmed.",
-      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
-    },
     "yt-4oHocvHY-B4-942": {
       "url": "https://www.youtube.com/watch?v=4oHocvHY-B4&t=942s",
       "locator": "15:42.23 retained frame. A weekly bar chart labels six columns with the dates 7.11 to 7.16 and shows Today in place of the seventh column's date.",
@@ -587,17 +582,12 @@
     },
     "yt-msDI-hM-iME-90": {
       "url": "https://www.youtube.com/watch?v=msDI-hM-iME&t=90s",
-      "locator": "01:30.27 retained frame. Below a booking card with its own Cancel and Confirm buttons, red markup circles a total booking amount of 1,600,000 won. No control accompanies the total.",
+      "locator": "01:30.27 retained frame. Below a booking card with its own Cancel and Confirm buttons, red markup circles a pill reading total booking amount 1,600,000 won. The pill carries no action label.",
       "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
     },
     "yt-msDI-hM-iME-180": {
       "url": "https://www.youtube.com/watch?v=msDI-hM-iME&t=180s",
       "locator": "03:00.33 retained frame. A booking card's header shows its reservation number in bold white on the left and the date in lighter gray on the right.",
-      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
-    },
-    "yt-XBC0vat4JIo-90": {
-      "url": "https://www.youtube.com/watch?v=XBC0vat4JIo&t=90s",
-      "locator": "01:30.30 retained frame. The screen header reads Care plan, while the selected tab directly below it reads Protocol, beside a Today schedule tab with a badge of 10.",
       "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
     },
     "yt-L3baZYCzjWE-180": {
@@ -607,7 +597,7 @@
     },
     "yt-RpK39Ps8n3E-853": {
       "url": "https://www.youtube.com/watch?v=RpK39Ps8n3E&t=853s",
-      "locator": "14:13.00 retained frame. A transfer history lists four rows, each with a person, team and amount such as 10,000 M. No row shows when it happened, and the on-screen caption says the sending time cannot be known.",
+      "locator": "14:13.00 retained frame. Four fully visible transfer-history rows each show a person, team and amount: 10,000 M, 7,000 M, 2,000 M and 7,000 M. No row shows when it happened, and the on-screen caption says the sending time cannot be known.",
       "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
     }
   },
@@ -1452,7 +1442,7 @@
       "surfaces": ["pricing", "course offer", "order summary"],
       "inspect": "Find an offer that states a total and the rate it is based on, such as a weekly or hourly price. Multiply the rate by the stated quantity and compare the result with the total. Continue to the order summary, stop before payment and compare the amount due.",
       "acceptable": "The total equals the rate times the quantity, or the offer names the discount or rounding that explains the difference. Before payment, the order summary shows the stated total as the amount due.",
-      "counterexample": "An offer lists 12 sessions at 25,000 won each and a total of 280,000 won, and names no discount or rounding that explains the difference.",
+      "counterexample": "A hypothetical offer lists 12 sessions at 25,000 won each and a total of 280,000 won, and names no discount or rounding that explains the difference.",
       "sources": ["yt-UhL8mZdExHU-972"]
     },
     "VID-90": {
@@ -1536,22 +1526,14 @@
       "sources": ["yt-DcvrnIbw_FY-732"]
     },
     "VID-100": {
-      "title": "Let people dismiss a promotional strip that stays above every page",
+      "title": "Let people dismiss a promotional strip above the header",
       "surfaces": ["promo banner", "header", "navigation"],
-      "inspect": "Open a page with a promotional strip above the header. Look for a close control and dismiss the strip by pointer and keyboard. Then move to another page and reload.",
+      "inspect": "Open a page with a promotional strip above the header and look for a close control. Dismiss the strip with a pointer, move to another page and reload. Repeat with the keyboard in a fresh session.",
       "acceptable": "The strip has a labeled close control that works by pointer and keyboard. Once dismissed it stays closed for the session and leaves no empty band.",
-      "counterexample": "A new-collection strip sits above the header on every page with no close control, permanently taking a band of the viewport.",
+      "counterexample": "A promotional strip occupies a band above the store header and offers no visible close control.",
       "sources": ["yt-Ycyt997c6ow-360", "yt-Ycyt997c6ow-1825"]
     },
     "VID-101": {
-      "title": "Give a transparent header an opaque background while its menu is open",
-      "surfaces": ["header", "mega menu", "hero"],
-      "inspect": "On a page whose header is transparent over a hero image, open each header menu by pointer, keyboard and touch. Read the header and menu text against what lies behind them, then close the menu.",
-      "acceptable": "While a menu is open, the header and panel have an opaque background and their text keeps sufficient contrast. The header returns to its resting state when the menu closes.",
-      "counterexample": "With a category menu open, the header stays transparent and its white links sit over the shoe photograph.",
-      "sources": ["yt-Ycyt997c6ow-1825", "yt-Ycyt997c6ow-1855"]
-    },
-    "VID-102": {
       "title": "Keep today's date visible when a chart marks today",
       "surfaces": ["chart", "date strip", "dashboard"],
       "inspect": "Open a dated chart or strip that marks the current day. Read every column's date, including today's, and compare them with the calendar.",
@@ -1559,31 +1541,23 @@
       "counterexample": "A weekly chart labels six columns 7.11 to 7.16 but replaces the seventh column's date with Today.",
       "sources": ["yt-4oHocvHY-B4-942", "yt-4oHocvHY-B4-1032"]
     },
-    "VID-103": {
+    "VID-102": {
       "title": "Pair a combined total with the action that applies to it",
       "surfaces": ["booking list", "cart", "checkout"],
-      "inspect": "Open a list that shows a combined total for several items, such as pending bookings. Identify which action uses that total. On a disposable test account, confirm a subset of the items and compare the total with what was confirmed.",
+      "inspect": "Open a list that shows a combined total for several items, such as pending bookings, and identify which action uses that total. If an action is associated with the total, confirm the set it identifies on a test account and compare the committed amount. For a summary-only total, check that its label identifies the items included.",
       "acceptable": "An action beside the total states which items it applies to and commits exactly that amount, or the total is labeled as a summary that no single action uses.",
-      "counterexample": "A booking list shows a total of 1,600,000 won below cards that each have their own Confirm button, and no control applies to the total.",
+      "counterexample": "The visible booking has its own Confirm button, while the 1,600,000-won total below it carries no action label.",
       "sources": ["yt-msDI-hM-iME-90"]
     },
-    "VID-104": {
+    "VID-103": {
       "title": "Lead a booking card with when the trip happens",
       "surfaces": ["booking list", "reservation card", "itinerary"],
-      "inspect": "Open a list of upcoming bookings and note what draws the eye first on each card. Find the trip date and destination, then the booking reference.",
-      "acceptable": "The date and destination carry more emphasis than the booking reference, which remains available for support or check-in.",
-      "counterexample": "Each booking card opens with a bold white reservation number while the travel date sits in smaller gray text.",
+      "inspect": "Open a list of upcoming bookings. On each card, compare the visual emphasis of the trip date with that of the booking reference.",
+      "acceptable": "The trip date is at least as prominent as the booking reference, which remains available for support or check-in.",
+      "counterexample": "A booking card gives its reservation number stronger emphasis than the date shown at the right of its header.",
       "sources": ["yt-msDI-hM-iME-180"]
     },
-    "VID-105": {
-      "title": "Call one feature by the same name in its title and tabs",
-      "surfaces": ["screen title", "tabs", "navigation"],
-      "inspect": "Open a feature from its entry point. Compare the names used in the entry, the screen title, the tabs and any confirmation, and note each different term for the same content.",
-      "acceptable": "The feature uses one name throughout, or the screen explains how differently named sections relate.",
-      "counterexample": "A screen titled Care plan opens on a selected tab named Protocol, so a reader cannot tell whether they are one feature or two.",
-      "sources": ["yt-XBC0vat4JIo-90"]
-    },
-    "VID-106": {
+    "VID-104": {
       "title": "Keep repeated cards the same width when a row has fewer items",
       "surfaces": ["card grid", "dashboard", "list"],
       "inspect": "Open a grid of repeated cards whose groups or last row hold fewer items than a full row. Compare card widths and content wrapping across groups at wide and narrow widths.",
@@ -1591,10 +1565,10 @@
       "counterexample": "A board shows four cards per row, then two cards stretched to fill the next group's row, so the same card type changes width between groups.",
       "sources": ["yt-L3baZYCzjWE-180"]
     },
-    "VID-107": {
+    "VID-105": {
       "title": "Show when each entry in a transaction history happened",
       "surfaces": ["transaction history", "transfer", "activity list"],
-      "inspect": "Open a history of transfers or payments that includes two entries with the same person and amount. Read each row and its accessible text for the date and time, then open each entry and compare.",
+      "inspect": "Use two known transfers with the same person and amount. Compare the displayed and accessible date and time of each row. If the history offers entry details, compare those timestamps as well.",
       "acceptable": "Every row shows its date, and time where several entries share a day, so two otherwise identical entries can be told apart.",
       "counterexample": "A transfer history lists people and amounts such as 7,000 M on two rows, but no row shows when the transfer happened.",
       "sources": ["yt-RpK39Ps8n3E-853"]

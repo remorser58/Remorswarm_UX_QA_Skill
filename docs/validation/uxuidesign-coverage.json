@@ -1506,7 +1506,7 @@
   },
   "retained_check_followup": {
     "as_of_release": "v3.0.4",
-    "scope": "Twenty-four checks cite twenty-eight frames from fourteen previously observed videos. v3.0.1 added VID-84 to VID-87 from four frames, v3.0.2 added VID-88 to VID-98 from thirteen frames, v3.0.3 added VID-99 from one frame, and v3.0.4 adds VID-100 to VID-107 from ten frames. Their file hashes and presentation times match the recorded player captures. The test steps describe behavior to replay on the target product. The stills establish only the visible examples.",
+    "scope": "Twenty-two checks cite twenty-six frames from thirteen previously observed videos. v3.0.1 added VID-84 to VID-87 from four frames, v3.0.2 added VID-88 to VID-98 from thirteen frames, v3.0.3 added VID-99 from one frame, and v3.0.4 adds VID-100 to VID-105 from eight frames. Their file hashes and presentation times match the recorded player captures. The test steps describe behavior to replay on the target product. The stills establish only the visible examples.",
     "citations": [
       {"check": "VID-84", "video": "Ycyt997c6ow", "time_s": 330.9, "sha256": "83d4fbc330ca836a2c6356900eb4332701836be7b964f39b3b611a30c1a3bc40"},
       {"check": "VID-85", "video": "y4dzWrby5cI", "time_s": 150.433333, "sha256": "e2627fc1a57ad4a9c32f7f6269817066246f797064cab41368c19e4a58fee989"},
@@ -1528,15 +1528,12 @@
       {"check": "VID-99", "video": "DcvrnIbw_FY", "time_s": 732.3, "sha256": "27e846a1138b6beaec4c2aaf2b42dbc40bcf690248edebc7ef3fbd64158c045c"},
       {"check": "VID-100", "video": "Ycyt997c6ow", "time_s": 360.933333, "sha256": "c3a00af6abc6a4a337c416b3894a923644d6efe09a05e3fe79f366611fa83919"},
       {"check": "VID-100", "video": "Ycyt997c6ow", "time_s": 1825.566666, "sha256": "cf1dd1973be2b13ac831eab7af9f7c107e7b9b6b1d829f328a44e6b87f698428"},
-      {"check": "VID-101", "video": "Ycyt997c6ow", "time_s": 1825.566666, "sha256": "cf1dd1973be2b13ac831eab7af9f7c107e7b9b6b1d829f328a44e6b87f698428"},
-      {"check": "VID-101", "video": "Ycyt997c6ow", "time_s": 1855.633333, "sha256": "b50f7af1ee14d285ee8f26b6d767d1e004aed6824ebf1fc9f8d49798e5eb2d54"},
-      {"check": "VID-102", "video": "4oHocvHY-B4", "time_s": 942.233333, "sha256": "f352badbd8ea324c56c680d5cd5c8548a7133eb6bfd0bd438f42047763a3c4ae"},
-      {"check": "VID-102", "video": "4oHocvHY-B4", "time_s": 1032.566666, "sha256": "05b11710a97ac946e8295c67f4a1bb7e6348b355773f14387bc20e6dd1c8c41e"},
-      {"check": "VID-103", "video": "msDI-hM-iME", "time_s": 90.266666, "sha256": "507ea9e68f8be5cfb580d1c66ce3598fb60f99df294fcd52bbe69cb4c67e9522"},
-      {"check": "VID-104", "video": "msDI-hM-iME", "time_s": 180.333333, "sha256": "1265b6bcaf011b3390b9bdfb4b92eddf0687763dbb132e362552e58f0cebe3fa"},
-      {"check": "VID-105", "video": "XBC0vat4JIo", "time_s": 90.3, "sha256": "8fee4cb12b6c8773cabc1abf3b882ccf8bc35edb5b9377dc3d3646424326df79"},
-      {"check": "VID-106", "video": "L3baZYCzjWE", "time_s": 180.666666, "sha256": "17cd09951956c8f1f5d02581836e7fff38b099eccd3b284df981ec89cbd5a089"},
-      {"check": "VID-107", "video": "RpK39Ps8n3E", "time_s": 853.0, "sha256": "8e96fe3cb411af0365b870810144458e0223307e19af16bf81cfcd38741fc305"}
+      {"check": "VID-101", "video": "4oHocvHY-B4", "time_s": 942.233333, "sha256": "f352badbd8ea324c56c680d5cd5c8548a7133eb6bfd0bd438f42047763a3c4ae"},
+      {"check": "VID-101", "video": "4oHocvHY-B4", "time_s": 1032.566666, "sha256": "05b11710a97ac946e8295c67f4a1bb7e6348b355773f14387bc20e6dd1c8c41e"},
+      {"check": "VID-102", "video": "msDI-hM-iME", "time_s": 90.266666, "sha256": "507ea9e68f8be5cfb580d1c66ce3598fb60f99df294fcd52bbe69cb4c67e9522"},
+      {"check": "VID-103", "video": "msDI-hM-iME", "time_s": 180.333333, "sha256": "1265b6bcaf011b3390b9bdfb4b92eddf0687763dbb132e362552e58f0cebe3fa"},
+      {"check": "VID-104", "video": "L3baZYCzjWE", "time_s": 180.666666, "sha256": "17cd09951956c8f1f5d02581836e7fff38b099eccd3b284df981ec89cbd5a089"},
+      {"check": "VID-105", "video": "RpK39Ps8n3E", "time_s": 853.0, "sha256": "8e96fe3cb411af0365b870810144458e0223307e19af16bf81cfcd38741fc305"}
     ],
     "v3_0_4_selection": {
       "caption_candidates": 1971,
@@ -1544,9 +1541,9 @@
       "uncovered_product_candidates": 112,
       "candidates_examined": 15,
       "frames_viewed": 18,
-      "checks_added": 8,
-      "not_added": {"frame_shows_only_the_corrected_state": 2, "frame_shows_a_different_scene": 3, "covered_by_existing_check": 2},
-      "method": "Earlier caption analysis of the retained Korean tracks proposed 1,971 timestamped candidate checks. Their spoken times were used only to choose which retained frames to open. A candidate qualified when the same video had a recorded frame from 20 seconds before to 40 seconds after the spoken time. A language model compared the 121 qualifying candidates with the 137 shipped checks and left 112 product candidates no shipped check covers. Fifteen of them were examined by viewing their frames at full size, and eight became checks. Each check cites only frames and quotes no caption. A check was written only when a frame shows the failure, or the failure and its revision. Seven candidates were not added: two frames showed only the corrected state, three showed a different scene, and VID-15 and VID-03 already test the other two. The remaining 97 candidates have not been examined."
+      "checks_added": 6,
+      "not_added": {"frame_shows_only_the_corrected_state": 3, "frame_shows_a_different_scene": 3, "covered_by_existing_check": 2, "frame_does_not_establish_a_failure": 1},
+      "method": "Earlier caption analysis of the retained Korean tracks proposed 1,971 timestamped candidate checks. Their spoken times were used only to choose which retained frames to open. A candidate qualified when the same video had a recorded frame from 20 seconds before to 40 seconds after the spoken time. A language model compared the 121 qualifying candidates with the 137 shipped checks and left 112 product candidates no shipped check covers. Fifteen of them were examined by viewing their frames at full size, and six became checks. Each check cites only frames and quotes no caption. A check was written only when a frame shows the failure, or the failure and its revision. Nine candidates were not added. Three frames showed only the corrected state, including a header that was already opaque with its menu open. Three showed a different scene. One showed a screen title above a differently named tab, which is ordinary hierarchy and establishes no naming conflict. VID-15 and VID-03 already test the other two. Two of the nine had been drafted as checks and were withdrawn after an independent comparison of the drafts with the frames. The remaining 97 candidates have not been examined."
     },
     "v3_0_3_selection": {
       "remaining_product_details": 354,
