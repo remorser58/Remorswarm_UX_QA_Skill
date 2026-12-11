@@ -632,12 +632,12 @@
     },
     "yt-MJKb-4dqjVg-852": {
       "url": "https://www.youtube.com/watch?v=MJKb-4dqjVg&t=852s",
-      "locator": "14:12.83 retained frame. A zoomed view shows three overlapping participant photos with a small red dot at the upper right of the third. Red markup circles the dot. No label accompanies it, and the on-screen caption guesses that it is a new-item icon.",
+      "locator": "14:12.83 retained frame. A zoomed view shows three overlapping participant photos with a small red dot at the upper right of the third. Red markup circles the dot. No label is visible beside the dot in this crop, and the on-screen caption guesses that it is a new-item icon.",
       "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
     },
     "yt-iHqhtvWn_0s-90": {
       "url": "https://www.youtube.com/watch?v=iHqhtvWn_0s&t=90s",
-      "locator": "01:30.40 retained frame. Three fully visible plan rows each end in a filled green button. The first reads Current plan, and the next two read Start Signature and Start Premium. Red markup circles the first two buttons.",
+      "locator": "01:30.40 retained frame. The right-hand parts of three plan rows are visible, each with a filled green button. The first reads Current plan, and the next two read Start Signature and Start Premium. Red markup circles the first two buttons.",
       "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
     },
     "yt-iHqhtvWn_0s-120": {
@@ -1646,23 +1646,23 @@
       "title": "Make tappable controls look different from the containers around them",
       "surfaces": ["card list", "button", "glass surface"],
       "inspect": "List every element on the screen that shares the button treatment, including cards and panels. Activate each one by pointer and by keyboard and note which respond.",
-      "acceptable": "Every element with the button treatment responds to activation. Containers that only group content have a visibly different treatment.",
+      "acceptable": "An element presented as enabled responds to pointer and keyboard activation on its own target, and a card that only groups content looks distinct from the controls it contains.",
       "counterexample": "An employee card has the same translucent fill and light outline as the Gift button inside it and the View all button above it, so the card looks as tappable as the buttons.",
       "sources": ["yt-RpK39Ps8n3E-822"]
     },
     "VID-110": {
       "title": "Say what a status dot means",
-      "surfaces": ["avatar stack", "notification dot", "list row"],
-      "inspect": "Find each unlabeled dot or marker on avatars, tabs and rows. Look for nearby text, a tooltip or an accessible name that says what it marks. Clear the condition it is said to mark and see whether the dot goes away.",
-      "acceptable": "Each dot's meaning is available as visible text, a tooltip or an accessible name, and the dot disappears once its condition is cleared.",
-      "counterexample": "A red dot sits on the last photo of a participant stack with no label, so its meaning can only be guessed.",
+      "surfaces": ["avatar stack", "notification dot", "tab"],
+      "inspect": "For each dot on an avatar or tab that flags a condition, find what it marks from nearby text, a tooltip or its accessible name. If the test account can clear that condition, clear it.",
+      "acceptable": "The dot's meaning is available while the dot is shown, and clearing the flagged condition removes it.",
+      "counterexample": "A red dot overlaps the last photo of a participant stack, and no text visible in the crop explains it.",
       "sources": ["yt-MJKb-4dqjVg-852"]
     },
     "VID-111": {
       "title": "Show the current plan differently from plans a person can choose",
       "surfaces": ["pricing", "plan selection", "subscription"],
-      "inspect": "Sign in with a test account on a known plan and open the plan page. Compare the look and state of the control on the current plan with the controls on the other plans, then try to activate it.",
-      "acceptable": "The current plan is labeled, and its control is visibly unavailable or absent. Trying to activate it starts no purchase or plan change.",
+      "inspect": "Sign in with a test account on a known plan and open the plan page. Compare the current plan's selection area with the other plans and note whether it has a control. Try to activate that control only if one is present.",
+      "acceptable": "The current plan is labeled, and its control is visibly unavailable or absent. If a control is present, activating it starts no purchase or plan change.",
       "counterexample": "A plan list gives its Current plan label the same filled green button as the Start buttons on the other plans.",
       "sources": ["yt-iHqhtvWn_0s-90", "yt-iHqhtvWn_0s-120"]
     }
