@@ -1505,8 +1505,8 @@
     "scope": "Offline screening of the 1,353 retained frame times identified at v2.0.2. New catalog citations link to individually checked original JPEGs. The 57 videos with visual observations and the 35 complete player timelines are unchanged. The 1,341 other inventory items still have no visual evidence."
   },
   "retained_check_followup": {
-    "as_of_release": "v3.0.3",
-    "scope": "Sixteen checks cite eighteen original JPEGs from twelve previously observed videos. v3.0.1 added VID-84 to VID-87 from four frames, v3.0.2 added VID-88 to VID-98 from thirteen frames, and v3.0.3 adds VID-99 from one frame. Their file hashes and presentation times match the recorded player captures. The test steps describe behavior to replay on the target product. The stills establish only the visible examples.",
+    "as_of_release": "v3.0.4",
+    "scope": "Twenty-four checks cite twenty-eight frames from fourteen previously observed videos. v3.0.1 added VID-84 to VID-87 from four frames, v3.0.2 added VID-88 to VID-98 from thirteen frames, v3.0.3 added VID-99 from one frame, and v3.0.4 adds VID-100 to VID-107 from ten frames. Their file hashes and presentation times match the recorded player captures. The test steps describe behavior to replay on the target product. The stills establish only the visible examples.",
     "citations": [
       {"check": "VID-84", "video": "Ycyt997c6ow", "time_s": 330.9, "sha256": "83d4fbc330ca836a2c6356900eb4332701836be7b964f39b3b611a30c1a3bc40"},
       {"check": "VID-85", "video": "y4dzWrby5cI", "time_s": 150.433333, "sha256": "e2627fc1a57ad4a9c32f7f6269817066246f797064cab41368c19e4a58fee989"},
@@ -1525,8 +1525,29 @@
       {"check": "VID-96", "video": "GmTzqiQkFCQ", "time_s": 1122.866666, "sha256": "4edae36bc0244f3b4895e3520a56a6a690c3fa74df0fe8ed1f765619e5c33529"},
       {"check": "VID-97", "video": "RpK39Ps8n3E", "time_s": 973.2, "sha256": "8e333d5c7cdbad88bd5b81e97d68ce6313690e74808ee8494a73c2ae662e33ea"},
       {"check": "VID-98", "video": "4oHocvHY-B4", "time_s": 1465.266666, "sha256": "0b72ec40871cbba0e8d95f9178b6547bbc104d610ba0705814fd66b6b6b6431e"},
-      {"check": "VID-99", "video": "DcvrnIbw_FY", "time_s": 732.3, "sha256": "27e846a1138b6beaec4c2aaf2b42dbc40bcf690248edebc7ef3fbd64158c045c"}
+      {"check": "VID-99", "video": "DcvrnIbw_FY", "time_s": 732.3, "sha256": "27e846a1138b6beaec4c2aaf2b42dbc40bcf690248edebc7ef3fbd64158c045c"},
+      {"check": "VID-100", "video": "Ycyt997c6ow", "time_s": 360.933333, "sha256": "c3a00af6abc6a4a337c416b3894a923644d6efe09a05e3fe79f366611fa83919"},
+      {"check": "VID-100", "video": "Ycyt997c6ow", "time_s": 1825.566666, "sha256": "cf1dd1973be2b13ac831eab7af9f7c107e7b9b6b1d829f328a44e6b87f698428"},
+      {"check": "VID-101", "video": "Ycyt997c6ow", "time_s": 1825.566666, "sha256": "cf1dd1973be2b13ac831eab7af9f7c107e7b9b6b1d829f328a44e6b87f698428"},
+      {"check": "VID-101", "video": "Ycyt997c6ow", "time_s": 1855.633333, "sha256": "b50f7af1ee14d285ee8f26b6d767d1e004aed6824ebf1fc9f8d49798e5eb2d54"},
+      {"check": "VID-102", "video": "4oHocvHY-B4", "time_s": 942.233333, "sha256": "f352badbd8ea324c56c680d5cd5c8548a7133eb6bfd0bd438f42047763a3c4ae"},
+      {"check": "VID-102", "video": "4oHocvHY-B4", "time_s": 1032.566666, "sha256": "05b11710a97ac946e8295c67f4a1bb7e6348b355773f14387bc20e6dd1c8c41e"},
+      {"check": "VID-103", "video": "msDI-hM-iME", "time_s": 90.266666, "sha256": "507ea9e68f8be5cfb580d1c66ce3598fb60f99df294fcd52bbe69cb4c67e9522"},
+      {"check": "VID-104", "video": "msDI-hM-iME", "time_s": 180.333333, "sha256": "1265b6bcaf011b3390b9bdfb4b92eddf0687763dbb132e362552e58f0cebe3fa"},
+      {"check": "VID-105", "video": "XBC0vat4JIo", "time_s": 90.3, "sha256": "8fee4cb12b6c8773cabc1abf3b882ccf8bc35edb5b9377dc3d3646424326df79"},
+      {"check": "VID-106", "video": "L3baZYCzjWE", "time_s": 180.666666, "sha256": "17cd09951956c8f1f5d02581836e7fff38b099eccd3b284df981ec89cbd5a089"},
+      {"check": "VID-107", "video": "RpK39Ps8n3E", "time_s": 853.0, "sha256": "8e96fe3cb411af0365b870810144458e0223307e19af16bf81cfcd38741fc305"}
     ],
+    "v3_0_4_selection": {
+      "caption_candidates": 1971,
+      "with_retained_frame_near_spoken_time": 121,
+      "uncovered_product_candidates": 112,
+      "candidates_examined": 15,
+      "frames_viewed": 18,
+      "checks_added": 8,
+      "not_added": {"frame_shows_only_the_corrected_state": 2, "frame_shows_a_different_scene": 3, "covered_by_existing_check": 2},
+      "method": "Earlier caption analysis of the retained Korean tracks proposed 1,971 timestamped candidate checks. Their spoken times were used only to choose which retained frames to open. A candidate qualified when the same video had a recorded frame from 20 seconds before to 40 seconds after the spoken time. A language model compared the 121 qualifying candidates with the 137 shipped checks and left 112 product candidates no shipped check covers. Fifteen of them were examined by viewing their frames at full size, and eight became checks. Each check cites only frames and quotes no caption. A check was written only when a frame shows the failure, or the failure and its revision. Seven candidates were not added: two frames showed only the corrected state, three showed a different scene, and VID-15 and VID-03 already test the other two. The remaining 97 candidates have not been examined."
+    },
     "v3_0_3_selection": {
       "remaining_product_details": 354,
       "themes_proposed": 9,
@@ -1559,7 +1580,7 @@
         "videos": 2,
         "candidate_details": 91,
         "new_citations": 0,
-        "stop": "On 2026-12-11 Google showed its unusual-traffic check when the runner reopened a saved conversation. The runner stopped at that check and records the stop. It does not resume until the account holder clears the check."
+        "stop": "On 2026-12-11 the runner reopened each pending conversation about every 14 seconds per worker, with three workers. No answer arrived after 06:48 KST. At 06:55 the operator found Google's unusual-traffic check on a saved conversation and stopped the run by hand; the runner did not detect the check itself. Detection was added afterwards: any check page now halts every worker, and a recorded stop blocks all Gemini page loads until the account holder clears the check."
       }
     }
   },
