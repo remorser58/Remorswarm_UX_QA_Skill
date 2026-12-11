@@ -35,7 +35,12 @@ def _css(source: str):
         parts.append(source[start:opening])
         start = closing + 2
     parts.append(source[start:])
-    css = " ".join(parts).strip()
+    css = " ".join(parts)
+    # Non-breaking spaces can belong to CSS identifiers. Never silently
+    # reinterpret one as a separator and bind the wrong alias.
+    if any(char.isspace() and char not in " \t\r\n\f" for char in css):
+        raise ContractError("Use standard CSS whitespace outside comments")
+    css = css.strip()
     block = re.compile(r":root\s*\{([^{}]*)\}\s*", re.ASCII)
     pos = 0
     while pos < len(css):

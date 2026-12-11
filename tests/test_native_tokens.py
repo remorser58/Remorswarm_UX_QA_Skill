@@ -91,6 +91,7 @@ enum DesignTokens {
             ":root{--a:calc(1px + 2px)}", ":root{--a:1px; --b:url(https://invalid.example)}",
             ":root{--a:rgb(0,0,256)}", ":root{--a:rgba(0,0,0,-1)}", ":root{--a:rgb(0,0)}",
             ":root{--a:#abcd0}", ":root{--a:1px}/*", ":root{--a:0}.dark{--a:1}",
+            ":root{--ink\u00a0:#fff;--label:var(--ink)}",
         ):
             with self.subTest(source=source), self.assertRaises(ContractError):
                 swift_tokens(source)

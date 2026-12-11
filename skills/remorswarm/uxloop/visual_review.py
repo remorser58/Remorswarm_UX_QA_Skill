@@ -18,6 +18,8 @@ class _Assets:
     """Keep byte fingerprints, with a single decoded-pixel budget for the review."""
 
     def __init__(self, root: Path):
+        if any(part.is_symlink() for part in (root, *root.parents)):
+            raise ContractError("Choose an asset root without symlinks in its path")
         self.root = root
         self.remaining = 48_000_000
         self.receipts = {}

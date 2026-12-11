@@ -98,6 +98,11 @@ class VisualReviewTests(unittest.TestCase):
 
     def test_rejects_partial_requests_traversal_symlinks_and_unbounded_text(self):
         (self.root / "linked.png").symlink_to(self.root / "peer.png")
+        (self.root / "nested").mkdir()
+        (self.root / "nested" / "image.png").write_bytes(self.red)
+        (self.root / "alias").symlink_to(self.root, target_is_directory=True)
+        self.cli("--asset-root", "alias", "--icon", "peer.png", code=2)
+        self.cli("--asset-root", "alias/nested", "--icon", "image.png", code=2)
         (self.root / "large.css").write_bytes(b" " * 262145)
         for args in [(), ("--capture", "candidate.png"), ("--reference", "peer.png"),
                      ("--check", "PAT-02"), ("--packet", "packet.json"),

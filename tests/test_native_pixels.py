@@ -141,6 +141,11 @@ class SheetTests(unittest.TestCase):
 
 class PortfolioTests(unittest.TestCase):
     def test_near_matches_and_separation_by_structure(self):
+        visible = new_image(16, 16, fill=RED)
+        self.assertFalse(portfolio([visible])["icons"][0]["compared"])
+        excluded = [visible, new_image(20, 10, fill=BLUE), new_image(8, 8)]
+        self.assertFalse(any(item["compared"] for item in portfolio(excluded)["icons"]))
+        self.assertTrue(all(item["compared"] for item in portfolio([visible, visible])["icons"]))
         left = drawing(16, lambda x, y: RED if x < 8 else BLUE)
         close = drawing(32, lambda x, y: (251, 2, 0, 255) if x < 16 else BLUE)
         right = drawing(16, lambda x, y: BLUE if x < 8 else RED)

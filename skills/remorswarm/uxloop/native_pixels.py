@@ -310,11 +310,12 @@ def portfolio(images: list[Image]) -> dict:
         if visible and image.width == image.height:
             thumbnails[index] = _thumbnail(image, 16)
         icons.append({
-            "index": index, "compared": index in thumbnails,
+            "index": index, "compared": False,
             "mean_opacity": round(visible / (255 * 64 * 64), 6),
             "hue_occupancy": _shares(local_hues), "brightness_occupancy": _shares(local_brightness),
         })
     for i, j in combinations(thumbnails, 2):
+        icons[i]["compared"] = icons[j]["compared"] = True
         distance = sum(_delta(a, b) for a, b in zip(thumbnails[i], thumbnails[j])) / (255 * 16 * 16)
         if distance <= _NEAR_DISTANCE:
             matches.append({"indices": [i, j], "distance": round(distance, 6)})
