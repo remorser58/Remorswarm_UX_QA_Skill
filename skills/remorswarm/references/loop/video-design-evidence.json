@@ -644,6 +644,41 @@
       "url": "https://www.youtube.com/watch?v=iHqhtvWn_0s&t=120s",
       "locator": "02:00.43 retained frame. A plan page from another service shows three plan columns. The current plan's button is pale and reads Current plan, another plan has an outlined button, and only the upgrade button has a solid fill.",
       "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-2GdjtbPSQTs-1465": {
+      "url": "https://www.youtube.com/watch?v=2GdjtbPSQTs&t=1465s",
+      "locator": "24:25.37 retained frame. In a carousel of review cards, a round dark previous arrow sits over the left edge of the first card and covers the start of its first text line. Red markup frames the carousel, circles the first card's stars and outlines the empty area beneath its review text.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-rxnEwoYacdI-1003": {
+      "url": "https://www.youtube.com/watch?v=rxnEwoYacdI&t=1003s",
+      "locator": "16:43.73 retained frame. A product card shows 20%, 1,120,000 won and a struck-through 1,160,000. The struck-through price runs past the card's right border. The on-screen caption refers to cases that overflow like this.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-A7krPWdx6us-1305": {
+      "url": "https://www.youtube.com/watch?v=A7krPWdx6us&t=1305s",
+      "locator": "21:45.40 retained frame. Above a transaction history, a small sort icon shows an up arrow and a down arrow side by side with no label, opposite a filter button. The on-screen caption asks whether the list is newest first or oldest first.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-kGVBPpl0upY-542": {
+      "url": "https://www.youtube.com/watch?v=kGVBPpl0upY&t=542s",
+      "locator": "09:02.73 retained frame. Index cards for KOSPI and KOSDAQ each show 6,400.70 and a red change figure. A note below says the update reference time may differ by market. Neither card shows a time.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-kGVBPpl0upY-90": {
+      "url": "https://www.youtube.com/watch?v=kGVBPpl0upY&t=90s",
+      "locator": "01:30.27 retained frame. A transfer screen has a selected letters tab and a 123 tab above one search field whose hint reads name or account search. Red markup circles both tabs and the hint, and the on-screen caption says the field should ask for account numbers only.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-oMsUU7bohVE-1282": {
+      "url": "https://www.youtube.com/watch?v=oMsUU7bohVE&t=1282s",
+      "locator": "21:22.17 retained frame. A March calendar highlights the range from the 9th to the 13th. Its confirm button below reads only Select, and red markup draws lines from both selected dates down to that button.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-usaaQlWPiJ0-1034": {
+      "url": "https://www.youtube.com/watch?v=usaaQlWPiJ0&t=1034s",
+      "locator": "17:14.50 retained frame. With 9 to 13 March highlighted, the selected text layer on the confirm button reads Select March 9 to March 13, and the on-screen caption recommends stating it clearly.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
     }
   },
   "checks": {
@@ -1665,6 +1700,54 @@
       "acceptable": "The current plan is labeled, and its control is visibly unavailable or absent. If a control is present, activating it starts no purchase or plan change.",
       "counterexample": "A plan list gives its Current plan label the same filled green button as the Start buttons on the other plans.",
       "sources": ["yt-iHqhtvWn_0s-90", "yt-iHqhtvWn_0s-120"]
+    },
+    "VID-112": {
+      "title": "Keep carousel arrows off the content of the cards they move",
+      "surfaces": ["carousel", "review list", "card"],
+      "inspect": "Open a carousel of text cards at each supported width. Move through every position and check whether either arrow lies over any visible card's text, image or action, then read each visible card's first line.",
+      "acceptable": "The arrows sit outside the cards or over empty padding, so every card's text and actions stay fully visible and reachable at every position.",
+      "counterexample": "A round previous arrow sits over the left edge of the first review card and covers the start of its first text line.",
+      "sources": ["yt-2GdjtbPSQTs-1465"]
+    },
+    "VID-113": {
+      "title": "Keep a long price and its former price inside the product card",
+      "surfaces": ["product card", "price", "product grid"],
+      "inspect": "Give a product card the longest discount, price and former price the catalog allows. View the grid at its narrowest supported column width and at enlarged text size.",
+      "acceptable": "At both sizes the discount, price and former price stay fully readable inside the card, on one line or wrapped, and none of them crosses into the neighboring card.",
+      "counterexample": "In a product grid, a 1,120,000-won price pushes the struck-through 1,160,000 past the card's right border.",
+      "sources": ["yt-rxnEwoYacdI-1003"]
+    },
+    "VID-114": {
+      "title": "Show which sort order is active",
+      "surfaces": ["sort control", "transaction history", "list"],
+      "inspect": "Open a list with a sort control and switch between its orders. After each switch, read the control and its accessible name without comparing the dates in the list.",
+      "acceptable": "After each switch, a visible label or a distinguishable icon state identifies the active order, such as newest first, and the control's accessible name states the same order.",
+      "counterexample": "A transaction history's sort icon shows an up arrow and a down arrow side by side with no label, so it does not say whether the list is newest or oldest first.",
+      "sources": ["yt-A7krPWdx6us-1305"]
+    },
+    "VID-115": {
+      "title": "Show when each market quote was last updated",
+      "surfaces": ["market quote", "finance dashboard", "index card"],
+      "inspect": "Open a screen that shows prices or index levels from more than one market, using quotes whose update times are known. For each value, find its update time in visible text or its accessible name and compare it with the known time.",
+      "acceptable": "Each quote shows an update time that matches its known time, or one shown time matches every quote it covers.",
+      "counterexample": "Two index cards show 6,400.70 with their changes, and a note says update times may differ by market, but neither card shows when it was updated.",
+      "sources": ["yt-kGVBPpl0upY-542"]
+    },
+    "VID-116": {
+      "title": "Make a search field's hint state what the selected tab accepts",
+      "surfaces": ["search field", "tabs", "transfer"],
+      "inspect": "Open a search screen whose tabs change what one field accepts. Select each tab in turn and read the field's hint and accessible name, then search for a name and for a number in each tab.",
+      "acceptable": "With each tab selected, the search field's visible hint and accessible name state the input accepted in that mode, such as account numbers only, and a search with a matching value succeeds.",
+      "counterexample": "A transfer screen has a letters tab and a 123 tab above one search field, and with the letters tab selected the hint still invites a name or account search, so it does not say which input the tab accepts.",
+      "sources": ["yt-kGVBPpl0upY-90"]
+    },
+    "VID-117": {
+      "title": "Restate the selected start and end dates where a date range is confirmed",
+      "surfaces": ["date picker", "calendar", "booking"],
+      "inspect": "Select a start and end date in a range picker, including a range that crosses a week row. Read the confirm button and any text beside it, with their accessible names, then change one end and read them again before confirming.",
+      "acceptable": "The confirm button or text directly beside it states the selected start and end dates and changes as soon as either end changes.",
+      "counterexample": "A booking calendar highlights 9 to 13 March, but its confirm button reads only Select, so the range is not restated where it is committed.",
+      "sources": ["yt-oMsUU7bohVE-1282", "yt-usaaQlWPiJ0-1034"]
     }
   }
 }
