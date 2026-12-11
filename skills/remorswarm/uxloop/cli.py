@@ -61,6 +61,25 @@ def main(argv: list[str] | None = None) -> int:
     review.add_argument("--evidence-root", type=Path, required=True, help="Explicit root of the packet's local artifacts")
     review.add_argument("--scenario", help="Review every recorded run for this scenario; default: all goal scenarios")
     review.add_argument("--check", action="append", default=[], help="Include a native UXD, PAT or VID question; repeat for more checks")
+    visual = commands.add_parser("visual-review", help="Inspect local UI, tokens, captures and app icons together")
+    visual.add_argument("--asset-root", type=Path, default=Path.cwd(), help="Root for explicit relative asset names (default: current directory)")
+    visual.add_argument("--platform", choices=("auto", "web", "ios", "android"), default="auto")
+    visual.add_argument("--source", help="One UTF-8 UI source file to inspect without executing it")
+    visual.add_argument("--tokens", help="CSS custom properties or JSON design tokens to project into SwiftUI")
+    visual.add_argument("--reference", help="Approved reference PNG for the same state as --capture")
+    visual.add_argument("--capture", help="Current PNG to compare with a reference or peer captures")
+    visual.add_argument("--focused", help="Keyboard-focused state PNG at the same scale and scroll position")
+    visual.add_argument("--focus-box", type=int, nargs=4, metavar=("X", "Y", "W", "H"),
+                        help="Focus target rectangle in capture pixels, required with --focused")
+    visual.add_argument("--pending", help="Pending state PNG for the same viewport as the settled capture")
+    visual.add_argument("--peer-capture", action="append", default=[], help="Another product screen PNG (repeatable)")
+    visual.add_argument("--icon", help="Candidate app icon PNG")
+    visual.add_argument("--icon-sheet", action="store_true", help="Include a base64 PNG preview of the square icon")
+    visual.add_argument("--peer-icon", action="append", default=[], help="Existing app icon PNG (repeatable)")
+    visual.add_argument("--packet", type=Path, help="Include recorded journey checks from design-review")
+    visual.add_argument("--evidence-root", type=Path, help="Local evidence root for --packet")
+    visual.add_argument("--scenario", help="Scope the packet review to one scenario")
+    visual.add_argument("--check", action="append", default=[], help="Explicit packet review question (repeatable)")
     validator = commands.add_parser("validate", help="Validate packet graph; optional local artifact hash checks")
     validator.add_argument("packet", type=Path)
     validator.add_argument("--evidence-root", type=Path)
@@ -108,6 +127,10 @@ def main(argv: list[str] | None = None) -> int:
             from .design_review import design_review
             emit(design_review(args.packet, evidence_root=args.evidence_root,
                                scenario=args.scenario, checks=args.check))
+            return 0
+        if args.command == "visual-review":
+            from .visual_review import visual_review
+            emit(visual_review(args))
             return 0
         if args.command == "next":
             from .iteration import next_action

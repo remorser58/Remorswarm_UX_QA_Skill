@@ -36,6 +36,8 @@ For a responsive React task, the swarm can select a sourced check with `python3 
 
 Design review connects the improvement packet's tasks, recorded UI evidence and preserved product decisions with the existing design questions. The host uses `design-review` to inspect a selected journey before the normal fix and replay flow. Reported failures and missing evidence remain visible; the review does not declare product acceptance. [Design review](skills/remorswarm/references/loop/design-review.md)
 
+Use `visual-review` to plan checks for web, iOS or Android and compare reference, keyboard focus and loading frames. You can also preview app icons at small sizes or generate SwiftUI declarations from CSS and JSON tokens. [Review inputs and examples](skills/remorswarm/references/loop/design-review.md#review-local-assets-alongside-a-task)
+
 ## Install
 
 GitHub redirects the former repository at `github.com/remorser58/Remorsearch_UX_QA_Skill` to [Remorswarm UX QA](https://github.com/remorser58/Remorswarm_UX_QA_Skill).
