@@ -622,7 +622,7 @@
     },
     "yt-MFsxaPDbHtA-882": {
       "url": "https://www.youtube.com/watch?v=MFsxaPDbHtA&t=882s",
-      "locator": "14:42.30 retained frame. The revised profile menu lies over the dashboard without blur or dimming. The gauge and summary cards beside it stay readable, and a thin lighter outline marks the menu's edge.",
+      "locator": "14:42.30 retained frame. The revised profile menu lies over the dashboard without blur or dimming. The CPU gauge beside it reads 32%, the uncovered new-customer card reads 80, and a thin lighter outline marks the menu's edge.",
       "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
     }
   },
@@ -1601,8 +1601,8 @@
     "VID-106": {
       "title": "Say what a resend countdown will do when it ends",
       "surfaces": ["verification code", "one-time code", "sign-in"],
-      "inspect": "Request a verification code and read the resend area while its countdown runs. Let the countdown reach zero without touching the screen, then note whether a new code arrives and what the resend area shows.",
-      "acceptable": "While the countdown runs, the resend control is visibly unavailable or the screen says when it becomes available. At zero the control can be used. No new code is sent unless the person asks for it or the screen said it would be.",
+      "inspect": "Request a code using a test delivery channel and read what the resend area says will happen. Let the countdown expire without input and check whether a second code arrives. If the screen offers a manual resend, activate it and check that the next code arrives.",
+      "acceptable": "Before the countdown ends, the screen makes clear whether Resend will become available or another code will arrive by itself. On the manual path, activating Resend delivers the next code. On the automatic path, the announced delivery happens without input.",
       "counterexample": "Plain yellow text reads Resend 00:50 beside a Verification code label, so a reader cannot tell whether a new code arrives by itself at zero or the text becomes a control.",
       "sources": ["yt-GmTzqiQkFCQ-792", "yt-GmTzqiQkFCQ-822"]
     },
@@ -1617,9 +1617,9 @@
     "VID-108": {
       "title": "Open a small menu without blurring the page behind it",
       "surfaces": ["account menu", "dropdown", "popover"],
-      "inspect": "Open a small menu such as the account menu. Read the page behind it while the menu is open, then close the menu with an outside click and with Escape.",
+      "inspect": "Open a small menu such as the account menu. Read a value on the uncovered part of the page and find the menu's edge. Then try an outside click and Escape in separate trials, each starting with the menu open.",
       "acceptable": "The page behind stays readable while the menu is open. The menu's own outline or shadow marks its edge, and an outside click or Escape closes it.",
-      "counterexample": "Opening a profile menu blurs and darkens the entire dashboard behind it, as if the small menu were a modal dialog.",
+      "counterexample": "With the profile menu open, the dashboard around it is darkened and blurred enough to hide its card values and chart labels.",
       "sources": ["yt-MFsxaPDbHtA-792", "yt-MFsxaPDbHtA-882"]
     }
   }
