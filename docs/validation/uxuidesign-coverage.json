@@ -1505,8 +1505,8 @@
     "scope": "Offline screening of the 1,353 retained frame times identified at v2.0.2. New catalog citations link to individually checked original JPEGs. The 57 videos with visual observations and the 35 complete player timelines are unchanged. The 1,341 other inventory items still have no visual evidence."
   },
   "retained_check_followup": {
-    "as_of_release": "v3.0.5",
-    "scope": "Twenty-five checks cite thirty-one frames from fourteen previously observed videos. v3.0.1 added VID-84 to VID-87 from four frames, v3.0.2 added VID-88 to VID-98 from thirteen frames, v3.0.3 added VID-99 from one frame, v3.0.4 added VID-100 to VID-105 from eight frames, and v3.0.5 adds VID-106 to VID-108 from five frames. Their file hashes and presentation times match the recorded player captures. The test steps describe behavior to replay on the target product. The stills establish only the visible examples.",
+    "as_of_release": "v3.0.6",
+    "scope": "Twenty-eight checks cite thirty-five frames from fourteen previously observed videos. v3.0.1 added VID-84 to VID-87 from four frames, v3.0.2 added VID-88 to VID-98 from thirteen frames, v3.0.3 added VID-99 from one frame, v3.0.4 added VID-100 to VID-105 from eight frames, v3.0.5 added VID-106 to VID-108 from five frames, and v3.0.6 adds VID-109 to VID-111 from four frames. Their file hashes and presentation times match the recorded player captures. The test steps describe behavior to replay on the target product. The stills establish only the visible examples.",
     "citations": [
       {"check": "VID-84", "video": "Ycyt997c6ow", "time_s": 330.9, "sha256": "83d4fbc330ca836a2c6356900eb4332701836be7b964f39b3b611a30c1a3bc40"},
       {"check": "VID-85", "video": "y4dzWrby5cI", "time_s": 150.433333, "sha256": "e2627fc1a57ad4a9c32f7f6269817066246f797064cab41368c19e4a58fee989"},
@@ -1538,8 +1538,22 @@
       {"check": "VID-106", "video": "GmTzqiQkFCQ", "time_s": 822.4, "sha256": "44529fd8123b8c2161d6eae1b62417fe4639b92bdc4e48fdd04aa46d3dad9a9f"},
       {"check": "VID-107", "video": "hWifyiYjXwc", "time_s": 30.2, "sha256": "2cf73d9c23502c97d56f096a6a03fcccda06e4069947ffb985aa17f10ff67ab9"},
       {"check": "VID-108", "video": "MFsxaPDbHtA", "time_s": 792.133333, "sha256": "1b4876d3d43fed02b9c70330773434bcf13a2676ba220792a20ed35a6557e7da"},
-      {"check": "VID-108", "video": "MFsxaPDbHtA", "time_s": 882.3, "sha256": "902f2ae90cd9ac9d9f3d6e873a104a47162a480e56f8c503d053eeb1f0bec9db"}
+      {"check": "VID-108", "video": "MFsxaPDbHtA", "time_s": 882.3, "sha256": "902f2ae90cd9ac9d9f3d6e873a104a47162a480e56f8c503d053eeb1f0bec9db"},
+      {"check": "VID-109", "video": "RpK39Ps8n3E", "time_s": 822.566666, "sha256": "0379b4b9e129e575c0e67e4773b73142f834f9086ad561677a8e5dc010a42207"},
+      {"check": "VID-110", "video": "MJKb-4dqjVg", "time_s": 852.833333, "sha256": "2761d524500890fdbf1159d90e0a0e3565e23de1517e296171e45599ab169575"},
+      {"check": "VID-111", "video": "iHqhtvWn_0s", "time_s": 90.4, "sha256": "0e42bc66df209a42fcce7abaed5eb2db11409ad3291a01f49809139eb94a4b23"},
+      {"check": "VID-111", "video": "iHqhtvWn_0s", "time_s": 120.433333, "sha256": "93282964f9d8c302e7331d3fec9b5a47231f1a73e3e95b3a3b3090565cef5e9d"}
     ],
+    "v3_0_6_selection": {
+      "candidates_left_after_v3_0_5": 63,
+      "candidates_examined": 63,
+      "frames_viewed": 60,
+      "judged_from_frames_viewed_for_an_earlier_candidate": 3,
+      "checks_added": 3,
+      "not_added": {"covered_by_existing_check": 1, "frame_shows_a_different_scene": 8, "style_guide_or_tutorial_sample_or_only_the_corrected_state": 7, "canvas_work_in_progress": 15, "frame_does_not_establish_a_failure": 29},
+      "candidates_not_examined": 0,
+      "method": "The 63 caption-located candidates left after v3.0.5 were handled the same way, which completes the examination of all 112. Sixty frames were viewed at full size, and three candidates were judged from frames already viewed for an earlier candidate. Three candidates became checks and sixty were not added. VID-83 already tests one. Eight frames showed a different scene, seven showed a style-guide or tutorial sample or only the corrected design, and fifteen showed canvas work in progress. Twenty-nine did not establish a failure. Most of those are opinions about brand color, spacing or type size, which a still frame cannot turn into a pass or fail condition. Each candidate was judged from one or two retained frames near its spoken time, so a failure visible only elsewhere in the video would have been missed."
+    },
     "v3_0_5_selection": {
       "candidates_left_after_v3_0_4": 97,
       "candidates_examined": 34,
