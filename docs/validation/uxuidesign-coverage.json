@@ -1505,8 +1505,8 @@
     "scope": "Offline screening of the 1,353 retained frame times identified at v2.0.2. New catalog citations link to individually checked original JPEGs. The 57 videos with visual observations and the 35 complete player timelines are unchanged. The 1,341 other inventory items still have no visual evidence."
   },
   "retained_check_followup": {
-    "as_of_release": "v3.0.6",
-    "scope": "Twenty-eight checks cite thirty-five frames from fourteen previously observed videos. v3.0.1 added VID-84 to VID-87 from four frames, v3.0.2 added VID-88 to VID-98 from thirteen frames, v3.0.3 added VID-99 from one frame, v3.0.4 added VID-100 to VID-105 from eight frames, v3.0.5 added VID-106 to VID-108 from five frames, and v3.0.6 adds VID-109 to VID-111 from four frames. Their file hashes and presentation times match the recorded player captures. The test steps describe behavior to replay on the target product. The stills establish only the visible examples.",
+    "as_of_release": "v3.0.7",
+    "scope": "Thirty-four checks cite forty-two frames from twenty videos. v3.0.1 added VID-84 to VID-87 from four frames, v3.0.2 added VID-88 to VID-98 from thirteen frames, v3.0.3 added VID-99 from one frame, v3.0.4 added VID-100 to VID-105 from eight frames, v3.0.5 added VID-106 to VID-108 from five frames, v3.0.6 added VID-109 to VID-111 from four frames, and v3.0.7 adds VID-112 to VID-117 from seven frames of six videos first played for this release. Their file hashes and presentation times match the recorded player captures. The test steps describe behavior to replay on the target product. The stills establish only the visible examples.",
     "citations": [
       {"check": "VID-84", "video": "Ycyt997c6ow", "time_s": 330.9, "sha256": "83d4fbc330ca836a2c6356900eb4332701836be7b964f39b3b611a30c1a3bc40"},
       {"check": "VID-85", "video": "y4dzWrby5cI", "time_s": 150.433333, "sha256": "e2627fc1a57ad4a9c32f7f6269817066246f797064cab41368c19e4a58fee989"},
@@ -1542,8 +1542,35 @@
       {"check": "VID-109", "video": "RpK39Ps8n3E", "time_s": 822.566666, "sha256": "0379b4b9e129e575c0e67e4773b73142f834f9086ad561677a8e5dc010a42207"},
       {"check": "VID-110", "video": "MJKb-4dqjVg", "time_s": 852.833333, "sha256": "2761d524500890fdbf1159d90e0a0e3565e23de1517e296171e45599ab169575"},
       {"check": "VID-111", "video": "iHqhtvWn_0s", "time_s": 90.4, "sha256": "0e42bc66df209a42fcce7abaed5eb2db11409ad3291a01f49809139eb94a4b23"},
-      {"check": "VID-111", "video": "iHqhtvWn_0s", "time_s": 120.433333, "sha256": "93282964f9d8c302e7331d3fec9b5a47231f1a73e3e95b3a3b3090565cef5e9d"}
+      {"check": "VID-111", "video": "iHqhtvWn_0s", "time_s": 120.433333, "sha256": "93282964f9d8c302e7331d3fec9b5a47231f1a73e3e95b3a3b3090565cef5e9d"},
+      {"check": "VID-112", "video": "2GdjtbPSQTs", "time_s": 1465.366666, "sha256": "afaec32f1b3e3ea21d7e69a94eb4d0360992736663a5ef6e779fcc05ea38b68d"},
+      {"check": "VID-113", "video": "rxnEwoYacdI", "time_s": 1003.733, "sha256": "bd249ca04425c987a1df8735cea305f8f17a3cc26486348b8a58562f85dbf269"},
+      {"check": "VID-114", "video": "A7krPWdx6us", "time_s": 1305.4, "sha256": "7a38e3d99cf9f19761fa5cb46fd852bbc350368dc3bc3774bae26614c1ee3caa"},
+      {"check": "VID-115", "video": "kGVBPpl0upY", "time_s": 542.733, "sha256": "339193e681ef1805939f53655169624e8b62628feea1a0495463b4fe7a378e08"},
+      {"check": "VID-116", "video": "kGVBPpl0upY", "time_s": 90.267, "sha256": "b96d69f5bcb4ad0f8b3e5c7dc20a02e846da52ce8e142fb14b36f88ad8e18dd5"},
+      {"check": "VID-117", "video": "oMsUU7bohVE", "time_s": 1282.166666, "sha256": "1c7f05fa31fd391475396b19eb4d533a8502fa908822ebc40742e73c2054bc4d"},
+      {"check": "VID-117", "video": "usaaQlWPiJ0", "time_s": 1034.5, "sha256": "c212e797197f9d92a8a008561819bfd9754bc20d99e4f4292a13ab7ef307cad7"}
     ],
+    "v3_0_7_selection": {
+      "videos_played": 10,
+      "feed": "videos",
+      "feed_indexes": [46, 55],
+      "retained_frames": 477,
+      "model_sheets": 136,
+      "quadrants_with_returned_blind_code": 477,
+      "model_candidates": 38,
+      "candidates_examined": 38,
+      "frames_viewed": 38,
+      "frames_cited": 7,
+      "checks_added": 6,
+      "not_added": {
+        "canvas_work_in_progress": 17,
+        "frame_does_not_establish_a_failure": 10,
+        "style_guide_or_tutorial_sample_or_only_the_corrected_state": 3,
+        "frame_shows_a_different_scene": 1
+      },
+      "method": "Videos 46 to 55 of the videos feed were played from start to end in OMP's headless WebKit viewer while signed out, muted at 16x in clips of up to 672 media seconds, keeping a decoded frame about every 30 media seconds. Each ledger row's ranges come from the player receipts, and every retained JPEG was hashed again before its row was written. A language model then reviewed the 477 frames in 136 sheets of up to four frames. Each quadrant carried a blind code, and a sheet counted only when every code came back; one first attempt returned three of four codes and was discarded before its retry matched. The model's notes are not cited. It proposed 38 candidates, and each candidate frame was opened at full size before a decision. Seven frames became six checks, VID-112 to VID-117. Seventeen showed canvas or component work in progress, mostly a Figma button tutorial. Ten did not establish a failure, three showed a tutorial slide or only the revised design, and one showed the video's own end card. Only the seven cited frames are recorded as visual observations. All ten rows record full player ranges, and the four videos without a cited frame count toward full ranges but not as visually observed."
+    },
     "v3_0_6_selection": {
       "candidates_left_after_v3_0_5": 63,
       "candidates_examined": 63,
