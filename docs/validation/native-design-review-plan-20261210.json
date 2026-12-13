@@ -8,9 +8,9 @@
     "commit": "d799b7b0641d7b3f02523cb7c4b3af697b4d9c5c",
     "tree": "dde161e09be3370bf9516a65d2a63118f321dee9",
     "release": "v2.1.0",
-    "release_commit": "f77a3c87c090dca23c34ab362570f0a8b5d01c7a"
+    "release_tag": "v2.1.0"
   },
-  "authority": "User requested native integration, cleanup of the retired source-specific layer and its notice, resolving regressions, merge and release.",
+  "authority": "User requested native integration, cleanup of the retired profile-specific layer and its notice, resolving regressions, merge and release.",
   "route": [
     "SUPER",
     "Superstack: plan and run",
