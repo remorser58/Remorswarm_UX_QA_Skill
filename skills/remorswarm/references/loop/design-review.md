@@ -19,7 +19,30 @@ python3 scripts/ux_loop.py design-checks --surface navigation
 python3 scripts/ux_loop.py design-checks PAT-02
 ```
 
-Use the returned `next_offset` for another page. Select a question because its task, state or component applies to the product. The catalog's 121 questions support inspection; a matching label does not establish a defect.
+Use the returned `next_offset` for another page. Select questions that apply to the task, state or component. Confirm each suspected defect against the product.
+
+### Review local assets alongside a task
+
+Use `visual-review` to decide what needs closer inspection. Start with the available inputs. For example, a host with two screen captures and a component can run this from the skill folder.
+
+```sh
+python3 scripts/ux_loop.py visual-review --asset-root REVIEW \
+  --source Checkout.swift --reference approved.png --capture settled.png \
+  --focused keyboard.png --focus-box 28 490 360 52 --pending loading.png \
+  --tokens colors.json --icon App.png --peer-icon Other.png --icon-sheet \
+  --packet packet.json --evidence-root EVIDENCE --scenario checkout-mobile
+```
+
+Every group is optional. Supply a platform alone (`--platform ios`, `android` or `web`) to plan a review, or just repeat `--peer-icon` to inspect the existing palette before choosing a new one. For source inference the default is `auto`. Mixed or insufficient clues leave the platform unknown. The first potential focus, loading, skeleton or motion issue of each kind includes a source line and a verification step. Shared styles and runtime behavior can change the interpretation.
+
+* Use explicit, simple relative asset paths under `--asset-root` (default current directory). No symlinks, traversal or automatic file discovery. UI source and tokens each accept up to 256 KiB of UTF-8. Use static, non-interlaced 8-bit PNGs, up to 32 MiB and 12 million pixels each, 48 million pixels total, maximum side 16384. Export keyed grayscale or RGB transparency as RGBA. The measurements assume sRGB.
+* Compare the same state and crop. `--capture` takes a reference, focused state, pending state or up to 12 `--peer-capture` images. Reference and peer comparisons sample up to 192 by 192 positions, locate the largest differences on a 4 by 4 grid and skip incompatible aspect ratios. Small details can be missed. Peer screens are ordered by mean sampled color difference, then edge difference.
+* Focus and pending frames require the same pixel dimensions and scroll position as the settled frame. Use the target's X, Y, width and height in **image pixels**. Inspect changes within three pixels inside and six outside its boundary. A flat pending sample calls for a closer look. Two frames cannot measure latency, cumulative layout shift or keyboard accessibility.
+* `--icon` checks a flat 1024-pixel master, opacity, corner detail, light and dark edges and small-size contrast. The corner and tint approximations need device review. `--icon-sheet` embeds a PNG in `icon.sheet_png_base64` for square assets only. Rows show 29, 40 and 60 pixels. Each pair of columns shows the original, grayscale or blue tint on white and black. Keep this image private when the asset is private.
+* Up to 32 icons including the candidate can be reviewed together. Peer indices start at zero in argument order. Existing hue and brightness coverage excludes the candidate. Review similar thumbnails manually. Shared colors do not determine whether two apps are distinct.
+* `--tokens` accepts standalone CSS custom properties in `:root` or JSON groups such as `{"ink":"#123","label":"{ink}","gap":"8px"}`. Use hex or numeric comma-separated RGB(A), dimensions and whole-value aliases. Inspect `tokens.swift_source` before using the generated SwiftUI declarations. One px maps to one point and one rem to 16 points. The first 64 pairs with an opaque background are contrast probes. Check actual text roles and backgrounds before drawing conclusions.
+
+The command emits one `remorswarm-visual-review.v1` JSON report. `inputs` binds local roles to their bytes. `review_queue` points to observations and `checkpoint` lists omitted sections. An empty queue still needs human review. With `--packet` and `--evidence-root`, the optional `journey` preserves the existing design review, including missing receipts and earlier failures. Those paths resolve separately from the asset root. Local files never fill missing packet evidence. The command does not execute the supplied source, launch a browser, make a product decision or write a checkpoint.
 
 ## 2. Interpret the evidence review
 
