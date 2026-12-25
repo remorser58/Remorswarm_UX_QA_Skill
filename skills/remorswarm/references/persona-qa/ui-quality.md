@@ -24,6 +24,10 @@ Execute with existing image, browser and Figma tools; add no harness or dependen
 
 For forward tests, use neutral task instructions and view the unlabelled original plus a clean control before consulting annotations or prior findings. Record both outcomes. Do not teach the skill named-page defects or assume the control is clean without inspecting it.
 
+## Spacing rules
+
+When a complete screen still looks cluttered, check the five rules in `references/persona-qa/spacing-rules.md` before judging taste. The product's own spacing tokens take precedence.
+
 ## What mature product teams check
 
 Treat a component as a small public system, not a screenshot. Inspect the component and the screen that composes it.
