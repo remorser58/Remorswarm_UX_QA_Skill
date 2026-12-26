@@ -117,7 +117,7 @@
     },
     "yt-1ZMQ89sgQeU-3850": {
       "url": "https://www.youtube.com/watch?v=1ZMQ89sgQeU&t=3850s",
-      "locator": "1:04:10 decoded frame. The same listing appears on light and dark screens. A light panel under each image groups the discount, bold current price and struck-through former price.",
+      "locator": "1:04:10 decoded frame. The same listing appears on light and dark screens. A light panel under each image groups the discount, bold current price and struck-through former price. On the light listing card, a 35% badge sits beside a current price of 800,000 won and a struck-through 970,000 won. Those two amounts alone imply a reduction of about 17.53%.",
       "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
     },
     "yt-AMiDLHM5Ge8-416": {
@@ -142,7 +142,7 @@
     },
     "yt-GmTzqiQkFCQ-912": {
       "url": "https://www.youtube.com/watch?v=GmTzqiQkFCQ&t=912s",
-      "locator": "15:12.5 decoded frame. Five code cells sit beneath a phone delivery description and above a resend countdown. The preceding recovery view offers phone and email as separate choices.",
+      "locator": "15:12.5 decoded frame. Five code cells sit beneath a phone delivery description and above a resend countdown. The preceding recovery view offers phone and email as separate choices. A resend action and a countdown of 00:50 sit below the code cells. The adjacent words do not explain what happens at zero.",
       "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
     },
     "yt-DcvrnIbw_FY-301": {
@@ -162,7 +162,7 @@
     },
     "yt-iHqhtvWn_0s-421": {
       "url": "https://www.youtube.com/watch?v=iHqhtvWn_0s&t=421s",
-      "locator": "07:01.2 decoded frame. Adjacent flower subscription cards repeat a plan name, a price, a selection action and a benefit list. The 05:00.97 frame places the delivery frequency alongside one plan’s price.",
+      "locator": "07:01.2 decoded frame. Adjacent flower subscription cards repeat a plan name, a price, a selection action and a benefit list. The 05:00.97 frame places the delivery frequency alongside one plan’s price. The revised price line and first benefit both say seven deliveries a month. Gray, outlined and filled controls distinguish the current plan from the other choices.",
       "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
     },
     "yt-CYhJxtcL5B0-822": {
@@ -452,7 +452,7 @@
     },
     "yt-CYhJxtcL5B0-852": {
       "url": "https://www.youtube.com/watch?v=CYhJxtcL5B0&t=852s",
-      "locator": "14:12.43 retained frame. The white swatch is outlined against a pale canvas, alongside differently colored circles with text labels.",
+      "locator": "14:12.43 retained frame. The white swatch is outlined against a pale canvas, alongside differently colored circles with text labels. Thirteen swatches each have a written name. A border and heavier text identify the chosen color.",
       "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
     },
     "yt-ng_XUF1UaDE-732": {
@@ -3134,6 +3134,951 @@
       "url": "https://www.youtube.com/watch?v=_42rDE5QbJc&t=65s",
       "locator": "01:05 Korean captions. The speaker changes the vague hide label to one that says it hides the amount, making clear what the control affects.",
       "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-FJcCBpVfb9E-60": {
+      "url": "https://www.youtube.com/watch?v=FJcCBpVfb9E&t=60s",
+      "locator": "01:00.233333 decoded frame. A dark membership banner gives a maximum reward rate and places two smaller lines of conditions beside the offer.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-L3baZYCzjWE-541": {
+      "url": "https://www.youtube.com/watch?v=L3baZYCzjWE&t=541s",
+      "locator": "09:01.8 retained frame. One task card labels a roughly half-filled track 50%. The 11% track on another card fills about a ninth of its length.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-MFsxaPDbHtA-852": {
+      "url": "https://www.youtube.com/watch?v=MFsxaPDbHtA&t=852s",
+      "locator": "14:12.266666 retained frame. In the revision, the name is larger than the email address. A wide green control separates the plan change from the account details.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-hWifyiYjXwc-90": {
+      "url": "https://www.youtube.com/watch?v=hWifyiYjXwc&t=90s",
+      "locator": "01:30.433333 retained frame. The first notification puts its time near the amount at the top. The next puts it below the message.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-hWifyiYjXwc-481": {
+      "url": "https://www.youtube.com/watch?v=hWifyiYjXwc&t=481s",
+      "locator": "08:01.1 retained frame. The revised list aligns the time on the right of the same row on each notification, opposite the name and image.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-IFVKj-gBoFM-180": {
+      "url": "https://www.youtube.com/watch?v=IFVKj-gBoFM&t=180s",
+      "locator": "03:00.433333 retained frame. A chart tooltip shows two colored amounts without a named series or month. The dashboard period covers six months and the chart spans twelve. Equally spaced value ticks read 5, 10, 20 and 30 million.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-IFVKj-gBoFM-1464": {
+      "url": "https://www.youtube.com/watch?v=IFVKj-gBoFM&t=1464s",
+      "locator": "24:24.3 retained frame. The conversion figures mix decimal separators. Movement figures use a sign as well as a change of color.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-IFVKj-gBoFM-1674": {
+      "url": "https://www.youtube.com/watch?v=IFVKj-gBoFM&t=1674s",
+      "locator": "27:54.733333 retained frame. Three bars labeled 61%, 27% and 12% rise from the same baseline. The second is about two thirds as tall as the first even though its value is less than half as large.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-msDI-hM-iME-240": {
+      "url": "https://www.youtube.com/watch?v=msDI-hM-iME&t=240s",
+      "locator": "04:00.366666 retained frame. The reservation reference is bold on the left, and the travel dates appear in gray on the right.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-msDI-hM-iME-480": {
+      "url": "https://www.youtube.com/watch?v=msDI-hM-iME&t=480s",
+      "locator": "08:00.666666 retained frame. The combined amount is directly above a single confirmation action. Two outlined cards each show 890,000 won. The second is checked and the first is cropped at the top, so the visible 1,600,000 total cannot be reconciled from this view alone.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-tml7NkiT5S4-1243": {
+      "url": "https://www.youtube.com/watch?v=tml7NkiT5S4&t=1243s",
+      "locator": "20:43.183333 retained frame. The checkout example gives the final amount the heaviest type. Discounts and redeemed points use minus signs, while points to be earned use a plus sign and a separate unit.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-2JB_WYGs1vg-90": {
+      "url": "https://www.youtube.com/watch?v=2JB_WYGs1vg&t=90s",
+      "locator": "01:30.233333 retained frame. In one layout the current price sits over the image and the old one is by the tags. The revision puts the reduction and both amounts together below the tags.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-R1aRTjTx1cY-360": {
+      "url": "https://www.youtube.com/watch?v=R1aRTjTx1cY&t=360s",
+      "locator": "06:00.7 retained frame. The accommodation card groups a percentage, a sale price and a crossed-out reference price below two tags.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-XBC0vat4JIo-481": {
+      "url": "https://www.youtube.com/watch?v=XBC0vat4JIo&t=481s",
+      "locator": "08:01.166666 retained frame. The schedule combines an afternoon marker with hours such as 15:00 and 20:30.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-XBC0vat4JIo-732": {
+      "url": "https://www.youtube.com/watch?v=XBC0vat4JIo&t=732s",
+      "locator": "12:12.133333 retained frame. The revised schedule uses twenty-four-hour times throughout and omits the afternoon marker.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-6RLf5iKBtUU-511": {
+      "url": "https://www.youtube.com/watch?v=6RLf5iKBtUU&t=511s",
+      "locator": "08:31.3 retained frame. A supporting line about test skills appears directly under a heading for care-related reading.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-4oHocvHY-B4-882": {
+      "url": "https://www.youtube.com/watch?v=4oHocvHY-B4&t=882s",
+      "locator": "14:42.166666 retained frame. Six columns show dates from July 11 through 16. The seventh replaces the date with a Today marker.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-iHqhtvWn_0s-60": {
+      "url": "https://www.youtube.com/watch?v=iHqhtvWn_0s&t=60s",
+      "locator": "01:00.3 retained frame. Two tabs have the same generic name. The current plan and a previous plan show the same green action.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-iHqhtvWn_0s-330": {
+      "url": "https://www.youtube.com/watch?v=iHqhtvWn_0s&t=330s",
+      "locator": "05:30.966666 retained frame. The price line of one subscription plan promises three deliveries a month and the first benefit in that column promises seven.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-CmoUZyhGWOw-210": {
+      "url": "https://www.youtube.com/watch?v=CmoUZyhGWOw&t=210s",
+      "locator": "03:30.7 decoded frame. A white play symbol and white title sit directly on a pale pink petal with no separate backing.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-KU1vGO4LPyw-1403": {
+      "url": "https://www.youtube.com/watch?v=KU1vGO4LPyw&t=1403s",
+      "locator": "23:23.9 retained frame. The last of six links in an open menu repeats the name of a different entry above it. Destinations are not visible here.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-pCc9GspeYfg-60": {
+      "url": "https://www.youtube.com/watch?v=pCc9GspeYfg&t=60s",
+      "locator": "01:00.083333 decoded frame. A two-line heading on the first mobile screen announces financial product recommendations below a small logo.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-CYhJxtcL5B0-702": {
+      "url": "https://www.youtube.com/watch?v=CYhJxtcL5B0&t=702s",
+      "locator": "11:42.1 retained frame. In the comparison view, each color sample has a text name. The result count and confirmation action sit below the choices.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-Ycyt997c6ow-1213": {
+      "url": "https://www.youtube.com/watch?v=Ycyt997c6ow&t=1213s",
+      "locator": "20:13.866666 retained frame. The plus sits immediately after a collapsed heading, while the minus for the open item sits at the opposite edge.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-3ZXBb8Ol_2M-481": {
+      "url": "https://www.youtube.com/watch?v=3ZXBb8Ol_2M&t=481s",
+      "locator": "08:01.35 retained frame. A trial offer gives a free first month followed by a tax-inclusive monthly amount and cancellation information above the trial action.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-MJKb-4dqjVg-762": {
+      "url": "https://www.youtube.com/watch?v=MJKb-4dqjVg&t=762s",
+      "locator": "12:42.466666 retained frame. A usage indicator reads 79% beside nine green segments out of thirteen. Equal segments would represent about 69%.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-MJKb-4dqjVg-1214": {
+      "url": "https://www.youtube.com/watch?v=MJKb-4dqjVg&t=1214s",
+      "locator": "20:14.066666 retained frame. Green and red dots appear beside individual reservations with no visible key in the list.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-MJKb-4dqjVg-1304": {
+      "url": "https://www.youtube.com/watch?v=MJKb-4dqjVg&t=1304s",
+      "locator": "21:44.3 retained frame. The later design pairs a red dot with an urgent reservation label and a count of two.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-RpK39Ps8n3E-792": {
+      "url": "https://www.youtube.com/watch?v=RpK39Ps8n3E&t=792s",
+      "locator": "13:12.533333 retained frame. The card illustration exposes the leading digits and masks the trailing digits used to distinguish saved cards.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-y4dzWrby5cI-331": {
+      "url": "https://www.youtube.com/watch?v=y4dzWrby5cI&t=331s",
+      "locator": "05:31.066666 retained frame. The second of seven position marks is elongated, while the nearby counter reads 1/6.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-9GJbVpEIIZg-912": {
+      "url": "https://www.youtube.com/watch?v=9GJbVpEIIZg&t=912s",
+      "locator": "15:12.6 retained frame. A smaller amount separated by a slash appears below the main price. It has neither a strike nor words explaining its role.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-ng_XUF1UaDE-1273": {
+      "url": "https://www.youtube.com/watch?v=ng_XUF1UaDE&t=1273s",
+      "locator": "21:13.3 retained frame. The open row shows body text and an image with an upward chevron. The two collapsed rows use downward chevrons.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-suzkaiYaAfg-4": {
+      "url": "https://www.youtube.com/watch?v=suzkaiYaAfg&t=4s",
+      "locator": "00:04 decoded frame. In the brief opening sample, sign-up and sign-in sit at the top right. Search, favorites and a bag icon occupy the row beneath.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-2GdjtbPSQTs-944": {
+      "url": "https://www.youtube.com/watch?v=2GdjtbPSQTs&t=944s",
+      "locator": "15:44.066 retained frame. A two-column action row pairs a heart with a count and a cart icon with the written name of the cart.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-kGVBPpl0upY-1244": {
+      "url": "https://www.youtube.com/watch?v=kGVBPpl0upY&t=1244s",
+      "locator": "20:44.7 retained frame. The transaction list puts dates and times beside ten different amounts. The timestamps repeat in this draft.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-usaaQlWPiJ0-914": {
+      "url": "https://www.youtube.com/watch?v=usaaQlWPiJ0&t=914s",
+      "locator": "15:14.1 retained frame. A March calendar highlights a run of dates with dark rounded endpoints on the ninth and thirteenth and a lighter band between them.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-usaaQlWPiJ0-944": {
+      "url": "https://www.youtube.com/watch?v=usaaQlWPiJ0&t=944s",
+      "locator": "15:44.233 retained frame. A divider separates the subtotal and tax from a bold total. A full-width payment action follows the total.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-usaaQlWPiJ0-1185": {
+      "url": "https://www.youtube.com/watch?v=usaaQlWPiJ0&t=1185s",
+      "locator": "19:45.6 retained frame. The selected payment card shows its leading digits and masks the last group, including the final four.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-oMsUU7bohVE-1071": {
+      "url": "https://www.youtube.com/watch?v=oMsUU7bohVE&t=1071s",
+      "locator": "17:51.066666 retained frame. In the first layout the gallery arrows and profile controls sit over a landmark photo. The other puts the profile above the image and uses two inset progress segments.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-rxnEwoYacdI-1344": {
+      "url": "https://www.youtube.com/watch?v=rxnEwoYacdI&t=1344s",
+      "locator": "22:24.466 retained frame. The garment in the photograph is a skirt while the name describes trousers. The crossed-out 160,000 won and current 120,000 won imply a 25% reduction before other terms, beside a 20% badge.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-F0kDoNaAxwY-1336": {
+      "url": "https://www.youtube.com/watch?v=F0kDoNaAxwY&t=1336s",
+      "locator": "22:16.717 retained frame. The button matrix distinguishes the usual, hovered, focused, pressed and disabled examples. Focus has a blue border and the disabled example is pale.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-zcgXXM61myw-608": {
+      "url": "https://www.youtube.com/watch?v=zcgXXM61myw&t=608s",
+      "locator": "10:08.6 retained frame. A translucent backing runs beneath the five tabs over a field photograph. A solid white pill separates the active tab from the other four.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-S5IJH2l2yHI-604": {
+      "url": "https://www.youtube.com/watch?v=S5IJH2l2yHI&t=604s",
+      "locator": "10:04.3 retained frame. A translucent review card crosses a bright glass sphere. The small white text becomes faint over the brightest portion.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-veHfyFTaw9Y-1182": {
+      "url": "https://www.youtube.com/watch?v=veHfyFTaw9Y&t=1182s",
+      "locator": "19:42.7 retained frame. Below the main title, actions, six image tiles and a logo row, the next section heading is already visible at the bottom of the viewport.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-ZC4AIqCHgfM-368": {
+      "url": "https://www.youtube.com/watch?v=ZC4AIqCHgfM&t=368s",
+      "locator": "06:08 retained frame. A single preset tile has a light fill among dark tiles in a display settings window over the editing canvas.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-eMdUriOydo0-732": {
+      "url": "https://www.youtube.com/watch?v=eMdUriOydo0&t=732s",
+      "locator": "12:12.933 retained frame. The event card pairs a bold title with a smaller gray instruction. Four options below the search field each have a separate icon and description.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-Q5i9DkDV-FE-535": {
+      "url": "https://www.youtube.com/watch?v=Q5i9DkDV-FE&t=535s",
+      "locator": "08:55.55 retained frame. Circular previous and next arrows overlap the edges of the outer product cards on two carousel rows in the example.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-hRemEx9lx4E-152": {
+      "url": "https://www.youtube.com/watch?v=hRemEx9lx4E&t=152s",
+      "locator": "02:32.466666 retained frame. A discount-price label sits next to the faint, struck-through amount. The brighter price on the line above has no label.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-hRemEx9lx4E-947": {
+      "url": "https://www.youtube.com/watch?v=hRemEx9lx4E&t=947s",
+      "locator": "15:47.166666 retained frame. Five product cards in a draft use the same chair image under different names and prices.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-hRemEx9lx4E-1287": {
+      "url": "https://www.youtube.com/watch?v=hRemEx9lx4E&t=1287s",
+      "locator": "21:27.266666 retained frame. The footer repeats a collection heading for two stacked groups. The lower group links to shipping, customer support and care.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-ETYQ9zaYFNw-337": {
+      "url": "https://www.youtube.com/watch?v=ETYQ9zaYFNw&t=337s",
+      "locator": "05:37.2 retained frame. All three columns quote monthly charges. A pale control names the current plan, while the alternatives show upgrade actions and one has a recommendation badge.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-ETYQ9zaYFNw-1078": {
+      "url": "https://www.youtube.com/watch?v=ETYQ9zaYFNw&t=1078s",
+      "locator": "17:58.234 retained frame. A negative discount is subtracted from the amount above it. The bold total immediately precedes the payment action.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-7UjP8Pyk-uE-1038": {
+      "url": "https://www.youtube.com/watch?v=7UjP8Pyk-uE&t=1038s",
+      "locator": "17:18.934 retained frame. A divider separates product recommendations from category completions. The matching part of the typed term appears in orange within the category suggestions.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-x9-phKzfw-8-767": {
+      "url": "https://www.youtube.com/watch?v=x9-phKzfw-8&t=767s",
+      "locator": "12:47.683 retained frame. One value axis mixes two decimal places, one decimal place and whole numbers on successive ticks.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-cOXiN80n9hM-273": {
+      "url": "https://www.youtube.com/watch?v=cOXiN80n9hM&t=273s",
+      "locator": "04:33.417 retained frame. The masked password field has an eye control. The adjacent email field has no such control.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-cOXiN80n9hM-1158": {
+      "url": "https://www.youtube.com/watch?v=cOXiN80n9hM&t=1158s",
+      "locator": "19:18.25 retained frame. A stream thumbnail places a live status beside a separate count abbreviated with K. There is no unit or viewer symbol on the count itself.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-psiynSF1Hlc-913": {
+      "url": "https://www.youtube.com/watch?v=psiynSF1Hlc&t=913s",
+      "locator": "15:13.6 retained frame. A centered handle separates a map from the location search field and the first two result cards with distances.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-OIDuOTWhGxw-303": {
+      "url": "https://www.youtube.com/watch?v=OIDuOTWhGxw&t=303s",
+      "locator": "05:03.033 retained frame. A component sheet places an enabled stepper beside a pale disabled variant. The switches separately illustrate left and right thumb positions.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt--Jzn4PnTmoU-272": {
+      "url": "https://www.youtube.com/watch?v=-Jzn4PnTmoU&t=272s",
+      "locator": "04:32.2 retained frame. Three overlapping radar plots use pale fills and thin outlines. Their small legend samples are similarly pale.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt--Jzn4PnTmoU-607": {
+      "url": "https://www.youtube.com/watch?v=-Jzn4PnTmoU&t=607s",
+      "locator": "10:07 retained frame. The enrollment row shows 20 applicants for 20 places and one waiting. The blue action still says Apply without naming a waitlist.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt--Jzn4PnTmoU-914": {
+      "url": "https://www.youtube.com/watch?v=-Jzn4PnTmoU&t=914s",
+      "locator": "15:14.734 retained frame. A warning level is highlighted in a five-stage strip under a semicircular gauge. The gauge has no visible endpoint labels or ticks.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-1QFnpFbUBOs-1408": {
+      "url": "https://www.youtube.com/watch?v=1QFnpFbUBOs&t=1408s",
+      "locator": "23:28.767 retained frame. Three different percentages share one metric name in the revised cards. Two neighboring panels also repeat a title.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-X3sXSBFthOw-153": {
+      "url": "https://www.youtube.com/watch?v=X3sXSBFthOw&t=153s",
+      "locator": "02:33.5 retained frame. The selected interest has a teal fill. The More tile keeps the same accent color on its outline.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-X3sXSBFthOw-528": {
+      "url": "https://www.youtube.com/watch?v=X3sXSBFthOw&t=528s",
+      "locator": "08:48.333 retained frame. The revision gives More a dark background and six chosen interests a teal fill. Both chosen and unchosen tiles retain a plus in the same corner.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-4OLsOwt5UTI-461": {
+      "url": "https://www.youtube.com/watch?v=4OLsOwt5UTI&t=461s",
+      "locator": "07:41.866 retained frame. In three suggestions the matching text is teal and the remaining letters are white. The highlighted part appears at the beginning of some phrases and at the end of another.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-bA5GuTNidLE-244": {
+      "url": "https://www.youtube.com/watch?v=bA5GuTNidLE&t=244s",
+      "locator": "04:04.833 retained frame. Three topic photos and labels fit in the row, with part of a fourth photo and its name visible at the right edge.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-bA5GuTNidLE-607": {
+      "url": "https://www.youtube.com/watch?v=bA5GuTNidLE&t=607s",
+      "locator": "10:07.833 retained frame. Adjacent search examples use white text for both the empty prompt and a typed query. The empty example has a gray search icon.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-UhL8mZdExHU-1464": {
+      "url": "https://www.youtube.com/watch?v=UhL8mZdExHU&t=1464s",
+      "locator": "24:24.566666 retained frame. The current sorting criterion sits by the item count, directly above the open list of choices.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-aVEyY--6S2g-306": {
+      "url": "https://www.youtube.com/watch?v=aVEyY--6S2g&t=306s",
+      "locator": "05:06.4 retained frame. Light borders separate three overlapping portraits. A fourth circle carries a count for additional people.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-bwI6jIH3U9A-702": {
+      "url": "https://www.youtube.com/watch?v=bwI6jIH3U9A&t=702s",
+      "locator": "11:42.267 retained frame. A single December range labels the 20th as Thursday and the 29th as Tuesday. Nine days after a Thursday in the same month would be a Saturday.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-bwI6jIH3U9A-1124": {
+      "url": "https://www.youtube.com/watch?v=bwI6jIH3U9A&t=1124s",
+      "locator": "18:44.433 retained frame. The room listing has a red price next to a per-night unit and a separate note about taxes and fees.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-Y_qV8uV6K5I-632": {
+      "url": "https://www.youtube.com/watch?v=Y_qV8uV6K5I&t=632s",
+      "locator": "10:32.967 retained frame. In the club page example an underline marks a link in a notice strip and an action over the library image.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-8sMNvinRLu0-491": {
+      "url": "https://www.youtube.com/watch?v=8sMNvinRLu0&t=491s",
+      "locator": "08:11.033 retained frame. The contrast tool shows both a rounded 4.5 and a more precise 4.478 for #777777 on white. The normal-text AA result fails while the large-text AA result passes.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-8sMNvinRLu0-795": {
+      "url": "https://www.youtube.com/watch?v=8sMNvinRLu0&t=795s",
+      "locator": "13:15.733 retained frame. A chat preview and its time use #9F9F9F on white. The tool displays a ratio near 2.6 and failure for both text sizes.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-8sMNvinRLu0-946": {
+      "url": "https://www.youtube.com/watch?v=8sMNvinRLu0&t=946s",
+      "locator": "15:46.334 retained frame. The shopping card strikes only the former amount. The discount, current price and review count each have their own treatment.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-l-y3tR3N_b8-1464": {
+      "url": "https://www.youtube.com/watch?v=l-y3tR3N_b8&t=1464s",
+      "locator": "24:24.9 retained frame. A pause symbol appears by the position dots under four video cards. Each card has a separate circular play symbol.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-Ah5mgWM8Cuc-410": {
+      "url": "https://www.youtube.com/watch?v=Ah5mgWM8Cuc&t=410s",
+      "locator": "06:50.633 retained frame. A two-line title crosses a light photo and a dark band. A 1/5 position counter sits below it.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-6SDD-DLQuBU-639": {
+      "url": "https://www.youtube.com/watch?v=6SDD-DLQuBU&t=639s",
+      "locator": "10:39.333 retained frame. Two header widths show the navigation staying on the first line at the wider size and wrapping to a second line at the narrower size.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-L8XzzZOze7w-1215": {
+      "url": "https://www.youtube.com/watch?v=L8XzzZOze7w&t=1215s",
+      "locator": "20:15.366666 retained frame. A section about interior design work uses a phone image showing activity rings, calories and walking distance.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-ENIvZFD9iLM-249": {
+      "url": "https://www.youtube.com/watch?v=ENIvZFD9iLM&t=249s",
+      "locator": "04:09.8 retained frame. A Google mark and an Apple mark sit on separate rows in the sign-in stack. Both rows name Google.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-ENIvZFD9iLM-674": {
+      "url": "https://www.youtube.com/watch?v=ENIvZFD9iLM&t=674s",
+      "locator": "11:14.634 retained frame. One design puts the question on the right. The comparison uses the same width and left alignment for both question and answer panels.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-ENIvZFD9iLM-948": {
+      "url": "https://www.youtube.com/watch?v=ENIvZFD9iLM&t=948s",
+      "locator": "15:48.9 retained frame. The revised response has a summary, source marks, a large heading, bold numbered subheadings and smaller paragraphs.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-IPRDf2caww8-514": {
+      "url": "https://www.youtube.com/watch?v=IPRDf2caww8&t=514s",
+      "locator": "08:34.2 retained frame. The question and response occupy dark gray boxes of the same width. Source collection appears in both pending and complete examples.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-IPRDf2caww8-665": {
+      "url": "https://www.youtube.com/watch?v=IPRDf2caww8&t=665s",
+      "locator": "11:05.366666 retained frame. The question, opening paragraph and card title all use similarly sized bold white type.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-8h2SwptQzFE-1159": {
+      "url": "https://www.youtube.com/watch?v=8h2SwptQzFE&t=1159s",
+      "locator": "19:19.633 retained frame. The item and shipping add to 87,000 won. Two deductions are listed as a 5,000 won coupon and 20,000 won in points, yet the draft labels the full 87,000 won as final.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-IcWw0O4SorU-422": {
+      "url": "https://www.youtube.com/watch?v=IcWw0O4SorU&t=422s",
+      "locator": "07:02.267 retained frame. The order pairs a photograph of pears with a clothing title and a flavored syrup option. The collapsed list action gives no hidden item count.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-IcWw0O4SorU-512": {
+      "url": "https://www.youtube.com/watch?v=IcWw0O4SorU&t=512s",
+      "locator": "08:32.967 retained frame. The points entry distinguishes the amount to spend from the available balance and provides a separate action to use the whole balance.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-IcWw0O4SorU-633": {
+      "url": "https://www.youtube.com/watch?v=IcWw0O4SorU&t=633s",
+      "locator": "10:33.5 retained frame. The draft shows merchandise and shipping totaling 87,000 won. Neither the coupon and points total nor the points to be earned has a sign distinguishing its effect.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-L_E7QweLfvo-332": {
+      "url": "https://www.youtube.com/watch?v=L_E7QweLfvo&t=332s",
+      "locator": "05:32 retained frame. A review pairs four filled stars and one gray star with a numeric rating of 4.0.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-L_E7QweLfvo-762": {
+      "url": "https://www.youtube.com/watch?v=L_E7QweLfvo&t=762s",
+      "locator": "12:42.767 retained frame. The single expanded question has a minus and the four collapsed questions have plus signs.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-5TO_nXVBFPc-580": {
+      "url": "https://www.youtube.com/watch?v=5TO_nXVBFPc&t=580s",
+      "locator": "09:40.633 retained frame. Five service cards use different logos but repeat the same title and two lines of explanation in the draft.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-LvLXngt6tXY-60": {
+      "url": "https://www.youtube.com/watch?v=LvLXngt6tXY&t=60s",
+      "locator": "01:00.5 retained frame. A white attachment menu with three rows covers part of the suggestion chips. A faint shadow separates it from the white surface.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-7ilJ-R6HD7U-792": {
+      "url": "https://www.youtube.com/watch?v=7ilJ-R6HD7U&t=792s",
+      "locator": "13:12.666 retained frame. The first selection slot contains a pattern without a visible remove symbol. Its source tile still has the same add control as the five other patterns.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-7ilJ-R6HD7U-1337": {
+      "url": "https://www.youtube.com/watch?v=7ilJ-R6HD7U&t=1337s",
+      "locator": "22:17.967 retained frame. Each of three chosen swatches has a remove symbol. Their source tiles remain visually indistinguishable from the other choices.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-U2POMk_dGD8-183": {
+      "url": "https://www.youtube.com/watch?v=U2POMk_dGD8&t=183s",
+      "locator": "03:03.833 retained frame. The open feature description has a minus and an underlined detail link, while the two closed rows have plus signs.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-VPJDJkfkAe8-1067": {
+      "url": "https://www.youtube.com/watch?v=VPJDJkfkAe8&t=1067s",
+      "locator": "17:47.933 retained frame. In the translucent card, white description text crosses the light part of a refracted photo. The follow label is faint over bright water.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-kvtDeVtTzyM-1069": {
+      "url": "https://www.youtube.com/watch?v=kvtDeVtTzyM&t=1069s",
+      "locator": "17:49 retained frame. Two dark endpoint squares enclose a pale band across the intervening three dates. The action beneath the calendar repeats both endpoints.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-kvtDeVtTzyM-1465": {
+      "url": "https://www.youtube.com/watch?v=kvtDeVtTzyM&t=1465s",
+      "locator": "24:25.666666 retained frame. A chat date labels December 28, 2024 as Wednesday. That date was a Saturday.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-kvtDeVtTzyM-1616": {
+      "url": "https://www.youtube.com/watch?v=kvtDeVtTzyM&t=1616s",
+      "locator": "26:56.133333 retained frame. A date separator labels January 6, 2025 as Saturday. It was a Monday. A message timestamp shows 60 for the minutes.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-kvtDeVtTzyM-1706": {
+      "url": "https://www.youtube.com/watch?v=kvtDeVtTzyM&t=1706s",
+      "locator": "28:26.466666 retained frame. The composer has grown to five lines. Attachment and send actions remain visible and the preceding conversation meets its upper edge.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-NkGhhZqkA4E-396": {
+      "url": "https://www.youtube.com/watch?v=NkGhhZqkA4E&t=396s",
+      "locator": "06:36.133 retained frame. The first question has an upward arrow and the other four have downward arrows at the same edge of each row.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-RkAtNbMrlzg-1252": {
+      "url": "https://www.youtube.com/watch?v=RkAtNbMrlzg&t=1252s",
+      "locator": "20:52.533 retained frame. The selected time combines an afternoon marker with 17:31. The minute column reads 28, 30, 31, 29, 32 from top to bottom.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-RkAtNbMrlzg-1373": {
+      "url": "https://www.youtube.com/watch?v=RkAtNbMrlzg&t=1373s",
+      "locator": "22:53.1 retained frame. The later example shows 8:31 in the morning. The hour column runs from six to ten, while the minutes still read 28, 29, 31, 30, 32.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-mCCDTV9e240-633": {
+      "url": "https://www.youtube.com/watch?v=mCCDTV9e240&t=633s",
+      "locator": "10:33.1 retained frame. A single upright card occupies the center beneath the heading. The position holds card 04 in one example and 05 in the next.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-6UCuFT-HG98-124": {
+      "url": "https://www.youtube.com/watch?v=6UCuFT-HG98&t=124s",
+      "locator": "02:04.967 retained frame. The black logo overlaps the opening line of black text. The left menu covers the start of the same line.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-6UCuFT-HG98-1155": {
+      "url": "https://www.youtube.com/watch?v=6UCuFT-HG98&t=1155s",
+      "locator": "19:15.133 retained frame. A white band above the photograph leaves clear space between the logo, navigation and search controls.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-6UCuFT-HG98-1185": {
+      "url": "https://www.youtube.com/watch?v=6UCuFT-HG98&t=1185s",
+      "locator": "19:45.434 retained frame. Farther down the page, a section heading crosses the middle of the logo in the same header position.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-VZFdS7NUWJ8-519": {
+      "url": "https://www.youtube.com/watch?v=VZFdS7NUWJ8&t=519s",
+      "locator": "08:39.333 retained frame. Both drafts pair a 16% badge with a reduction from 34,500 to 28,000 won. Those amounts alone give about 18.84%. The later draft moves the former price above the current one.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-VZFdS7NUWJ8-1087": {
+      "url": "https://www.youtube.com/watch?v=VZFdS7NUWJ8&t=1087s",
+      "locator": "18:07.466 retained frame. The revised list places a red deadline at the same corner of five photos. Different food photos still share the same product name in the draft.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-ErzPEKW083Q-831": {
+      "url": "https://www.youtube.com/watch?v=ErzPEKW083Q&t=831s",
+      "locator": "13:51.2 retained frame. Two investment cards have similar gray tracks. Purple fills extend roughly two thirds of the way across one and one fifth of the way across the other.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-EGWAJjQSXr8-632": {
+      "url": "https://www.youtube.com/watch?v=EGWAJjQSXr8&t=632s",
+      "locator": "10:32.967 retained frame. The promotion shows a lace-up running shoe beside copy about a quantity offer on slippers.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-EGWAJjQSXr8-764": {
+      "url": "https://www.youtube.com/watch?v=EGWAJjQSXr8&t=764s",
+      "locator": "12:44.133 retained frame. The hiking-shoe feature shows a shirt and a ball in a crop that ends above the footwear.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-T6xmBMCHoZU-914": {
+      "url": "https://www.youtube.com/watch?v=T6xmBMCHoZU&t=914s",
+      "locator": "15:14.1 retained frame. The white label on the 1% bar overflows onto the pale background, leaving the percent sign hard to see. The other two labels fit inside their bars.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-T6xmBMCHoZU-1064": {
+      "url": "https://www.youtube.com/watch?v=T6xmBMCHoZU&t=1064s",
+      "locator": "17:44.834 retained frame. The later chart prints values below the bars. From a shared baseline the 8% bar is roughly two fifths the height of the 92% bar.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-hKnG9s7xTys-1215": {
+      "url": "https://www.youtube.com/watch?v=hKnG9s7xTys&t=1215s",
+      "locator": "20:15.633 retained frame. The revised banner groups the title, copy and action at lower left and the position and slide names at lower right, clear of the chair legs.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-oDtSPbRBdDY-1713": {
+      "url": "https://www.youtube.com/watch?v=oDtSPbRBdDY&t=1713s",
+      "locator": "28:33.533333 retained frame. A floating hint beside the pencil control covers the end of the next recommendation title at the right edge.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-oDtSPbRBdDY-1743": {
+      "url": "https://www.youtube.com/watch?v=oDtSPbRBdDY&t=1743s",
+      "locator": "29:03.666666 retained frame. The circular back-to-top control overlaps part of April 19 in the booking grid. The highlighted 17th is still visible above the booking action.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-Y9zPUAtU9k4-120": {
+      "url": "https://www.youtube.com/watch?v=Y9zPUAtU9k4&t=120s",
+      "locator": "02:00.534 retained frame. Odd-numbered portfolio items sit above the timeline and even-numbered ones below. Short connectors link each item to its position.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-A4MUPmOjYdQ-213": {
+      "url": "https://www.youtube.com/watch?v=A4MUPmOjYdQ&t=213s",
+      "locator": "03:33.567 retained frame. Three dated education entries follow the sequence 2020, 2023 and 2025, with the years aligned beside the entries.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-BhSY_W0aBK0-1368": {
+      "url": "https://www.youtube.com/watch?v=BhSY_W0aBK0&t=1368s",
+      "locator": "22:48.366 retained frame. The 50%, 30%, 15% and 5% bars share a left edge. The 30% and 15% bars end at almost the same position, and the 50% bar is longest.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-oYsHz6aDbxU-792": {
+      "url": "https://www.youtube.com/watch?v=oYsHz6aDbxU&t=792s",
+      "locator": "13:12.8 retained frame. A computer configurator lists a chip upgrade charge and explains memory compatibility. The memory section identifies the automatically selected 36 GB option for the current configuration and asks the buyer to review it.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-YEGHsFYmKmU-2585": {
+      "url": "https://www.youtube.com/watch?v=YEGHsFYmKmU&t=2585s",
+      "locator": "43:05.967 retained frame. The recovery result states that the ID was found, explains the partial masking, shows the masked value and offers a sign-in action.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-YEGHsFYmKmU-2899": {
+      "url": "https://www.youtube.com/watch?v=YEGHsFYmKmU&t=2899s",
+      "locator": "48:19.7 retained frame. Two login drafts place an Apple symbol beside a Naver sign-in label. In the left draft both the ID and password have eye controls. In the right draft only the password does.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-kbFFf7lMauA-123": {
+      "url": "https://www.youtube.com/watch?v=kbFFf7lMauA&t=123s",
+      "locator": "02:03.566666 retained frame. One row pairs the Google mark with its own name. The next pairs the Apple symbol with a Naver label. Eye icons appear on both the ID and password fields.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-cZCvf0HY0jk-93": {
+      "url": "https://www.youtube.com/watch?v=cZCvf0HY0jk&t=93s",
+      "locator": "01:33.266 retained frame. The same trial offer appears twice in one product row. Both boxes have checks. The check beside the blue action is much fainter than the one on the left.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-vYS-PzRH4Ok-120": {
+      "url": "https://www.youtube.com/watch?v=vYS-PzRH4Ok&t=120s",
+      "locator": "02:00.6 retained frame. A dark blue promotional banner names the document service in a yellow heading. Two smaller lines below it describe the offer.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-rWjd0Mf96hg-2107": {
+      "url": "https://www.youtube.com/watch?v=rWjd0Mf96hg&t=2107s",
+      "locator": "35:07.2 retained frame. Calendar columns alternate white and gray. Dates spilling in from the adjacent months use the same red and black text as the current dates.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-NX_Ow_aEeZ0-1982": {
+      "url": "https://www.youtube.com/watch?v=NX_Ow_aEeZ0&t=1982s",
+      "locator": "33:02.634 retained frame. A free plan repeats the same course benefit in the list of included features and twice in rows marked with exclusion symbols.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-YYy9YmC2IKM-603": {
+      "url": "https://www.youtube.com/watch?v=YYy9YmC2IKM&t=603s",
+      "locator": "10:03.834 retained frame. Two checked options are purple in both sidebar designs. The other boxes show faint checks in the dark design and are empty in the light one.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-YYy9YmC2IKM-1404": {
+      "url": "https://www.youtube.com/watch?v=YYy9YmC2IKM&t=1404s",
+      "locator": "23:24.766 retained frame. In the browser preview, two active categories have purple checks. Unselected categories have an empty outline.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-lJ8EemBTV04-1222": {
+      "url": "https://www.youtube.com/watch?v=lJ8EemBTV04&t=1222s",
+      "locator": "20:22.667 retained frame. An upper meter labeled 91% fills about seven tenths of its track in the editing view.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-lJ8EemBTV04-1737": {
+      "url": "https://www.youtube.com/watch?v=lJ8EemBTV04&t=1737s",
+      "locator": "28:57.1 retained frame. The later 91% meter nearly reaches the end. The lower meter labeled 28% still looks close to half full.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-35yu_l4lsdI-512": {
+      "url": "https://www.youtube.com/watch?v=35yu_l4lsdI&t=512s",
+      "locator": "08:32.933 retained frame. A muted button below the perfume name explicitly states that the product is sold out.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-35yu_l4lsdI-2016": {
+      "url": "https://www.youtube.com/watch?v=35yu_l4lsdI&t=2016s",
+      "locator": "33:36.766 retained frame. The sold-out product is followed by a new arrivals heading, category tabs and other products.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-LgxDJQsF0TM-1739": {
+      "url": "https://www.youtube.com/watch?v=LgxDJQsF0TM&t=1739s",
+      "locator": "28:59.6 retained frame. About three quarters of the ring beside the 75% label is blue and the remainder is gray.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-nnRSljmRGdQ-392": {
+      "url": "https://www.youtube.com/watch?v=nnRSljmRGdQ&t=392s",
+      "locator": "06:32.3 retained frame. A large white heading sits above smaller body text and an outlined action with an arrow.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-RF_tFsqy8I8-1275": {
+      "url": "https://www.youtube.com/watch?v=RF_tFsqy8I8&t=1275s",
+      "locator": "21:15.567 retained frame. An upward arrow and a 0.6% change appear with a named comparison period of the previous month on the net profit card.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-G_PLt0U9J7E-0": {
+      "url": "https://www.youtube.com/watch?v=G_PLt0U9J7E&t=0s",
+      "locator": "00:00 retained frame. A 20% label accompanies 157,000 won and a struck-through 200,000 won. The strike also crosses the adjacent words about the discount. Twenty percent off the higher amount alone would give 160,000 won.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-G_PLt0U9J7E-1305": {
+      "url": "https://www.youtube.com/watch?v=G_PLt0U9J7E&t=1305s",
+      "locator": "21:45.8 retained frame. A delivery estimate appears above a shipping cost and the order threshold for free shipping.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-G_PLt0U9J7E-1437": {
+      "url": "https://www.youtube.com/watch?v=G_PLt0U9J7E&t=1437s",
+      "locator": "23:57.2 retained frame. The other card strikes only the old amount. Its 11% badge and former 45,000 won would give 40,050 won before other adjustments. The displayed price is 37,900 won.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-fGNrtQw4Czg-823": {
+      "url": "https://www.youtube.com/watch?v=fGNrtQw4Czg&t=823s",
+      "locator": "13:43.034 retained frame. The select-control sheet gives focus a strong border and the disabled state a pale treatment, alongside open and selected states.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-fGNrtQw4Czg-1038": {
+      "url": "https://www.youtube.com/watch?v=fGNrtQw4Czg&t=1038s",
+      "locator": "17:18.033 retained frame. Separate paths for recovering the account ID and password sit below the fields and primary sign-in action.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-4FwOzcACl4Y-90": {
+      "url": "https://www.youtube.com/watch?v=4FwOzcACl4Y&t=90s",
+      "locator": "01:30.566 retained frame. Three promotion cards name the benefit and the eligible item or participation condition in text.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-A-quz6ShP_c-486": {
+      "url": "https://www.youtube.com/watch?v=A-quz6ShP_c&t=486s",
+      "locator": "08:06.633 retained frame. A thin position track sits under two red promotional banners. The dark portion extends about a third across it.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-A-quz6ShP_c-672": {
+      "url": "https://www.youtube.com/watch?v=A-quz6ShP_c&t=672s",
+      "locator": "11:12.233 retained frame. The banners change to furniture and fruit. The track stays in the same place below them, with a longer dark section.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-UEnbmCvraSM-1004": {
+      "url": "https://www.youtube.com/watch?v=UEnbmCvraSM&t=1004s",
+      "locator": "16:44.5 retained frame. A large single perfume image has boxed arrows at its sides and no visible position marker inside the image.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-UEnbmCvraSM-1034": {
+      "url": "https://www.youtube.com/watch?v=UEnbmCvraSM&t=1034s",
+      "locator": "17:14.6 retained frame. The revision introduces a segmented track with a darker first segment beneath the image, with white arrows at the sides.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-No0las_O0NY-1500": {
+      "url": "https://www.youtube.com/watch?v=No0las_O0NY&t=1500s",
+      "locator": "25:00.933 retained frame. Four applied filter chips each have a remove icon above the articles. No shared clear action is visible in this view.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-sknQQQ4Utso-424": {
+      "url": "https://www.youtube.com/watch?v=sknQQQ4Utso&t=424s",
+      "locator": "07:04.567 retained frame. At position 01 of 08, the previous arrow is visibly paler than the next arrow. This view does not establish the result of pressing either one.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-WNBY3dbVIUA-0": {
+      "url": "https://www.youtube.com/watch?v=WNBY3dbVIUA&t=0s",
+      "locator": "00:00.033 retained frame. Three adjacent figures are labeled separately as users, orders and sales in the opening example.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-WNBY3dbVIUA-638": {
+      "url": "https://www.youtube.com/watch?v=WNBY3dbVIUA&t=638s",
+      "locator": "10:38.566 retained frame. In the later landing page, the three figures all have the same sales heading. The introductory copy also contains filler text.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-O4QMn38fYGs-917": {
+      "url": "https://www.youtube.com/watch?v=O4QMn38fYGs&t=917s",
+      "locator": "15:17.967 retained frame. At the first of four shoe images, the previous arrow is pale and the next arrow is dark.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-O4QMn38fYGs-1219": {
+      "url": "https://www.youtube.com/watch?v=O4QMn38fYGs&t=1219s",
+      "locator": "20:19.167 retained frame. The prototype header still uses generic placeholder words for the logo between the menu and search controls.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-AdD5ozJ4wWI-762": {
+      "url": "https://www.youtube.com/watch?v=AdD5ozJ4wWI&t=762s",
+      "locator": "12:42.667 retained frame. Separate recovery links sit below the ID and password fields. No password visibility control appears inside the password field in this design.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt--CoYZQQJidk-181": {
+      "url": "https://www.youtube.com/watch?v=-CoYZQQJidk&t=181s",
+      "locator": "03:01.067 retained frame. Four color circles appear above the cart action. No visible color name, check or outer selection ring identifies a choice.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-dTQyYlKjjvo-887": {
+      "url": "https://www.youtube.com/watch?v=dTQyYlKjjvo&t=887s",
+      "locator": "14:47.333 retained frame. The camera body appears to be marked alpha 7 II while the heading names the A7S II. The photo also shows a lens designation, so the depicted kit needs comparison with the selected item.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-dTQyYlKjjvo-1435": {
+      "url": "https://www.youtube.com/watch?v=dTQyYlKjjvo&t=1435s",
+      "locator": "23:55.1 retained frame. A camera feature section introduces a workflow benefit and follows it with copy promoting earphones.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-ahElVueKyRI-577": {
+      "url": "https://www.youtube.com/watch?v=ahElVueKyRI&t=577s",
+      "locator": "09:37.3 retained frame. The right onboarding design puts Skip, four position dots and Next in three distinct areas. The first dot is dark.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-ahElVueKyRI-1343": {
+      "url": "https://www.youtube.com/watch?v=ahElVueKyRI&t=1343s",
+      "locator": "22:23.933333 retained frame. A profile pairs a purple 70% card with a gray card showing 30 without a metric name or percent sign.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-ZKzlAJ6P5oc-542": {
+      "url": "https://www.youtube.com/watch?v=ZKzlAJ6P5oc&t=542s",
+      "locator": "09:02.9 retained frame. One count chip shows a heart beside its number. The other uses an outward arrow and has no text explaining what is counted.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-ZKzlAJ6P5oc-1066": {
+      "url": "https://www.youtube.com/watch?v=ZKzlAJ6P5oc&t=1066s",
+      "locator": "17:46.633 retained frame. Supporting copy below a creator recommendation heading refers to an election season. A category at the right edge is partially visible.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-r9W5KU5RClk-1236": {
+      "url": "https://www.youtube.com/watch?v=r9W5KU5RClk&t=1236s",
+      "locator": "20:36.7 retained frame. Two post layouts group like counts, view counts and publication dates in three individual cards or one divided strip, with labels for each figure.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-Ez9vLpTzvQU-61": {
+      "url": "https://www.youtube.com/watch?v=Ez9vLpTzvQU&t=61s",
+      "locator": "01:01.033 retained frame. A browser view of the template still displays generic logo placeholder text in its header.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-Ez9vLpTzvQU-514": {
+      "url": "https://www.youtube.com/watch?v=Ez9vLpTzvQU&t=514s",
+      "locator": "08:34.833 retained frame. Three numbered steps for different design categories reuse the same paragraph about housing projects and the same date in the draft.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-fOCfg0Ny9AI-574": {
+      "url": "https://www.youtube.com/watch?v=fOCfg0Ny9AI&t=574s",
+      "locator": "09:34.367 retained frame. Four unnamed color samples and an additional count sit below a garment price, with no visible text naming the selected color.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-fOCfg0Ny9AI-1065": {
+      "url": "https://www.youtube.com/watch?v=fOCfg0Ny9AI&t=1065s",
+      "locator": "17:45.066 retained frame. The shipping, reward and card benefit labels are nearly white against a white area. The values beside them are much darker. No measured contrast ratio is shown.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-dIEViv_i7Xs-884": {
+      "url": "https://www.youtube.com/watch?v=dIEViv_i7Xs&t=884s",
+      "locator": "14:44.533 retained frame. Four dark stars and one gray star sit to the left of a distant 4.0 numeric rating and a review count.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-O_GiFziVEnQ-1155": {
+      "url": "https://www.youtube.com/watch?v=O_GiFziVEnQ&t=1155s",
+      "locator": "19:15.633 retained frame. Both bars rise above the middle of the scale but both tooltip values fall below its midpoint. An adjacent two-color line chart has no visible series key.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-O_GiFziVEnQ-1816": {
+      "url": "https://www.youtube.com/watch?v=O_GiFziVEnQ&t=1816s",
+      "locator": "30:16.933 retained frame. Several translucent curves overlap above four stage names. The card has no visible value ticks, individual values or key for the colors.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-3Yh1-bNNNqY-1277": {
+      "url": "https://www.youtube.com/watch?v=3Yh1-bNNNqY&t=1277s",
+      "locator": "21:17.067 retained frame. Three onboarding designs highlight positions one, two and three of four in turn. The Next and Skip actions remain separate from the step marks.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-1IFmwcoMTjM-672": {
+      "url": "https://www.youtube.com/watch?v=1IFmwcoMTjM&t=672s",
+      "locator": "11:12.1 retained frame. The editor shows size 14 and fill #9E9E9E for the location line under a dark heading. That solid color against white gives approximately 2.68 to 1 before any compositing changes.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-nTbckygsz4M-391": {
+      "url": "https://www.youtube.com/watch?v=nTbckygsz4M&t=391s",
+      "locator": "06:31.933 retained frame. A perfume card pairs a single star with a numeric rating and count. The former 125,000 won and current 77,500 won imply a 38% cut beside a 48% badge.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-nTbckygsz4M-793": {
+      "url": "https://www.youtube.com/watch?v=nTbckygsz4M&t=793s",
+      "locator": "13:13.166 retained frame. A shoe card shows 60% alongside 135,000 won and 83,000 won. The reduction between those two prices alone is about 38.52%.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-nTbckygsz4M-1064": {
+      "url": "https://www.youtube.com/watch?v=nTbckygsz4M&t=1064s",
+      "locator": "17:44.234 retained frame. A promotion for a fan shows a fan in the first layout and repeats the bag photo from the row above in the other.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-dyWph7jrQs4-362": {
+      "url": "https://www.youtube.com/watch?v=dyWph7jrQs4&t=362s",
+      "locator": "06:02.833 retained frame. Three lines of description cross the white gradient and part of the front wheel on a snowy cycling photograph.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-0oHOHXarw9w-824": {
+      "url": "https://www.youtube.com/watch?v=0oHOHXarw9w&t=824s",
+      "locator": "13:44.167 retained frame. The rental comparison shows a centered paragraph with uneven line starts beside a revision with a shared left edge and a more prominent amount.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-IQcLA83B5EA-672": {
+      "url": "https://www.youtube.com/watch?v=IQcLA83B5EA&t=672s",
+      "locator": "11:12.566 retained frame. The expanded help row shows an answer, a support link and an upward chevron. The question below has a downward chevron and no visible answer.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-NfeGSqKtFzk-212": {
+      "url": "https://www.youtube.com/watch?v=NfeGSqKtFzk&t=212s",
+      "locator": "03:32 retained frame. The header presents trial and sign-in actions as plain gray text. An underlined link appears separately in the hero.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-NfeGSqKtFzk-977": {
+      "url": "https://www.youtube.com/watch?v=NfeGSqKtFzk&t=977s",
+      "locator": "16:17.933 retained frame. The later header places the trial action in a dark pill. The hero has a slogan and a version action, with little detail about what the service does.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-h8CuDp6Fzgc-0": {
+      "url": "https://www.youtube.com/watch?v=h8CuDp6Fzgc&t=0s",
+      "locator": "00:00 retained frame. A divider and a separate row distinguish the master consent from the individual choices. The master circle is empty and the visible individual choices are checked.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-h8CuDp6Fzgc-454": {
+      "url": "https://www.youtube.com/watch?v=h8CuDp6Fzgc&t=454s",
+      "locator": "07:34.55 retained frame. Two payment designs show an 18% fee offer beside 70,000 and 56,800 won. The difference is about 18.86% of the larger amount. The applicable fee basis and rounding rule are not visible.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-tdzXokWhJgs-605": {
+      "url": "https://www.youtube.com/watch?v=tdzXokWhJgs&t=605s",
+      "locator": "10:05 retained frame. The June 2024 grid starts its columns with Sunday. June 1 is printed under Thursday and June 2 under Friday. The actual weekdays were Saturday and Sunday.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-rqP9e6nvsHw-914": {
+      "url": "https://www.youtube.com/watch?v=rqP9e6nvsHw&t=914s",
+      "locator": "15:14.783 retained frame. Each of four sign-in buttons pairs its own provider name and mark in a two-by-two grid. A separate sign-up link sits below.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-kN2wFCkqTo4-672": {
+      "url": "https://www.youtube.com/watch?v=kN2wFCkqTo4&t=672s",
+      "locator": "11:12.3 retained frame. A travel listing puts a three-month basis directly beside the quoted price. A heart and a place label sit on the photo.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-aVDs6w1C1ko-1159": {
+      "url": "https://www.youtube.com/watch?v=aVDs6w1C1ko&t=1159s",
+      "locator": "19:19.95 retained frame. The entered term remains visible in the search field above the results. Editing the term is not demonstrated in this frame.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-_7wO8CZEwBw-1002": {
+      "url": "https://www.youtube.com/watch?v=_7wO8CZEwBw&t=1002s",
+      "locator": "16:42.8 retained frame. The expanded selector has one highlighted row. A different choice has a sold-out label on both its thumbnail and its text line. The closed version shows a downward chevron.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-_7wO8CZEwBw-1183": {
+      "url": "https://www.youtube.com/watch?v=_7wO8CZEwBw&t=1183s",
+      "locator": "19:43.483333 retained frame. The two disabled switches use the same pale color. The off thumb stays at the left and the on thumb stays at the right, beside the two enabled examples.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-rw--h1T6GYI-57": {
+      "url": "https://www.youtube.com/watch?v=rw--h1T6GYI&t=57s",
+      "locator": "00:57.367 retained frame. A curved arrow and a 360-degree symbol sit immediately under the shoe sole. Color samples occupy a separate row below.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
+    },
+    "yt-rw--h1T6GYI-70": {
+      "url": "https://www.youtube.com/watch?v=rw--h1T6GYI&t=70s",
+      "locator": "01:10.167 retained frame. The centered shoe has a 360-degree cue directly beneath it. A ring marks the first of five color swatches on the next row.",
+      "terms": "Public video by Madia Designer (@UXUIDesign). YouTube Terms of Service apply. Original inspection wording."
     }
   },
   "checks": {
@@ -3162,7 +4107,8 @@
       "acceptable": "The title stays readable, the play target is identifiable, and activating it plays the intended media. A local backing behind text can suffice.",
       "counterexample": "A title passes contrast on the design canvas’s flat fill but disappears over a petal in the production crop.",
       "sources": [
-        "yt-4hH1iWgi44w-7"
+        "yt-4hH1iWgi44w-7",
+        "yt-CmoUZyhGWOw-210"
       ]
     },
     "VID-03": {
@@ -3218,7 +4164,9 @@
       "acceptable": "Name and payable amount read as one offer. A discount states what it modifies and a required variant choice remains accessible.",
       "counterexample": "The sale percentage appears in a general badge row while the corresponding price sits beyond a row of selectable colors.",
       "sources": [
-        "yt-dB_HaCUNAtM-59"
+        "yt-dB_HaCUNAtM-59",
+        "yt-2JB_WYGs1vg-90",
+        "yt-R1aRTjTx1cY-360"
       ]
     },
     "VID-07": {
@@ -3260,7 +4208,8 @@
       "acceptable": "The same labelled trigger owns both states, remains operable and exposes expansion. The indicator keeps a predictable anchor.",
       "counterexample": "A plus beside a short label becomes a minus at the far edge, and clicking the original location no longer collapses the row.",
       "sources": [
-        "yt-fS9ogZYJzQ8-31"
+        "yt-fS9ogZYJzQ8-31",
+        "yt-Ycyt997c6ow-1213"
       ]
     },
     "VID-10": {
@@ -3302,7 +4251,8 @@
       "acceptable": "The complete draft remains editable, the send action remains reachable, and the conversation retains usable space on the target viewport.",
       "counterexample": "A growing draft pushes Send behind the keyboard or fills the screen so prior messages cannot be consulted.",
       "sources": [
-        "yt-pukIRVwHU-k-1780"
+        "yt-pukIRVwHU-k-1780",
+        "yt-kvtDeVtTzyM-1706"
       ]
     },
     "VID-13": {
@@ -3398,7 +4348,8 @@
       "acceptable": "Navigation changes arrangement before labels collide and its destinations remain available at intermediate widths.",
       "counterexample": "The desktop and phone mockups fit, but the logo covers the last destination at tablet width.",
       "sources": [
-        "yt-RFqGJ2SKXfM-286"
+        "yt-RFqGJ2SKXfM-286",
+        "yt-6SDD-DLQuBU-639"
       ]
     },
     "VID-20": {
@@ -3450,7 +4401,7 @@
       "inspect": "Start a multi-page introduction. Locate the current page in the progress marks, choose Next and compare the new mark with the new heading. Use the supported backward action if the flow provides one.",
       "acceptable": "Exactly one mark identifies the displayed page after each move. Its position agrees with the sequence of headings in both directions the flow supports.",
       "counterexample": "Next displays the second heading but leaves the first of three marks highlighted.",
-      "sources": ["yt-1ZMQ89sgQeU-430"]
+      "sources": ["yt-1ZMQ89sgQeU-430", "yt-3Yh1-bNNNqY-1277"]
     },
     "VID-24": {
       "title": "Keep current and former listing prices identifiable across themes",
@@ -3474,7 +4425,7 @@
       "inspect": "Compare two tasks with known, different completion values. Read each card’s percentage and compare its fill with the length of its own track. Update one task through a supported action and revisit the cards after sorting them.",
       "acceptable": "The percentage and fill move together for the changed task. Sorting keeps both values on the card for that task.",
       "counterexample": "After sorting, a card reads 6% but keeps the half-filled bar from the task that previously occupied that position.",
-      "sources": ["yt-L3baZYCzjWE-361"]
+      "sources": ["yt-L3baZYCzjWE-361", "yt-L3baZYCzjWE-541"]
     },
     "VID-27": {
       "title": "Check that a dashboard export uses the displayed reporting period",
@@ -3490,7 +4441,7 @@
       "inspect": "In a booking list with a selected-items total, choose two test reservations with different amounts, open the total and compare the line items. Deselect one reservation and check the total and its breakdown again.",
       "acceptable": "Both views identify the same selected reservations. The displayed total reconciles with their amounts and any separately labeled fees or discounts.",
       "counterexample": "The total updates after a reservation is deselected, but the expanded list still includes its price.",
-      "sources": ["yt-msDI-hM-iME-450"]
+      "sources": ["yt-msDI-hM-iME-450", "yt-msDI-hM-iME-480"]
     },
     "VID-29": {
       "title": "Keep recovery codes tied to the delivery method the user selected",
@@ -3527,10 +4478,10 @@
     "VID-33": {
       "title": "Keep a subscription plan’s price and delivery frequency together",
       "surfaces": ["pricing", "subscription", "checkout"],
-      "inspect": "Compare two plans with different delivery frequencies. Select each plan from its card and read the next step, stopping before payment. Match the displayed plan name, billing period, price and delivery frequency to the card.",
-      "acceptable": "The selection summary preserves the plan and distinguishes the recurring charge from the number of deliveries it buys.",
+      "inspect": "Compare two plans with different delivery frequencies. In each column compare the frequency beside the price with the deliveries in the benefit list for the same period. Select each plan from its card and read the next step, stopping before payment. Match the displayed plan name, billing period, price and delivery frequency to the card.",
+      "acceptable": "The price line and benefit list give the same number of deliveries for the same period, with any extra deliveries and their conditions stated separately. The selection summary preserves the plan and distinguishes the recurring charge from the number of deliveries it buys.",
       "counterexample": "A card offers three deliveries per month for one monthly charge, but the selection summary presents the monthly amount as the cost of each delivery.",
-      "sources": ["yt-iHqhtvWn_0s-421"]
+      "sources": ["yt-iHqhtvWn_0s-421", "yt-iHqhtvWn_0s-330"]
     },
     "VID-34": {
       "title": "Keep filter counts attached to their options after filtering",
@@ -3551,10 +4502,10 @@
     "VID-36": {
       "title": "Use one time convention per clock value",
       "surfaces": ["dashboard", "time", "localization"],
-      "inspect": "Set a test clock to midnight, noon and an evening hour. Open the dashboard in every supported 12-hour and 24-hour display mode. Compare the hour and any AM or PM marker with the known instant and chosen time zone.",
-      "acceptable": "Evening in 12-hour mode has a 1–12 hour value and the appropriate marker. A 24-hour clock shows the 0–23 hour value without that marker. Noon and midnight identify the correct half of the day.",
+      "inspect": "Set a test clock to midnight, noon and an evening hour. Check the dashboard and any timestamps that use the same clock in every supported 12-hour and 24-hour mode. Cross an hour boundary and compare the hour, minutes and any AM or PM marker with the known instant and chosen time zone.",
+      "acceptable": "Evening in 12-hour mode has a 1–12 hour value and the appropriate marker. A 24-hour clock shows the 0–23 hour value without that marker. Noon and midnight identify the correct half of the day. Minutes run from 00 through 59. At an hour boundary the display matches the next instant in the chosen time zone, including any offset change.",
       "counterexample": "An evening slot shows 18:38 AM. Reading the hour and reading the marker suggest different parts of the day.",
-      "sources": ["yt-9D4P9_Tr4rA-822"]
+      "sources": ["yt-9D4P9_Tr4rA-822", "yt-XBC0vat4JIo-481", "yt-XBC0vat4JIo-732", "yt-kvtDeVtTzyM-1616", "yt-RkAtNbMrlzg-1252"]
     },
     "VID-37": {
       "title": "Keep each specification value under the attribute it describes",
@@ -3586,7 +4537,7 @@
       "inspect": "Use two products with distinguishable images and known names. Match each card’s photo and name to the corresponding product detail, then reorder or filter the list and repeat. If the design uses a fallback image, include an item with missing media.",
       "acceptable": "The photograph, visible name and opened product identify the same item after each list change. A fallback does not depict a different identifiable product.",
       "counterexample": "A catalog card shows a smartphone above a wallet description and opens the wallet detail page.",
-      "sources": ["yt-_7wO8CZEwBw-3540"]
+      "sources": ["yt-_7wO8CZEwBw-3540", "yt-rxnEwoYacdI-1344", "yt-hRemEx9lx4E-947", "yt-IcWw0O4SorU-422", "yt-VZFdS7NUWJ8-1087", "yt-dTQyYlKjjvo-887", "yt-nTbckygsz4M-1064"]
     },
     "VID-41": {
       "title": "Reconcile the discount percentage with its stated price basis",
@@ -3594,7 +4545,7 @@
       "inspect": "For one item and variant, identify the price the promotion uses as its basis and the amount actually payable. Compute the reduction as a percentage of that basis and compare it with the badge using the product’s rounding rule. Check any stated coupon or membership conditions.",
       "acceptable": "The badge agrees with the applicable prices and rounding rule. If a different reference price or an extra condition explains the rate, the offer identifies it where the shopper compares the amounts.",
       "counterexample": "A card displays 40% next to 365,000 won and a crossed-out 400,000 won with no other basis shown. Those two prices yield an 8.75% reduction.",
-      "sources": ["yt-_7wO8CZEwBw-3540"]
+      "sources": ["yt-_7wO8CZEwBw-3540", "yt-1ZMQ89sgQeU-3850", "yt-rxnEwoYacdI-1344", "yt-VZFdS7NUWJ8-519", "yt-G_PLt0U9J7E-0", "yt-G_PLt0U9J7E-1437", "yt-nTbckygsz4M-391", "yt-nTbckygsz4M-793", "yt-h8CuDp6Fzgc-454"]
     },
     "VID-42": {
       "title": "Dismiss an anchored hint without activating the control underneath",
@@ -3690,7 +4641,7 @@
       "inspect": "Render known scores at zero, an intermediate value and the maximum on the supported scale. Read the numeric rating and compare it with the filled, partial and empty icons and any accessible rating text.",
       "acceptable": "Every representation agrees on the score and scale to the stated rounding precision. Decorative stars cannot be mistaken for an additional score.",
       "counterexample": "A rating of 4.0 out of five is shown with five fully filled stars and an accessible label of five out of five.",
-      "sources": ["yt-_7wO8CZEwBw-1494"]
+      "sources": ["yt-_7wO8CZEwBw-1494", "yt-L_E7QweLfvo-332", "yt-dIEViv_i7Xs-884"]
     },
     "VID-54": {
       "title": "Keep dates and markers attached to the row that wraps",
@@ -3746,7 +4697,7 @@
       "inspect": "Set a known intermediate value on a meter with a known minimum and maximum. For a ring, measure the filled angle against its complete usable sweep. For discrete marks, count filled marks against available marks using the documented rounding rule. Check both endpoints as controls.",
       "acceptable": "The text and geometry encode the same proportion. A semicircle uses its own sweep and a segmented display is accurate within its stated resolution.",
       "counterexample": "A full-circle CPU dial reads 32% while its colored arc occupies one quarter of the circle at the settled reading.",
-      "sources": ["yt-RpK39Ps8n3E-661", "yt-IFVKj-gBoFM-1122", "yt-y4dzWrby5cI-882"]
+      "sources": ["yt-RpK39Ps8n3E-661", "yt-IFVKj-gBoFM-1122", "yt-y4dzWrby5cI-882", "yt-MJKb-4dqjVg-762", "yt-lJ8EemBTV04-1222", "yt-lJ8EemBTV04-1737", "yt-LgxDJQsF0TM-1739"]
     },
     "VID-61": {
       "title": "Preserve a toggle’s state cue during its animation",
@@ -3818,7 +4769,7 @@
       "inspect": "Use two known series whose order reverses between two periods. Inspect both positions with the supported inputs. Read the interval, series name and value for each point, including with colors unavailable.",
       "acceptable": "Each value belongs to its labeled series at the selected interval. Markers, guides and the accessible reading identify the same observations even when line order changes.",
       "counterexample": "The upper line changes between months but the tooltip keeps the old row order and only uses color to identify the values.",
-      "sources": ["yt-IFVKj-gBoFM-150", "yt-IFVKj-gBoFM-882"]
+      "sources": ["yt-IFVKj-gBoFM-150", "yt-IFVKj-gBoFM-882", "yt-IFVKj-gBoFM-180"]
     },
     "VID-70": {
       "title": "Identify the metric and baseline of a change percentage",
@@ -3826,7 +4777,7 @@
       "inspect": "Use two metrics and two comparison periods with different known changes. Locate a percentage badge, identify the metric and baseline it compares, then change the reporting period and check the recalculated change.",
       "acceptable": "The reader can tell what changed, which period it is compared with and which value the badge belongs to. The reported change follows the documented calculation.",
       "counterexample": "A percentage sits between revenue and daily average while the card gives no indication of which measure or prior period produced it.",
-      "sources": ["yt-IFVKj-gBoFM-601"]
+      "sources": ["yt-IFVKj-gBoFM-601", "yt-RF_tFsqy8I8-1275"]
     },
     "VID-71": {
       "title": "Assign each shared boundary to one numeric response option",
@@ -3922,7 +4873,7 @@
       "inspect": "On a map with an overlaid results sheet, start a short drag on its handle, then start the same drag just outside the sheet on the map. Repeat after changing the sheet height and verify the selected result.",
       "acceptable": "The handle changes the sheet as intended and a drag on the map pans the map. Each gesture preserves the intended item and leaves the other surface in its expected state.",
       "counterexample": "Dragging the results handle pans the map underneath while the results sheet stays in place.",
-      "sources": ["yt-cOXiN80n9hM-899"]
+      "sources": ["yt-cOXiN80n9hM-899", "yt-psiynSF1Hlc-913"]
     },
     "VID-83": {
       "title": "Read task-critical copy at its actual phone display size",
@@ -3938,7 +4889,7 @@
       "inspect": "Find repeated labels among sibling links. Before following either, use the visible labels, grouping and accessible names to identify where each should go. Follow both with the supported inputs and compare the actual destinations. Repeat in the collapsed menu if available.",
       "acceptable": "Links with distinct destinations give the user enough context to choose the intended one. Intentional aliases for the same destination lead to the same place and use consistent wording.",
       "counterexample": "Two sibling links both read New products. One opens the full catalog and the other opens new running shoes, but neither label nor group identifies the difference.",
-      "sources": ["yt-Ycyt997c6ow-330"]
+      "sources": ["yt-Ycyt997c6ow-330", "yt-iHqhtvWn_0s-60", "yt-KU1vGO4LPyw-1403"]
     },
     "VID-85": {
       "title": "Preserve the magnitude and unit of a product measurement",
@@ -3970,7 +4921,7 @@
       "inspect": "Pick a view with several amounts and rates, such as a table row and a chart tooltip. For each value, read the decimal separator, digit grouping and the space between number and unit in the rendered and accessible text. Switch the locale where supported and compare again.",
       "acceptable": "Values of the same kind use the active locale's decimal separator, grouping and unit spacing throughout the view. No value can be read as a different magnitude.",
       "counterexample": "One tooltip joins the first amount to its won unit but separates the second from it, and a conversion rate reads 23,42% above a change of +0.2%.",
-      "sources": ["yt-IFVKj-gBoFM-1032", "yt-IFVKj-gBoFM-1614"]
+      "sources": ["yt-IFVKj-gBoFM-1032", "yt-IFVKj-gBoFM-1614", "yt-IFVKj-gBoFM-1464", "yt-x9-phKzfw-8-767"]
     },
     "VID-89": {
       "title": "Reconcile a bundle total with its stated unit rate",
@@ -3986,7 +4937,7 @@
       "inspect": "On a test account, complete a flow that ends in a confirmation dialog, such as a password change. Read the title, message and button together. Repeat with a rejected input and read the failure feedback wherever it appears. If a dialog opens, compare its title with its message.",
       "acceptable": "The title names the outcome the message reports. A failure shows failure wording, not the success or input-step title.",
       "counterexample": "After a successful change, the dialog is still titled Enter new password above the message that the password was changed.",
-      "sources": ["yt-GmTzqiQkFCQ-1062"]
+      "sources": ["yt-GmTzqiQkFCQ-1062", "yt-GmTzqiQkFCQ-1122"]
     },
     "VID-91": {
       "title": "Keep a person's name more prominent than their email",
@@ -3994,7 +4945,7 @@
       "inspect": "Open a profile or account header for a test user with a long email address. Compare the name and email in size, weight and reading order at default and enlarged text sizes.",
       "acceptable": "The name reads first and carries more emphasis. The email stays legible as secondary information and wraps or truncates without overtaking the name.",
       "counterexample": "Under a profile photo, the email is set in larger semibold type than the name above it, so the address reads as the heading.",
-      "sources": ["yt-MFsxaPDbHtA-390"]
+      "sources": ["yt-MFsxaPDbHtA-390", "yt-MFsxaPDbHtA-852"]
     },
     "VID-92": {
       "title": "List each plan benefit once",
@@ -4002,7 +4953,7 @@
       "inspect": "Read every benefit row of a plan and note what each one provides. Compare rows that describe the same service in different words, then compare the list with the plan terms or order summary.",
       "acceptable": "Each benefit appears once under one name. The number of rows matches the number of distinct benefits the plan provides.",
       "counterexample": "A flower subscription lists Flower care guide and, two rows later, a differently worded flower-care guide as a separate benefit.",
-      "sources": ["yt-iHqhtvWn_0s-360"]
+      "sources": ["yt-iHqhtvWn_0s-360", "yt-NX_Ow_aEeZ0-1982"]
     },
     "VID-93": {
       "title": "Show whether a carousel can move past its first or last slide",
@@ -4010,7 +4961,7 @@
       "inspect": "Open a carousel with a position counter. At the first and last positions, compare each arrow's appearance and accessible state, then activate it by pointer and keyboard.",
       "acceptable": "An arrow that cannot move is visibly and programmatically disabled, or the carousel visibly wraps and the counter updates.",
       "counterexample": "In a carousel that does not wrap, Previous looks as enabled as Next at 01 / 06, but activating it leaves the first slide in place.",
-      "sources": ["yt-Ycyt997c6ow-541"]
+      "sources": ["yt-Ycyt997c6ow-541", "yt-sknQQQ4Utso-424", "yt-O4QMn38fYGs-917"]
     },
     "VID-94": {
       "title": "Name what each status color means",
@@ -4018,7 +4969,7 @@
       "inspect": "Find rows marked with colored status dots. From the visible screen alone, state what each color means. Repeat in grayscale and with a screen reader.",
       "acceptable": "Each status can be named from the visible row or a legend, stays identifiable in grayscale, and a screen reader announces it with its row.",
       "counterexample": "A meeting list marks rows with green and red dots, and only an Urgent 2 count in the header hints at what red means.",
-      "sources": ["yt-MJKb-4dqjVg-1183"]
+      "sources": ["yt-MJKb-4dqjVg-1183", "yt-MJKb-4dqjVg-1214", "yt-MJKb-4dqjVg-1304"]
     },
     "VID-95": {
       "title": "Give each control in a multi-action card one stated outcome",
@@ -4042,7 +4993,7 @@
       "inspect": "Save two test cards from the same issuer. Compare how each one is displayed and announced in the wallet and at checkout.",
       "acceptable": "Each card shows its issuer and last four digits, masks the rest consistently and can be told apart from the other card.",
       "counterexample": "A card displays 4000 1234 and masks its last eight digits, so two saved cards that share that prefix cannot be told apart.",
-      "sources": ["yt-RpK39Ps8n3E-973"]
+      "sources": ["yt-RpK39Ps8n3E-973", "yt-RpK39Ps8n3E-792", "yt-usaaQlWPiJ0-1185"]
     },
     "VID-98": {
       "title": "Match a section's supporting line to its heading",
@@ -4050,7 +5001,7 @@
       "inspect": "Read each section heading with the line beneath it and the items it introduces. Flag copy that describes a different service or audience, and check localized versions.",
       "acceptable": "The supporting line describes what the section contains and whom it serves.",
       "counterexample": "A care app's section titled Must-read care by condition carries the line Improve your national insight and test-taking ability.",
-      "sources": ["yt-4oHocvHY-B4-1465"]
+      "sources": ["yt-4oHocvHY-B4-1465", "yt-6RLf5iKBtUU-511", "yt-dTQyYlKjjvo-1435", "yt-ZKzlAJ6P5oc-1066", "yt-Ez9vLpTzvQU-514"]
     },
     "VID-99": {
       "title": "Make a confirmation toast stand apart from the content it covers",
@@ -4074,7 +5025,7 @@
       "inspect": "Open a dated chart or strip that marks the current day. Read every column's date, including today's, and compare them with the calendar.",
       "acceptable": "The today marker sits beside or above the date, so every column, today's included, shows its date.",
       "counterexample": "A weekly chart labels six columns 7.11 to 7.16 but replaces the seventh column's date with Today.",
-      "sources": ["yt-4oHocvHY-B4-942", "yt-4oHocvHY-B4-1032"]
+      "sources": ["yt-4oHocvHY-B4-942", "yt-4oHocvHY-B4-1032", "yt-4oHocvHY-B4-882"]
     },
     "VID-102": {
       "title": "Pair a combined total with the action that applies to it",
@@ -4082,7 +5033,7 @@
       "inspect": "Open a list that shows a combined total for several items, such as pending bookings, and identify which action uses that total. If an action is associated with the total, confirm the set it identifies on a test account and compare the committed amount. For a summary-only total, check that its label identifies the items included.",
       "acceptable": "An action beside the total states which items it applies to and commits exactly that amount, or the total is labeled as a summary that no single action uses.",
       "counterexample": "The visible booking has its own Confirm button, while the 1,600,000-won total below it carries no action label.",
-      "sources": ["yt-msDI-hM-iME-90"]
+      "sources": ["yt-msDI-hM-iME-90", "yt-msDI-hM-iME-480"]
     },
     "VID-103": {
       "title": "Lead a booking card with when the trip happens",
@@ -4090,7 +5041,7 @@
       "inspect": "Open a list of upcoming bookings. On each card, compare the visual emphasis of the trip date with that of the booking reference.",
       "acceptable": "The trip date is at least as prominent as the booking reference, which remains available for support or check-in.",
       "counterexample": "A booking card gives its reservation number stronger emphasis than the date shown at the right of its header.",
-      "sources": ["yt-msDI-hM-iME-180"]
+      "sources": ["yt-msDI-hM-iME-180", "yt-msDI-hM-iME-240"]
     },
     "VID-104": {
       "title": "Keep repeated cards the same width when a row has fewer items",
@@ -4106,7 +5057,7 @@
       "inspect": "Use two known transfers with the same person and amount. Compare the displayed and accessible date and time of each row. If the history offers entry details, compare those timestamps as well.",
       "acceptable": "Every row shows its date, and time where several entries share a day, so two otherwise identical entries can be told apart.",
       "counterexample": "A transfer history lists people and amounts such as 7,000 M on two rows, but no row shows when the transfer happened.",
-      "sources": ["yt-RpK39Ps8n3E-853"]
+      "sources": ["yt-RpK39Ps8n3E-853", "yt-kGVBPpl0upY-1244"]
     },
     "VID-106": {
       "title": "Say what a resend countdown will do when it ends",
@@ -4114,7 +5065,7 @@
       "inspect": "Request a code using a test delivery channel and read what the resend area says will happen. Let the countdown expire without input and check whether a second code arrives. If the screen offers a manual resend, activate it and check that the next code arrives.",
       "acceptable": "Before the countdown ends, the screen makes clear whether Resend will become available or another code will arrive by itself. On the manual path, activating Resend delivers the next code. On the automatic path, the announced delivery happens without input.",
       "counterexample": "Plain yellow text reads Resend 00:50 beside a Verification code label, so a reader cannot tell whether a new code arrives by itself at zero or the text becomes a control.",
-      "sources": ["yt-GmTzqiQkFCQ-792", "yt-GmTzqiQkFCQ-822"]
+      "sources": ["yt-GmTzqiQkFCQ-792", "yt-GmTzqiQkFCQ-822", "yt-GmTzqiQkFCQ-912"]
     },
     "VID-107": {
       "title": "Keep a notification's time in the same place on every card",
@@ -4122,7 +5073,7 @@
       "inspect": "Open a notification list that mixes several event types. Find the time or date on each card and note where it sits within the card.",
       "acceptable": "Every card shows its time in the same position, so a reader can scan one edge of the list to see when each event happened.",
       "counterexample": "In one notification panel the time sits at the top right of two cards, at the bottom right of a third and at the bottom left of a fourth.",
-      "sources": ["yt-hWifyiYjXwc-30"]
+      "sources": ["yt-hWifyiYjXwc-30", "yt-hWifyiYjXwc-90", "yt-hWifyiYjXwc-481"]
     },
     "VID-108": {
       "title": "Open a small menu without blurring the page behind it",
@@ -4154,7 +5105,7 @@
       "inspect": "Sign in with a test account on a known plan and open the plan page. Compare the current plan's selection area with the other plans and note whether it has a control. Try to activate that control only if one is present.",
       "acceptable": "The current plan is labeled, and its control is visibly unavailable or absent. If a control is present, activating it starts no purchase or plan change.",
       "counterexample": "A plan list gives its Current plan label the same filled green button as the Start buttons on the other plans.",
-      "sources": ["yt-iHqhtvWn_0s-90", "yt-iHqhtvWn_0s-120"]
+      "sources": ["yt-iHqhtvWn_0s-90", "yt-iHqhtvWn_0s-120", "yt-iHqhtvWn_0s-60", "yt-iHqhtvWn_0s-421", "yt-ETYQ9zaYFNw-337"]
     },
     "VID-112": {
       "title": "Keep carousel arrows off the content of the cards they move",
@@ -4162,7 +5113,7 @@
       "inspect": "Open a carousel of text cards at each supported width. Move through every position and check whether either arrow lies over any visible card's text, image or action, then read each visible card's first line.",
       "acceptable": "The arrows sit outside the cards or over empty padding, so every card's text and actions stay fully visible and reachable at every position.",
       "counterexample": "A round previous arrow sits over the left edge of the first review card and covers the start of its first text line.",
-      "sources": ["yt-2GdjtbPSQTs-1465"]
+      "sources": ["yt-2GdjtbPSQTs-1465", "yt-oMsUU7bohVE-1071", "yt-Q5i9DkDV-FE-535"]
     },
     "VID-113": {
       "title": "Keep a long price and its former price inside the product card",
@@ -4178,7 +5129,7 @@
       "inspect": "Open a list with a sort control and switch between its orders. After each switch, read the control and its accessible name without comparing the dates in the list.",
       "acceptable": "After each switch, a visible label or a distinguishable icon state identifies the active order, such as newest first, and the control's accessible name states the same order.",
       "counterexample": "A transaction history's sort icon shows an up arrow and a down arrow side by side with no label, so it does not say whether the list is newest or oldest first.",
-      "sources": ["yt-A7krPWdx6us-1305"]
+      "sources": ["yt-A7krPWdx6us-1305", "yt-UhL8mZdExHU-1464"]
     },
     "VID-115": {
       "title": "Show when each market quote was last updated",
@@ -4202,7 +5153,7 @@
       "inspect": "Select a start and end date in a range picker, including a range that crosses a week row. Read the confirm button and any text beside it, with their accessible names, then change one end and read them again before confirming.",
       "acceptable": "The confirm button or text directly beside it states the selected start and end dates and changes as soon as either end changes.",
       "counterexample": "A booking calendar highlights 9 to 13 March, but its confirm button reads only Select, so the range is not restated where it is committed.",
-      "sources": ["yt-oMsUU7bohVE-1282", "yt-usaaQlWPiJ0-1034"]
+      "sources": ["yt-oMsUU7bohVE-1282", "yt-usaaQlWPiJ0-1034", "yt-kvtDeVtTzyM-1069"]
     },
     "VID-118": {
       "title": "Label the end of a period as its end, not as a second start",
@@ -4226,7 +5177,7 @@
       "inspect": "Open the screen where plans are compared, including the upgrade view shown to a subscriber. Note the period attached to every price, then switch any monthly or yearly control and note them again.",
       "acceptable": "Every recurring plan in the view, including the current one, shows an amount for the same period, and a plan billed for another period also shows its equivalent for the shared one. A one-time or lifetime purchase labeled as such is exempt.",
       "counterexample": "An upgrade page shows the current plan at 120,000 won per year above two plans priced per month, so the reader has to convert before comparing them.",
-      "sources": ["yt-ETYQ9zaYFNw-306"]
+      "sources": ["yt-ETYQ9zaYFNw-306", "yt-ETYQ9zaYFNw-337"]
     },
     "VID-121": {
       "title": "Plot a labeled point where its axis puts that value",
@@ -4234,7 +5185,7 @@
       "inspect": "Open a chart with a value axis and at least one point, bar or line end that carries its own number. Load values near the top, middle and bottom of the range and read each labeled mark against the gridlines.",
       "acceptable": "Every labeled mark lies on or between the two axis values that bracket its number, or beyond the outermost printed value when its number is outside the printed values. An inverted axis, such as a rank scale, passes when its marks follow the printed axis values.",
       "counterexample": "A store's rating trend ends at a point labeled 4.3 that is drawn just below the 3.1 gridline.",
-      "sources": ["yt-x9-phKzfw-8-737"]
+      "sources": ["yt-x9-phKzfw-8-737", "yt-O_GiFziVEnQ-1155"]
     },
     "VID-122": {
       "title": "Size chart bubbles in proportion to the values they show",
@@ -4250,7 +5201,7 @@
       "inspect": "Open lists, cards and thumbnails that show a count, such as 90K or 56. Without opening the item, write down what each number counts, then compare the notes with the detail view.",
       "acceptable": "Each count has a word, a unit or a conventional icon beside it, such as an eye for views, and its accessible name says what it counts. The detail view counts the same thing.",
       "counterexample": "A live video card carries a dark badge that reads only 90K, so a viewer cannot tell current viewers from likes.",
-      "sources": ["yt-cOXiN80n9hM-1248", "yt-aVEyY--6S2g-549", "yt-aVEyY--6S2g-734"]
+      "sources": ["yt-cOXiN80n9hM-1248", "yt-aVEyY--6S2g-549", "yt-aVEyY--6S2g-734", "yt-2GdjtbPSQTs-944", "yt-cOXiN80n9hM-1158", "yt-WNBY3dbVIUA-0", "yt-ahElVueKyRI-1343", "yt-ZKzlAJ6P5oc-542", "yt-r9W5KU5RClk-1236"]
     },
     "VID-124": {
       "title": "Align each bar or bar group with the category label it belongs to",
@@ -4338,7 +5289,7 @@
       "inspect": "List every section heading on one long page together with its parent heading, and mark any identical pairs. Compare each heading with the items shown under it.",
       "acceptable": "Sections with different items have different headings, or sit under parent headings that tell them apart. The items under each heading belong to the category or topic it names.",
       "counterexample": "A shoe store's sale block still carries the New arrivals heading copied from the section above it, although its items are discounted shoes from past seasons.",
-      "sources": ["yt-7UjP8Pyk-uE-543", "yt-F8EG7wkFipM-644"]
+      "sources": ["yt-7UjP8Pyk-uE-543", "yt-F8EG7wkFipM-644", "yt-hRemEx9lx4E-1287", "yt-1QFnpFbUBOs-1408", "yt-5TO_nXVBFPc-580", "yt-WNBY3dbVIUA-638"]
     },
     "VID-135": {
       "title": "Replace filler text and internal notes with finished copy",
@@ -4346,7 +5297,7 @@
       "inspect": "Read all product-written text on each screen in a shipped language, including card bodies, helper text, control labels and dropdown captions. Look for placeholder passages, unreplaced template variables, draft field lists and notes addressed to the team.",
       "acceptable": "No product-written string is placeholder text, an unreplaced variable, a draft list or a note to the team. Brand names, foreign terms, user-written content and example hints inside fields are allowed.",
       "counterexample": "A Korean fitness site's three feature cards show Lorem ipsum body text, and its sign-up screen prints a line reading age, gender, nickname, email? above the first field.",
-      "sources": ["yt-6SDD-DLQuBU-1868", "yt-wzahMlW_XhY-91", "yt-4DC9_Btdf7E-276"]
+      "sources": ["yt-6SDD-DLQuBU-1868", "yt-wzahMlW_XhY-91", "yt-4DC9_Btdf7E-276", "yt-WNBY3dbVIUA-638", "yt-O4QMn38fYGs-1219", "yt-Ez9vLpTzvQU-61"]
     },
     "VID-136": {
       "title": "Mark the current section and sub-page in the side navigation",
@@ -4378,7 +5329,7 @@
       "inspect": "At phone and desktop widths, open each carousel or image gallery that shows one slide at a time and holds two or more. Step from the first slide to the last and note the position cue visible at each stop.",
       "acceptable": "At every stop, a visible cue such as dots, a highlighted thumbnail, a progress bar or a counter marks the current slide's place in the set. Long sets may condense the dots, and shelves showing several items at once are outside this check.",
       "counterexample": "A backpack page with eight photos shows one image at a time on a phone with only previous and next arrows, so a shopper on the fifth photo cannot tell how many are left.",
-      "sources": ["yt-QjucXCuogvA-0", "yt-ps-PeOnJq1o-230", "yt-lyCKuMCuuGY-615"]
+      "sources": ["yt-QjucXCuogvA-0", "yt-ps-PeOnJq1o-230", "yt-lyCKuMCuuGY-615", "yt-Ah5mgWM8Cuc-410", "yt-UEnbmCvraSM-1004", "yt-UEnbmCvraSM-1034"]
     },
     "VID-140": {
       "title": "Start the lines of a long paragraph at the same edge",
@@ -4386,7 +5337,7 @@
       "inspect": "At the narrowest supported width and default text size, find each running-text paragraph that wraps onto five or more lines. Compare the starting x position of its lines.",
       "acceptable": "In each such paragraph all lines start at the same x position, on the left for left-to-right languages and on the right for right-to-left ones. A first-line indent, a drop cap, verse, text wrapped around an image and system alerts are exempt.",
       "counterexample": "An exhibition page centers a five-line description under its title, so each line begins at a different x position.",
-      "sources": ["yt-ErzPEKW083Q-304", "yt-mCYLAbI_1A0-0", "yt-KuDhLIs7CDU-275"]
+      "sources": ["yt-ErzPEKW083Q-304", "yt-mCYLAbI_1A0-0", "yt-KuDhLIs7CDU-275", "yt-0oHOHXarw9w-824"]
     },
     "VID-141": {
       "title": "Give each title a different, stronger treatment than its supporting text",
@@ -4394,7 +5345,7 @@
       "inspect": "In every theme the product offers, open cards, list entries and dialogs that have a title or name plus description, date, keyword or badge lines. Compare the rendered size, weight and text contrast of the title with each of those lines.",
       "acceptable": "In each theme the title is larger, heavier or higher in contrast against the surface than every description or metadata line in its block. Key figures such as a price, balance or metric value are not supporting text and may outweigh the title.",
       "counterexample": "A finance dashboard in dark mode renders card titles and their captions in the same white at the same size and weight, so each card reads as two equal lines.",
-      "sources": ["yt-tml7NkiT5S4-674", "yt-6RLf5iKBtUU-664", "yt-26TbpVanI_I-44"]
+      "sources": ["yt-tml7NkiT5S4-674", "yt-6RLf5iKBtUU-664", "yt-26TbpVanI_I-44", "yt-eMdUriOydo0-732", "yt-nnRSljmRGdQ-392"]
     },
     "VID-142": {
       "title": "Hold the longest title, name or value inside its card or cell",
@@ -4410,7 +5361,7 @@
       "inspect": "Load a page that has content below its hero, without scrolling, in 320 x 450, 390 x 660 and 430 x 740 CSS px viewports and in a 1366 x 650 CSS px desktop viewport, leaving out any width the product does not support. Look in the first viewport for any sign of the content below.",
       "acceptable": "At each size the first viewport shows at least one sign of more content: part of the next section, content cut off by the bottom edge, a scroll cue, a persistently visible scrollbar, or a link or button that leads to a lower section.",
       "counterexample": "A hotel site's banner image scales with width, so at 320 px the room list peeks out beneath it but at 430 px the banner ends exactly at the bottom of the screen and the page looks complete.",
-      "sources": ["yt-hIz9plCwolk-172", "yt-V65tqjMfqnc-164", "yt-0I2hBTj1rVY-260"]
+      "sources": ["yt-hIz9plCwolk-172", "yt-V65tqjMfqnc-164", "yt-0I2hBTj1rVY-260", "yt-veHfyFTaw9Y-1182"]
     },
     "VID-144": {
       "title": "Give enabled controls a look the disabled style does not share",
@@ -4418,7 +5369,7 @@
       "inspect": "Bring up a disabled control in the product, for example a submit button on an empty required form. Place its screenshot beside the enabled secondary buttons and unselected tabs of the same product, and beside its search fields with a value typed in, and compare fill, border and text color values.",
       "acceptable": "No enabled button or tab uses the same combination of fill, border and label color as the disabled control, and no enabled field shows a typed value in that combination. Products that show no disabled controls are exempt.",
       "counterexample": "A cafe ordering page gives its working View menu button the same light-gray fill, border and pale text as its disabled Buy now button, so shoppers assume the menu cannot be opened.",
-      "sources": ["yt-MIwXxbN2pi8-1385", "yt-0xHaevX3ehA-460", "yt-eL9im9_1KNs-137"]
+      "sources": ["yt-MIwXxbN2pi8-1385", "yt-0xHaevX3ehA-460", "yt-eL9im9_1KNs-137", "yt-F0kDoNaAxwY-1336", "yt-OIDuOTWhGxw-303", "yt-fGNrtQw4Czg-823"]
     },
     "VID-145": {
       "title": "Keep label text off its container's border and rounded ends",
@@ -4434,7 +5385,7 @@
       "inspect": "Open each page with a carousel that changes slides by itself for more than five seconds and find its pause or stop control without hovering. Activate it with each supported input, including keyboard on the web, and after each activation wait longer than two rotation intervals.",
       "acceptable": "A pause or stop control is visible without hovering, and activating it with each supported input stops the slides from changing by themselves. A carousel that stops by itself within five seconds is exempt (WCAG 2.2.2).",
       "counterexample": "A bookstore home banner changes every three seconds with only dots beneath it, so a long promotion text slides away mid-sentence and cannot be held.",
-      "sources": ["yt-qcQCfoLNQH0-291", "yt-S6i2AlUsUNk-126", "yt-YBvIML-GiXY-1613"]
+      "sources": ["yt-qcQCfoLNQH0-291", "yt-S6i2AlUsUNk-126", "yt-YBvIML-GiXY-1613", "yt-l-y3tR3N_b8-1464"]
     },
     "VID-147": {
       "title": "Let people view a typed password and mask it again without retyping",
@@ -4442,7 +5393,7 @@
       "inspect": "On each login, sign-up and reset screen, type a long password into every password field. Use the control provided to display the text, then use it again to mask it, first by pointer and then by keyboard.",
       "acceptable": "Every typed password can be displayed as plain text and masked again, through a control per field or one control shared by the fields on that form. The typed text is unchanged after both switches, and the control works by pointer and keyboard.",
       "counterexample": "A reset screen has two masked fields with no way to view them, so a person who mistypes the second one can only delete both and start again.",
-      "sources": ["yt-upy8R6uL_F4-3623", "yt-6-9y_MBjlcU-363", "yt-BNPJwgBVZOM-1277"]
+      "sources": ["yt-upy8R6uL_F4-3623", "yt-6-9y_MBjlcU-363", "yt-BNPJwgBVZOM-1277", "yt-AdD5ozJ4wWI-762"]
     },
     "VID-148": {
       "title": "Show a disclosure cue on every collapsible row that matches its open state",
@@ -4450,7 +5401,7 @@
       "inspect": "Load a page with collapsible rows, note the indicator on each row, then open and close several rows and compare each indicator with whether its content is visible.",
       "acceptable": "Every collapsible row carries a cue that non-collapsible headings lack, in the same position on each row. The cue has one appearance on every closed row and a different one on every row whose content is visible, on load and after each toggle.",
       "counterexample": "On a bakery's FAQ page the third question is expanded with its answer visible, but its icon is still the same plus sign shown on the closed questions around it.",
-      "sources": ["yt-ng_XUF1UaDE-1272", "yt-iMnKYlzm7kM-634", "yt-87dcysAVDWA-72"]
+      "sources": ["yt-ng_XUF1UaDE-1272", "yt-iMnKYlzm7kM-634", "yt-87dcysAVDWA-72", "yt-ng_XUF1UaDE-1273", "yt-L_E7QweLfvo-762", "yt-U2POMk_dGD8-183", "yt-NkGhhZqkA4E-396", "yt-IQcLA83B5EA-672"]
     },
     "VID-149": {
       "title": "Keep carousel arrows and edge content inside the viewport at laptop width",
@@ -4466,7 +5417,7 @@
       "inspect": "In each field style the product uses (text, select, date, search), capture the field empty with its hint showing, then again with a value entered or selected. Measure the text contrast against the field background and note the font weight in both captures.",
       "acceptable": "Within each field style, the value has a higher measured contrast than the hint or a heavier font weight. No entered or selected value is rendered in the same color and weight as the hint.",
       "counterexample": "A sign-up form shows the hint Enter your email in the same gray and weight as a typed address, and a chosen country has the same gray as the Select a country hint.",
-      "sources": ["yt-bA5GuTNidLE-602", "yt-1MeKSTxHwFY-703", "yt-22QLFZHLBzg-1208"]
+      "sources": ["yt-bA5GuTNidLE-602", "yt-1MeKSTxHwFY-703", "yt-22QLFZHLBzg-1208", "yt-bA5GuTNidLE-607"]
     },
     "VID-151": {
       "title": "Reach every web carousel slide by click and by keyboard, without dragging",
@@ -4482,7 +5433,7 @@
       "inspect": "Open each bottom sheet, dropdown menu and popover over the page content closest to its own fill color, in each supported theme. Take a screenshot and mark every edge where the layer meets page content.",
       "acceptable": "In the screenshot, each edge that meets page content is marked by a stroke, shadow, scrim or difference in fill. Edges flush with the screen or attached to the triggering control are exempt.",
       "counterexample": "In a dark-theme analytics dashboard, the notification dropdown has the same near-black fill as the page and no border, shadow or scrim, so its rows appear to continue the dashboard list.",
-      "sources": ["yt-MFsxaPDbHtA-30", "yt-hWifyiYjXwc-28", "yt-n9q2ea05yQQ-0"]
+      "sources": ["yt-MFsxaPDbHtA-30", "yt-hWifyiYjXwc-28", "yt-n9q2ea05yQQ-0", "yt-LvLXngt6tXY-60"]
     },
     "VID-153": {
       "title": "Show that a sideways-scrolling row has more items past its edge",
@@ -4490,7 +5441,7 @@
       "inspect": "At phone and desktop widths, open each horizontally scrolling row or tab bar at its starting position without touching it. Note any cue visible at rest, then scroll to the end to learn whether items were hidden.",
       "acceptable": "If items were hidden at the starting position, at least one cue was visible at rest: a partly cut-off item, an edge fade, a persistent scrollbar, an arrow, position dots, a total count or a control that opens the full set. Rows with no hidden items need no cue.",
       "counterexample": "A fashion store's brand tab row fits four whole tabs exactly and shows no fade, arrow or count, so nothing hints that six more brands exist.",
-      "sources": ["yt-BQkakxpZ2Bw-160", "yt-0BgiIu2tmfc-498", "yt-oosBSlWJoQw-47"]
+      "sources": ["yt-BQkakxpZ2Bw-160", "yt-0BgiIu2tmfc-498", "yt-oosBSlWJoQw-47", "yt-bA5GuTNidLE-244"]
     },
     "VID-154": {
       "title": "Fill a photoless profile slot with a generic placeholder, never a real face",
@@ -4514,7 +5465,7 @@
       "inspect": "Open a chart meant for reading individual values, not a small trend line beside a headline figure. In each theme, pick three marks or segments and state the value and the date or category of each, using labels, axes, tooltips or a linked data table.",
       "acceptable": "Each picked mark's date or category can be named, and its value can be stated exactly or placed between two labeled axis values. Proportion segments give a number or percentage in a label, legend or tooltip, and these add up to the whole within rounding.",
       "counterexample": "A dark-theme sales chart shows only a baseline with no axis values, dates or tooltips, so a highlighted dot shows only that something rose.",
-      "sources": ["yt-Y6hSc3yI2Go-49", "yt-BhSY_W0aBK0-879", "yt-ahElVueKyRI-1213"]
+      "sources": ["yt-Y6hSc3yI2Go-49", "yt-BhSY_W0aBK0-879", "yt-ahElVueKyRI-1213", "yt-O_GiFziVEnQ-1816"]
     },
     "VID-157": {
       "title": "Keep a repeated row or card action in one position whatever the text length",
@@ -4554,7 +5505,7 @@
       "inspect": "Open a product whose shipping carries a fee or a remote-area surcharge and note every shipping statement on the product page, in panels or pages linked from it, and in the cart. Then go to checkout with a remote-area address and compare.",
       "acceptable": "Each type of shipping charge at checkout was disclosed earlier, as an amount or as a statement that it is extra and depends on the address or order. A free-shipping claim names, or links to, any region or condition it excludes.",
       "counterexample": "A kettle's page and cart say only Free shipping, and a buyer on an island address first sees a 3,000 won surcharge on the payment step.",
-      "sources": ["yt-suzkaiYaAfg-48", "yt-lrJoXMSR-3U-1167", "yt-0oTg39rzg_I-44"]
+      "sources": ["yt-suzkaiYaAfg-48", "yt-lrJoXMSR-3U-1167", "yt-0oTg39rzg_I-44", "yt-G_PLt0U9J7E-1305"]
     },
     "VID-162": {
       "title": "Distinguish expanding in place from opening another page",
@@ -4570,7 +5521,7 @@
       "inspect": "Open an in-stock physical product and look for when the order will ship or arrive on its page, in panels or shipping information linked from it, and in the cart. Enter a postcode if the page asks for one, and stop before starting checkout.",
       "acceptable": "At least one of these places gives an arrival or dispatch date, a day, or a range with its unit, such as 2-3 business days, that applies to this product. A shipping method name with no time does not pass.",
       "counterexample": "A jacket's page and cart read only Standard shipping, and the only mention of timing is on the final checkout step.",
-      "sources": ["yt-0oTg39rzg_I-44-2", "yt-hqT_bEsauWs-322", "yt-Bz9Qu2-oCSM-1645"]
+      "sources": ["yt-0oTg39rzg_I-44-2", "yt-hqT_bEsauWs-322", "yt-Bz9Qu2-oCSM-1645", "yt-G_PLt0U9J7E-1305"]
     },
     "VID-164": {
       "title": "Give selected, current and saved states a cue that survives grayscale",
@@ -4578,7 +5529,7 @@
       "inspect": "Open each main tab, select an option in a list and save an item, then view a screenshot of each state in grayscale.",
       "acceptable": "In grayscale the reviewer names every selected, current or saved item correctly. The cue is a shape, check mark or text change, or a fill or border with at least 3:1 contrast against the off state.",
       "counterexample": "A country picker marks the chosen row with only a 10% blue tint, which is indistinguishable from the other rows in grayscale.",
-      "sources": ["yt-CYhJxtcL5B0-772", "yt-YYy9YmC2IKM-968", "yt-dTQyYlKjjvo-1086"]
+      "sources": ["yt-CYhJxtcL5B0-772", "yt-YYy9YmC2IKM-968", "yt-dTQyYlKjjvo-1086", "yt-ZC4AIqCHgfM-368", "yt-cZCvf0HY0jk-93"]
     },
     "VID-165": {
       "title": "Group child options apart from the parent choices they belong to",
@@ -4594,7 +5545,7 @@
       "inspect": "Open an avatar stack whose members have similar-toned photos or all use the default avatar. View it on every background it appears over, including a photo banner and the second theme.",
       "acceptable": "On every background, the boundary between each pair of adjacent avatars is visible along the whole overlap, through an outline, gap or other separator. The number of avatars a reviewer counts from the stack equals the number rendered.",
       "counterexample": "On a meetup card, four dark-haired participant photos overlap with no border and read as one dark blob that could be three people or four.",
-      "sources": ["yt-2ddYYuhep2c-529", "yt-C9FDUSZd_88-46", "yt-3H8yqi33OKc-47"]
+      "sources": ["yt-2ddYYuhep2c-529", "yt-C9FDUSZd_88-46", "yt-3H8yqi33OKc-47", "yt-aVEyY--6S2g-306"]
     },
     "VID-167": {
       "title": "Keep each icon nearer to its own label than to any unrelated control",
@@ -4610,7 +5561,7 @@
       "inspect": "While signed out, open the home page, a listing page and a detail page at desktop and phone widths, leaving out checkout and sign-in pages. Using only the header, persistent navigation and menus they open, try to reach sign-in, sign-up where public registration exists and, in a shop, the cart; then sign in and look for account and sign-out.",
       "acceptable": "On every tested page, sign-in and any shop cart are reached in at most two activations from the header or persistent navigation, and any public sign-up in at most one activation more than sign-in takes. After signing in, account and sign-out can also be reached from the header, persistent navigation or a menu they open.",
       "counterexample": "A clothing shop's header shows only search and a language switch, and its only login link is in the footer.",
-      "sources": ["yt-YBvIML-GiXY-438", "yt-vr6cPh1sWYA-207", "yt-vtSZ2kDqJ6Y-71"]
+      "sources": ["yt-YBvIML-GiXY-438", "yt-vr6cPh1sWYA-207", "yt-vtSZ2kDqJ6Y-71", "yt-suzkaiYaAfg-4"]
     },
     "VID-169": {
       "title": "Make in-content tabs look different from headings and body text",
@@ -4634,7 +5585,7 @@
       "inspect": "Open each banner or hero slide that promotes a sale, event, discount or reward and write down only its text, ignoring the photo, illustration and logo. Then open its destination and compare the offer there with the written text.",
       "acceptable": "The banner's text names the type of offer (such as a sale, event, discount or reward) and the product, category, service or action it applies to, and both agree with the destination. An offer that the destination applies to the whole store may leave its scope unstated.",
       "counterexample": "A grocery app's top banner shows a brand logo, a cluster of hearts and the words Paid same day, and only the page it opens reveals that it promotes a 5,000-point reward for a first order.",
-      "sources": ["yt-mcWWTpgmP-o-684", "yt-3-V3lXR1ajU-438", "yt-DZ_8WY5FuJ4-1"]
+      "sources": ["yt-mcWWTpgmP-o-684", "yt-3-V3lXR1ajU-438", "yt-DZ_8WY5FuJ4-1", "yt-FJcCBpVfb9E-60", "yt-vYS-PzRH4Ok-120", "yt-4FwOzcACl4Y-90"]
     },
     "VID-172": {
       "title": "Show what a landing page offers before the first scroll",
@@ -4642,7 +5593,7 @@
       "inspect": "Load the landing page as a first-time visitor at default text size in a 1366 x 650 CSS px viewport and a 390 x 660 CSS px viewport. Without scrolling, write down the fully visible text below the site header and navigation.",
       "acceptable": "At both sizes at least one complete headline or sentence below the navigation names the type of product or service, or a task it performs. A slogan that names neither does not pass, and the rest of the hero, including its button, may continue below the fold.",
       "counterexample": "A fashion store stacks a utility menu, sub-menu, logo row, category row and an untitled image band, so at 1366 x 650 its banner headline starts below the bottom of the window.",
-      "sources": ["yt-pCc9GspeYfg-46", "yt-hKnG9s7xTys-385", "yt-QOgsI3EufKs-162"]
+      "sources": ["yt-pCc9GspeYfg-46", "yt-hKnG9s7xTys-385", "yt-QOgsI3EufKs-162", "yt-pCc9GspeYfg-60", "yt-NfeGSqKtFzk-977"]
     },
     "VID-173": {
       "title": "Style each group heading differently from the items beneath it",
@@ -4658,7 +5609,7 @@
       "inspect": "Open a conversation with at least ten alternating turns, including two consecutive messages from one side, and scroll to the middle. Without reading the text, try to mark which messages the user sent.",
       "acceptable": "Every message from the user differs from every reply in side, container, fill or a sender label, and the difference is the same throughout the history. The marks made without reading the text match the true sender of every message.",
       "counterexample": "An assistant app sets both questions and answers as centered gray cards in one type size, so the scrollback reads as a single stream of answers.",
-      "sources": ["yt-ENIvZFD9iLM-0", "yt-IPRDf2caww8-528", "yt-A9omnNLOw1M-0"]
+      "sources": ["yt-ENIvZFD9iLM-0", "yt-IPRDf2caww8-528", "yt-A9omnNLOw1M-0", "yt-ENIvZFD9iLM-674", "yt-IPRDf2caww8-514"]
     },
     "VID-175": {
       "title": "Clear all applied filters with one control",
@@ -4666,7 +5617,7 @@
       "inspect": "Apply at least five filter options across two or more groups, or as many as the product allows. Try to return to the unfiltered result set without reloading, leaving the page or removing the options one by one.",
       "acceptable": "One control, on the results view or in the filter panel, clears every applied filter together, and the unfiltered results return at once or after the panel's usual apply step. Removing a single filter still leaves the others applied. A product that lets no more than three options be applied at once passes if each one can be removed.",
       "counterexample": "A recipe search with ten selected category chips offers only an x on each chip, so clearing the search takes ten separate taps.",
-      "sources": ["yt-cACNZVk9sTQ-661", "yt-JyUDEyIWlYE-1182", "yt-KHu6uCrtiZ8-414"]
+      "sources": ["yt-cACNZVk9sTQ-661", "yt-JyUDEyIWlYE-1182", "yt-KHu6uCrtiZ8-414", "yt-No0las_O0NY-1500"]
     },
     "VID-176": {
       "title": "Distinguish a link from the plain text in the same sentence or line",
@@ -4674,7 +5625,7 @@
       "inspect": "Find each sentence or line where only some of the words respond, such as a login prompt or a terms notice. Compare the styling of the responding words with the rest, without hovering.",
       "acceptable": "The responding words differ from the rest by an underline, icon, heavier weight, button container or a color with at least 3:1 contrast against the surrounding text. Menus, tabs, list rows and cards that respond as a whole are outside this check.",
       "counterexample": "A recipe app's prompt 'Already have an account? Log in' is set entirely in the same white regular text, and only the last two words respond to a tap.",
-      "sources": ["yt-YEGHsFYmKmU-2112", "yt-Iqu-L8yt19c-612", "yt-GrQjuNOhUUc-880"]
+      "sources": ["yt-YEGHsFYmKmU-2112", "yt-Iqu-L8yt19c-612", "yt-GrQjuNOhUUc-880", "yt-Y_qV8uV6K5I-632"]
     },
     "VID-177": {
       "title": "Give a standalone text-only action a cue that nearby plain text lacks",
@@ -4682,7 +5633,7 @@
       "inspect": "On screens with a text-only action on its own line, such as View details beneath a group of thumbnails, take a screenshot at rest without hovering. Compare the action's text with the nearest non-interactive text, then activate the action.",
       "acceptable": "The action differs from that plain text by an underline, an arrow or chevron, an icon, a button container, a heavier weight or a color with at least 3:1 contrast against the plain text's color. Activating it performs the action its label names.",
       "counterexample": "Under a row of apartment photos, a rental app prints 'View details' in the same gray regular text as the caption above it, with no underline or arrow, and only tapping reveals that it opens the listing.",
-      "sources": ["yt-GrQjuNOhUUc-880-2", "yt-IQcLA83B5EA-390", "yt-BPf9nwHPlZc-91"]
+      "sources": ["yt-GrQjuNOhUUc-880-2", "yt-IQcLA83B5EA-390", "yt-BPf9nwHPlZc-91", "yt-NfeGSqKtFzk-212", "yt-NfeGSqKtFzk-977"]
     },
     "VID-178": {
       "title": "Give images enough pixels for the size they are drawn at",
@@ -4714,7 +5665,7 @@
       "inspect": "View the logo at normal zoom in every placement, including header, footer and splash screen, and switch to each supported theme. Compare each rendering, letter by letter and shape by shape, with the clearest rendering of the same logo in the product, or with the brand's published logo where one is available.",
       "acceptable": "Every letter and symbol shape in the version used can be pointed out in each placement and theme, and none merges with the surface behind it. A simplified, recolored or symbol-only variant and a backing shape all pass.",
       "counterexample": "A black logo stays in the header after dark mode is switched on, and its letters merge with the black bar so the brand name and home link disappear.",
-      "sources": ["yt-5TO_nXVBFPc-567", "yt-VEgQD33SDxA-914", "yt-FW8O0BxT6bw-447"]
+      "sources": ["yt-5TO_nXVBFPc-567", "yt-VEgQD33SDxA-914", "yt-FW8O0BxT6bw-447", "yt-6UCuFT-HG98-124", "yt-6UCuFT-HG98-1155", "yt-6UCuFT-HG98-1185"]
     },
     "VID-182": {
       "title": "Keep every position indicator in step with the slide or option shown",
@@ -4722,7 +5673,7 @@
       "inspect": "Change the slide by every available route, such as arrows, swipes and option tabs, and continue past the last slide. After each change, compare every dot, bar, counter and selected tab with the image on screen.",
       "acceptable": "After every change, each indicator marks exactly one position and it matches the slide or option on screen, including after wrapping from the last to the first. Any total shown equals the number of slides or options.",
       "counterexample": "On a headphone page the shopper taps the third of five color tabs and the photo turns green, but the counter still reads 1 / 5.",
-      "sources": ["yt-6SgpO6IqcWk-1108", "yt-ac4O5EnZMvo-549", "yt-9jleMzXFpcI-276"]
+      "sources": ["yt-6SgpO6IqcWk-1108", "yt-ac4O5EnZMvo-549", "yt-9jleMzXFpcI-276", "yt-y4dzWrby5cI-331"]
     },
     "VID-183": {
       "title": "Keep labels on translucent panels and menus readable over the page behind",
@@ -4730,7 +5681,7 @@
       "inspect": "Open each translucent or blurred menu, sheet or panel over the lightest and then the darkest page content that can sit behind it, in each supported theme. Measure each enabled label against the rendered panel color where the two come closest.",
       "acceptable": "Every enabled label and option meets WCAG 1.4.3 contrast in each position (4.5:1, or 3:1 for large text). An opaque panel or a dim layer behind the panel can meet this.",
       "counterexample": "A semi-transparent black dropdown opens over a photo hero and its white submenu links blend into the bright parts of the photo.",
-      "sources": ["yt-c92VOzcZTYc-57", "yt-8-0bWKx6pt4-0", "yt-h4ipDOclFA8-0"]
+      "sources": ["yt-c92VOzcZTYc-57", "yt-8-0bWKx6pt4-0", "yt-h4ipDOclFA8-0", "yt-zcgXXM61myw-608", "yt-S5IJH2l2yHI-604", "yt-VPJDJkfkAe8-1067"]
     },
     "VID-184": {
       "title": "Keep text laid over a map legible as the map moves beneath it",
@@ -4794,7 +5745,7 @@
       "inspect": "Find two items at different levels on the same meter, such as warning and critical, or change one item's level. Compare the two meters, then look for the end of the scale on a meter that is not at its maximum.",
       "acceptable": "The two levels differ in filled extent or marker position, not only in color or caption. On a meter below its maximum, an unfilled remainder of the track, an end label or stage marks show where the scale ends.",
       "counterexample": "A security console fills all three segments of its risk bar at Warning, so the bar is identical to the one on a Critical row.",
-      "sources": ["yt--Jzn4PnTmoU-912", "yt-6nOJ4cuveHo-0", "yt-1UVTN3foJXQ-0"]
+      "sources": ["yt--Jzn4PnTmoU-912", "yt-6nOJ4cuveHo-0", "yt-1UVTN3foJXQ-0", "yt--Jzn4PnTmoU-914"]
     },
     "VID-192": {
       "title": "Make every supported recovery channel reachable from the recovery flow",
@@ -4810,7 +5761,7 @@
       "inspect": "Open the order summary for an order that has both a discount and reward points to be earned. Read down from the subtotal to the payable total and add up the lines using only their signs and labels.",
       "acceptable": "Every amount that lowers the total carries a minus sign or a word such as discount or used, and the lines sum to the payable total. Points to be earned are labeled as earned and are not included in that sum.",
       "counterexample": "A furniture checkout lists Coupon 25,000 and Points 1,200 without signs, so the buyer cannot tell that the coupon lowers the total while the points are only a future reward.",
-      "sources": ["yt-8h2SwptQzFE-1089", "yt-IcWw0O4SorU-638", "yt-NBxBhcbugO8-0"]
+      "sources": ["yt-8h2SwptQzFE-1089", "yt-IcWw0O4SorU-638", "yt-NBxBhcbugO8-0", "yt-tml7NkiT5S4-1243", "yt-ETYQ9zaYFNw-1078", "yt-8h2SwptQzFE-1159", "yt-IcWw0O4SorU-633"]
     },
     "VID-194": {
       "title": "Mark the active carousel item so it differs from the items beside it",
@@ -4818,7 +5769,7 @@
       "inspect": "Open a carousel that treats one item as current while showing part of its neighbors, such as a wallet card picker, and move to the first, a middle and the last item. At each stop take a still screenshot, then start the action that uses the current item and stop at its confirmation or use test data.",
       "acceptable": "In each screenshot the current item is identifiable by at least one visible difference, such as position at the center, size, opacity, a check or a label. The action and any position indicator refer to that same item.",
       "counterexample": "A wallet shows two whole payment cards and the edge of a third in a left-aligned row, all with identical size, fill and opacity and no mark, and Pay charges a card the user did not think was selected.",
-      "sources": ["yt-2JB_WYGs1vg-163", "yt-RpK39Ps8n3E-963", "yt-saz6-zpbLFs-0"]
+      "sources": ["yt-2JB_WYGs1vg-163", "yt-RpK39Ps8n3E-963", "yt-saz6-zpbLFs-0", "yt-mCCDTV9e240-633"]
     },
     "VID-195": {
       "title": "Mark where one page section ends and the next begins",
@@ -4842,7 +5793,7 @@
       "inspect": "Open a product's color options or a store's color filter that contains two similar colors, such as navy and black. Select each one in turn, look for its name in text, and read each swatch with a screen reader.",
       "acceptable": "The name of each selected color is visible as text beside its swatch, in the selection summary or in the applied filter, without relying on hover. The screen reader announces the same name for that swatch.",
       "counterexample": "A clothing store's color filter and applied-filter bar show only small dark dots, with nothing to say whether navy or black is filtering the results.",
-      "sources": ["yt-uBDE-Zqf8yo-71", "yt-4iSXBcdPRnA-227", "yt-cACNZVk9sTQ-684"]
+      "sources": ["yt-uBDE-Zqf8yo-71", "yt-4iSXBcdPRnA-227", "yt-cACNZVk9sTQ-684", "yt-CYhJxtcL5B0-702", "yt-CYhJxtcL5B0-852", "yt--CoYZQQJidk-181", "yt-fOCfg0Ny9AI-574"]
     },
     "VID-198": {
       "title": "Reach a date years away without paging one month at a time",
@@ -4874,7 +5825,7 @@
       "inspect": "Open a consent step that has an agree-all control, with all boxes unchecked, and compare that row with the rows beneath it. Check agree-all, then uncheck one individual item.",
       "acceptable": "The agree-all row differs from the items by at least one of these: a divider, a container, a larger gap, indentation of the items, or a larger or heavier label. Checking it checks every item, and unchecking one item changes agree-all to unchecked or mixed.",
       "counterexample": "A sign-up sheet lists 'Agree to all' in the same 14px regular text, indent and spacing as the four terms below it, so it reads as a fifth term.",
-      "sources": ["yt-h8CuDp6Fzgc-399", "yt-4DC9_Btdf7E-370", "yt-Wx6xxacZiDY-459"]
+      "sources": ["yt-h8CuDp6Fzgc-399", "yt-4DC9_Btdf7E-370", "yt-Wx6xxacZiDY-459", "yt-h8CuDp6Fzgc-0"]
     },
     "VID-202": {
       "title": "Show a QR code that scans at its displayed size in every theme",
@@ -4890,7 +5841,7 @@
       "inspect": "Type into every text field on the login, sign-up and recovery forms, including ID, email and phone fields. Activate each show or hide control, such as an eye icon, that appears in or beside a field.",
       "acceptable": "Every show or hide control belongs to a field whose text can be masked, and activating it switches that text between masked and plain. Fields that never mask their text have no such control.",
       "counterexample": "The ID field on a password reset screen shows an eye icon that does nothing when pressed, because the ID was never masked.",
-      "sources": ["yt-YEGHsFYmKmU-185", "yt-kbFFf7lMauA-666", "yt-95oCnJfgCJo-0"]
+      "sources": ["yt-YEGHsFYmKmU-185", "yt-kbFFf7lMauA-666", "yt-95oCnJfgCJo-0", "yt-cOXiN80n9hM-273", "yt-YEGHsFYmKmU-2899", "yt-kbFFf7lMauA-123"]
     },
     "VID-204": {
       "title": "Show each brand's name where people choose or compare items by brand logo",
@@ -4930,7 +5881,7 @@
       "inspect": "Open a month whose first or last week includes days from an adjacent month, in each supported theme. Compare those days with the current month's selectable days, then select an adjacent-month day if it is selectable.",
       "acceptable": "In each theme adjacent-month days are absent, carry their month's name, or use a text or background treatment that no selectable, unselected current-month day uses. Selecting one yields a date in its own month, and the resulting field or heading shows that month.",
       "counterexample": "A July grid starts with June 27–30 in the same white text as July 1–3, so a person picking the 30th believes they chose a July date.",
-      "sources": ["yt-XdBLNaOWd-I-1706", "yt-YmJknyvKR4g-260", "yt-XirTLYASsmo-390"]
+      "sources": ["yt-XdBLNaOWd-I-1706", "yt-YmJknyvKR4g-260", "yt-XirTLYASsmo-390", "yt-rWjd0Mf96hg-2107"]
     },
     "VID-209": {
       "title": "Tell the points being applied apart from the points balance",
@@ -4938,7 +5889,7 @@
       "inspect": "On a checkout with a points balance, enter a partial amount smaller than the balance and apply it. Read the points area and the order total.",
       "acceptable": "The balance and the applied amount are each labeled as what they are, and the applied amount stays visible in the field or on a summary line. The order total drops by the stated value of the applied points, not of the whole balance.",
       "counterexample": "A bookshop checkout prints 3,000P in bold with no label that distinguishes it from the small gray 500 in the field, so the shopper believes 3,000 points are being spent.",
-      "sources": ["yt-8h2SwptQzFE-637", "yt-IcWw0O4SorU-499", "yt-VI8H-ddG5H4-0"]
+      "sources": ["yt-8h2SwptQzFE-637", "yt-IcWw0O4SorU-499", "yt-VI8H-ddG5H4-0", "yt-IcWw0O4SorU-512"]
     },
     "VID-210": {
       "title": "End account recovery on a screen that states its result",
@@ -4946,7 +5897,7 @@
       "inspect": "Complete find-ID and password recovery with a valid verification code for each channel the product offers. Note the first screen that stays in place after the code is accepted.",
       "acceptable": "That screen shows the recovered ID in full or partly masked, names the destination the ID or reset message was sent to, is the password reset form, or shows the person signed in to the recovered account. Unless already signed in, the person can go on to login or reset without repeating the verification.",
       "counterexample": "After a bookstore app accepts the six-digit code on Find ID, it returns to the empty login form without showing any ID or message.",
-      "sources": ["yt-YEGHsFYmKmU-591", "yt-kbFFf7lMauA-802"]
+      "sources": ["yt-YEGHsFYmKmU-591", "yt-kbFFf7lMauA-802", "yt-YEGHsFYmKmU-2585"]
     },
     "VID-211": {
       "title": "Explain any required sign-up field beyond identity and credentials",
@@ -4994,7 +5945,7 @@
       "inspect": "In a list or builder the person can still edit, add two items with the add control. Then try to remove only the first one, checking the item itself, its menu or detail view, any edit mode and the source option.",
       "acceptable": "The first item can be removed through a control on the item, its menu or detail view, an edit mode or the source option, without resetting the list. The second item remains unchanged.",
       "counterexample": "A custom pattern screen has an Add button, but a pattern added by mistake has no delete control anywhere and stays until the whole design is reset.",
-      "sources": ["yt-7ilJ-R6HD7U-794", "yt-pI24zCJrdi8-0"]
+      "sources": ["yt-7ilJ-R6HD7U-794", "yt-pI24zCJrdi8-0", "yt-7ilJ-R6HD7U-792", "yt-7ilJ-R6HD7U-1337"]
     },
     "VID-217": {
       "title": "Give hidden items a view where they can be restored",
@@ -5098,7 +6049,7 @@
       "inspect": "Step through every slide of each banner, including short strip banners, at the narrowest supported width. Find the slide with the longest title and check where its text meets the pictured face or product and the page dots or counter.",
       "acceptable": "On every slide no character overlaps the page dots or counter. No copy covers a pictured person's face or the promoted product, except where the product fills the whole banner as its background.",
       "counterexample": "On a shoe store's home carousel the third slide's two-line title runs across the centered page dots, and its last word sits on top of the sneaker cutout.",
-      "sources": ["yt-aVEyY--6S2g-155", "yt--TzG0FcoZU4-1212"]
+      "sources": ["yt-aVEyY--6S2g-155", "yt--TzG0FcoZU4-1212", "yt-hKnG9s7xTys-1215", "yt-dyWph7jrQs4-362"]
     },
     "VID-230": {
       "title": "Keep body text and side margins from shrinking between breakpoints",
@@ -5114,7 +6065,7 @@
       "inspect": "Load a chart with its smallest real value, such as 1%, next to its largest, and view it at the narrowest supported width. Read every value label and any highlighted figure.",
       "acceptable": "Every label shown has all its characters visible, overlaps no other label and does not run onto a mark belonging to another value. A label that does not fit may sit outside its mark or be omitted if a tooltip, axis or table gives the value; gridlines passing behind a label are fine if every character can still be read.",
       "counterexample": "A survey chart's 1% bar is a sliver, and its label spills across the neighboring 92% bar where it cannot be read.",
-      "sources": ["yt-T6xmBMCHoZU-885", "yt-1lgYRcGl868-0"]
+      "sources": ["yt-T6xmBMCHoZU-885", "yt-1lgYRcGl868-0", "yt-T6xmBMCHoZU-914"]
     },
     "VID-232": {
       "title": "Keep essential text inside images readable on dense screens and when zoomed",
@@ -5202,7 +6153,7 @@
       "inspect": "Open each chart with all its series shown, in every theme the product offers. Trace each series from its first point to its last, measure its line, fill or outline against the plot background or band behind it, and match it to its legend entry or label.",
       "acceptable": "Each series' line, fill or outline has at least 3:1 contrast against the plot background and any band behind it; points where series cross are exempt. Each legend entry or direct label matches exactly one series, and a series deliberately muted while another is highlighted passes if it can be highlighted in turn.",
       "counterexample": "A savings dashboard draws a thin pale trend line over a tinted band of nearly the same tone, so the line vanishes for half its length.",
-      "sources": ["yt-1QFnpFbUBOs-958", "yt-d3fVY5lyHec-22"]
+      "sources": ["yt-1QFnpFbUBOs-958", "yt-d3fVY5lyHec-22", "yt--Jzn4PnTmoU-272"]
     },
     "VID-243": {
       "title": "Make section headings in a long answer look different from its body text",
@@ -5210,7 +6161,7 @@
       "inspect": "Request an answer that has at least three titled sections and runs at least five viewport heights. Scroll through it and compare each section heading with the body text directly beneath it.",
       "acceptable": "Every section heading differs from the body text beneath it in at least one visible property that survives grayscale, such as size, weight, a divider or a larger gap above it. Headings of the same level use the same treatment.",
       "counterexample": "A recipe assistant's long answer sets \"Ingredients\", \"Method\" and \"Storage\" in the same size and weight as the steps below them, with equal spacing throughout, so finding the Method section means rereading from the top.",
-      "sources": ["yt-ENIvZFD9iLM-794", "yt-IPRDf2caww8-663"]
+      "sources": ["yt-ENIvZFD9iLM-794", "yt-IPRDf2caww8-663", "yt-ENIvZFD9iLM-948", "yt-IPRDf2caww8-665"]
     },
     "VID-244": {
       "title": "Make slide paging look unlike play and let people go back",
@@ -5274,7 +6225,7 @@
       "inspect": "Open a summary that lists at least two input amounts and their total. Compare the total row's rendered size, weight, color and surrounding gap with the input rows.",
       "acceptable": "The total row carries a label naming it as the total. It also differs from every input row in rendered size, weight or color, or is set off by a rule or a gap larger than the gaps between input rows.",
       "counterexample": "A credits summary shows major credits, elective credits and the total as three identical bold black rows with equal spacing.",
-      "sources": ["yt--Jzn4PnTmoU-822", "yt-b8uhB4T3_Lk-0"]
+      "sources": ["yt--Jzn4PnTmoU-822", "yt-b8uhB4T3_Lk-0", "yt-tml7NkiT5S4-1243", "yt-usaaQlWPiJ0-944", "yt-ETYQ9zaYFNw-1078"]
     },
     "VID-252": {
       "title": "Set sub-items apart from the top-level items around them",
@@ -5338,7 +6289,7 @@
       "inspect": "Find each place a rated item's rating appears, including compact cards, individual reviews and the review summary. Without opening anything, write down the score from what is displayed.",
       "acceptable": "Each rating shows either a number, such as 4.5 beside a star or 92% positive, or a row of symbols in which both filled and empty ones can be counted. A two-value verdict passes if a word states it, such as a thumb beside Recommended. A single symbol with neither a number nor such a word fails, and items with no ratings yet are exempt.",
       "counterexample": "A review card on a cafe finder shows one filled yellow star and nothing else, so the reader cannot tell whether the place scored 2 or 5.",
-      "sources": ["yt-vOsZKOwVAVo-851", "yt-dKCxthnQLiY-1549"]
+      "sources": ["yt-vOsZKOwVAVo-851", "yt-dKCxthnQLiY-1549", "yt-nTbckygsz4M-391"]
     },
     "VID-260": {
       "title": "Show the direction of each gain or loss without relying on color",
@@ -5346,7 +6297,7 @@
       "inspect": "Open a view that shows change amounts or percentages with at least one rising and one falling value. View it in grayscale and state the direction of each value.",
       "acceptable": "In grayscale, every falling value carries a minus sign, down arrow, accounting parentheses or a word such as down. Rising values carry a plus sign, up arrow or word, or are unsigned in a view where every falling value is marked.",
       "counterexample": "A coin list shows 3.2% for a coin that rose and 3.2% for a coin that fell, with no sign, arrow or word on either row.",
-      "sources": ["yt-A7krPWdx6us-184", "yt-ZHRE9R2xYnE-0"]
+      "sources": ["yt-A7krPWdx6us-184", "yt-ZHRE9R2xYnE-0", "yt-IFVKj-gBoFM-1464"]
     },
     "VID-261": {
       "title": "Show the largest allowed amount and its unit in full",
@@ -5482,7 +6433,7 @@
       "inspect": "Open a chart or timeline that uses two or more colors to separate data. For each color, look for a legend, direct label, axis category, caption or tooltip that names it.",
       "acceptable": "Every color that separates series, categories or states can be named from a legend, direct label, axis category, caption or tooltip in the same view. Colors that only decorate marks already named by their labels need no legend.",
       "counterexample": "A trip timeline mixes sky-blue and gray bars with no legend, labels or tooltip saying what either color means.",
-      "sources": ["yt-65lKaReFEYA-250"]
+      "sources": ["yt-65lKaReFEYA-250", "yt-O_GiFziVEnQ-1816"]
     },
     "VID-278": {
       "title": "Give a search entry a cue that plain text beside it lacks",
@@ -5594,7 +6545,7 @@
       "inspect": "On a carousel with a page indicator or overlaid controls, advance from the first slide to the second and then to the last, by swipe and by any arrows. Compare the position of the indicator and controls after each move has settled.",
       "acceptable": "After each move the indicator is visible at the same place in the carousel frame. Each arrow keeps its position whenever it is shown, and an arrow may be hidden or disabled at an end it cannot pass.",
       "counterexample": "A grocery app's home banner draws its page dots and Next arrow into each slide's own artwork, so the dots sit at the bottom left on the first slide and at the top right on the second, and the arrow jumps from the right edge to the middle.",
-      "sources": ["yt-tD_4CxHYoyo-137"]
+      "sources": ["yt-tD_4CxHYoyo-137", "yt-A-quz6ShP_c-486", "yt-A-quz6ShP_c-672"]
     },
     "VID-292": {
       "title": "Keep chip labels readable and separate with the longest real category name",
@@ -5618,7 +6569,7 @@
       "inspect": "Open the feature section and, for each feature, read its heading and then look at its image. Note every image that shows an identifiable subject and name that subject.",
       "acceptable": "No image shows the thing another feature's heading names, or a facility, product or service different from the one its own heading names. Photos of people, mood photos and abstract or decorative illustrations pass.",
       "counterexample": "A study cafe's page illustrates its Free snacks feature with a photo of library shelves, so a visitor cannot tell what the feature offers.",
-      "sources": ["yt-KBAv3bIR_2U-769"]
+      "sources": ["yt-KBAv3bIR_2U-769", "yt-L8XzzZOze7w-1215", "yt-EGWAJjQSXr8-632", "yt-EGWAJjQSXr8-764"]
     },
     "VID-295": {
       "title": "Keep each listing field separate in the narrowest grid card",
@@ -5738,7 +6689,7 @@
       "inspect": "Find a setting that is locked on, such as a required consent or mandatory notification, and compare a capture of it with a capture of a disabled control that is off. If no disabled-off control exists, compare it with an enabled control that is off.",
       "acceptable": "The locked-on setting shows its value through thumb position, a check, a fill or text such as Always on, and it differs from the off control in at least one of these. A reviewer can state on or off for each without activating it.",
       "counterexample": "A privacy screen renders the required Essential cookies toggle in the same flat gray, thumb-left form as the disabled-off Marketing toggle, with no text stating that it is on.",
-      "sources": ["yt-_7wO8CZEwBw-1182"]
+      "sources": ["yt-_7wO8CZEwBw-1182", "yt-_7wO8CZEwBw-1183"]
     },
     "VID-310": {
       "title": "Keep the onboarding step indicator and Skip clear of the fixed Next button",
@@ -5746,7 +6697,7 @@
       "inspect": "Run the onboarding flow at the shortest supported screen height, and again with the largest text setting. On every step, scroll if possible and compare the bounds of the fixed bottom button with those of the step indicator and Skip control, where present.",
       "acceptable": "On every step, any step indicator and Skip control shown can be seen in full, at once or after scrolling, without the bottom button covering them. Tapping Skip and tapping Next each trigger their own action.",
       "counterexample": "On a 568-point-tall phone, a language app's fixed \"Next\" button sits over the three progress dots on a page that does not scroll, so no step position is visible.",
-      "sources": ["yt-3Yh1-bNNNqY-1231"]
+      "sources": ["yt-3Yh1-bNNNqY-1231", "yt-ahElVueKyRI-577", "yt-3Yh1-bNNNqY-1277"]
     },
     "VID-311": {
       "title": "Keep the selected option's marker unobscured by neighboring swatches",
@@ -5762,7 +6713,7 @@
       "inspect": "Submit a multi-word query, look at the top of the results page, then try to add one more word to the query.",
       "acceptable": "The top of the results shows the submitted query in the search field or in a heading. The reviewer can add the word without retyping the original terms.",
       "counterexample": "A shop's results page shows a product grid under an empty search box, so adding a color means typing the whole query again.",
-      "sources": ["yt-JyUDEyIWlYE-744"]
+      "sources": ["yt-JyUDEyIWlYE-744", "yt-aVDs6w1C1ko-1159"]
     },
     "VID-313": {
       "title": "Label recommended items apart from the items that match the query",
@@ -5770,7 +6721,7 @@
       "inspect": "Search for an exact brand or product name that returns only a few matches, so that the product adds recommended, similar or sponsored items. Scroll through the whole list and note each item that does not mention the searched term on its card or detail page.",
       "acceptable": "Every item that does not mention the searched term on its card or detail page sits under a heading or carries a label that says why it is there, such as Recommended, Similar items or Sponsored. Items that mention the term, such as another maker's accessory for that brand, need no label.",
       "counterexample": "A search for a tent brand in a camping store shows two matching tents followed by six stoves from other brands in the same grid with no heading or label.",
-      "sources": ["yt-7UjP8Pyk-uE-1028"]
+      "sources": ["yt-7UjP8Pyk-uE-1028", "yt-7UjP8Pyk-uE-1038"]
     },
     "VID-314": {
       "title": "Leave no blank band or broken image where a banner was after a reload",
@@ -5874,7 +6825,7 @@
       "inspect": "Open a discounted product on its listing card and detail page, using the item with the longest price values. Check which characters the strikethrough line crosses.",
       "acceptable": "The line crosses only the former price and its currency unit. The discount rate, the payable price and any discount label have no line through them.",
       "counterexample": "On a bookshop card the strike runs through both '25,000 won' and the 'discount applied' label after it, so the discount looks withdrawn.",
-      "sources": ["yt-G_PLt0U9J7E-988"]
+      "sources": ["yt-G_PLt0U9J7E-988", "yt-8sMNvinRLu0-946", "yt-G_PLt0U9J7E-0", "yt-G_PLt0U9J7E-1437"]
     },
     "VID-327": {
       "title": "Load the same page after a refresh or a pasted address",
@@ -5890,7 +6841,7 @@
       "inspect": "Open a chip picker with a control that reveals more options, and select two chips. Compare the control's fill, border and selection mark with those of the selected chips, then activate it.",
       "acceptable": "The control does not use the selected chips' fill, border or selection mark, and its label or icon states that it reveals more options. Activating it reveals them and leaves the current selections unchanged.",
       "counterexample": "An interest picker shows a filled blue More pill in the middle of the grid, identical to the two filled blue chips the user has selected, so three options appear chosen.",
-      "sources": ["yt-X3sXSBFthOw-141"]
+      "sources": ["yt-X3sXSBFthOw-141", "yt-X3sXSBFthOw-153", "yt-X3sXSBFthOw-528"]
     },
     "VID-329": {
       "title": "Make a chart's target line look different from its gridlines and label it",
@@ -5938,7 +6889,7 @@
       "inspect": "In a source list or tile grid where each option is meant to be added only once, add one option and compare it with an option not yet added. Activate the added option again, then remove the item and look once more.",
       "acceptable": "The added option shows a visible difference, such as a check, label or disabled state, that options not yet added lack. A second activation creates no duplicate, and removing the item returns the option to its original look.",
       "counterexample": "A playlist builder that allows each song once leaves a song's tile unchanged after Add, so the listener taps it again and gets the same song twice.",
-      "sources": ["yt-7ilJ-R6HD7U-1023"]
+      "sources": ["yt-7ilJ-R6HD7U-1023", "yt-7ilJ-R6HD7U-792", "yt-7ilJ-R6HD7U-1337"]
     },
     "VID-335": {
       "title": "Mark the current time slot and set past slots apart from upcoming ones",
@@ -5954,7 +6905,7 @@
       "inspect": "Select a range that starts in one month and ends in the next, then view both months in the calendar.",
       "acceptable": "The start day and the end day each carry a selection mark, and every day between them looks different from days outside the range. A reviewer can name both end dates and count the included days from the grid alone.",
       "counterexample": "A hotel calendar turns the 28th blue after the guest picks the 28th to the 3rd, and the 3rd and the days between look the same as every unselected day.",
-      "sources": ["yt-rWjd0Mf96hg-2115"]
+      "sources": ["yt-rWjd0Mf96hg-2115", "yt-usaaQlWPiJ0-914", "yt-kvtDeVtTzyM-1069"]
     },
     "VID-337": {
       "title": "Mark video tiles with a cue that image tiles never carry",
@@ -6010,7 +6961,7 @@
       "inspect": "Start signing in and list each credential the person must remember, such as a member ID or password. For each one, act as if only that credential is forgotten and follow the recovery links offered during sign-in to the first step.",
       "acceptable": "Each such credential has a recovery path that can be found from the step asking for it or from the login screen. One general help link passes if it leads to a path for each credential; an ID that is the person's own email or phone number needs none.",
       "counterexample": "A clinic app asks for a member ID and a password but offers only Forgot password, so a person who has lost the member ID has no path to follow.",
-      "sources": ["yt-dKCxthnQLiY-716"]
+      "sources": ["yt-dKCxthnQLiY-716", "yt-fGNrtQw4Czg-1038", "yt-AdD5ozJ4wWI-762"]
     },
     "VID-344": {
       "title": "Offer consent terms in a full-size view, not only a small scrolling box",
@@ -6058,7 +7009,7 @@
       "inspect": "Open a history, timeline or career list in its date order, with at least four entries on different dates. Read the dates from top to bottom, using the same end of each range for entries that span a period, then load further pages if there are any.",
       "acceptable": "Within each list or labeled group, either the start dates or the end dates run in one direction throughout, including across loaded pages, and equal dates may appear in any order. Labeled pinned entries and lists showing another active sort, such as amount or relevance, are out of scope.",
       "counterexample": "A profile's work history lists jobs that ran only within 2021, then only within 2023, then only within 2020, with no other sort order shown.",
-      "sources": ["yt-A4MUPmOjYdQ-442"]
+      "sources": ["yt-A4MUPmOjYdQ-442", "yt-A4MUPmOjYdQ-213"]
     },
     "VID-350": {
       "title": "Place a group's shared heading outside the first item it covers",
@@ -6098,7 +7049,7 @@
       "inspect": "Open a list that mixes urgent and routine items, including urgent items with the shortest and the longest real titles and body text. Compare where the urgent marker sits on each urgent card.",
       "acceptable": "Every urgent card shows its marker without being opened, in the same slot of the card layout, and the slot does not move with the length of the body text. A list that gathers all urgent items under a labeled urgent group also passes.",
       "counterexample": "A reservation admin list appends a small red 'urgent' word to the end of each card's body text, so it lands on a different line and at a different horizontal position on every urgent card.",
-      "sources": ["yt-L3baZYCzjWE-271"]
+      "sources": ["yt-L3baZYCzjWE-271", "yt-VZFdS7NUWJ8-1087"]
     },
     "VID-355": {
       "title": "Reach reviews without scrolling past every item on a long detail page",
@@ -6122,7 +7073,7 @@
       "inspect": "Find cards that show two or more amounts, such as different formats, a member price or a former price. Using only the card, write down what each amount is for and compare the notes with the detail page.",
       "acceptable": "At most one amount, the current standard price, has no label. Every other amount has a text label or a conventional mark, such as a strike-through for a former price or a dash for a range, and its meaning matches the detail page.",
       "counterexample": "A bookstore card shows 22,700 and 12,700 side by side in the same style, with nothing saying which is the paperback and which is the e-book.",
-      "sources": ["yt-vr6cPh1sWYA-1903"]
+      "sources": ["yt-vr6cPh1sWYA-1903", "yt-9GJbVpEIIZg-912", "yt-hRemEx9lx4E-152"]
     },
     "VID-358": {
       "title": "Separate shortcuts that leave the page from the list beneath them",
@@ -6210,7 +7161,7 @@
       "inspect": "Open a list of progress items that includes one at zero, one partly done and one complete. For each item, state the completed amount and the whole it is measured against.",
       "acceptable": "Each item shows its whole extent as a track, outline or set of segments with the completed part distinguishable, or states progress in text such as 1/2, 50% or Not started. Either form alone passes.",
       "counterexample": "A habit card shows a short colored stroke with no track, count or percentage, and the card for an unstarted habit shows no progress information at all.",
-      "sources": ["yt-4oHocvHY-B4-548"]
+      "sources": ["yt-4oHocvHY-B4-548", "yt-ErzPEKW083Q-831"]
     },
     "VID-369": {
       "title": "Show no option as chosen until a value is really set",
@@ -6218,7 +7169,7 @@
       "inspect": "Open an option set before making any choice, then select one option and compare its appearance with the earlier default state. Check the summary or the submitted value for the untouched state.",
       "acceptable": "Before any choice, no option carries the treatment that a selected option has after selection, unless the summary or submitted value shows that option as set. A real preselected default passes.",
       "counterexample": "A clothing page draws size M filled black on load, but Add to cart reports that no size has been chosen.",
-      "sources": ["yt--wmnFDiIi3E-256"]
+      "sources": ["yt--wmnFDiIi3E-256", "yt-YYy9YmC2IKM-603", "yt-YYy9YmC2IKM-1404"]
     },
     "VID-370": {
       "title": "Show that filters are applied while the filter panel is closed",
@@ -6258,7 +7209,7 @@
       "inspect": "Open a set of steps, lessons or timeline entries that must be followed in order, at each supported width, including widths where rows wrap. At each width, look for the cue that gives every entry its place in the sequence.",
       "acceptable": "At every width, all entries run along a single row or column, or each entry shows its number, date or a connector to the next entry. Numbers and dates match the intended sequence and have at least 4.5:1 contrast, or 3:1 at WCAG large-text size.",
       "counterexample": "A course page lays out five lessons in a 3+2 grid with numerals on only two of the photos and no connectors, so readers cannot tell whether lesson four sits below lesson one or beside lesson three.",
-      "sources": ["yt-Y9zPUAtU9k4-411"]
+      "sources": ["yt-Y9zPUAtU9k4-411", "yt-Y9zPUAtU9k4-120"]
     },
     "VID-375": {
       "title": "Show the tapped color in the main product image and mark that swatch",
@@ -6298,7 +7249,7 @@
       "inspect": "Open checkout with four different products in the order, one of them with quantity two, and leave the item list collapsed. Note what it says about its contents, then expand it and compare.",
       "acceptable": "The collapsed view states the total or hidden number of items, or shows a thumbnail or name for every product. A stated number matches the expanded list, counted either as products or as units.",
       "counterexample": "A cosmetics checkout shows one lipstick and an Expand button, with no sign that three other products are in the same order.",
-      "sources": ["yt-IcWw0O4SorU-410"]
+      "sources": ["yt-IcWw0O4SorU-410", "yt-IcWw0O4SorU-422"]
     },
     "VID-380": {
       "title": "State that a product is sold out and keep a way onward",
@@ -6306,7 +7257,7 @@
       "inspect": "Open the detail page of a product with no stock in any variant. Read the purchase area, then look for a next step from that page.",
       "acceptable": "The purchase area states in text that the item is sold out, not only through a dimmed button. The page offers at least one working onward step such as similar items, a restock alert or a link to its category.",
       "counterexample": "A sneaker page shows a gray 'Buy' button that does nothing when tapped, with no sold-out wording and no link to other shoes.",
-      "sources": ["yt-i55xPYEbMmk-510"]
+      "sources": ["yt-i55xPYEbMmk-510", "yt-35yu_l4lsdI-512", "yt-35yu_l4lsdI-2016"]
     },
     "VID-381": {
       "title": "State that the notification list is empty and how long messages are kept",
@@ -6322,7 +7273,7 @@
       "inspect": "Open each list or card that prices something sold by time, such as a plan, pass or membership. Note the period stated for the amount, then compare the amount and period with those at checkout.",
       "acceptable": "The period the amount covers, such as per month or for 3 months, is stated on the card or in a heading or billing switch shown on the same screen for that group. If checkout charges for a different period, the listing also states that billing period.",
       "counterexample": "A gym pass card shows 98,000 won in large type, and only the following screen reveals that the amount is for three months.",
-      "sources": ["yt-kN2wFCkqTo4-634"]
+      "sources": ["yt-kN2wFCkqTo4-634", "yt-3ZXBb8Ol_2M-481", "yt-bwI6jIH3U9A-1124", "yt-kN2wFCkqTo4-672"]
     },
     "VID-383": {
       "title": "State what each screen of a multi-step flow asks for",
@@ -6387,6 +7338,110 @@
       "acceptable": "The control names what it affects, or it shares a line or group with only that value. Activating it affects exactly the named or grouped values, and a control that affects several values says so.",
       "counterexample": "A banking home card shows a balance and an account number with a single link reading Hide on its own line between them, and tapping it masks the balance while the account number stays visible.",
       "sources": ["yt-_42rDE5QbJc-65"]
+    },
+    "VID-391": {
+      "title": "Show that a product view can rotate before the first gesture",
+      "surfaces": ["product", "gallery", "image", "gesture"],
+      "inspect": "Open a product with a rotatable view on a fresh visit. Before touching the image, identify how to see its other side. Try the indicated action and compare it with changing a color or moving to another photo.",
+      "acceptable": "A visible cue attached to the rotatable view identifies rotation and how to start it. The indicated action turns the current item, and ordinary still photos do not advertise rotation.",
+      "counterexample": "A shoe can turn through a full circle, but only the color choices appear below it. The first sign of rotation comes after an accidental drag.",
+      "sources": ["yt-Ycyt997c6ow-913", "yt-rw--h1T6GYI-57", "yt-rw--h1T6GYI-70"]
+    },
+    "VID-392": {
+      "title": "Identify sold-out variants within an otherwise available product",
+      "surfaces": ["product", "option", "inventory", "checkout"],
+      "inspect": "Open a product with one available variant and one sold-out variant. Compare their names, images and availability in the open selector. Try the unavailable option, then choose the available one and check the purchase summary before submitting.",
+      "acceptable": "The unavailable choice is explicitly identified as sold out wherever it is offered. It cannot enter a purchasable order. Other choices remain available, and a restock action is distinguishable from an order.",
+      "counterexample": "A sold-out finish and an available finish look alike in the list. Selecting the former silently puts the latter in the order.",
+      "sources": ["yt-_7wO8CZEwBw-1002"]
+    },
+    "VID-393": {
+      "title": "Match the weekday to the date in grids, ranges and summaries",
+      "surfaces": ["calendar", "date", "booking", "message", "localization"],
+      "inspect": "Use a reference calendar with the product’s locale, calendar system and time zone to find the weekday of a known date near a month boundary. Check the first and last grid columns, then compare a selected range with its summary and any dated messages. Repeat for each supported start of the week.",
+      "acceptable": "Dates align with the named weekday columns. The same local date has the same weekday wherever it appears. When the start of the week changes, dates move between rows as needed to keep each week in chronological order.",
+      "counterexample": "A Sunday-first Gregorian grid places June 1, 2024 under Thursday. A person selecting Saturday would choose a different date.",
+      "sources": ["yt-bwI6jIH3U9A-702", "yt-kvtDeVtTzyM-1465", "yt-kvtDeVtTzyM-1616", "yt-tdzXokWhJgs-605"]
+    },
+    "VID-394": {
+      "title": "Match each sign-in mark and label to the provider it opens",
+      "surfaces": ["login", "authentication", "button", "form"],
+      "inspect": "Compare each provider mark with the visible label and accessible name. On a test sign-in screen, activate each option up to the provider prompt and verify the destination. Cancel before entering credentials or granting access.",
+      "acceptable": "The mark, any visible provider name, the accessible name and the sign-in destination all identify the same provider, including after the layout changes from rows to a grid.",
+      "counterexample": "A button carries an Apple symbol but names a different provider. Someone looking for Apple cannot tell which account the button will use.",
+      "sources": ["yt-ENIvZFD9iLM-249", "yt-YEGHsFYmKmU-2899", "yt-kbFFf7lMauA-123", "yt-rqP9e6nvsHw-914"]
+    },
+    "VID-395": {
+      "title": "Draw bars on a shared linear scale in proportion to their values",
+      "surfaces": ["chart", "dashboard", "bar chart", "data visualization"],
+      "inspect": "Use a bar chart whose lengths encode values on a common linear scale starting at zero. Supply zero, a small value, its double and a larger value. Measure the settled lengths from the shared baseline at wide and narrow widths. Check any separately labeled breaks or nonlinear scales against their stated mapping instead.",
+      "acceptable": "The same units occupy the same distance throughout the plot, allowing for rounding to display pixels. Zero has no positive length, and twice a value takes twice the length. A minimum target or label area does not inflate a short bar.",
+      "counterexample": "Bars labeled 30% and 15% start at zero and end at nearly the same position, making a twofold difference look negligible.",
+      "sources": ["yt-IFVKj-gBoFM-1674", "yt-T6xmBMCHoZU-1064", "yt-BhSY_W0aBK0-1368"]
+    },
+    "VID-396": {
+      "title": "Say whether a full session offers a place or a waitlist",
+      "surfaces": ["booking", "registration", "availability", "button"],
+      "inspect": "Compare the action and confirmation step with one place left, at capacity with a waitlist, and at capacity without one. In a test session take the last place from another client before confirming. Check the updated choice before accepting it.",
+      "acceptable": "The count, action and outcome distinguish a confirmed place from a waitlist request. A full session without a queue explains that registration is closed. If capacity changes, joining a queue or choosing another time requires an informed choice.",
+      "counterexample": "A class shows 20 of 20 places taken and one person waiting. Apply still looks like immediate enrollment, and the confirmation gives no indication of the queue.",
+      "sources": ["yt--Jzn4PnTmoU-607"]
+    },
+    "VID-397": {
+      "title": "Highlight only the matching text in search suggestions",
+      "surfaces": ["search", "autocomplete", "suggestion", "text"],
+      "inspect": "Where the interface highlights matches, type a term that occurs at the beginning, middle and end of different suggestions. Change and clear it. Compare each mark with the current query, including the product’s supported case or accent matching.",
+      "acceptable": "The marked parts follow the current match wherever it occurs. The complete suggestion remains readable, and unrelated recommendations or stale results do not claim a match.",
+      "counterexample": "Every suggestion highlights its first two characters even when the matching term is at the end.",
+      "sources": ["yt-7UjP8Pyk-uE-1038", "yt-4OLsOwt5UTI-461"]
+    },
+    "VID-398": {
+      "title": "Compare text contrast with the threshold before rounding",
+      "surfaces": ["accessibility", "contrast", "text", "color"],
+      "inspect": "Identify the applicable contrast requirement from the text size, weight, role and state. Check the rendered foreground and actual background, accounting for opacity, theme and any image behind the text. Compare the full computed ratio to the required threshold before formatting it for display.",
+      "acceptable": "Every applicable text sample reaches its threshold without rounding up. For WCAG AA this means at least 4.5 to 1 for normal text and 3 to 1 for qualifying large text. Record the tested colors and states. A design color alone cannot verify the rendered result.",
+      "counterexample": "Normal text in solid #777777 on white measures about 4.478 to 1. A one-decimal readout shows 4.5 and a reviewer incorrectly accepts it for a 4.5 minimum.",
+      "sources": ["yt-8sMNvinRLu0-491", "yt-8sMNvinRLu0-795", "yt-fOCfg0Ny9AI-1065", "yt-1IFmwcoMTjM-672"]
+    },
+    "VID-399": {
+      "title": "Keep time picker values in step order across the selected row",
+      "surfaces": ["time", "picker", "form", "alarm"],
+      "inspect": "Check the visible values above and below the highlighted hour and minute. Move one step in each direction, including at the end of the range, then confirm and reopen the picker. Use the configured interval, disabled slots and wrapping behavior.",
+      "acceptable": "Neighboring values follow the configured order, with any unavailable values clearly accounted for. Each step selects the neighboring valid time. A wrapping minute column continues from its last value to its first, and the summary agrees with the selection.",
+      "counterexample": "A one-minute wheel reads 28, 29, 31, 30, 32. Moving down from 31 appears to move time backward.",
+      "sources": ["yt-RkAtNbMrlzg-1252", "yt-RkAtNbMrlzg-1373"]
+    },
+    "VID-400": {
+      "title": "Keep floating controls and their hints clear of selectable content",
+      "surfaces": ["calendar", "overlay", "floating action button", "list"],
+      "inspect": "At the narrowest supported width and enlarged text, open the floating action and any hint over a calendar or result list. Scroll each edge item into view, move keyboard focus through the covered area and select the date or item under the overlay.",
+      "acceptable": "Each label can be read and its target reached without activating the overlay. A hint can move or be dismissed, and any persistent control leaves enough room to bring each item and its focus indicator clear.",
+      "counterexample": "A back-to-top button covers part of the 19th in a booking calendar, and the date cannot be brought clear of the button.",
+      "sources": ["yt-oDtSPbRBdDY-1713", "yt-oDtSPbRBdDY-1743"]
+    },
+    "VID-401": {
+      "title": "Update the action cue when a selected tile toggles off",
+      "surfaces": ["selection", "tile", "onboarding", "multi-select"],
+      "inspect": "In a group where pressing the same tile selects and deselects it, choose one tile and compare its icon, accessible state and action with those of an unchosen tile. Press the selected tile again and compare the count and both cues.",
+      "acceptable": "The selected tile conveys that it is on and can be deselected. A visible action icon and accessible state agree with that behavior. Turning it off restores its original treatment and reduces the count once.",
+      "counterexample": "A chosen interest changes color but keeps the same add symbol as an unchosen interest. Pressing that plus removes the interest.",
+      "sources": ["yt-X3sXSBFthOw-528"]
+    },
+    "VID-402": {
+      "title": "Explain an automatic replacement of a dependent product choice",
+      "surfaces": ["product", "configuration", "option", "pricing"],
+      "inspect": "In a configurator that chooses a compatible default, select an option and then change a parent setting so the previous choice no longer fits. Before continuing, inspect the replacement, reason, alternatives and price. Change the parent back and compare the summary.",
+      "acceptable": "The interface names the automatically selected option, explains the compatibility constraint and exposes any price change before commitment. The buyer can review available alternatives or return to the parent selection. The summary uses the visible configuration.",
+      "counterexample": "A chip upgrade silently replaces the selected memory with a more expensive option. Only the final total reveals that a second change occurred.",
+      "sources": ["yt-oYsHz6aDbxU-792"]
+    },
+    "VID-403": {
+      "title": "Space numeric ticks according to the axis scale",
+      "surfaces": ["chart", "dashboard", "axis", "data visualization"],
+      "inspect": "Read at least three successive numeric ticks and measure their separations. Compare the value changes per unit of distance on a linear axis at two chart widths. For a log scale or axis break, first identify the displayed convention and test the mapping on its own terms.",
+      "acceptable": "Equal distances on an unbroken linear axis represent equal differences in value, allowing for pixel rounding. A different scale or break is visibly explained and the tick positions follow that mapping.",
+      "counterexample": "Equally spaced ticks read 5, 10, 20 and 30 million on an unbroken linear axis. The first interval looks twice as large as its value warrants.",
+      "sources": ["yt-IFVKj-gBoFM-180"]
     }
   }
 }
