@@ -18,9 +18,11 @@ spacing tokens, validate against those and record any deviation.
    on a shared left edge (or the locale's start edge). Different start
    positions per block make the column look crooked even when each block is
    internally consistent.
-4. **Check touch targets separately.** Interactive targets should be at
-   least 48x48dp per Material Design accessibility guidance; a visually
-   small button can still pass if its hit area meets the minimum.
+4. **Check touch targets separately.** On Android, interactive targets
+   should be at least 48x48dp per Material Design accessibility guidance; a
+   visually small button can still pass if its hit area meets the minimum.
+   48dp is the Android minimum only. Web and iOS minimums are in the
+   Pointing section of `references/ergonomics/human-factors-checks.md`.
 5. **Space adjacent buttons.** Leave about 8 between two neighbouring
    buttons so they are not mistaken for one control and mis-taps are less
    likely.
