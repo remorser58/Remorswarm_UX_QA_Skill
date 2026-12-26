@@ -45,7 +45,8 @@ class DesignChecks:
             if group == "UXD" and term is not None:
                 continue
             rows = self._document(group)["principles" if group == "UXD" else "checks"]
-            for identifier, row in sorted(rows.items()):
+            # The catalogs are written in ID order; sorting the text would list VID-100 before VID-11.
+            for identifier, row in rows.items():
                 surfaces = row.get("surfaces", [])
                 if term is None or any(term in value.casefold() for value in surfaces):
                     matches.append({"id": identifier, "title": row["title"], "surfaces": surfaces})

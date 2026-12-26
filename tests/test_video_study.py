@@ -1,4 +1,5 @@
 """Cross-check the shipped video catalog against the public visual study receipts."""
+from collections import Counter
 import json
 from pathlib import Path
 import sys
@@ -18,22 +19,99 @@ class VideoStudyTests(unittest.TestCase):
         native = [json.loads(line) for line in ledger.read_text().splitlines()]
         observed = {row['id'] for row in historical + native if row['attended_frames']}
         result = report()
+        captions = self.read_captions()
+        self.assertEqual(result['videos_with_captions_read'], len(index['reviewed']) + sum(row['captions_sha256'] is not None for row in captions))
+        self.assertEqual({key.removeprefix('captions_'): count for key, count in result.items() if key.startswith('captions_') and count},
+                         dict(Counter(row['outcome'] for row in captions)))
         self.assertEqual(result['videos_with_recorded_visual_observations'], len(observed))
         self.assertEqual(result['videos_without_recorded_visual_observations'], index['inventory']['distinct_ids'] - len(observed))
 
-    def report_for(self, index, rows):
+    def report_for(self, index, rows, captions=None):
         """Exercise the real report using just the modified copies of the study records."""
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / INDEX.name
             path.write_text(json.dumps(index))
-            ledger = path.with_name(index['native_player_reviews']['records'])
-            ledger.write_text(''.join(json.dumps(row) + '\n' for row in rows))
+            for record, lines in ((index['native_player_reviews']['records'], rows),
+                                  (index['caption_reviews']['record'], self.read_captions() if captions is None else captions)):
+                path.with_name(record).write_text(''.join(json.dumps(line) + '\n' for line in lines))
             return report(path, CATALOG)
 
     def read_study(self):
         index = json.loads(INDEX.read_bytes())
         ledger = INDEX.with_name(index['native_player_reviews']['records'])
         return index, [json.loads(line) for line in ledger.read_text().splitlines()]
+
+    def read_captions(self):
+        record = INDEX.with_name(json.loads(INDEX.read_bytes())['caption_reviews']['record'])
+        return [json.loads(line) for line in record.read_text(encoding='utf-8').splitlines()]
+
+    def test_every_video_outside_the_sample_has_one_caption_review(self):
+        index, rows = self.read_study()
+        captions = self.read_captions()
+        dropped = next(row for row in captions if row['outcome'] == 'not_ui_design')
+        sampled = {**dropped, **{key: index['reviewed'][0][key] for key in ('id', 'kind', 'feed_index')}}
+        for changed, message in (([row for row in captions if row is not dropped], f"{dropped['id']}: every video needs"),
+                                 ([*captions, dropped], f"{dropped['id']}: duplicate caption review"),
+                                 ([*captions, sampled], f"{sampled['id']}: every video needs")):
+            with self.subTest(message=message), self.assertRaisesRegex(VideoStudyError, message):
+                self.report_for(index, rows, changed)
+
+    def test_caption_citations_match_the_catalog_in_both_directions(self):
+        index, rows = self.read_study()
+
+        def altered(change):
+            captions = self.read_captions()
+            row = next(row for row in captions if sum(p['cited'] for p in row['passages']) > 1)
+            passage = next(p for p in row['passages'] if p['cited'])
+            change(row, passage)
+            return passage['check'], captions
+
+        for change, message in ((lambda row, passage: row['passages'].remove(passage), 'catalog citation lacks a recorded observation'),
+                                (lambda row, passage: passage.update(cited=False), 'catalog cites a caption passage recorded as uncited'),
+                                (lambda row, passage: passage.update(time_s=passage['time_s'] + 1), 'recorded locator is absent from the catalog')):
+            check, captions = altered(change)
+            with self.subTest(message=message), self.assertRaisesRegex(VideoStudyError, f'{check}: {message}'):
+                self.report_for(index, rows, captions)
+
+    def test_caption_outcomes_follow_from_their_passages(self):
+        index, rows = self.read_study()
+        for outcome, change in (('cited', {'outcome': 'supports_check'}), ('supports_check', {'outcome': 'cited'}),
+                                ('supports_check', {'passages': []}), ('supports_check', {'outcome': 'not_adopted'}),
+                                ('not_adopted', {'outcome': 'reviewed'}), ('no_captions', {'outcome': 'not_ui_design'}),
+                                ('not_ui_design', {'captions_sha256': None}), ('not_ui_design', {'captions_sha256': ''}),
+                                ('not_adopted', {'reasons': []}), ('not_adopted', {'reasons': ['whim']}),
+                                ('not_ui_design', {'reasons': ['appearance']})):
+            captions = self.read_captions()
+            next(row for row in captions if row['outcome'] == outcome).update(change)
+            with self.subTest(outcome=outcome, change=change), self.assertRaisesRegex(VideoStudyError, 'disagrees with'):
+                self.report_for(index, rows, captions)
+
+    def test_caption_rows_and_passages_are_complete(self):
+        index, rows = self.read_study()
+        for change, message in ((lambda row: row.update(feed_index=row['feed_index'] + 1), 'incorrect feed position'),
+                                (lambda row: row.update(captions_sha256='0' * 63), 'caption digest disagrees'),
+                                (lambda row: row['passages'][0].update(time_s=1.5), 'incomplete caption passage'),
+                                (lambda row: row['passages'][0].update(note=' '), 'incomplete caption passage'),
+                                (lambda row: row['passages'][0].update(check='VID-999'), 'unknown check VID-999'),
+                                (lambda row: row['passages'].append(row['passages'][0]), 'repeats check')):
+            captions = self.read_captions()
+            change(next(row for row in captions if row['passages']))
+            with self.subTest(message=message), self.assertRaisesRegex(VideoStudyError, message):
+                self.report_for(index, rows, captions)
+
+    def test_a_frame_and_a_caption_passage_may_share_a_second(self):
+        index, rows = self.read_study()
+        frame, video = next((frame, row['id']) for row in rows for frame in row['attended_frames'] if 'VID-131' in frame['checks'])
+        for cited in (False, True):
+            captions = self.read_captions()
+            row = next(row for row in captions if row['id'] == video)
+            row['passages'].append({'time_s': int(frame['time_s']), 'check': 'VID-131', 'cited': cited, 'note': 'Invented.'})
+            with self.subTest(cited=cited):
+                if cited:
+                    with self.assertRaisesRegex(VideoStudyError, 'VID-131: a frame or sample row already records'):
+                        self.report_for(index, rows, [{**r, 'outcome': 'cited'} if r is row else r for r in captions])
+                else:
+                    self.assertEqual(self.report_for(index, rows, captions), report())
 
     def test_unplayed_ranges_cannot_be_promoted_to_continuous_coverage(self):
         index, rows = self.read_study()
@@ -88,7 +166,7 @@ class VideoStudyTests(unittest.TestCase):
                     self.assertIn(url, {catalog['sources'][source]['url'] for source in sources})
                     cited.add((check, frame['video'], frame['time_s'], frame['sha256']))
         followup = index['retained_check_followup']['citations']
-        new_checks = {f'VID-{number}' for number in range(84, 118)}
+        new_checks = {f'VID-{number}' for number in range(84, 137)}
         # A check may cite several frames; the exact frame set is compared with the ledger below.
         self.assertEqual({ref['check'] for ref in followup}, new_checks)
         # The follow-up also cites a previously observed native frame.

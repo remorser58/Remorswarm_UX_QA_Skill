@@ -11,15 +11,24 @@ import hashlib
 import json
 import math
 import re
+import sys
+from collections import Counter
 from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / 'skills/remorswarm'))
+from ergoqa.checks import CATALOG as MEASURED  # noqa: E402
+
 INDEX = ROOT / 'docs/validation/uxuidesign-coverage.json'
 CATALOG = ROOT / 'skills/remorswarm/references/loop/video-design-evidence.json'
+PATTERNS = CATALOG.with_name('ui-pattern-evidence.json')
 # The player serializes media ranges in microseconds. Frame presentation uses a separate clock.
 MICROSECONDS = 1_000_000
 FRAME_EPSILON = 0.05
+# Outcomes of reading the captions of one video. Only the first two carry passages.
+CITED, SUPPORTS = 'cited', 'supports_check'
+CAPTION_OUTCOMES = (CITED, SUPPORTS, 'not_adopted', 'no_checkable_point', 'not_ui_design', 'no_captions')
 
 
 class VideoStudyError(ValueError):
@@ -66,6 +75,38 @@ def caption_citations(row: dict, urls: dict[str, set[str]]) -> set[tuple[str, st
     if any(type(t) is not int or t < 0 for anchors in times.values() for t in anchors):
         raise VideoStudyError(f'{vid}: historical locators must be whole nonnegative seconds')
     return {(check, frame_url(vid, t)) for check, anchors in times.items() for t in anchors}
+
+
+def caption_reviews(rows: list[dict], positions: dict[tuple[str, int], str], known: set[str], reasons: set[str]
+                    ) -> tuple[dict[str, str], dict[tuple[str, str], bool]]:
+    """Read each video's outcome and whether the catalog cites each of its caption passages."""
+    outcomes: dict[str, str] = {}
+    links: dict[tuple[str, str], bool] = {}
+    for row in rows:
+        vid, outcome, passages = row['id'], row['outcome'], row['passages']
+        if vid in outcomes or positions.get((row['kind'], row['feed_index'])) != vid:
+            raise VideoStudyError(f'{vid}: duplicate caption review or incorrect feed position')
+        for passage in passages:
+            seconds, check = passage['time_s'], passage['check']
+            if type(seconds) is not int or seconds < 0 or not passage['note'].strip():
+                raise VideoStudyError(f'{vid}: incomplete caption passage at {seconds}')
+            if check not in known:
+                raise VideoStudyError(f'{vid}: caption passage at {seconds} names unknown check {check}')
+            link = check, frame_url(vid, seconds)
+            if link in links:
+                raise VideoStudyError(f'{vid}: caption passage at {seconds} repeats check {check}')
+            links[link] = passage['cited']
+        cited = any(passage['cited'] for passage in passages)
+        if outcome not in ((CITED,) if cited else (SUPPORTS,) if passages else CAPTION_OUTCOMES[2:]):
+            raise VideoStudyError(f'{vid}: caption outcome {outcome} disagrees with its passages')
+        given = row.get('reasons', [])
+        if (outcome == 'not_adopted') != bool(given) or not reasons.issuperset(given):
+            raise VideoStudyError(f'{vid}: caption reason list disagrees with outcome {outcome}')
+        digest = row['captions_sha256']
+        if (digest is None) != (outcome == 'no_captions') or digest is not None and not re.fullmatch('[0-9a-f]{64}', str(digest)):
+            raise VideoStudyError(f'{vid}: caption digest disagrees with outcome {outcome}')
+        outcomes[vid] = outcome
+    return outcomes, links
 
 
 def report(index_path: Path = INDEX, catalog_path: Path = CATALOG) -> dict[str, int]:
@@ -133,14 +174,39 @@ def report(index_path: Path = INDEX, catalog_path: Path = CATALOG) -> dict[str, 
                     raise VideoStudyError(f'{vid}: {check} does not cite the frame at {t}')
                 recorded.add((check, url))
             confirmed.add(vid)
+    captions = index_path.with_name(index['caption_reviews']['record'])
+    outcomes, links = caption_reviews([json.loads(line) for line in captions.read_text(encoding='utf-8').splitlines()],
+                                      positions, {*urls, *json.loads(PATTERNS.read_bytes())['checks'], *MEASURED},
+                                      set(index['caption_reviews']['reasons']))
+    sampled = {row['id'] for row in index['reviewed']}
+    if outcomes.keys() & sampled or outcomes.keys() | sampled != ids:
+        vid = min((outcomes.keys() & sampled) or ids - outcomes.keys() - sampled)
+        raise VideoStudyError(f'{vid}: every video needs exactly one caption review')
+    cited = {link for link, flag in links.items() if flag}
+    if cited & recorded:
+        check, url = min(cited & recorded)
+        raise VideoStudyError(f'{check}: a frame or sample row already records the passage marked as cited: {url}')
+    # A catalog frame can share its second with an uncited caption passage.
+    unmarked = (links.keys() - cited) & (expected - recorded)
+    recorded |= cited
+    if unmarked:
+        check, url = min(unmarked)
+        raise VideoStudyError(f'{check}: catalog cites a caption passage recorded as uncited: {url}')
     if recorded - expected:
         check, url = min(recorded - expected)
         raise VideoStudyError(f'{check}: recorded locator is absent from the catalog: {url}')
     if expected - recorded:
         check, url = min(expected - recorded)
         raise VideoStudyError(f'{check}: catalog citation lacks a recorded observation: {url}')
+    counts = Counter(outcomes.values())
+    cited_videos = {re.search(r'[?&]v=([^&]+)', url)[1] for _, url in expected}
+    supporting = {vid for vid, outcome in outcomes.items() if outcome in (CITED, SUPPORTS)}
     return {
         'indexed_videos_and_shorts': len(ids),
+        'videos_with_captions_read': len(ids) - counts['no_captions'],
+        'videos_cited_by_a_check': len(cited_videos),
+        'videos_with_a_passage_or_frame_for_a_check': len(cited_videos | supporting),
+        **{f'captions_{outcome}': counts[outcome] for outcome in CAPTION_OUTCOMES},
         'videos_with_recorded_visual_observations': len(confirmed),
         'videos_without_recorded_visual_observations': len(ids - confirmed),
         'videos_with_full_player_ranges_in_ledger': continuous,

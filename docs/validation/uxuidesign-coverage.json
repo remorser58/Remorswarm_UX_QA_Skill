@@ -1505,8 +1505,8 @@
     "scope": "Offline screening of the 1,353 retained frame times identified at v2.0.2. New catalog citations link to individually checked original JPEGs. The 57 videos with visual observations and the 35 complete player timelines are unchanged. The 1,341 other inventory items still have no visual evidence."
   },
   "retained_check_followup": {
-    "as_of_release": "v3.0.7",
-    "scope": "Thirty-four checks cite forty-two frames from twenty videos. v3.0.1 added VID-84 to VID-87 from four frames, v3.0.2 added VID-88 to VID-98 from thirteen frames, v3.0.3 added VID-99 from one frame, v3.0.4 added VID-100 to VID-105 from eight frames, v3.0.5 added VID-106 to VID-108 from five frames, v3.0.6 added VID-109 to VID-111 from four frames, and v3.0.7 adds VID-112 to VID-117 from seven frames of six videos first played for this release. Their file hashes and presentation times match the recorded player captures. The test steps describe behavior to replay on the target product. The stills establish only the visible examples.",
+    "as_of_release": "main after v3.0.7",
+    "scope": "Fifty-three checks cite sixty-five frames from thirty-four videos. v3.0.1 added VID-84 to VID-87 from four frames, v3.0.2 added VID-88 to VID-98 from thirteen frames, v3.0.3 added VID-99 from one frame, v3.0.4 added VID-100 to VID-105 from eight frames, v3.0.5 added VID-106 to VID-108 from five frames, v3.0.6 added VID-109 to VID-111 from four frames, and v3.0.7 added VID-112 to VID-117 from seven frames of six videos first played for that release. Work on main after v3.0.7 adds VID-118 to VID-136 from twenty-three frames of fourteen videos. VID-131 to VID-136 also cite captions. Their file hashes and presentation times match the recorded player captures. The test steps describe behavior to replay on the target product. The stills establish only the visible examples.",
     "citations": [
       {"check": "VID-84", "video": "Ycyt997c6ow", "time_s": 330.9, "sha256": "83d4fbc330ca836a2c6356900eb4332701836be7b964f39b3b611a30c1a3bc40"},
       {"check": "VID-85", "video": "y4dzWrby5cI", "time_s": 150.433333, "sha256": "e2627fc1a57ad4a9c32f7f6269817066246f797064cab41368c19e4a58fee989"},
@@ -1549,8 +1549,58 @@
       {"check": "VID-115", "video": "kGVBPpl0upY", "time_s": 542.733, "sha256": "339193e681ef1805939f53655169624e8b62628feea1a0495463b4fe7a378e08"},
       {"check": "VID-116", "video": "kGVBPpl0upY", "time_s": 90.267, "sha256": "b96d69f5bcb4ad0f8b3e5c7dc20a02e846da52ce8e142fb14b36f88ad8e18dd5"},
       {"check": "VID-117", "video": "oMsUU7bohVE", "time_s": 1282.166666, "sha256": "1c7f05fa31fd391475396b19eb4d533a8502fa908822ebc40742e73c2054bc4d"},
-      {"check": "VID-117", "video": "usaaQlWPiJ0", "time_s": 1034.5, "sha256": "c212e797197f9d92a8a008561819bfd9754bc20d99e4f4292a13ab7ef307cad7"}
+      {"check": "VID-117", "video": "usaaQlWPiJ0", "time_s": 1034.5, "sha256": "c212e797197f9d92a8a008561819bfd9754bc20d99e4f4292a13ab7ef307cad7"},
+      {"check": "VID-118", "video": "eMdUriOydo0", "time_s": 515.033, "sha256": "b4e13fc2de7eab3f555d691872d5f26f119f8b58c745d573501872e4f510c1aa"},
+      {"check": "VID-118", "video": "eMdUriOydo0", "time_s": 605.767, "sha256": "af718dd16031bc7c13429469e3dd3371d343f29c838b5aed95088b8169124c47"},
+      {"check": "VID-119", "video": "S5IJH2l2yHI", "time_s": 634.366, "sha256": "a74428e7ff043bb54721c0f2a5866136559e4b23ec052d4931a09d089dd83037"},
+      {"check": "VID-119", "video": "veHfyFTaw9Y", "time_s": 943.766, "sha256": "477195003c75bc7533cdd0bd486b82436ed34f9813340a95e3a8d9dbd4a50e84"},
+      {"check": "VID-120", "video": "ETYQ9zaYFNw", "time_s": 306.467, "sha256": "2cabc27087816f0d2c0e03314219c4085e4b21874221df68ba88cb13aabe8909"},
+      {"check": "VID-121", "video": "x9-phKzfw-8", "time_s": 737.05, "sha256": "85897d72dbc5cbff4817b0390085caa5b5366f8f6df54c4f1ecfd26ccc993c93"},
+      {"check": "VID-122", "video": "x9-phKzfw-8", "time_s": 1146.716, "sha256": "2e8b1de21c6a759737c00eeaec7c073aac5e2a9b229f8cb2f6bb543f554e815d"},
+      {"check": "VID-123", "video": "aVEyY--6S2g", "time_s": 549.666666, "sha256": "69aae512cae1a7922b723a6ada4d3aa8978de15e9eb218a4b93e6e7fc88556e2"},
+      {"check": "VID-123", "video": "aVEyY--6S2g", "time_s": 734.166666, "sha256": "a3d17722a3f2061086ea42eb479c351a56649f7876fc756788562e14bb542e45"},
+      {"check": "VID-123", "video": "cOXiN80n9hM", "time_s": 1248.75, "sha256": "54f186b9999fbcc95355ca59ea8e777fdd54a5adcb77c82eecee7db2cedfefea"},
+      {"check": "VID-124", "video": "1QFnpFbUBOs", "time_s": 947.3, "sha256": "872456829eb3ef5b462c8f1cb820f469d0ed51db4dead2c923143c732f0c4692"},
+      {"check": "VID-125", "video": "1QFnpFbUBOs", "time_s": 1345.2, "sha256": "10cfcf4b578207cd43398a9cba00aaa2f499efec42809ed41dc12963b60d0aab"},
+      {"check": "VID-126", "video": "1QFnpFbUBOs", "time_s": 947.3, "sha256": "872456829eb3ef5b462c8f1cb820f469d0ed51db4dead2c923143c732f0c4692"},
+      {"check": "VID-126", "video": "1QFnpFbUBOs", "time_s": 1068.034, "sha256": "62489ec6685293a6507d7674c4f4448f1a5f448452bab4c7b7a7feaa7219442d"},
+      {"check": "VID-126", "video": "1QFnpFbUBOs", "time_s": 1128.867, "sha256": "423d2d7b0eeacaf2e6aa55b2198a3a40d8fc450990f606d0474f4267ef61dca8"},
+      {"check": "VID-127", "video": "bwI6jIH3U9A", "time_s": 156.5, "sha256": "5fd664fa38f6a8eb41f3ac3bfa27abbc7becbd51d4433cc5a7cd9edf24d396cb"},
+      {"check": "VID-128", "video": "bwI6jIH3U9A", "time_s": 1586.567, "sha256": "f928ae42c7c3c08f518d57115230a9d3abd74b34856c0f4d627f6a7c939553a8"},
+      {"check": "VID-129", "video": "6SDD-DLQuBU", "time_s": 1868.3, "sha256": "f8cf54655aa67e285225f2958ec6f032521adb9fa4275025a01893166b5d0554"},
+      {"check": "VID-130", "video": "6SDD-DLQuBU", "time_s": 1928.567, "sha256": "651b3892f70fd2a047b2f4bbf4215f4ff3c0d3c73b8a0287841ea3e09a3dce18"},
+      {"check": "VID-131", "video": "zcgXXM61myw", "time_s": 246.633333, "sha256": "5527b6046ce1c980cc1a21478f700e6325d32a32d52023dded48bbd9893bd6eb"},
+      {"check": "VID-132", "video": "8h2SwptQzFE", "time_s": 1380.2, "sha256": "e4f9ebda2391683d23f2f1b2c1099f76d5399bab24f3f5363fd680903b6a5a72"},
+      {"check": "VID-132", "video": "8h2SwptQzFE", "time_s": 1592.967, "sha256": "e79ee56576ee1f0532bdf1b952024ce50bdde125eed70dfd6fa4d96c068b1668"},
+      {"check": "VID-133", "video": "8h2SwptQzFE", "time_s": 1592.967, "sha256": "e79ee56576ee1f0532bdf1b952024ce50bdde125eed70dfd6fa4d96c068b1668"},
+      {"check": "VID-133", "video": "IcWw0O4SorU", "time_s": 1003.8, "sha256": "9f933a569167e63dbb1ea35eeaba2b8e6748710657fc6187276c07ae5c722f59"},
+      {"check": "VID-134", "video": "7UjP8Pyk-uE", "time_s": 543.533, "sha256": "79664dca515e7f0d6539b24ae471268b4cda673ef5e3657aeab2540a7fc63fc1"},
+      {"check": "VID-135", "video": "6SDD-DLQuBU", "time_s": 1868.3, "sha256": "f8cf54655aa67e285225f2958ec6f032521adb9fa4275025a01893166b5d0554"},
+      {"check": "VID-136", "video": "6SDD-DLQuBU", "time_s": 1928.567, "sha256": "651b3892f70fd2a047b2f4bbf4215f4ff3c0d3c73b8a0287841ea3e09a3dce18"}
     ],
+    "main_after_v3_0_7_selection": {
+      "videos_played": 47,
+      "feed": "videos",
+      "feed_indexes": [56, 104],
+      "feed_indexes_not_played": [74, 79],
+      "retained_frames": 1767,
+      "model_sheets": 520,
+      "quadrants_with_returned_blind_code": 1480,
+      "frames_without_returned_blind_code": 287,
+      "model_candidates": 158,
+      "candidates_examined": 158,
+      "frames_cited": 23,
+      "checks_added": 13,
+      "caption_checks_given_frames": 6,
+      "not_added": {
+        "canvas_work_in_progress": 39,
+        "frame_does_not_establish_a_failure": 54,
+        "style_guide_or_tutorial_sample_or_only_the_corrected_state": 36,
+        "frame_shows_a_different_scene": 4,
+        "left_out_on_review": 2
+      },
+      "method": "Videos 56 to 104 of the videos feed, except 74 and 79, were played in the same way as videos 46 to 55. The player ranges of 41 are complete. In the other six the last recorded tick falls 6 to 15 milliseconds before the end, so they are not counted as full playback. A language model was shown the 1,767 retained frames in 520 sheets. 1,480 frames came back with their blind code and count as reviewed. The other 287 do not. The model proposed 158 candidates. Each candidate frame was viewed before a decision, and every cited frame was opened at full size. Twenty-three frames support thirteen new checks and six checks that also cite captions. The model's notes are not cited. Two candidates were left out on review: one shows a word broken across lines in running text, which Korean typesetting allows, and one shows a supporting line that repeats its headline."
+    },
     "v3_0_7_selection": {
       "videos_played": 10,
       "feed": "videos",
@@ -1636,7 +1686,32 @@
       }
     }
   },
-  "access_review": "The initial 18-video development sample used downloaded captions and native-player frames. Later development sessions also captured frames from YouTube watch pages and embedded players. These acquisition methods fall outside the shipped research policy in references/research/public-page-access.md. The research component uses the official Data API for video metadata and public comments. The offline ledger attributes each retained visual observation to its recorded time and source.",
+  "caption_reviews": {
+    "record": "uxuidesign-caption-reviews.jsonl",
+    "captions_saved_on": "2026-12-05",
+    "completed_on": "2026-12-27",
+    "scope": "The record holds one row for each of the 1,380 videos and shorts outside the original 18-video sample. No Korean captions were available for 46 of them. Captions establish what the speaker said. They do not show the screen.",
+    "outcomes": {
+      "cited": "At least one passage is a source of a shipped check.",
+      "supports_check": "At least one passage makes the point of a shipped check or an automatic measurement, which does not list it as a source.",
+      "not_adopted": "The speaker discusses an interface, but no passage makes the point of a check. The row gives the reasons.",
+      "no_checkable_point": "The video is about design but names no fault or correction that a product review could test.",
+      "not_ui_design": "The video covers another subject, such as careers, design tools or promotion.",
+      "no_captions": "No Korean caption text was available."
+    },
+    "reasons": {
+      "appearance": "The point only refines the look or states a style preference.",
+      "working_method": "The point concerns the design tool, file or process.",
+      "general_remark": "No specific element or failure is named.",
+      "business_decision": "The point is a product, content or optional-feature decision.",
+      "unclear": "The captions do not show what is meant.",
+      "related_only": "A passage touches the subject of a check without making its point.",
+      "judged_out": "A check was drafted from the passage and left out on review."
+    },
+    "method": "On 2026-12-05 a language model read the complete caption text of each video and proposed 1,971 candidate checks with time stamps. They were later merged into 444 rules and compared with the shipped catalog and the 47 automatic measurements. Rules that prescribe one technique, only refine the look or cannot be judged on a running product were left out. The rest were written as original checks, and a separate model pass corrected or rejected those that would fail sound products. Videos without a candidate, and 47 whose subject was in doubt, were read again. Each passage was graded against its check in up to three separate model passes. A check without a passage that makes its point was dropped. A check lists at most three caption passages from different videos, chosen by how plainly they make the point. The reviewing agent read every new check and compared three samples of passages with the Korean text. Three of the first 34 passages were weak, which led to the last grading pass. The final sample of 16 had none. Two independent reviewers then read all 273 new checks. 74 were reworded, mostly because sound products would have failed them, and the passages behind the reworded checks were graded again.",
+    "limits": "The captions contain recognition errors, and whether a track was written by a person or generated was not recorded. Language models selected and graded the passages, and only samples were compared with the Korean text. Shorts often repeat part of a longer video, so two sources of one check can come from the same recording. A passage explains where a check comes from. It does not show how common the problem is or that a fix helps."
+  },
+  "access_review": "The initial 18-video development sample used downloaded captions and native-player frames. Later development sessions also captured frames from YouTube watch pages and embedded players, and saved the captions of 1,334 more videos through a browser session. These acquisition methods fall outside the shipped research policy in references/research/public-page-access.md. The research component uses the official Data API for video metadata and public comments. The offline ledger attributes each retained visual observation to its recorded time and source.",
   "publisher_site": {
     "url": "https://madia.co.kr/",
     "observed_date": "2026-12-04",
