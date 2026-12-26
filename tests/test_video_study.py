@@ -154,7 +154,7 @@ class VideoStudyTests(unittest.TestCase):
         catalog = json.loads(CATALOG.read_bytes())
         expected = {(check, row['id'], frame['time_s'], frame['sha256'])
                     for row in [*rows, index['frame_review_followup']] for frame in row['attended_frames']
-                    if frame.get('review_method') == 'offline_original_frame' for check in frame['checks']}
+                    for check in frame['checks']}
         cited = set()
         for candidate in review['candidates']:
             for frame in candidate['frames']:
@@ -169,11 +169,12 @@ class VideoStudyTests(unittest.TestCase):
         new_checks = {f'VID-{number}' for number in range(84, 137)}
         # A check may cite several frames; the exact frame set is compared with the ledger below.
         self.assertEqual({ref['check'] for ref in followup}, new_checks)
-        # The follow-up also cites a previously observed native frame.
-        expected.update((check, row['id'], frame['time_s'], frame['sha256'])
-                        for row in rows for frame in row['attended_frames']
-                        for check in frame['checks'] if check in new_checks)
-        for ref in followup:
+        screen = index['screen_review']
+        # The original inventory also includes the native and paused citations before VID-44.
+        originals = screen['original_citations']
+        self.assertEqual(cited, {(r['check'], r['video'], r['time_s'], r['sha256']) for r in originals
+                                 if int(r['check'].removeprefix('VID-')) >= 44})
+        for ref in [*originals, *followup, *screen['citations']]:
             check = ref['check']
             url = frame_url(ref['video'], ref['time_s'])
             self.assertIn(url, {catalog['sources'][s]['url'] for s in catalog['checks'][check]['sources']})
